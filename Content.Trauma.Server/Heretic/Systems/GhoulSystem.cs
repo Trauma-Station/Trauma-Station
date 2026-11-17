@@ -12,7 +12,6 @@ using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
 using Content.Server.Polymorph.Components;
 using Content.Server.Polymorph.Systems;
-using Content.Server.Roles;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared.Administration.Systems;
 using Content.Shared.Antag;
@@ -258,7 +257,7 @@ public sealed partial class GhoulSystem : SharedGhoulSystem
                     Dirty(masterMind, heretic);
             }
 
-            if (Exists(minion.CreationRitual) && TryComp(minion.CreationRitual.Value, out HereticRitualComponent? ritual))
+            if (Exists(minion.CreationRitual) && TryComp(minion.CreationRitual.Value, out LimitedRitualComponent? ritual))
             {
                 ritual.LimitedOutput.Remove(ent);
                 Dirty(minion.CreationRitual.Value, ritual);

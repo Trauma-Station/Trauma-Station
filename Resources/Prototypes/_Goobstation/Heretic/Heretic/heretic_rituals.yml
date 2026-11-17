@@ -57,10 +57,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -94,10 +94,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -141,10 +141,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -179,7 +179,7 @@
     sprite: _Goobstation/Heretic/abilities_heretic.rsi
     state: god_transmit
   - type: HereticRitual
-    playSuccessAnimation: false
+    successEffects: false
     effects:
     - !type:OpenRuneBuiEffect
       applyOn: Performer
@@ -201,16 +201,15 @@
     sprite: _Goobstation/Heretic/Blades/blade_ash.rsi
     state: icon
   - type: HereticRitual
-    limit: 2
     effects:
     - !type:LookupRitualEffect
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -230,6 +229,8 @@
       applyOn: Platform
       output:
         HereticBladeAsh: 1
+  - type: LimitedRitual
+    limit: 2
     limitReachedEffects:
     - !type:FindLostLimitedOutputEffect
       applyOn: Platform
@@ -261,10 +262,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -312,10 +313,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -408,16 +409,15 @@
     sprite: _Goobstation/Heretic/Blades/blade_blade.rsi
     state: icon
   - type: HereticRitual
-    limit: 4
     effects:
     - !type:LookupRitualEffect
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -434,6 +434,8 @@
       applyOn: Platform
       output:
         HereticBladeBlade: 1
+  - type: LimitedRitual
+    limit: 4
     limitReachedEffects:
     - !type:FindLostLimitedOutputEffect
       applyOn: Platform
@@ -468,10 +470,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -572,7 +574,6 @@
     sprite: _Goobstation/Heretic/Blades/blade_flesh.rsi
     state: icon
   - type: HereticRitual
-    limit: 2
     effects:
     - !type:LookupRitualEffect
       applyOn: Platform
@@ -587,7 +588,7 @@
           - Puddle
       - !type:ReagentsCondition
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:InputCountCondition
         applyOn: Puddles
@@ -595,7 +596,7 @@
         min: 1
         cancelLoc: heretic-ritual-fail-reagent-blood
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -615,6 +616,8 @@
       applyOn: Platform
       output:
         HereticBladeFlesh: 1
+  - type: LimitedRitual
+    limit: 2
     limitReachedEffects:
     - !type:FindLostLimitedOutputEffect
       applyOn: Platform
@@ -655,7 +658,7 @@
           - Puddle
       - !type:ReagentsCondition
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:InputCountCondition
         applyOn: Puddles
@@ -663,7 +666,7 @@
         min: 1
         cancelLoc: heretic-ritual-fail-reagent-blood
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -706,7 +709,6 @@
     sprite: Mobs/Species/Skeleton/parts.rsi
     state: full
   - type: HereticRitual
-    limit: 2
     cancelLoc: heretic-ritual-fail-ghoulify
     effects:
     - !type:LookupRitualEffect
@@ -728,7 +730,7 @@
         inverted: true
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -737,7 +739,7 @@
             - Muzzle
           name: heretic-ritual-ingredient-muzzle
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:InputCountCondition
         applyOn: Targets
@@ -756,6 +758,8 @@
       - !type:ModifyStatusEffect
         effectProto: StatusEffectMutedGhoul
         time: null
+  - type: LimitedRitual
+    limit: 2
   - type: Tag
     tags:
     - RitualImperfect
@@ -768,7 +772,6 @@
     sprite: _Goobstation/Heretic/eldritch_mobs.rsi
     state: raw_prophet
   - type: HereticRitual
-    limit: 2
     effects:
     - !type:LookupRitualEffect
       applyOn: Platform
@@ -783,7 +786,7 @@
           - Puddle
       - !type:ReagentsCondition
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:InputCountCondition
         applyOn: Puddles
@@ -791,7 +794,7 @@
         min: 1
         cancelLoc: heretic-ritual-fail-reagent-blood
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -815,6 +818,8 @@
       applyOn: Platform
       output:
         MobGhoulProphet: 1
+  - type: LimitedRitual
+    limit: 2
 
 - type: entity
   id: RitualLonely
@@ -838,7 +843,7 @@
           - Puddle
       - !type:ReagentsCondition
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:InputCountCondition
         applyOn: Puddles
@@ -846,7 +851,7 @@
         min: 1
         cancelLoc: heretic-ritual-fail-reagent-blood
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -942,13 +947,12 @@
     sprite: _Goobstation/Heretic/Blades/blade_void.rsi
     state: icon
   - type: HereticRitual
-    limit: 2
     effects:
     - !type:LookupRitualEffect
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ConditionsRitualCondition
         applyOn: Platform
@@ -956,7 +960,7 @@
         - !type:EnvironmentTemperatureCondition
         cancelLoc: heretic-ritual-fail-temperature-hot
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -972,6 +976,8 @@
       applyOn: Platform
       output:
         HereticBladeVoid: 1
+  - type: LimitedRitual
+    limit: 2
     limitReachedEffects:
     - !type:FindLostLimitedOutputEffect
       applyOn: Platform
@@ -1003,7 +1009,7 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ConditionsRitualCondition
         applyOn: Platform
@@ -1011,7 +1017,7 @@
         - !type:EnvironmentTemperatureCondition
         cancelLoc: heretic-ritual-fail-temperature-hot
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -1110,16 +1116,15 @@
     sprite: _Goobstation/Heretic/Blades/blade_rust.rsi
     state: icon
   - type: HereticRitual
-    limit: 2
     effects:
     - !type:LookupRitualEffect
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -1139,6 +1144,8 @@
       applyOn: Platform
       output:
         HereticBladeRust: 1
+  - type: LimitedRitual
+    limit: 2
     limitReachedEffects:
     - !type:FindLostLimitedOutputEffect
       applyOn: Platform
@@ -1170,10 +1177,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -1280,16 +1287,15 @@
     sprite: _Goobstation/Heretic/Blades/blade_cosmos.rsi
     state: icon
   - type: HereticRitual
-    limit: 2
     effects:
     - !type:LookupRitualEffect
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -1309,6 +1315,8 @@
       applyOn: Platform
       output:
         HereticBladeCosmos: 1
+  - type: LimitedRitual
+    limit: 2
     limitReachedEffects:
     - !type:FindLostLimitedOutputEffect
       applyOn: Platform
@@ -1340,10 +1348,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -1444,16 +1452,15 @@
     sprite: _Goobstation/Heretic/Blades/blade_lock.rsi
     state: icon
   - type: HereticRitual
-    limit: 2
     effects:
     - !type:LookupRitualEffect
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -1473,6 +1480,8 @@
       applyOn: Platform
       output:
         HereticBladeLock: 1
+  - type: LimitedRitual
+    limit: 2
     limitReachedEffects:
     - !type:FindLostLimitedOutputEffect
       applyOn: Platform
@@ -1504,10 +1513,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -1568,7 +1577,7 @@
           - EldritchIdCard
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -1581,7 +1590,7 @@
             - Door
           name: heretic-ritual-ingredient-door
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:InputCountCondition
         applyOn: Targets
@@ -1613,10 +1622,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -1654,10 +1663,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -1760,10 +1769,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
     - !type:EffectsRitualEffect
@@ -1798,6 +1807,61 @@
 ### side knowledge
 ## T1
 - type: entity
+  id: RitualCrimsonMedallion
+  name: Crimson Medallion
+  components:
+  - type: Sprite
+    sprite: _Trauma/Heretic/Entities/crimson_medallion.rsi
+    state: icon
+  - type: HereticRitual
+    effects:
+    - !type:LookupRitualEffect
+      applyOn: Platform
+      result: Look
+    - !type:SaveResultRitualEffect
+      applyOn: Look
+      result: Puddles
+      individualConditions:
+      - !type:WhitelistCondition
+        whitelist:
+          components:
+          - Puddle
+      - !type:ReagentsCondition
+    - !type:SplitIngredientsRitualEffect
+      inputTargets: Split
+      conditions:
+      - !type:InputCountCondition
+        applyOn: Puddles
+        result: Delete2
+        min: 1
+        cancelLoc: heretic-ritual-fail-reagent-blood
+      - !type:ProcessIngredientsCondition
+        inputTargets: Look
+        deleteEntitiesKey: Delete
+        splitEntitiesKey: Split
+        ingredients:
+        - whitelist:
+            components:
+            - Eyes
+          name: heretic-ritual-ingredient-eyes
+        - whitelist:
+            tags:
+            - Rag
+          name: heretic-ritual-ingredient-rag
+    - !type:EffectsRitualEffect
+      applyOn: Delete
+      effects:
+      - !type:Delete
+    - !type:EffectsRitualEffect
+      applyOn: Delete2
+      effects:
+      - !type:Delete
+    - !type:SpawnRitualEffect
+      applyOn: Platform
+      output:
+        ClothingNeckCrimsonMedallion: 1
+
+- type: entity
   id: RitualPriest
   name: Priest's Ritual
   components:
@@ -1810,10 +1874,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -1833,10 +1897,15 @@
       applyOn: Delete
       effects:
       - !type:Delete
-    - !type:SpawnRitualEffect
+    - !type:InvocationCountBasedSpawn
       applyOn: Platform
       output:
-        HereticEldritchFlask: 1
+        0: HereticEldritchFlask
+        1: HereticEldritchFlaskCracked
+        2: HereticEldritchFlaskShattered
+      fallbackOutput: PuddleEldritchEssence # Drink slurpjuice off the floor :troll:
+    - !type:InvocationCountBasedMessage
+      applyOn: Performer
 
 - type: entity
   id: RitualAshenEyes
@@ -1851,10 +1920,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -1892,10 +1961,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -1928,17 +1997,15 @@
     sprite: _Goobstation/Heretic/eldritch_mobs.rsi
     state: fire_shark_icon
   - type: HereticRitual
-    limit: 6
-    limitGhoulCleanupIterations: 3
     effects:
     - !type:LookupRitualEffect
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -1964,6 +2031,9 @@
       applyOn: Platform
       output:
         MobGhoulFireShark: 3
+  - type: LimitedRitual
+    limit: 6
+    limitGhoulCleanupIterations: 3
 
 - type: entity
   id: RitualPhylacteryOfDamnation
@@ -1987,7 +2057,7 @@
           - Puddle
       - !type:ReagentsCondition
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:InputCountCondition
         applyOn: Puddles
@@ -1995,7 +2065,7 @@
         min: 1
         cancelLoc: heretic-ritual-fail-reagent-blood
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2040,7 +2110,7 @@
         reagents:
         - Vomit
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:InputCountCondition
         applyOn: Puddles
@@ -2048,7 +2118,7 @@
         min: 1
         cancelLoc: heretic-ritual-fail-reagent-vomit
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2082,10 +2152,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2124,10 +2194,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2159,7 +2229,7 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ConditionsRitualCondition
         applyOn: Platform
@@ -2167,7 +2237,7 @@
         - !type:EnvironmentTemperatureCondition
         cancelLoc: heretic-ritual-fail-temperature-hot
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2197,10 +2267,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2235,7 +2305,6 @@
     sprite: _Goobstation/Heretic/eldritch_mobs.rsi
     state: rust_walker
   - type: HereticRitual
-    limit: 4
     effects:
     - !type:LookupRitualEffect
       applyOn: Platform
@@ -2252,7 +2321,7 @@
         reagents:
         - Vomit
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:InputCountCondition
         applyOn: Puddles
@@ -2260,7 +2329,7 @@
         min: 1
         cancelLoc: heretic-ritual-fail-reagent-vomit
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2286,6 +2355,8 @@
       applyOn: Platform
       output:
         MobGhoulRustWalker: 1
+  - type: LimitedRitual
+    limit: 4
 
 - type: entity
   id: RitualCarvingKnife
@@ -2300,10 +2371,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2356,7 +2427,7 @@
         inverted: true
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2365,7 +2436,7 @@
             - CodexCicatrix
           name: heretic-ritual-ingredient-codex-cicatrix
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:InputCountCondition
         applyOn: Targets
@@ -2397,10 +2468,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2434,7 +2505,6 @@
     sprite: _Goobstation/Heretic/abilities_heretic.rsi
     state: ghoul_shattered
   - type: HereticRitual
-    limit: 1
     cancelLoc: heretic-ritual-fail-ghoulify
     effects:
     - !type:LookupRitualEffect
@@ -2456,7 +2526,7 @@
         inverted: true
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2474,7 +2544,7 @@
             - Armor
           name: heretic-ritual-ingredient-armor-outer
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:InputCountCondition
         applyOn: Targets
@@ -2501,6 +2571,8 @@
         health: 250
         changeAppearance: false
         deathBehavior: GibOrgans
+  - type: LimitedRitual
+    limit: 1
 
 - type: entity
   id: RitualMawedCrucible
@@ -2515,10 +2587,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2556,10 +2628,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2600,10 +2672,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2643,10 +2715,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2680,10 +2752,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2721,16 +2793,15 @@
     sprite: _Goobstation/Heretic/eldritch_mobs.rsi
     state: maid
   - type: HereticRitual
-    limit: 4
     effects:
     - !type:LookupRitualEffect
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2755,6 +2826,8 @@
       applyOn: Platform
       output:
         MobGhoulMirrorMaid: 1
+  - type: LimitedRitual
+    limit: 4
 
 - type: entity
   id: RitualSharpMedal
@@ -2769,10 +2842,10 @@
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2805,16 +2878,15 @@
     sprite: _Goobstation/Heretic/eldritch_mobs.rsi
     state: ash_walker
   - type: HereticRitual
-    limit: 3
     effects:
     - !type:LookupRitualEffect
       applyOn: Platform
       result: Look
     - !type:SplitIngredientsRitualEffect
-      applyOn: Split
+      inputTargets: Split
       conditions:
       - !type:ProcessIngredientsCondition
-        applyOn: Look
+        inputTargets: Look
         deleteEntitiesKey: Delete
         splitEntitiesKey: Split
         ingredients:
@@ -2834,3 +2906,5 @@
       applyOn: Platform
       output:
         MobGhoulAshSpirit: 1
+  - type: LimitedRitual
+    limit: 3

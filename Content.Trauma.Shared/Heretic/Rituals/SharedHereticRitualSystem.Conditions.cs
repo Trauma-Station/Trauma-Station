@@ -11,30 +11,7 @@ namespace Content.Trauma.Shared.Heretic.Rituals;
 
 public abstract partial class SharedHereticRitualSystem
 {
-    public void SubscribeConditions()
-    {
-        SubscribeLocalEvent<TransformComponent, HereticRitualConditionEvent<IsTargetCondition>>(OnTargetCheck);
-        SubscribeLocalEvent<TransformComponent, HereticRitualConditionEvent<ConditionsRitualCondition>>(
-            OnApplyConditions);
-        SubscribeLocalEvent<TransformComponent, HereticRitualConditionEvent<IsLimitedOutputCondition>>(
-            OnLimitedCondition);
-        SubscribeLocalEvent<HereticRitualComponent, HereticRitualConditionEvent<ProcessIngredientsCondition>>(
-            OnProcessIngredients);
-        SubscribeLocalEvent<HereticComponent, HereticRitualConditionEvent<CanAscendCondition>>(OnCanAscend);
-        SubscribeLocalEvent<HereticComponent, HereticRitualConditionEvent<ObjectivesCompleteCondition>>(
-            OnObjectivesComplete);
-        SubscribeLocalEvent<HereticRitualComponent, HereticRitualConditionEvent<TryApplyEffectSequenceCondition>>(
-            OnApplySequence);
-
-        SubscribeLocalEvent<TransformComponent, HereticRitualConditionEvent<HereticMinStageCondition>>(OnMinStage);
-        SubscribeLocalEvent<TransformComponent, HereticRitualConditionEvent<HereticMinPassiveLevelCondition>>(
-            OnMinLevel);
-        SubscribeLocalEvent<TransformComponent, HereticRitualConditionEvent<BackstabCondition>>(OnBackstab);
-        SubscribeLocalEvent<TransformComponent, HereticRitualConditionEvent<TryMakeRustWallCondition>>(OnRustWall);
-        SubscribeLocalEvent<TransformComponent, HereticRitualConditionEvent<FleshGhoulLimitCondition>>(
-            OnFleshGhoulLimitCheck);
-    }
-
+    [SubscribeLocalEvent]
     private void OnFleshGhoulLimitCheck(Entity<TransformComponent> ent,
         ref HereticRitualConditionEvent<FleshGhoulLimitCondition> args)
     {
@@ -59,6 +36,7 @@ public abstract partial class SharedHereticRitualSystem
             _popup.PopupEntity(Loc.GetString("heretic-ritual-fail-ghoul-limit"), user, user);
     }
 
+    [SubscribeLocalEvent]
     private void OnRustWall(Entity<TransformComponent> ent,
         ref HereticRitualConditionEvent<TryMakeRustWallCondition> args)
     {
@@ -69,6 +47,7 @@ public abstract partial class SharedHereticRitualSystem
         args.Result = _ability.TryMakeRustWall(ent, user, heretic, args.Condition.RustStrengthOverride);
     }
 
+    [SubscribeLocalEvent]
     private void OnBackstab(Entity<TransformComponent> ent, ref HereticRitualConditionEvent<BackstabCondition> args)
     {
         if (!TryGetValue(args.Ritual, Performer, out EntityUid user))
@@ -82,6 +61,7 @@ public abstract partial class SharedHereticRitualSystem
             args.Condition.AlwaysBackstabLaying);
     }
 
+    [SubscribeLocalEvent]
     private void OnMinLevel(Entity<TransformComponent> ent,
         ref HereticRitualConditionEvent<HereticMinPassiveLevelCondition> args)
     {
@@ -91,6 +71,7 @@ public abstract partial class SharedHereticRitualSystem
         args.Result = heretic.PassiveLevel >= args.Condition.MinLevel;
     }
 
+    [SubscribeLocalEvent]
     private void OnMinStage(Entity<TransformComponent> ent,
         ref HereticRitualConditionEvent<HereticMinStageCondition> args)
     {
@@ -100,12 +81,14 @@ public abstract partial class SharedHereticRitualSystem
         args.Result = heretic.PathStage >= args.Condition.MinStage;
     }
 
+    [SubscribeLocalEvent]
     private void OnLimitedCondition(Entity<TransformComponent> ent,
         ref HereticRitualConditionEvent<IsLimitedOutputCondition> args)
     {
-        args.Result = Comp<HereticRitualComponent>(args.Ritual).LimitedOutput.Contains(ent.Owner);
+        args.Result = _limitQuery.CompOrNull(args.Ritual)?.LimitedOutput.Contains(ent.Owner) is true;
     }
 
+    [SubscribeLocalEvent]
     private void OnApplyConditions(Entity<TransformComponent> ent,
         ref HereticRitualConditionEvent<ConditionsRitualCondition> args)
     {
@@ -114,6 +97,7 @@ public abstract partial class SharedHereticRitualSystem
             : _effects.AnyCondition(ent, args.Condition.Conditions, args.Ritual);
     }
 
+    [SubscribeLocalEvent]
     private void OnApplySequence(Entity<HereticRitualComponent> ent,
         ref HereticRitualConditionEvent<TryApplyEffectSequenceCondition> args)
     {
@@ -125,23 +109,23 @@ public abstract partial class SharedHereticRitualSystem
             user);
     }
 
+    [SubscribeLocalEvent]
     private void OnObjectivesComplete(Entity<HereticComponent> ent,
         ref HereticRitualConditionEvent<ObjectivesCompleteCondition> args)
     {
         args.Result = _heretic.ObjectivesAllowAscension(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnCanAscend(Entity<HereticComponent> ent, ref HereticRitualConditionEvent<CanAscendCondition> args)
     {
         args.Result = ent.Comp.CanAscend;
     }
 
+    [SubscribeLocalEvent]
     private void OnProcessIngredients(Entity<HereticRitualComponent> ent,
         ref HereticRitualConditionEvent<ProcessIngredientsCondition> args)
     {
-        if (args.Condition.ApplyOn == string.Empty)
-            return;
-
         var missingList = new Dictionary<LocId, int>();
         var toDelete = new HashSet<EntityUid>();
         var toSplit = new Dictionary<Entity<StackComponent>, int>();
@@ -150,7 +134,7 @@ public abstract partial class SharedHereticRitualSystem
 
         var ingredientAmounts = Enumerable.Repeat(0, ingredients.Count).ToList();
 
-        foreach (var look in args.Ritual.Comp.Raiser.GetTargets<EntityUid>(args.Condition.ApplyOn))
+        foreach (var look in args.Ritual.Comp.Raiser.GetTargets<EntityUid>(args.Condition.InputTargets))
         {
             for (var i = 0; i < ingredients.Count; i++)
             {
@@ -203,6 +187,7 @@ public abstract partial class SharedHereticRitualSystem
         CancelCondition(args.Ritual, ref args, str);
     }
 
+    [SubscribeLocalEvent]
     private void OnTargetCheck(Entity<TransformComponent> ent, ref HereticRitualConditionEvent<IsTargetCondition> args)
     {
         if (!TryGetValue(args.Ritual, Mind, out EntityUid mind) || !TryComp(mind, out HereticComponent? heretic))

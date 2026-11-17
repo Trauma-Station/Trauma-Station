@@ -14,8 +14,6 @@ public abstract partial class BaseRitualCondition<T> : EntityConditionBase<T>, I
     [DataField]
     public string ApplyOn = string.Empty;
 
-    public virtual bool ForceApplyOnRitual => false;
-
     public override string EntityConditionGuidebookText(IPrototypeManager prototype)
         => string.Empty;
 
@@ -24,7 +22,7 @@ public abstract partial class BaseRitualCondition<T> : EntityConditionBase<T>, I
         if (raiser is not HereticRitualRaiser ritualRaiser)
             return base.RaiseEvent(target, raiser, sourceEnt);
 
-        if (ApplyOn == string.Empty || ForceApplyOnRitual)
+        if (ApplyOn == string.Empty)
             return base.RaiseEvent(target, raiser, sourceEnt);
 
         foreach (var t in ritualRaiser.GetTargets<EntityUid>(ApplyOn))
@@ -58,9 +56,6 @@ public sealed partial class InputCountCondition : BaseRitualCondition<InputCount
         if (raiser is not HereticRitualRaiser ritualRaiser)
             return false;
 
-        if (ApplyOn == string.Empty || ForceApplyOnRitual)
-            return false;
-
         var input = ritualRaiser.GetTargets<EntityUid>(ApplyOn);
 
         if (Result == string.Empty)
@@ -83,33 +78,38 @@ public sealed partial class InputCountCondition : BaseRitualCondition<InputCount
 
 public sealed partial class IsTargetCondition : BaseRitualCondition<IsTargetCondition>;
 
-public sealed partial class ProcessIngredientsCondition : BaseRitualCondition<ProcessIngredientsCondition>
+public sealed partial class ProcessIngredientsCondition : EntityConditionBase<ProcessIngredientsCondition>, IHereticRitualEntry
 {
-    public override bool ForceApplyOnRitual => true;
-
     [DataField]
     public List<RitualIngredient> Ingredients = new();
+
+    [DataField(required: true)]
+    public string InputTargets;
 
     [DataField(required: true)]
     public string DeleteEntitiesKey;
 
     [DataField(required: true)]
     public string SplitEntitiesKey;
+
+    public override string EntityConditionGuidebookText(IPrototypeManager prototype)
+        => string.Empty;
 }
 
 public sealed partial class CanAscendCondition : BaseRitualCondition<CanAscendCondition>;
 
 public sealed partial class ObjectivesCompleteCondition : BaseRitualCondition<ObjectivesCompleteCondition>;
 
-public sealed partial class TryApplyEffectSequenceCondition : BaseRitualCondition<TryApplyEffectSequenceCondition>
+public sealed partial class TryApplyEffectSequenceCondition : EntityConditionBase<TryApplyEffectSequenceCondition>, IHereticRitualEntry
 {
-    public override bool ForceApplyOnRitual => true;
-
     [DataField(required: true)]
     public int From;
 
     [DataField(required: true)]
     public int To;
+
+    public override string EntityConditionGuidebookText(IPrototypeManager prototype)
+        => string.Empty;
 }
 
 public sealed partial class ConditionsRitualCondition : BaseRitualCondition<ConditionsRitualCondition>

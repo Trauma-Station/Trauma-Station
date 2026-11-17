@@ -20,14 +20,12 @@ public abstract partial class BaseRitualEffect<T> : EntityEffectBase<T>, IHereti
     [DataField]
     public EntityCondition[]? IndividualConditions;
 
-    public virtual bool ForceApplyOnRitual => false;
-
     public override void RaiseEvent(EntityUid target, IEntityEffectRaiser raiser, float scale, EntityUid? user, bool predicted)
     {
         if (raiser is not HereticRitualRaiser ritualRaiser)
             return;
 
-        if (ApplyOn == string.Empty || ForceApplyOnRitual)
+        if (ApplyOn == string.Empty)
         {
             if (ritualRaiser.TryConditions(target, IndividualConditions))
                 base.RaiseEvent(target, raiser, scale, user, predicted);
@@ -54,32 +52,32 @@ public sealed partial class AddToLimitRitualEffect : OutputRitualEffect<AddToLim
 {
     public override void RaiseEvent(EntityUid target, IEntityEffectRaiser raiser, float scale, EntityUid? user, bool predicted)
     {
-        if (ApplyOn == string.Empty || ForceApplyOnRitual)
+        if (ApplyOn == string.Empty)
             return;
 
         if (raiser is not HereticRitualRaiser ritualRaiser)
             return;
 
-        var ritual = ritualRaiser.EntMan.GetComponent<HereticRitualComponent>(ritualRaiser.Ritual);
-
-        if (ritual.Limit <= 0)
-            return;
+        var comp = ritualRaiser.EntMan.GetComponent<LimitedRitualComponent>(ritualRaiser.Ritual);
 
         var result = new HashSet<EntityUid>();
         foreach (var t in ritualRaiser.GetTargets<EntityUid>(ApplyOn))
         {
-            if (ritual.LimitedOutput.Count >= ritual.Limit)
+            if (comp.LimitedOutput.Count >= comp.Limit)
                 break;
 
             if (!ritualRaiser.TryConditions(t, IndividualConditions))
                 continue;
 
-            ritual.LimitedOutput.Add(t);
+            comp.LimitedOutput.Add(t);
             result.Add(t);
         }
 
-        if (result.Count > 0)
-            ritualRaiser.SaveResult(Result, result);
+        if (result.Count == 0)
+            return;
+
+        ritualRaiser.SaveResult(Result, result);
+        ritualRaiser.EntMan.Dirty(ritualRaiser.Ritual, comp);
     }
 }
 
@@ -87,7 +85,7 @@ public sealed partial class SaveResultRitualEffect : OutputRitualEffect<SaveResu
 {
     public override void RaiseEvent(EntityUid target, IEntityEffectRaiser raiser, float scale, EntityUid? user, bool predicted)
     {
-        if (ApplyOn == string.Empty || ForceApplyOnRitual)
+        if (ApplyOn == string.Empty)
             return;
 
         if (raiser is not HereticRitualRaiser ritualRaiser)
@@ -189,24 +187,21 @@ public sealed partial class GhoulifyEffect : EntityEffectBase<GhoulifyEffect>, I
     public GhoulDeathBehavior DeathBehavior = GhoulDeathBehavior.Deconvert;
 }
 
-public sealed partial class SplitIngredientsRitualEffect : BaseRitualEffect<SplitIngredientsRitualEffect>
+public sealed partial class SplitIngredientsRitualEffect : EntityEffectBase<SplitIngredientsRitualEffect>, IHereticRitualEntry
 {
-    public override bool ForceApplyOnRitual => true;
+    [DataField(required: true)]
+    public string InputTargets;
 }
 
 // Can't use PolymorphEffect because result entity of polymorph should be saved
 public sealed partial class PolymorphRitualEffect : OutputRitualEffect<PolymorphRitualEffect>
 {
-    public override bool ForceApplyOnRitual => true;
-
     [DataField(required: true)]
     public ProtoId<PolymorphPrototype> Polymorph;
 }
 
 public sealed partial class IfElseRitualEffect : BaseRitualEffect<IfElseRitualEffect>
 {
-    public override bool ForceApplyOnRitual => true;
-
     [DataField(required: true)]
     public EntityEffect[] EffectsA;
 
@@ -246,3 +241,24 @@ public sealed partial class SetBlackboardValuesRitualEffect : EntityEffectBase<S
 }
 
 public sealed partial class AddToFleshGhoulLimit : EntityEffectBase<AddToFleshGhoulLimit>, IHereticRitualEntry;
+
+/// <summary>
+/// Spawns different items based on the total amount of invocations of the ritual
+/// <summary>
+public sealed partial class InvocationCountBasedSpawn : BaseRitualEffect<InvocationCountBasedSpawn>
+{
+    [DataField(required: true)]
+    public EntProtoId FallbackOutput;
+
+    [DataField(required: true)]
+    public Dictionary<int, EntProtoId> Output;
+}
+
+/// <summary>
+/// Sends message to target based on total amount of ritual invocations
+/// <summary>
+public sealed partial class InvocationCountBasedMessage : BaseRitualEffect<InvocationCountBasedMessage>
+{
+    [DataField]
+    public Color Color = Color.Red;
+}

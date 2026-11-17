@@ -25,31 +25,17 @@ public sealed partial class HereticRitualSystem : SharedHereticRitualSystem
     [Dependency] private EntityQuery<CommandStaffComponent> _commandQuery = default!;
     [Dependency] private EntityQuery<SecurityStaffComponent> _secQuery = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<HereticRitualComponent, HereticRitualEffectEvent<PolymorphRitualEffect>>(OnPolymorph);
-
-        SubscribeLocalEvent<HereticKnowledgeRitualComponent, MapInitEvent>(OnKnowledgeInit);
-        SubscribeLocalEvent<HereticKnowledgeRitualComponent, HereticRitualOwnerSetEvent>(OnSetOwner);
-    }
-
-    private void OnPolymorph(Entity<HereticRitualComponent> ent,
+    [SubscribeLocalEvent]
+    private void OnPolymorph(Entity<TransformComponent> ent,
         ref HereticRitualEffectEvent<PolymorphRitualEffect> args)
     {
-        if (args.Effect.ApplyOn == string.Empty)
+        if (_polymorph.PolymorphEntity(ent, args.Effect.Polymorph) is not { } newUid)
             return;
 
-        HashSet<EntityUid> result = new();
-        foreach (var uid in args.Ritual.Comp.Raiser.GetTargets<EntityUid>(args.Effect.ApplyOn))
-        {
-            if (_polymorph.PolymorphEntity(uid, args.Effect.Polymorph) is { } newUid)
-                result.Add(newUid);
-        }
-
-        if (result.Count > 0)
-            args.Ritual.Comp.Blackboard[args.Effect.Result] = result;
+        if (TryGetValue(args.Ritual, args.Effect.Result, out HashSet<EntityUid>? result))
+            result.Add(newUid);
+        else
+            args.Ritual.Comp.Blackboard.Add(args.Effect.Result, new HashSet<EntityUid>() { newUid });
     }
 
     protected override (bool isCommand, bool isSec) IsCommandOrSec(EntityUid uid)
@@ -62,6 +48,7 @@ public sealed partial class HereticRitualSystem : SharedHereticRitualSystem
         _rule.SpawnInfluence(amount);
     }
 
+    [SubscribeLocalEvent]
     private void OnKnowledgeInit(Entity<HereticKnowledgeRitualComponent> ent, ref MapInitEvent args)
     {
         SelectKnowledgeIngredients(ent);
@@ -86,6 +73,7 @@ public sealed partial class HereticRitualSystem : SharedHereticRitualSystem
         return ent.Comp.Ingredients.Count > 0;
     }
 
+    [SubscribeLocalEvent]
     private void OnSetOwner(Entity<HereticKnowledgeRitualComponent> ent, ref HereticRitualOwnerSetEvent args)
     {
         if (!SelectKnowledgeIngredients(ent))

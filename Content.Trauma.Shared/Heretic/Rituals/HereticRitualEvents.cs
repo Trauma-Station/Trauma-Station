@@ -33,3 +33,18 @@ public record struct HereticRitualConditionEvent<T>(T Condition, Entity<HereticR
 
 [ByRefEvent]
 public readonly record struct HereticRitualOwnerSetEvent(EntityUid Owner);
+
+/// <summary>
+/// Raised on ritual on invoke attempt for additional logic that can cancel it (like output limit)
+/// </summary>
+[ByRefEvent]
+public record struct HereticRitualInvokeAttemptEvent(EntityUid User,
+    Entity<HereticRitualRaiserComponent, HereticRitualComponent> Ritual,
+    bool Result = false,
+    bool Handled = false);
+
+/// <summary>
+/// Raised on ritual when it spawns an entity, can block future spawning
+/// </summary>
+[ByRefEvent]
+public record struct RitualEntitySpawnedEvent(EntityUid Spawned, bool CanSpawnMore = true);

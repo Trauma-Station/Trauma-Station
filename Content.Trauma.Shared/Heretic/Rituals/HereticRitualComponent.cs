@@ -8,29 +8,14 @@ namespace Content.Trauma.Shared.Heretic.Rituals;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState, EntityCategory("HereticRituals")]
 public sealed partial class HereticRitualComponent : Component
 {
-    /// <summary>
-    /// How many entities ritual can create at once. less or equal than 0 means no limit.
-    /// </summary>
-    [DataField]
-    public int Limit;
-
-    /// <summary>
-    /// If ritual creates ghouls and <see cref="Limit"/> is greater than 0 and reached,
-    /// this is value corresponds to the amount of times we kill existing inactive ghoul to free up the limit
-    /// Basically set this to the amount of ghouls that is spawned by this ritual
-    /// </summary>
-    [DataField]
-    public int LimitGhoulCleanupIterations = 1;
-
     [DataField, AutoNetworkedField]
     public EntityUid? RitualOwner;
 
     /// <summary>
-    /// All entities created by this ritual.
-    /// Used for limit check.
+    /// Tracks the amount of times the ritual got successfully invoked, some effects depend on it
     /// </summary>
     [DataField, AutoNetworkedField]
-    public List<EntityUid> LimitedOutput = new();
+    public int InvokeAmount;
 
     /// <summary>
     /// Events that get raised on the ritual entity
@@ -39,17 +24,10 @@ public sealed partial class HereticRitualComponent : Component
     public EntityEffect[] Effects = default!;
 
     /// <summary>
-    /// Events that are raised if <see cref="Limit"/> has reached <see cref="LimitedOutput"/> count
-    /// If this is empty, ritual gets canceled normally
+    /// Should this ritual play success animation and increase <see cref="InvokeAmount"/> if <see cref="Events"/> succeeded
     /// </summary>
     [DataField]
-    public EntityEffect[]? LimitReachedEffects;
-
-    /// <summary>
-    /// Should this ritual play success animation if <see cref="Events"/> succeeded
-    /// </summary>
-    [DataField]
-    public bool PlaySuccessAnimation = true;
+    public bool SuccessEffects = true;
 
     /// <summary>
     /// Loc entry on ritual failure.

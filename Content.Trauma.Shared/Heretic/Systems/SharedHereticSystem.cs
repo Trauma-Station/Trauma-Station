@@ -168,25 +168,20 @@ public abstract partial class SharedHereticSystem : EntitySystem
         return _ghoulQuery.HasComp(uid) || TryGetHereticComponent(uid, out _, out _);
     }
 
-    public bool TryGetRitual(Entity<HereticComponent?> ent,
-        string tag,
-        [NotNullWhen(true)] out Entity<Rituals.HereticRitualComponent>? ritual)
+    public EntityUid? GetRitual(Entity<HereticComponent?> ent, string tag)
     {
-        ritual = null;
-
         if (!Resolve(ent, ref ent.Comp, false))
-            return false;
+            return null;
 
         foreach (var rit in ent.Comp.RitualContainer.ContainedEntities)
         {
-            if (!_tag.HasTag(rit, tag) || !TryComp(rit, out Rituals.HereticRitualComponent? comp))
+            if (!_tag.HasTag(rit, tag))
                 continue;
 
-            ritual = (rit, comp);
-            return true;
+            return rit;
         }
 
-        return false;
+        return null;
     }
 
     public void RemoveRituals(Entity<HereticComponent?> ent, List<ProtoId<TagPrototype>> tags)

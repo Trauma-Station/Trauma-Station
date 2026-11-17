@@ -69,6 +69,8 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem
     [Dependency] private SharedHereticRitualSystem _ritual = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
 
+    [Dependency] private EntityQuery<LimitedRitualComponent> _limtedQuery = default!;
+
     private readonly HashSet<Entity<MobStateComponent>> _lookupMobs = new();
 
     private static readonly EntProtoId RitualRune = "HereticRuneRitual";
@@ -104,7 +106,8 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem
             heretic.CurrentPath != HereticPath.Blade || heretic.PathStage < 7)
             return false;
 
-        if (!_heretic.TryGetRitual((mind, heretic), BladeBladeRitualTag, out var ritual))
+        if (_heretic.GetRitual((mind, heretic), BladeBladeRitualTag) is not { } ritual ||
+            !_limtedQuery.TryComp(ritual, out var limited))
             return false;
 
         var containerEnt = uid;
@@ -112,7 +115,7 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem
             containerEnt = container.Owner;
 
         var success = false;
-        foreach (var blade in ritual.Value.Comp.LimitedOutput)
+        foreach (var blade in limited.LimitedOutput)
         {
             if (!Exists(blade))
                 continue;
