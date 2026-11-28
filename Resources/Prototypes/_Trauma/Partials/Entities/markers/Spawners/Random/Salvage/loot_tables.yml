@@ -4,16 +4,19 @@
   table: !type:GroupSelector
     children:
     - id: MicroManipulatorStockPart
+      amount: !type:RangeNumberSelector
+       range: 1, 3
 
 - type: entityTable
   id: SalvageEquipmentCommon
   table: !type:GroupSelector
     children:
     - id: MicroManipulatorStockPart
+      weight: 1.3
       amount: !type:RangeNumberSelector
        range: 2, 5
     - id: AutolatheMachineCircuitboard
-      weight: 0.5
+      weight: 0.75
 
 
 - type: entityTable
@@ -21,7 +24,7 @@
   table: !type:GroupSelector
     children:
     - id: AutolatheMachineCircuitboard
-      weight: 1.2
+      weight: 1.35
     - id: CargoTechFabCircuitboard
     - id: MedicaLTechFabCircuitboard
     - id: ResearchComputerCircuitboard
