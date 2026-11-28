@@ -1,0 +1,33 @@
+
+- type: entityTable
+  id: SalvageScrapLowValue
+  table: !type:GroupSelector
+    children:
+    - id: MicroManipulatorStockPart
+
+- type: entityTable
+  id: SalvageEquipmentCommon
+  table: !type:GroupSelector
+    children:
+    - id: MicroManipulatorStockPart
+      amount: !type:RangeNumberSelector
+       range: 2, 5
+    - id: AutolatheMachineCircuitboard
+      weight: 0.5
+
+
+- type: entityTable
+  id: SalvageEquipmentRare
+  table: !type:GroupSelector
+    children:
+    - id: AutolatheMachineCircuitboard
+      weight: 1.2
+    - id: CargoTechFabCircuitboard
+    - id: MedicaLTechFabCircuitboard
+    - id: ResearchComputerCircuitboard
+      weight: 0.5
+    - id: TechDiskComputerCircuitboard
+    - id: ResearchAndDevelopmentServerMachineCicruitboard
+    - id: MaterialSiloMachineCircuitboard
+    - id: CircuitImprinterMachineCircuitboard
+    - id: OreProcessorMachineCircuitboard
