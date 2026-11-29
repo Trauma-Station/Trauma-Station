@@ -19,7 +19,6 @@
     - id: AutolatheMachineCircuitboard
       weight: 0.75
 
-
 - type: entityTable
   id: SalvageEquipmentRare
   table: !type:GroupSelector
@@ -27,11 +26,24 @@
     - id: AutolatheMachineCircuitboard
       weight: 1.35
     - id: CargoTechFabCircuitboard
-    - id: MedicaLTechFabCircuitboard
+    - id: MedicalTechFabCircuitboard
     - id: ResearchComputerCircuitboard
       weight: 0.5
     - id: TechDiskComputerCircuitboard
-    - id: ResearchAndDevelopmentServerMachineCicruitboard
+    - id: ResearchAndDevelopmentServerMachineCircuitboard
     - id: MaterialSiloMachineCircuitboard
     - id: CircuitImprinterMachineCircuitboard
     - id: OreProcessorMachineCircuitboard
+<<<<<<< HEAD
+=======
+    - id: SecurityTechFabCircuitboard
+      weight: 0.5
+    - id: ScienceTechFabCircuitboard
+      weight: 0.85
+    - id: AmmoTechFabCircuitboard
+      weight: 0.7
+    - id: EngineeringTechFabCircuitboard
+      weight: 0.9
+    - id: ServiceTechFabCircuitboard
+      weight: 0.7
+>>>>>>> b224aeecb8 (Added all techfab circuit boards, fixed typos, and tested to make sure all circuit boards spawn properly.)
