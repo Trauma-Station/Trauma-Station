@@ -16933,3 +16933,10 @@ Entries:
   id: 1826
   time: '2026-11-24T12:41:27.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5373
+- author: VictorJob
+  changes:
+  - type: Tweak
+    message: Changed some interface sprites
+  id: 1827
+  time: '2026-11-28T21:26:35.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5431

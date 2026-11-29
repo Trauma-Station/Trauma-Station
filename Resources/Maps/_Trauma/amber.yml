@@ -56840,6 +56840,16 @@ entities:
     - type: Transform
       parent: 2
       pos: 13.5,-12.5
+  - uid: 23770
+    components:
+    - type: Transform
+      parent: 2
+      pos: -11.5,-33.5
+  - uid: 23771
+    components:
+    - type: Transform
+      parent: 2
+      pos: -12.5,-33.5
 - proto: CableMVStack
   entities:
   - uid: 7754
