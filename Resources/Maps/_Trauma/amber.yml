@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 295.0.3
+  engineVersion: 297.0.0
   forkId: ""
   forkVersion: ""
-  time: 11/23/2026 00:51:13
-  entityCount: 23769
+  time: 11/29/2026 02:15:10
+  entityCount: 23774
 maps:
 - 1
 grids:
@@ -239,7 +239,7 @@ entities:
           version: 7
         0,0:
           ind: 0,0
-          tiles: DgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAbAAAAAAAAGwAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAAGwAAAAAAABsAAAAAAAAsAAAAAAAACwAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAABsAAAAAAAAbAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAALAAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAbAAAAAAAAGwAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAACwAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAACwAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAuAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAsAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAEADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAALAAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAALgAAAAAAAA4AAAAAAAAOAAAAAAAACQAAAAABAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAACwAAAAAAAAOAAAAAAAACQAAAAACAAkAAAAAAQAuAAAAAAAALAAAAAAAACwAAAAAAAALAAAAAAAADgAAAAAAAA4AAAAAAAALAAAAAAAALAAAAAAAAC4AAAAAAAAuAAAAAAAALAAAAAAAAC4AAAAAAAAsAAAAAAAADgAAAAAAABwAAAAAAQAcAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAAACQAAAAAAAAkAAAAAAAAJAAAAAAAACQAAAAABAAkAAAAAAgAJAAAAAAEACQAAAAAAAAkAAAAAAgAJAAAAAAAACQAAAAADAAkAAAAAAQAJAAAAAAMACQAAAAACAAkAAAAAAQAJAAAAAAIACQAAAAADAAkAAAAAAwAvAAAAAAMALwAAAAAAAC8AAAAAAAAvAAAAAAIALwAAAAABAC8AAAAAAAAvAAAAAAEALwAAAAABAC8AAAAAAwAvAAAAAAAALwAAAAABAC8AAAAAAQAvAAAAAAAALwAAAAADAC8AAAAAAwAvAAAAAAMACQAAAAADAAkAAAAAAgAJAAAAAAMACQAAAAAAAAkAAAAAAwAJAAAAAAAACQAAAAAAAAkAAAAAAQAJAAAAAAAACQAAAAADAAkAAAAAAwAJAAAAAAMACQAAAAAAAAkAAAAAAgAJAAAAAAIACQAAAAADAA4AAAAAAAAOAAAAAAAACQAAAAAAAAkAAAAAAAAJAAAAAAMACQAAAAACAAkAAAAAAgAOAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAMACQAAAAACAAkAAAAAAwAJAAAAAAIADgAAAAAAAA4AAAAAAAAsAAAAAAAADgAAAAAAAAkAAAAAAgAJAAAAAAIACQAAAAADAAkAAAAAAwAJAAAAAAEADgAAAAAAACwAAAAAAAAOAAAAAAAACQAAAAAAAAkAAAAAAwAJAAAAAAMADgAAAAAAAA4AAAAAAAAcAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAMADgAAAAAAAAkAAAAAAwAJAAAAAAIADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAAkAAAAAAQAJAAAAAAMACQAAAAAAAA4AAAAAAAAcAAAAAAIAHAAAAAADAA==
+          tiles: DgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAbAAAAAAAAGwAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAAGwAAAAAAABsAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAABsAAAAAAAAbAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAALAAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAbAAAAAAAAGwAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAACwAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAACwAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAuAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAsAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAEADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAALAAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAALgAAAAAAAA4AAAAAAAAOAAAAAAAACQAAAAABAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAACwAAAAAAAAOAAAAAAAACQAAAAACAAkAAAAAAQAuAAAAAAAALAAAAAAAACwAAAAAAAALAAAAAAAADgAAAAAAAA4AAAAAAAALAAAAAAAALAAAAAAAAC4AAAAAAAAuAAAAAAAALAAAAAAAAC4AAAAAAAAsAAAAAAAADgAAAAAAABwAAAAAAQAcAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAAACQAAAAAAAAkAAAAAAAAJAAAAAAAACQAAAAABAAkAAAAAAgAJAAAAAAEACQAAAAAAAAkAAAAAAgAJAAAAAAAACQAAAAADAAkAAAAAAQAJAAAAAAMACQAAAAACAAkAAAAAAQAJAAAAAAIACQAAAAADAAkAAAAAAwAvAAAAAAMALwAAAAAAAC8AAAAAAAAvAAAAAAIALwAAAAABAC8AAAAAAAAvAAAAAAEALwAAAAABAC8AAAAAAwAvAAAAAAAALwAAAAABAC8AAAAAAQAvAAAAAAAALwAAAAADAC8AAAAAAwAvAAAAAAMACQAAAAADAAkAAAAAAgAJAAAAAAMACQAAAAAAAAkAAAAAAwAJAAAAAAAACQAAAAAAAAkAAAAAAQAJAAAAAAAACQAAAAADAAkAAAAAAwAJAAAAAAMACQAAAAAAAAkAAAAAAgAJAAAAAAIACQAAAAADAA4AAAAAAAAOAAAAAAAACQAAAAAAAAkAAAAAAAAJAAAAAAMACQAAAAACAAkAAAAAAgAOAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAMACQAAAAACAAkAAAAAAwAJAAAAAAIADgAAAAAAAA4AAAAAAAAsAAAAAAAADgAAAAAAAAkAAAAAAgAJAAAAAAIACQAAAAADAAkAAAAAAwAJAAAAAAEADgAAAAAAACwAAAAAAAAOAAAAAAAACQAAAAAAAAkAAAAAAwAJAAAAAAMADgAAAAAAAA4AAAAAAAAcAAAAAAAADgAAAAAAAA4AAAAAAAAJAAAAAAMADgAAAAAAAAkAAAAAAwAJAAAAAAIADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAAkAAAAAAQAJAAAAAAMACQAAAAAAAA4AAAAAAAAcAAAAAAIAHAAAAAADAA==
           version: 7
         0,1:
           ind: 0,1
@@ -1338,14 +1338,6 @@ entities:
           - 1,-33
           - 1,-32
         - node:
-            zIndex: 1
-            id: Dirt
-            color: '#FFFFFF7F'
-            cleanable: True
-          decals:
-          - -1,-8
-          - 1,-12
-        - node:
             zIndex: 5
             id: Dirt
             color: '#FFFFFF7F'
@@ -1574,13 +1566,14 @@ entities:
             cleanable: True
           decals:
           - -3,-12
-          - -3,-11
           - -2,-12
-          - -2,-11
-          - -2,-9
           - -2,-8
-          - -1,-11
-          - -1,-9
+        - node:
+            id: WarnLineN
+            color: '#FFFFFFFF'
+            cleanable: True
+          decals:
+          - -2,-10
         - node:
             zIndex: 5
             id: DirtHeavy
@@ -2787,8 +2780,6 @@ entities:
           - 2,-17
           - 2,-17
           - 2,-15
-          - 2,-11
-          - 2,-11
           - 2,-5
           - 2,-3
           - 2,-2
@@ -4377,26 +4368,25 @@ entities:
           - -5,-14
           - -5,-12
           - -4,-14
-          - -4,-10
           - -4,-6
           - -3,-8
           - -2,-13
           - -2,-13
-          - -2,-11
-          - -2,-10
           - -2,-6
-          - -1,-9
-          - 0,-11
           - 0,-8
           - 1,-15
           - 1,-14
-          - 1,-11
-          - 2,-10
           - 2,-8
           - 3,-15
           - 4,-12
           - 4,-8
           - 5,-15
+        - node:
+            id: WarnEndW
+            color: '#FFFFFFFF'
+            cleanable: True
+          decals:
+          - -3,-10
         - node:
             zIndex: 5
             id: DirtHeavyMonotile
@@ -5421,7 +5411,6 @@ entities:
           - -2,-49
           - -2,-28
           - -2,-27
-          - -2,-10
           - -2,10
           - -2,16
           - -2,16
@@ -5438,7 +5427,6 @@ entities:
           - -1,-48
           - -1,-27
           - -1,-14
-          - -1,-10
           - -1,10
           - -1,10
           - -1,10
@@ -5474,7 +5462,6 @@ entities:
           - 2,-51
           - 2,-20
           - 2,-17
-          - 2,-10
           - 2,10
           - 2,11
           - 2,11
@@ -6876,9 +6863,6 @@ entities:
           - 2,-27
           - 2,-27
           - 2,-20
-          - 2,-11
-          - 2,-10
-          - 2,-10
           - 2,-4
           - 2,-3
           - 2,-2
@@ -8032,22 +8016,6 @@ entities:
           - 40,-46
           - 40,-45
         - node:
-            zIndex: 1
-            id: WarnLineGreyscaleE
-            color: '#FFFFFFFF'
-            cleanable: True
-          decals:
-          - -4,-10
-        - node:
-            zIndex: 1
-            id: WarnLineGreyscaleN
-            color: '#FFFFFFFF'
-            cleanable: True
-          decals:
-          - -3,-11
-          - -2,-11
-          - -1,-11
-        - node:
             id: WarnLineGreyscaleS
             color: '#FFFFFFFF'
           decals:
@@ -8059,14 +8027,17 @@ entities:
           - 12,15
           - 20,-28
         - node:
-            zIndex: 1
-            id: WarnLineGreyscaleS
+            id: WarnLineW
             color: '#FFFFFFFF'
             cleanable: True
           decals:
-          - -3,-9
-          - -2,-9
-          - -1,-9
+          - -2,-10
+        - node:
+            id: WarnEndE
+            color: '#FFFFFFFF'
+            cleanable: True
+          decals:
+          - -1,-10
         - node:
             id: WarnLineN
             color: '#FFFFFFFF'
@@ -10936,7 +10907,30 @@ entities:
           - -4,0
           - -2,0
           - 0,0
-          - 3,-1
+        - node:
+            id: arrow
+            color: '#FFFFFFFF'
+            cleanable: True
+            angle: 1.5707963267948966 rad
+          decals:
+          - 1.6218953,-10.708484
+          - 1.6353993,-11.235037
+        - node:
+            id: arrow
+            color: '#FFFFFFFF'
+            cleanable: True
+            angle: 3.141592653589793 rad
+          decals:
+          - 0.69006276,-10.451958
+          - 1.1357211,-10.438457
+        - node:
+            id: arrow
+            color: '#FFFFFFFF'
+            cleanable: True
+            angle: 4.71238898038469 rad
+          decals:
+          - 0.29842174,-11.262039
+          - 0.31192708,-10.789492
         - node:
             id: WarnCornerSW
             color: '#FFFFFFFF'
@@ -10960,10 +10954,9 @@ entities:
             id: arrow
             color: '#FFFFFFFF'
             cleanable: True
-            angle: 1.5707963267948966 rad
           decals:
-          - 1.6877139,-9.279249
-          - 1.7057209,-8.68519
+          - 0.7035668,-11.57257
+          - 1.1492264,-11.5455675
         - node:
             id: WarnEndE
             color: '#FFFFFFFF'
@@ -11315,21 +11308,6 @@ entities:
           decals:
           - 3,-24
         - node:
-            zIndex: 1
-            id: WarnCornerSmallGreyscaleNW
-            color: '#FFFFFFFF'
-            cleanable: True
-          decals:
-          - 0,-11
-        - node:
-            id: arrow
-            color: '#FFFFFFFF'
-            cleanable: True
-            angle: 4.71238898038469 rad
-          decals:
-          - 0.2652061,-8.739195
-          - 0.30121863,-9.297252
-        - node:
             id: Bot
             color: '#FFFFFFFF'
             angle: 4.71238898038469 rad
@@ -11372,21 +11350,6 @@ entities:
             color: '#F2B0547F'
           decals:
           - 1,-27
-        - node:
-            id: arrow
-            color: '#FFFFFFFF'
-            cleanable: True
-          decals:
-          - 0.823405,-9.675289
-          - 1.2915735,-9.693291
-        - node:
-            id: arrow
-            color: '#FFFFFFFF'
-            cleanable: True
-            angle: 3.141592653589793 rad
-          decals:
-          - 0.7873926,-8.433165
-          - 1.2735665,-8.451166
         - node:
             zIndex: 1
             id: QuarterTileOverlayGreyscale180
@@ -12698,11 +12661,6 @@ entities:
         - temperature: 293.15
           volume: 2500
           moles: {}
-        - temperature: 293.14975
-          volume: 2500
-          moles:
-            Oxygen: 20.078888
-            Nitrogen: 75.53487
         - temperature: 235
           volume: 2500
           moles:
@@ -12720,11 +12678,6 @@ entities:
           volume: 2500
           moles:
             Plasma: 6666.982
-        - temperature: 293.14975
-          volume: 2500
-          moles:
-            Oxygen: 21.824879
-            Nitrogen: 82.10312
         tiles:
           -4,-4:
             0: 65023
@@ -12761,8 +12714,7 @@ entities:
             2: 13056
             1: 3072
           -3,-5:
-            0: 35839
-            3: 1024
+            0: 36863
           -2,-4:
             0: 57341
           -2,-3:
@@ -12792,13 +12744,13 @@ entities:
           0,-3:
             0: 30583
           0,-2:
-            0: 61559
+            0: 63095
           0,-1:
             0: 65535
           -4,-8:
-            0: 33663
+            0: 33655
           -4,-9:
-            0: 30579
+            0: 63347
           -5,-8:
             0: 18416
           -4,-7:
@@ -12812,41 +12764,41 @@ entities:
           -5,-5:
             0: 65023
           -3,-8:
-            0: 61919
+            0: 61951
           -3,-7:
             0: 56529
           -3,-6:
             0: 65481
           -3,-9:
-            0: 56793
+            0: 65535
           -2,-8:
             0: 61495
-            4: 136
+            3: 136
           -2,-7:
             0: 8176
           -2,-6:
             0: 64988
           -2,-9:
             0: 13299
-            4: 32768
+            3: 32768
           -1,-8:
-            4: 51
+            3: 51
             0: 63500
           -1,-6:
-            0: 65535
+            0: 65520
           -1,-5:
             0: 4095
           -1,-9:
-            4: 12288
+            3: 12288
             0: 35059
           -1,-7:
-            0: 3822
+            0: 61152
           0,-8:
-            0: 48027
+            0: 64411
           0,-7:
-            0: 12287
+            0: 16312
           0,-6:
-            0: 15355
+            0: 15354
           0,-5:
             0: 36795
           -4,-12:
@@ -13013,8 +12965,8 @@ entities:
           -3,4:
             0: 47283
           -2,1:
-            5: 273
-            6: 1092
+            4: 273
+            5: 1092
           -2,2:
             0: 65280
             1: 10
@@ -13036,10 +12988,9 @@ entities:
             0: 61420
           0,0:
             0: 15
-            1: 3328
-            2: 512
+            1: 3840
           0,1:
-            7: 273
+            6: 273
             2: 3276
           0,2:
             0: 65280
@@ -13130,7 +13081,7 @@ entities:
           -6,-5:
             0: 64511
           -6,0:
-            0: 60931
+            0: 65027
           -8,-8:
             0: 65535
           -8,-9:
@@ -13198,7 +13149,7 @@ entities:
           -6,-13:
             0: 64187
           -8,-16:
-            0: 52686
+            0: 53198
           -9,-16:
             0: 65535
           -8,-15:
@@ -13253,7 +13204,7 @@ entities:
           -6,-18:
             1: 40960
           -9,0:
-            0: 49356
+            0: 52428
             1: 4096
           -8,1:
             0: 6
@@ -13279,12 +13230,12 @@ entities:
             0: 62719
           -7,4:
             0: 28927
+          -6,1:
+            0: 3838
           -6,2:
             0: 61408
           -6,3:
             0: 7182
-          -6,1:
-            0: 3822
           -6,4:
             0: 61567
           -9,4:
@@ -13611,13 +13562,13 @@ entities:
             1: 35071
           -17,-1:
             1: 255
+          -15,-4:
+            0: 61440
+            1: 12
           -15,-1:
             1: 9215
           -16,0:
             1: 34952
-          -15,-4:
-            0: 24576
-            1: 12
           -15,-3:
             1: 60416
           -15,-2:
@@ -13770,9 +13721,9 @@ entities:
           -18,-1:
             1: 255
           -18,-4:
-            0: 58560
+            0: 58568
           -18,-3:
-            0: 196
+            0: 2244
           -17,-3:
             0: 629
           -17,-2:
@@ -13850,11 +13801,10 @@ entities:
             0: 1136
             1: 61440
           1,-3:
-            2: 52417
-            1: 4368
+            1: 4369
+            2: 52416
           1,-2:
-            2: 1
-            1: 240
+            1: 241
             0: 61440
           1,-1:
             0: 65535
@@ -13867,8 +13817,8 @@ entities:
             0: 119
             1: 28672
           2,-3:
-            2: 4372
-            1: 17472
+            2: 5396
+            1: 16448
           2,-2:
             1: 112
             0: 61568
@@ -13881,11 +13831,11 @@ entities:
             0: 2063
             1: 1792
           3,-4:
-            0: 4090
+            0: 12218
           3,-3:
-            0: 43963
+            0: 48063
           3,-2:
-            0: 21968
+            0: 65529
           3,-1:
             0: 4016
           3,-5:
@@ -13893,13 +13843,13 @@ entities:
           3,0:
             0: 56797
           4,-4:
-            0: 8157
+            0: 4061
           4,-3:
-            0: 56797
+            0: 65535
           4,-2:
-            0: 61919
+            0: 65535
           4,-1:
-            0: 37759
+            0: 37872
           1,-8:
             0: 61694
           1,-7:
@@ -14104,14 +14054,13 @@ entities:
             2: 307
             1: 16068
           5,-4:
-            0: 44987
+            0: 36795
           5,-3:
-            0: 47507
-            8: 544
+            0: 48051
           5,-2:
-            0: 61627
+            0: 46011
           5,-1:
-            0: 29567
+            0: 29680
           5,-5:
             0: 47291
           5,0:
@@ -14130,14 +14079,14 @@ entities:
             0: 61152
           7,-4:
             0: 61180
+          7,-3:
+            0: 60668
           7,-2:
             0: 56558
           7,-1:
             0: 56543
           7,-5:
             0: 56828
-          7,-3:
-            0: 60652
           7,0:
             0: 56797
           8,-4:
@@ -14176,9 +14125,9 @@ entities:
           8,-8:
             0: 4095
           8,-7:
-            0: 65535
+            0: 30591
           8,-6:
-            0: 65520
+            0: 65522
           8,-5:
             0: 56793
           4,-13:
@@ -14303,7 +14252,7 @@ entities:
           8,3:
             0: 30711
           5,5:
-            0: 45040
+            0: 12272
           5,6:
             0: 61166
           5,7:
@@ -14376,13 +14325,13 @@ entities:
           9,-8:
             0: 60935
           9,-7:
-            0: 65535
+            0: 65359
           9,-6:
             0: 65520
           9,-9:
             0: 61679
           10,-8:
-            0: 35211
+            0: 36747
           10,-6:
             0: 65520
           10,-9:
@@ -19328,7 +19277,7 @@ entities:
       pos: -25.5,-25.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -40313.004
+      secondsUntilStateChange: -40851.516
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -23136,11 +23085,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -44.5,-3.5
-  - uid: 1132
-    components:
-    - type: Transform
-      parent: 2
-      pos: 1.5,2.5
   - uid: 1133
     components:
     - type: Transform
@@ -29278,11 +29222,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 27.50103,29.672012
-  - uid: 2301
-    components:
-    - type: Transform
-      parent: 2
-      pos: 2.5092506,-13.285645
 - proto: BoxFlashbang
   entities:
   - uid: 2302
@@ -29834,6 +29773,12 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: -30.5,-14.5
+  - uid: 23774
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 3.5,-13.5
 - proto: ButtonFrameExit
   entities:
   - uid: 2390
@@ -78853,12 +78798,14 @@ entities:
       filteredGas: CarbonDioxide
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 22129
+  - uid: 17996
     components:
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
-      pos: 4.5,0.5
+      pos: 2.5,0.5
+    - type: GasFilter
+      filteredGas: Tritium
     - type: AtmosPipeColor
       color: '#990000FF'
 - proto: GasFilterFlipped
@@ -79015,6 +78962,13 @@ entities:
       color: '#947507FF'
 - proto: GasPassiveVent
   entities:
+  - uid: 2301
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,2.5
+    - type: AtmosPipeColor
+      color: '#333333FF'
   - uid: 11377
     components:
     - type: Transform
@@ -79139,11 +79093,11 @@ entities:
       pos: 7.5,-8.5
     - type: AtmosPipeColor
       color: '#333333FF'
-  - uid: 22142
+  - uid: 23772
     components:
     - type: Transform
       parent: 2
-      pos: 3.5,2.5
+      pos: 7.5,2.5
     - type: AtmosPipeColor
       color: '#333333FF'
 - proto: GasPipeBend
@@ -94745,6 +94699,14 @@ entities:
       pos: -4.5,-12.5
     - type: AtmosPipeColor
       color: '#947507FF'
+  - uid: 13748
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 4.5,0.5
+    - type: AtmosPipeColor
+      color: '#990000FF'
   - uid: 16535
     components:
     - type: Transform
@@ -94793,14 +94755,14 @@ entities:
       pos: 12.5,-12.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 17996
+  - uid: 18012
     components:
     - type: Transform
       parent: 2
-      rot: 3.141592653589793 rad
-      pos: 3.5,1.5
+      rot: 1.5707963267948966 rad
+      pos: 7.5,0.5
     - type: AtmosPipeColor
-      color: '#333333FF'
+      color: '#990000FF'
   - uid: 18080
     components:
     - type: Transform
@@ -94817,6 +94779,13 @@ entities:
       pos: 10.5,0.5
     - type: AtmosPipeColor
       color: '#990000FF'
+  - uid: 19234
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,0.5
+    - type: AtmosPipeColor
+      color: '#333333FF'
   - uid: 19511
     components:
     - type: Transform
@@ -94825,6 +94794,13 @@ entities:
       pos: 14.5,0.5
     - type: AtmosPipeColor
       color: '#990000FF'
+  - uid: 19557
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,1.5
+    - type: AtmosPipeColor
+      color: '#333333FF'
   - uid: 19847
     components:
     - type: Transform
@@ -94895,6 +94871,14 @@ entities:
       pos: 5.5,0.5
     - type: AtmosPipeColor
       color: '#990000FF'
+  - uid: 22142
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 3.5,0.5
+    - type: AtmosPipeColor
+      color: '#990000FF'
   - uid: 22196
     components:
     - type: Transform
@@ -94947,6 +94931,14 @@ entities:
       pos: 12.5,-15.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+  - uid: 23770
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 1.5,1.5
+    - type: AtmosPipeColor
+      color: '#333333FF'
 - proto: GasPipeTJunction
   entities:
   - uid: 9060
@@ -97175,21 +97167,6 @@ entities:
       pos: 12.5,-10.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
-  - uid: 19234
-    components:
-    - type: Transform
-      parent: 2
-      pos: 7.5,0.5
-    - type: AtmosPipeColor
-      color: '#990000FF'
-  - uid: 19557
-    components:
-    - type: Transform
-      parent: 2
-      rot: 1.5707963267948966 rad
-      pos: 3.5,0.5
-    - type: AtmosPipeColor
-      color: '#333333FF'
   - uid: 22267
     components:
     - type: Transform
@@ -97213,6 +97190,14 @@ entities:
       pos: 13.5,-17.5
     - type: AtmosPipeColor
       color: '#990000FF'
+  - uid: 23771
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 1.5,0.5
+    - type: AtmosPipeColor
+      color: '#333333FF'
 - proto: GasPort
   entities:
   - uid: 7154
@@ -97424,7 +97409,7 @@ entities:
       parent: 2
       pos: -0.5,0.5
     - type: GasPressurePump
-      targetPressure: 100
+      targetPressure: 4500
       enabled: True
   - uid: 13737
     components:
@@ -97452,17 +97437,6 @@ entities:
     - type: GasPressurePump
       targetPressure: 4500
       enabled: True
-  - uid: 13742
-    components:
-    - type: Transform
-      parent: 2
-      rot: 1.5707963267948966 rad
-      pos: -0.5,-11.5
-    - type: GasPressurePump
-      targetPressure: 4500
-      enabled: True
-    - type: AtmosPipeColor
-      color: '#FF1212FF'
   - uid: 13743
     components:
     - type: Transform
@@ -97488,12 +97462,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 10.5,0.5
-  - uid: 13748
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 2.5,0.5
   - uid: 13749
     components:
     - type: MetaData
@@ -97518,17 +97486,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -0.5,-4.5
-  - uid: 13752
-    components:
-    - type: Transform
-      parent: 2
-      rot: 1.5707963267948966 rad
-      pos: -0.5,-7.5
-    - type: GasPressurePump
-      targetPressure: 4500
-      enabled: True
-    - type: AtmosPipeColor
-      color: '#03FCD3FF'
   - uid: 13753
     components:
     - type: MetaData
@@ -97557,6 +97514,11 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 8.5,0.5
+  - uid: 23773
+    components:
+    - type: Transform
+      parent: 2
+      pos: 4.5,0.5
 - proto: GasPressureRegulator
   entities:
   - uid: 22833
@@ -101029,12 +100991,34 @@ entities:
       currentLabel: Reactor phoron supply
     - type: NameModifier
       baseName: volumetric gas pump
+  - uid: 13742
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -0.5,-11.5
+    - type: GasVolumePump
+      enabled: True
+    - type: AtmosPipeColor
+      color: '#FF1212FF'
+  - uid: 13752
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -0.5,-7.5
+    - type: GasVolumePump
+      enabled: True
+    - type: AtmosPipeColor
+      color: '#03FCD3FF'
   - uid: 14080
     components:
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 1.5,-8.5
+    - type: GasVolumePump
+      enabled: True
     - type: AtmosPipeColor
       color: '#FF1212FF'
   - uid: 14081
@@ -101043,8 +101027,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 1.5,-10.5
-    - type: GasVolumePump
-      enabled: True
     - type: AtmosPipeColor
       color: '#FF1212FF'
   - uid: 14082
@@ -110535,6 +110517,13 @@ entities:
     - type: Transform
       parent: 2
       pos: 10.56266,-14.37939
+- proto: Igniter
+  entities:
+  - uid: 1132
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.539523,-9.523944
 - proto: IngotGold
   entities:
   - uid: 15885
@@ -111411,6 +111400,17 @@ entities:
         2219:
         - - Pressed
           - Toggle
+  - uid: 22129
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 3.5,-13.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        1132:
+        - - Pressed
+          - Trigger
 - proto: LockableButtonHeadOfPersonnel
   entities:
   - uid: 15977
@@ -114709,7 +114709,7 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: 1.50021,-8.474979
+      pos: 1.5065968,-10.427806
     - type: Paper
       stampState: paper_stamp-centcom
       stampedBy:
@@ -120042,11 +120042,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -33.5,-0.5
-  - uid: 17348
-    components:
-    - type: Transform
-      parent: 2
-      pos: 2.5,-13.5
 - proto: RadioHandheld
   entities:
   - uid: 17349
@@ -123204,6 +123199,11 @@ entities:
     - type: Transform
       parent: 2
       pos: -12.5,-31.5
+  - uid: 17348
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,1.5
   - uid: 17931
     components:
     - type: Transform
@@ -123607,11 +123607,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -0.5,1.5
-  - uid: 18012
-    components:
-    - type: Transform
-      parent: 2
-      pos: 3.5,1.5
   - uid: 18013
     components:
     - type: Transform
@@ -126150,6 +126145,16 @@ entities:
     - type: Transform
       parent: 2
       pos: -25.5,-57.5
+  - uid: 23487
+    components:
+    - type: Transform
+      parent: 2
+      pos: -0.5,-23.5
+  - uid: 23488
+    components:
+    - type: Transform
+      parent: 2
+      pos: -1.5,-23.5
 - proto: RemoteSignaller
   entities:
   - uid: 18519
@@ -153900,18 +153905,6 @@ entities:
       pos: 13.5,-29.5
 - proto: Window
   entities:
-  - uid: 23487
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: -1.5,-23.5
-  - uid: 23488
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: -0.5,-23.5
   - uid: 23489
     components:
     - type: Transform
