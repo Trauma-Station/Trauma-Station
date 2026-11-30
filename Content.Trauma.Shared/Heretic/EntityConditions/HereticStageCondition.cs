@@ -4,10 +4,10 @@ using Content.Shared.EntityConditions;
 using Content.Trauma.Shared.Heretic.Components;
 using Content.Trauma.Shared.Heretic.Systems;
 
-namespace Content.Trauma.Shared.EntityConditions;
+namespace Content.Trauma.Shared.Heretic.EntityConditions;
 
 /// <summary>
-/// Checks if entity is heretic of certain path/stage
+/// Checks if entity is heretic of certain path/stage/passive level
 /// </summary>
 public sealed partial class HereticStageCondition : EntityConditionBase<HereticStageCondition>
 {
@@ -19,6 +19,12 @@ public sealed partial class HereticStageCondition : EntityConditionBase<HereticS
 
     [DataField]
     public int MaxPathStage = 10;
+
+    [DataField]
+    public int MinPassiveLevel;
+
+    [DataField]
+    public int MaxPassiveLevel = 3;
 
     public override string EntityConditionGuidebookText(IPrototypeManager prototype)
         => string.Empty;
@@ -33,7 +39,10 @@ public sealed partial class HereticStageConditionSystem : EntityConditionSystem<
         if (!_heretic.TryGetHereticComponent(ent.Owner, out var heretic, out _))
             return;
 
-        args.Result = (args.Condition.RequiredPath is not { } requiredPath || heretic.CurrentPath == requiredPath) &&
-                       heretic.PathStage >= args.Condition.MinPathStage && heretic.PathStage <= args.Condition.MaxPathStage;
+        var c = args.Condition;
+
+        args.Result = (c.RequiredPath is not { } requiredPath || heretic.CurrentPath == requiredPath) &&
+                       heretic.PathStage >= c.MinPathStage && heretic.PathStage <= c.MaxPathStage &&
+                       heretic.PassiveLevel >= c.MinPassiveLevel && heretic.PassiveLevel <= c.MaxPassiveLevel;
     }
 }

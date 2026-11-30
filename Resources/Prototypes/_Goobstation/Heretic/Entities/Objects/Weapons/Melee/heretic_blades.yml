@@ -143,8 +143,9 @@
   - type: HereticBlade
     effects:
     - !type:Flammable
-      multiplier: 2.5
+      multiplier: 2
       fireProtectionPenetration: 0.35
+      minFireStacks: 0
     - !type:Ignite
     path: Ash
   - type: Sprite

@@ -78,7 +78,7 @@ public sealed partial class ComplexJointVisualsSystem : SharedComplexJointVisual
         if (data.MaxRange is { } maxRange)
             dist = Math.Min(dist, maxRange);
 
-        var result = _physics.IntersectRay(originPos.MapId, ray, dist, origin, data.ReturnOnFirstHit).ToList();
+        var result = _physics.IntersectRay(originPos.MapId, ray, dist, origin, false).ToList();
 
         if (result.Count == 0 || !raiseEvents)
             return result;
@@ -95,7 +95,9 @@ public sealed partial class ComplexJointVisualsSystem : SharedComplexJointVisual
 
             var ev = new ComplexJointCollisionEvent(originalOrigin, hit, originalTarget, data);
             RaiseLocalEvent(originalOrigin, ref ev);
-            if (ev.BlockNextCollisions)
+            // We check for ReturnOnFirstHit here instead of passing it to IntersectRay,
+            // because said method does not guarantee to return closest hit entity on "first" hit
+            if (ev.BlockNextCollisions || data.ReturnOnFirstHit)
                 break;
         }
 

@@ -520,6 +520,7 @@
       multiplier: 2
       multiplierOnExisting: 1
       fireProtectionPenetration: 0.35
+      minFireStacks: 0
     - !type:Ignite
     data:
       id: ashspirit
@@ -754,7 +755,6 @@
         Ion: 25
         Structural: 200
   - type: RustObjectsInRadius
-    rustStrength: -1
     rustRadius: 3
   - type: ActionGrant
     actions:

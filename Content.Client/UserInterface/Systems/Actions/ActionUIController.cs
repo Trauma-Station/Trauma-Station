@@ -51,8 +51,8 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
     [Dependency] private IEyeManager _eye = default!;
 
     [UISystemDependency] private readonly TransformSystem _transform = default!;
-    [UISystemDependency] private readonly CommonSpellsSystem? _spells = default!;
-    [UISystemDependency] private readonly CommonActionTargetMarkSystem? _mark = default!;
+    [UISystemDependency] private readonly CommonActionSpellSystem _spells = default!;
+    [UISystemDependency] private readonly CommonActionTargetMarkSystem _mark = default!;
     [UISystemDependency] private readonly EntityLookupSystem _lookup = default!;
 
     private List<EntityUid?> _actions = new();
@@ -130,8 +130,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
             // Goobstation end
         }
 
-        if (_spells is { }) // Goobstation
-            _spells.StopTargeting += StopTargeting;
+        _spells.StopTargeting += StopTargeting; // Goob
 
         UpdateFilterLabel();
         QueueWindowUpdate();
@@ -258,8 +257,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
             // Goobstation end
         }
 
-        if (_spells is { }) // Goobstation
-            _spells.StopTargeting -= StopTargeting;
+        _spells.StopTargeting -= StopTargeting; // Goob
 
         CommandBinds.Unregister<ActionUIController>();
     }
@@ -311,7 +309,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         if (!swap.AllowSecondaryTarget)
             return false;
 
-        if (_actionsSystem == null || _spells is not { })
+        if (_actionsSystem == null)
             return false;
 
         var entity = args.EntityUid;
@@ -927,9 +925,6 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
             SearchAndDisplay();
 
         // <Goob>
-        if (_mark == null)
-            return;
-
         if (EntityManager.HasComponent<SwapSpellComponent>(SelectingTargetFor))
             return;
 
@@ -1029,10 +1024,6 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
 
         // If we were targeting something else we should stop
         StopTargeting();
-
-        // Goobstation
-        var ev = new TryPerformInstantWorldTargetActionEvent();
-        EntityManager.EventBus.RaiseLocalEvent(ent, ref ev);
 
         SelectingTargetFor = uid;
         // TODO inform the server

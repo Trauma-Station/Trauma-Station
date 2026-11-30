@@ -7,8 +7,7 @@
   icon: { sprite: _Goobstation/Heretic/book.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - RitualOfKnowledge
+    knowledge: RitualOfKnowledge
   cost:
     KnowledgePoint: 1
   categories:
@@ -27,8 +26,7 @@
   icon: { sprite: _Goobstation/Heretic/Entities/eldritch_flask.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - PriestRitual
+    knowledge: PriestRitual
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -50,8 +48,7 @@
   icon: { sprite: _Goobstation/Heretic/eldritch_medalion.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - AshenEyesRitual
+    knowledge: AshenEyesRitual
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -73,8 +70,7 @@
   icon: { sprite: _Goobstation/Heretic/Clothing/OuterClothing/void_cloak.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - VoidCloak
+    knowledge: VoidCloak
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -96,8 +92,7 @@
   icon: { sprite: _Goobstation/Heretic/eldritch_mobs.rsi, state: fire_shark_icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - ScorchingShark
+    knowledge: ScorchingShark
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -119,8 +114,7 @@
   icon: { sprite: _Goobstation/Heretic/Entities/Potions/ether.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - EtherOfTheNewborn
+    knowledge: EtherOfTheNewborn
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -142,8 +136,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: realignment }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - Realignment
+    knowledge: Realignment
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -165,8 +158,7 @@
   icon: { sprite: _Goobstation/Heretic/mad_mask.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - MaskOfMadness
+    knowledge: MaskOfMadness
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -188,8 +180,7 @@
   icon: { sprite: _Goobstation/Heretic/Entities/eldritch_coin.rsi, state: heretic }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - EldritchCoin
+    knowledge: EldritchCoin
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -211,8 +202,7 @@
   icon: { sprite: _Goobstation/Heretic/Entities/ice_spear.rsi, state: spear }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - MysteriesOfCreation
+    knowledge: MysteriesOfCreation
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -234,8 +224,7 @@
   icon: { sprite: _Goobstation/Heretic/Clothing/Belt/curio.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - UnfathomableCurio
+    knowledge: UnfathomableCurio
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -257,8 +246,7 @@
   icon: { sprite: _Goobstation/Heretic/eldritch_mobs.rsi, state: rust_walker }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - RustedRitual
+    knowledge: RustedRitual
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -280,8 +268,7 @@
   icon: { sprite: _Goobstation/Heretic/items.rsi, state: rune_carver }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - CarvingKnife
+    knowledge: CarvingKnife
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -303,8 +290,7 @@
   icon: { sprite: _Goobstation/Heretic/book_morbus.rsi, state: icon-on }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - CodexMorbus
+    knowledge: CodexMorbus
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -326,8 +312,7 @@
   icon: { sprite: _Goobstation/Heretic/Clothing/Shoes/greaves.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - GreavesOfTheProphet
+    knowledge: GreavesOfTheProphet
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -349,8 +334,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: ghoul_shattered }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - ShatteredRitual
+    knowledge: ShatteredRitual
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -372,8 +356,7 @@
   icon: { sprite: _Goobstation/Heretic/items.rsi, state: crucible }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - MawedCrucible
+    knowledge: MawedCrucible
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -395,8 +378,7 @@
   icon: { sprite: _Goobstation/Heretic/Entities/sword.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - ThroughTheBoundary
+    knowledge: ThroughTheBoundary
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -418,9 +400,7 @@
   icon: { sprite: _Goobstation/Heretic/Entities/lionhunter-icon.rsi, state: base }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - LionhunterRifle
-    - LionhunterRifleAmmunition
+    knowledge: LionhunterRifle
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -442,8 +422,7 @@
   icon: { sprite: _Goobstation/Heretic/Entities/rustgrenade.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - RustSowerGrenade
+    knowledge: RustSowerGrenade
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -465,8 +444,7 @@
   icon: { sprite: _Goobstation/Heretic/Entities/sharp_medal.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - SharpMedal
+    knowledge: SharpMedal
   cost:
     KnowledgePoint: 1
     SideKnowledgePoint: 1
@@ -488,8 +466,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: grasp_mind }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - MindGrasp
+    knowledge: MindGrasp
   cost:
     KnowledgePoint: 2
     SideKnowledgePoint: 2
@@ -511,8 +488,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: blood_siphon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - Cleave
+    knowledge: Cleave
   cost:
     KnowledgePoint: 2
     SideKnowledgePoint: 2
@@ -534,8 +510,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: space_phase }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - SpacePhase
+    knowledge: SpacePhase
   cost:
     KnowledgePoint: 2
     SideKnowledgePoint: 2
@@ -557,8 +532,7 @@
   icon: { sprite: _Goobstation/Heretic/eldritch_mobs.rsi, state: maid }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - MaidInTheMirror
+    knowledge: MaidInTheMirror
   cost:
     KnowledgePoint: 2
     SideKnowledgePoint: 2
@@ -580,8 +554,7 @@
   icon: { sprite: _Goobstation/Heretic/Effects/effects.rsi, state: pale }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - ForestAdmonitions
+    knowledge: ForestAdmonitions
   cost:
     KnowledgePoint: 2
     SideKnowledgePoint: 2
@@ -603,8 +576,7 @@
   icon: { sprite: _Goobstation/Heretic/eldritch_mobs.rsi, state: ash_walker }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - AshSpirit
+    knowledge: AshSpirit
   cost:
     KnowledgePoint: 2
     SideKnowledgePoint: 2

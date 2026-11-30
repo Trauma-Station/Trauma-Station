@@ -10,6 +10,7 @@
     - Wall
   components:
   # <Trauma>
+  - type: RustableSurface
   - type: Penetratable
     penetrateDamage: 50
     damagePenalty: 0.1
@@ -517,8 +518,8 @@
   suffix: indestructible
   components:
   # <Trauma>
-  - type: RustRequiresPathStage
-    pathStage: 11 # Can't rust
+  - type: RustableSurface
+    minPassiveLevel: 4 # Can't rust
   - type: Penetratable
     penetrateDamage: 1000
     damagePenalty: 0.8
@@ -558,8 +559,8 @@
   suffix: ""
   components:
   # <Trauma>
-  - type: RustRequiresPathStage
-    pathStage: 10 # Ascension
+  - type: RustableSurface
+    minPassiveLevel: 3
   - type: Penetratable
     penetrateDamage: 200
     damagePenalty: 0.5
@@ -638,8 +639,9 @@
   name: reinforced wall
   components:
   # <Trauma>
-  - type: RustRequiresPathStage
-    pathStage: 7 # Toxic blade
+  - type: RustableSurface
+    transformsInto: WallReinforcedRust
+    minPassiveLevel: 2
   - type: Penetratable
     penetrateDamage: 100
     damagePenalty: 0.25
@@ -741,8 +743,8 @@
   name: reinforced wall
   components:
   # <Trauma>
-  - type: RustRequiresPathStage
-    pathStage: 7 # Toxic blade
+  - type: RustableSurface
+    minPassiveLevel: 2
   - type: Tag
     tags:
     - Diagonal
@@ -781,8 +783,8 @@
   name: riveted wall
   components:
   # <Trauma>
-  - type: RustRequiresPathStage
-    pathStage: 10 # Ascension
+  - type: RustableSurface
+    minPassiveLevel: 3
   - type: Penetratable
     penetrateDamage: 200
     damagePenalty: 0.5
@@ -886,8 +888,8 @@
   name: shuttle wall
   components:
   # <Trauma>
-  - type: RustRequiresPathStage
-    pathStage: 7 # Toxic blade
+  - type: RustableSurface
+    minPassiveLevel: 2
   - type: Penetratable
     penetrateDamage: 90
     damagePenalty: 0.3
@@ -952,8 +954,8 @@
   name: shuttle wall
   components:
   # <Trauma>
-  - type: RustRequiresPathStage
-    pathStage: 7 # Toxic blade
+  - type: RustableSurface
+    minPassiveLevel: 2
   - type: Penetratable
     penetrateDamage: 90
     damagePenalty: 0.3
@@ -1024,6 +1026,8 @@
   name: solid wall
   components:
   # <Trauma>
+  - type: RustableSurface
+    transformsInto: WallSolidRust
   - type: CosmicCorruptible
     convertTo: WallCosmicCult
   - type: Solution
@@ -1266,6 +1270,12 @@
   id: WallNecropolis
   name: stone wall
   components:
+  # <Trauma>
+  - type: RustableSurface
+    minPassiveLevel: 2
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/necropolis.rsi
   - type: Icon
@@ -1281,16 +1291,18 @@
   - type: IconSmooth
     key: walls
     base: necropolis
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 10 # Ascension
-  - type: CosmicCorruptible # DeltaV - Cosmic Cult
-    convertTo: WallCosmicCult
 
 - type: entity
   parent: BaseWall
   id: WallMining
   name: mining wall
   components:
+  # <Trauma>
+  - type: RustableSurface
+    minPassiveLevel: 2
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/mining.rsi
   - type: Icon
@@ -1311,10 +1323,6 @@
     - mining
     - miningB
   - type: Appearance
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 7 # Toxic blade
-  - type: CosmicCorruptible # DeltaV - Cosmic Cult
-    convertTo: WallCosmicCult
 
 - type: entity
   parent: WallDiagonalBase
@@ -1358,6 +1366,12 @@
   name: alien vault wall
   description: A mysterious ornate looking wall. There may be ancient dangers inside.
   components:
+  # <Trauma>
+  - type: RustableSurface
+    minPassiveLevel: 2
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/vault.rsi
     state: alienvault
@@ -1372,10 +1386,6 @@
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 7 # Toxic blade
-  - type: CosmicCorruptible # DeltaV - Cosmic Cult
-    convertTo: WallCosmicCult
 
 - type: entity
   parent: WallVaultAlien
@@ -1423,8 +1433,6 @@
         layer:
         - GlassLayer
   - type: Airtight
-  - type: RustRequiresPathStage # Goobstation
-    pathStage: 11 # Can't rust
 
 - type: entity
   id: WallForce
@@ -1440,8 +1448,6 @@
         base:
           True: { state: forcewall }
           False: { state: forcewallspawn }
-  - type: RustRequiresPathStage
-    pathStage: 11 # Can't rust
   - type: PreventCollide
     whitelist:
       components:

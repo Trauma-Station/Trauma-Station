@@ -2,7 +2,6 @@
 
 using System.Text;
 using Content.Server.Chat.Managers;
-using Content.Server.Polymorph.Systems;
 using Content.Server.Revolutionary.Components;
 using Content.Shared.Chat;
 using Content.Shared.Mind;
@@ -16,7 +15,6 @@ namespace Content.Trauma.Server.Heretic.Systems;
 
 public sealed partial class HereticRitualSystem : SharedHereticRitualSystem
 {
-    [Dependency] private PolymorphSystem _polymorph = default!;
     [Dependency] private HereticRuleSystem _rule = default!;
     [Dependency] private IRobustRandom _rand = default!;
     [Dependency] private IPlayerManager _player = default!;
@@ -24,19 +22,6 @@ public sealed partial class HereticRitualSystem : SharedHereticRitualSystem
 
     [Dependency] private EntityQuery<CommandStaffComponent> _commandQuery = default!;
     [Dependency] private EntityQuery<SecurityStaffComponent> _secQuery = default!;
-
-    [SubscribeLocalEvent]
-    private void OnPolymorph(Entity<TransformComponent> ent,
-        ref HereticRitualEffectEvent<PolymorphRitualEffect> args)
-    {
-        if (_polymorph.PolymorphEntity(ent, args.Effect.Polymorph) is not { } newUid)
-            return;
-
-        if (TryGetValue(args.Ritual, args.Effect.Result, out HashSet<EntityUid>? result))
-            result.Add(newUid);
-        else
-            args.Ritual.Comp.Blackboard.Add(args.Effect.Result, new HashSet<EntityUid>() { newUid });
-    }
 
     protected override (bool isCommand, bool isSec) IsCommandOrSec(EntityUid uid)
     {
@@ -59,12 +44,14 @@ public sealed partial class HereticRitualSystem : SharedHereticRitualSystem
         if (ent.Comp.Ingredients.Count > 0)
             return true;
 
-        foreach (var (id, amount) in ent.Comp.Datasets)
+        foreach (var (id, rolls) in ent.Comp.Datasets)
         {
             var dataset = ProtoMan.Index(id);
-            for (var i = 0; i < amount; i++)
+            for (var i = 0; i < rolls; i++)
             {
-                ent.Comp.Ingredients.Add(_rand.Pick(dataset.Ingredients));
+                var cond = _rand.Pick(dataset.Values);
+                if (!ent.Comp.Ingredients.TryAdd(cond, 1))
+                    ent.Comp.Ingredients[cond]++;
             }
 
             Dirty(ent);
@@ -84,9 +71,9 @@ public sealed partial class HereticRitualSystem : SharedHereticRitualSystem
             return;
 
         var sb = new StringBuilder();
-        foreach (var ingredient in ent.Comp.Ingredients)
+        foreach (var (cond, amount) in ent.Comp.Ingredients)
         {
-            sb.Append($"{Loc.GetString(ingredient.Name)} x{ingredient.Amount} ");
+            sb.Append($"{Loc.GetString(ProtoMan.Index(cond).Condition.FailMessage ?? ent.Comp.FallbackIngredientName)} x{amount} ");
         }
 
         sb.Remove(sb.Length - 1, 1);

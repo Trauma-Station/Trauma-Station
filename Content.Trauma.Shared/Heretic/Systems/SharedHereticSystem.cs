@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Common.Conversion;
 using Content.Shared.Actions;
@@ -71,19 +72,16 @@ public abstract partial class SharedHereticSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MindContainerComponent, BeforeConversionEvent>(OnConversionAttempt);
-        SubscribeLocalEvent<HereticComponent, EventHereticAddKnowledge>(OnAddKnowledge);
-        SubscribeLocalEvent<HereticComponent, HereticSetPassiveLevelEvent>(OnSetPassiveLevel);
-        SubscribeLocalEvent<HereticComponent, ComponentInit>(OnInit);
-
         Subs.CVar(_cfg, GoobCVars.AscensionRequiresObjectives, value => _ascensionRequiresObjectives = value, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<HereticComponent> ent, ref ComponentInit args)
     {
         ent.Comp.RitualContainer = Container.EnsureContainer<Container>(ent, "rituals");
     }
 
+    [SubscribeLocalEvent]
     private void OnSetPassiveLevel(Entity<HereticComponent> ent, ref HereticSetPassiveLevelEvent args)
     {
         if (ent.Comp.CurrentPath is not { } path || !TryComp(ent, out MindComponent? mind))
@@ -140,14 +138,13 @@ public abstract partial class SharedHereticSystem : EntitySystem
             ShowAura(ent.Comp, mind.OwnedEntity, session, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnAddKnowledge(Entity<HereticComponent> ent, ref EventHereticAddKnowledge args)
     {
-        foreach (var knowledge in args.Knowledge)
-        {
-            TryAddKnowledge((ent, null, ent.Comp), knowledge);
-        }
+        TryAddKnowledge((ent, null, ent.Comp), args.Knowledge);
     }
 
+    [SubscribeLocalEvent]
     private void OnConversionAttempt(Entity<MindContainerComponent> ent, ref BeforeConversionEvent args)
     {
         if (TryGetHereticComponent(ent.AsNullable(), out _, out _))
@@ -421,5 +418,10 @@ public abstract partial class SharedHereticSystem : EntitySystem
             return null;
 
         return (role.Value, store);
+    }
+
+    public bool IsSacrificeTarget(Entity<HereticComponent> heretic, EntityUid target)
+    {
+        return heretic.Comp.SacrificeTargets.Any(x => x.Entity == GetNetEntity(target));
     }
 }

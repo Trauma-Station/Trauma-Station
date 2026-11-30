@@ -1,9 +1,15 @@
 knowledge-path-rust-passive-desc-1 =
     You heal damage and stamina passively and purge most chemicals when standing on rust.
     You also become immune to diseases.
+    Allows you to rust basic iron walls and floors.
 
-knowledge-path-rust-passive-desc-2 = Rust now heals your bones. Healing rate increased.
-knowledge-path-rust-passive-desc-3 = Rust now regenerates lost body parts. Healing rate increased.
+knowledge-path-rust-passive-desc-2 =
+    Rust now heals your bones. Healing rate increased.
+    Allows you to rust reinforced and mining walls.
+
+knowledge-path-rust-passive-desc-3 =
+    Rust now regenerates lost body parts. Healing rate increased.
+    You can now rust almost everything with your grasp.
 
 knowledge-path-rust-s1-name = Blacksmith's Tale
 knowledge-path-rust-s1-desc =
@@ -19,7 +25,6 @@ knowledge-path-rust-s2-desc =
 
     Your Mansus Grasp will deal massive damage to non-living matter and rust any surface it touches.
     Already rusted surfaces are destroyed.
-    Allows you to rust basic iron walls and floors.
 
 knowledge-path-rust-s3-name = Mark of Rust
 knowledge-path-rust-s3-desc =
@@ -55,14 +60,13 @@ knowledge-path-rust-s6-name = Entropic Plume
 knowledge-path-rust-s6-desc =
     The corrosion was unstoppable. The rust was unpleasable. The Blacksmith was gone, and you hold their blade. Champions of hope, the Rustbringer is nigh!
 
-    Grants you Entropic Plume, a spell that releases a vexing wave of Rust. Blinds, poisons, and inflicts Amok on any heathen it hits, causing them to strike at friend or foe wildly. Also rusts and destroys and surfaces it hits.
+    Grants you Entropic Plume, a targeted spell that releases a vexing wave of Rust. Blinds, poisons, and inflicts Amok on any heathen it hits, causing them to strike at friend or foe wildly. Also rusts and destroys and surfaces it hits.
 
 knowledge-path-rust-s7-name = Toxic Blade
 knowledge-path-rust-s7-desc =
     The Blacksmith hands you their blade. "The Blade will guide you through the flesh, should you let it." The heavy rust weights it down. You stare deeply into it. The Rusted Hills call for you, now.
 
     Your Rusty Blade now causes toxic damage to those you attack and also increases rot level of corpses.
-    Allows you to rust reinforced and mining walls.
 
 knowledge-path-rust-s8-rust-charge-name = Rust Charge
 knowledge-path-rust-s8-rust-charge-desc =
@@ -76,4 +80,3 @@ knowledge-path-rust-s9-desc =
     Bring 3 rotting or silicon corpses to a transmutation rune to complete the ritual.
     When completed, the ritual site will endlessly spread rust onto any surface, stopping for nothing.
     Additionally, you will become extremely resilient on rust, healing at much higher rate and becoming immune to many effects and dangers.
-    You will be able to rust almost anything upon ascending.

@@ -5,16 +5,12 @@ using Content.Shared.Projectiles;
 using Content.Trauma.Shared.Heretic.Components;
 using Content.Trauma.Shared.Heretic.Components.PathSpecific.Cosmos;
 using Content.Trauma.Shared.Heretic.Events;
-using Content.Trauma.Shared.Teleportation;
-using Content.Trauma.Shared.Wizard;
 using Robust.Shared.Map;
 
 namespace Content.Trauma.Shared.Heretic.Systems.Abilities;
 
 public abstract partial class SharedHereticAbilitySystem
 {
-    [Dependency] private TeleportSystem _teleport = default!;
-
     [SubscribeLocalEvent]
     private void OnExpansion(EventHereticCosmicExpansion args)
     {
@@ -25,8 +21,7 @@ public abstract partial class SharedHereticAbilitySystem
 
         var coords = Transform(ent).Coordinates;
 
-        Heretic.TryGetHereticComponent(ent, out var heretic, out _);
-        var strength = heretic is { CurrentPath: HereticPath.Cosmos } ? heretic.PassiveLevel : 3;
+        var strength = GetHereticPassiveLevel(ent, out var heretic, HereticPath.Cosmos);
 
         _starMark.ApplyStarMarkInRange(coords, ent, args.Range);
         _starMark.SpawnCosmicFields(coords, 2, strength, true);
@@ -41,6 +36,37 @@ public abstract partial class SharedHereticAbilitySystem
     }
 
     [SubscribeLocalEvent]
+    private void OnStarBlastTeleport(Entity<StarBlastActionComponent> ent, ref EventHereticStarBlastTeleport args)
+    {
+        if (!TryUseAbility(args, false))
+            return;
+
+        var user = args.Performer;
+
+        var strength = GetHereticPassiveLevel(user, out _, HereticPath.Cosmos);
+
+        _actions.SetIfBiggerCooldown(args.Action.AsNullable(), ent.Comp.Cooldown);
+        if (!_teleport.CanTeleport(user)) // don't want to apply star mark if teleporting is prevented
+            return;
+
+        var newCoords = Transform(ent.Comp.Projectile).Coordinates;
+        var oldCoords = Transform(user).Coordinates;
+
+        PredictedSpawnAtPosition(ent.Comp.Effect, oldCoords);
+        PullVictims(user, oldCoords, strength);
+        _teleport.Teleport(user, newCoords, ent.Comp.Sound, user);
+        PredictedSpawnAtPosition(ent.Comp.Effect, newCoords);
+        PullVictims(user, newCoords, strength);
+
+        QueueDel(ent.Comp.Projectile);
+        _toggle.TryDeactivate(ent.Owner, predicted: false, showPopup: false, consciousAction: false);
+        ent.Comp.Projectile = EntityUid.Invalid;
+        Dirty(ent);
+
+        // Don't do args.Handled = true because it resets cooldown
+    }
+
+    [SubscribeLocalEvent]
     private void OnStarBlast(Entity<StarBlastActionComponent> ent, ref EventHereticStarBlast args)
     {
         if (!TryUseAbility(args, false))
@@ -48,34 +74,11 @@ public abstract partial class SharedHereticAbilitySystem
 
         var user = args.Performer;
 
-        Heretic.TryGetHereticComponent(user, out var heretic, out _);
-        var strength = heretic is { CurrentPath: HereticPath.Cosmos } ? heretic.PassiveLevel : 3;
+        var strength = GetHereticPassiveLevel(user, out _, HereticPath.Cosmos);
 
         if (Exists(ent.Comp.Projectile))
         {
-            _actions.SetIfBiggerCooldown(args.Action.AsNullable(), ent.Comp.Cooldown);
-            if (!_teleport.CanTeleport(user)) // don't want to apply star mark if teleporting is prevented
-                return;
-
-            var newCoords = Transform(ent.Comp.Projectile).Coordinates;
-            var oldCoords = Transform(user).Coordinates;
-
-            PredictedSpawnAtPosition(ent.Comp.Effect, oldCoords);
-            PullVictims(user, oldCoords, strength);
-            _teleport.Teleport(user, newCoords, ent.Comp.Sound, user);
-            PredictedSpawnAtPosition(ent.Comp.Effect, newCoords);
-            PullVictims(user, newCoords, strength);
-
-            PredictedQueueDel(ent.Comp.Projectile);
-
-            ent.Comp.Projectile = EntityUid.Invalid;
-            Dirty(ent);
-
-            // Don't do args.Handled = true because it resets cooldown
-
-            if (_net.IsServer)
-                RaiseNetworkEvent(new StopTargetingEvent(), user);
-
+            _toggle.TryActivate(ent.Owner, user, predicted: true, showPopup: false, consciousAction: false);
             return;
         }
 
@@ -92,6 +95,7 @@ public abstract partial class SharedHereticAbilitySystem
         EnsureComp<CosmicTrailComponent>(ent.Comp.Projectile).Strength = strength;
         EnsureComp<StarBlastComponent>(ent.Comp.Projectile).Action = args.Action;
         Dirty(ent);
+        _toggle.TryActivate(ent.Owner, user, predicted: true, showPopup: false, consciousAction: false);
     }
 
     [SubscribeLocalEvent]
@@ -102,6 +106,7 @@ public abstract partial class SharedHereticAbilitySystem
             return;
 
         action.Projectile = EntityUid.Invalid;
+        _toggle.TryDeactivate(ent.Comp.Action, predicted: false, showPopup: false, consciousAction: false);
         Dirty(ent.Comp.Action, action);
     }
 

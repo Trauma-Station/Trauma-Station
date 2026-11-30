@@ -65,7 +65,10 @@
     sprite: _Goobstation/Heretic/abilities_heretic.rsi
     layers:
     - state: entropic_plume
-  - type: InstantAction
+  - type: TargetAction
+    range: 0
+    checkCanAccess: false
+  - type: WorldTargetAction
     event: !type:EventHereticEntropicPlume
   - type: HereticAction
     requireMagicItem: true

@@ -1,118 +1,32 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared.Chat;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Stacks;
-using Content.Shared.Timing.Components;
+using Content.Trauma.Shared.ComplexEffects;
 using Content.Trauma.Shared.Heretic.Components;
 using Content.Trauma.Shared.Heretic.Components.Ghoul;
-using Content.Trauma.Shared.Heretic.Components.PathSpecific.Rust;
 using Content.Trauma.Shared.Heretic.Events;
 using Content.Trauma.Shared.Heretic.Systems;
-using Robust.Shared.Player;
 
 namespace Content.Trauma.Shared.Heretic.Rituals;
 
 public abstract partial class SharedHereticRitualSystem
 {
     [SubscribeLocalEvent]
-    private void OnAddToFleshLimit(Entity<GhoulComponent> ent, ref HereticRitualEffectEvent<AddToFleshGhoulLimit> args)
-    {
-        if (!TryGetValue(args.Ritual, Mind, out EntityUid mind) ||
-            !TryComp(mind, out FleshHereticMindComponent? fleshMind))
-            return;
-
-        fleshMind.Ghouls.Add(ent);
-        Dirty(mind, fleshMind);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnBlackboard(Entity<TransformComponent> ent,
-        ref HereticRitualEffectEvent<SetBlackboardValuesRitualEffect> args)
-    {
-        foreach (var (key, value) in args.Effect.Values)
-        {
-            args.Ritual.Comp.Blackboard[key] = value;
-        }
-    }
-
-    [SubscribeLocalEvent]
-    private void OnRustDelay(Entity<RustGraspComponent> ent,
-        ref HereticRitualEffectEvent<ResetRustGraspDelayEffect> args)
-    {
-        if (!TryComp(ent, out UseDelayComponent? delay))
-            return;
-
-        if (!TryGetValue(args.Ritual, Mind, out EntityUid mind) || !TryComp(mind, out HereticComponent? heretic))
-            return;
-
-        _grasp.ResetRustGraspDelay((ent, ent.Comp, delay), heretic.PathStage, args.Effect.Multiplier);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnCosmicField(Entity<TransformComponent> ent, ref HereticRitualEffectEvent<SpawnCosmicField> args)
-    {
-        if (!TryGetValue(args.Ritual, Mind, out EntityUid mind) || !TryComp(mind, out HereticComponent? heretic))
-            return;
-
-        _starMark.SpawnCosmicField(ent.Comp.Coordinates, heretic.PathStage, args.Effect.Lifetime);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnNested(Entity<TransformComponent> ent, ref HereticRitualEffectEvent<NestedRitualEffect> args)
-    {
-        _effects.TryApplyEffect(ent, args.Effect.Proto, args.Ritual, args.User);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnIfElse(Entity<HereticRitualComponent> ent, ref HereticRitualEffectEvent<IfElseRitualEffect> args)
-    {
-        bool result;
-        if (_effects.TryConditions(ent, args.Effect.IfConditions, args.Ritual))
-            result = _effects.TryEffects(ent, args.Effect.EffectsA, args.Ritual, args.User);
-        else if (args.Effect.EffectsB != null)
-            result = _effects.TryEffects(ent, args.Effect.EffectsB, args.Ritual, args.User);
-        else
-            return;
-
-        if (args.Effect.SaveResultKey is { } key)
-            args.Ritual.Comp.Blackboard[key] = result;
-    }
-
-    [SubscribeLocalEvent]
-    private void OnEffects(Entity<TransformComponent> ent, ref HereticRitualEffectEvent<EffectsRitualEffect> args)
-    {
-        if (!TryGetValue(args.Ritual, Performer, out EntityUid performer))
-            return;
-
-        _effects.ApplyEffects(ent, args.Effect.Effects, args.Ritual, performer);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnSplit(Entity<HereticRitualComponent> ent,
-        ref HereticRitualEffectEvent<SplitIngredientsRitualEffect> args)
+    private void OnSplit(Entity<HereticRitualComponent> ent, ref ComplexEffectEvent<SplitIngredientsRitualEffect> args)
     {
         foreach (var (stackEnt, amount) in
-                 args.Ritual.Comp.Raiser.GetTargets<KeyValuePair<Entity<StackComponent>, int>>(args.Effect.InputTargets))
+                 args.Raiser.Comp.Raiser.GetTargets<KeyValuePair<Entity<StackComponent>, int>>(args.Effect.InputTargets))
         {
             _stack.SetCount(stackEnt.AsNullable(), stackEnt.Comp.Count - amount);
         }
     }
 
     [SubscribeLocalEvent]
-    private void OnBui(Entity<TransformComponent> ent, ref HereticRitualEffectEvent<OpenRuneBuiEffect> args)
+    private void OnTeleport(Entity<TransformComponent> ent, ref ComplexEffectEvent<TeleportToRuneEffect> args)
     {
-        if (!TryGetValue(args.Ritual, Platform, out EntityUid platform))
-            return;
-
-        _uiSystem.OpenUi(platform, args.Effect.Key, ent);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnTeleport(Entity<TransformComponent> ent, ref HereticRitualEffectEvent<TeleportToRuneEffect> args)
-    {
-        if (!TryGetValue(args.Ritual, Platform, out EntityUid platform))
+        if (!_raiser.TryGetValue(args.Raiser, Platform, out EntityUid platform))
             return;
 
         var coords = _transform.GetMapCoordinates(platform);
@@ -120,24 +34,12 @@ public abstract partial class SharedHereticRitualSystem
     }
 
     [SubscribeLocalEvent]
-    private void OnRemoveRituals(Entity<HereticComponent> ent,
-        ref HereticRitualEffectEvent<RemoveRitualsEffect> args)
+    private void OnGhoulify(Entity<TransformComponent> ent, ref ComplexEffectEvent<GhoulifyEffect> args)
     {
-        _heretic.RemoveRituals(ent.AsNullable(), args.Effect.RitualTags);
-    }
+        if (args.User is not { } user)
+            return;
 
-    [SubscribeLocalEvent]
-    private void OnUpdateKnowledge(Entity<HereticComponent> ent,
-        ref HereticRitualEffectEvent<UpdateKnowledgeEffect> args)
-    {
-        _heretic.UpdateMindKnowledge(ent.AsNullable(), null, args.Effect.Knowledge);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnGhoulify(Entity<TransformComponent> ent, ref HereticRitualEffectEvent<GhoulifyEffect> args)
-    {
-        if (!TryGetValue(args.Ritual, Performer, out EntityUid performer) ||
-            !TryGetValue(args.Ritual, Mind, out EntityUid mind))
+        if (!_raiser.TryGetValue(args.Raiser, Mind, out EntityUid mind))
             return;
 
         var ghoul = Factory.GetComponent<GhoulComponent>();
@@ -147,15 +49,14 @@ public abstract partial class SharedHereticRitualSystem
         ghoul.DeathBehavior = args.Effect.DeathBehavior;
         AddComp(ent, ghoul, true);
 
-        var ev = new SetGhoulBoundHereticEvent(performer, mind, args.Ritual);
+        var ev = new SetGhoulBoundHereticEvent(user, mind, args.Raiser);
         RaiseLocalEvent(ent, ref ev);
     }
 
     [SubscribeLocalEvent]
-    private void OnFindLimited(Entity<TransformComponent> ent,
-        ref HereticRitualEffectEvent<FindLostLimitedOutputEffect> args)
+    private void OnFindLimited(Entity<TransformComponent> ent, ref ComplexEffectEvent<FindLostLimitedOutputEffect> args)
     {
-        if (!_limitQuery.TryComp(args.Ritual, out var limited))
+        if (!_limitQuery.TryComp(args.Raiser, out var limited))
             return;
 
         var coords = _transform.GetMapCoordinates(ent);
@@ -186,89 +87,13 @@ public abstract partial class SharedHereticRitualSystem
         if (selected is not { } uid)
             return;
 
-        args.Ritual.Comp.Blackboard[args.Effect.Result] = uid;
+        args.Raiser.Comp.Blackboard[args.Effect.Result] = uid;
     }
 
     [SubscribeLocalEvent]
-    private void OnPathSpawn(Entity<TransformComponent> ent, ref HereticRitualEffectEvent<PathBasedSpawnEffect> args)
+    private void OnSacrifice(Entity<MindContainerComponent> ent, ref ComplexEffectEvent<SacrificeEffect> args)
     {
-        if (!TryGetValue(args.Ritual, Mind, out EntityUid mind) || !TryComp(mind, out HereticComponent? heretic))
-            return;
-
-        var coords = ent.Comp.Coordinates;
-
-        EntityUid spawned;
-        if (heretic.CurrentPath is { } path && args.Effect.Output.TryGetValue(path, out var toSpawn))
-            spawned = PredictedSpawnAtPosition(toSpawn, coords);
-        else
-            spawned = PredictedSpawnAtPosition(args.Effect.FallbackOutput, coords);
-
-        var ev = new RitualEntitySpawnedEvent(spawned);
-        RaiseLocalEvent(args.Ritual, ref ev);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnInvocationCountSpawn(Entity<TransformComponent> ent, ref HereticRitualEffectEvent<InvocationCountBasedSpawn> args)
-    {
-        var coords = ent.Comp.Coordinates;
-
-        EntityUid spawned;
-        if (_ritualQuery.TryComp(args.Ritual, out var ritual) && args.Effect.Output.TryGetValue(ritual.InvokeAmount, out var toSpawn))
-            spawned = PredictedSpawnAtPosition(toSpawn, coords);
-        else
-            spawned = PredictedSpawnAtPosition(args.Effect.FallbackOutput, coords);
-
-        var ev = new RitualEntitySpawnedEvent(spawned);
-        RaiseLocalEvent(args.Ritual, ref ev);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnInvocationMessage(Entity<ActorComponent> ent, ref HereticRitualEffectEvent<InvocationCountBasedMessage> args)
-    {
-        if (Prototype(args.Ritual)?.ID is not { } id || !_ritualQuery.TryComp(args.Ritual, out var ritual))
-            return;
-
-        var baseLoc = $"heretic-ritual-{id}-invoke-amount-message";
-
-        if (!Loc.TryGetString($"{baseLoc}-{ritual.InvokeAmount}", out var msg) && !Loc.TryGetString($"{baseLoc}-fallback", out msg))
-            return;
-
-        _chat.ChatMessageToOne(ChatChannel.Server, msg, msg, EntityUid.Invalid, false, ent.Comp.PlayerSession.Channel, Color.Red);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnSpawn(Entity<TransformComponent> ent, ref HereticRitualEffectEvent<SpawnRitualEffect> args)
-    {
-        if (!TryGetValue(args.Ritual, Performer, out EntityUid performer) ||
-            !TryGetValue(args.Ritual, Mind, out EntityUid mind) || !TryComp(mind, out HereticComponent? heretic))
-            return;
-
-        var coords = Transform(ent).Coordinates;
-        foreach (var (obj, amount) in args.Effect.Output)
-        {
-            for (var i = 0; i < amount; i++)
-            {
-                var spawned = PredictedSpawnAtPosition(obj, coords);
-
-                if (_ghoulQuery.HasComp(spawned) || _tag.HasTag(spawned, args.Effect.ForceMinionTag))
-                {
-                    heretic.Minions.Add(spawned);
-                    var ev = new SetGhoulBoundHereticEvent(performer, mind, args.Ritual);
-                    RaiseLocalEvent(spawned, ref ev);
-                }
-
-                var ev2 = new RitualEntitySpawnedEvent(spawned);
-                RaiseLocalEvent(args.Ritual);
-                if (!ev2.CanSpawnMore)
-                    return;
-            }
-        }
-    }
-
-    [SubscribeLocalEvent]
-    private void OnSacrifice(Entity<MindContainerComponent> ent, ref HereticRitualEffectEvent<SacrificeEffect> args)
-    {
-        if (!TryGetValue(args.Ritual, Mind, out EntityUid mind) ||
+        if (!_raiser.TryGetValue(args.Raiser, Mind, out EntityUid mind) ||
             !TryComp(mind, out HereticComponent? heretic))
             return;
 
@@ -279,18 +104,18 @@ public abstract partial class SharedHereticRitualSystem
         EntityUid otherMind;
         HereticComponent? otherHeretic;
         // Don't sacrifice ourselves and don't sacrifice heretics that are attached to other (living) entity
-        if (HasComp<HereticBodyComponent>(ent) && ent.Comp.OldMind is { } oldMind && oldMind != mind &&
-            TryComp(oldMind, out MindComponent? oldMindComp) && _mind.IsCharacterDeadIc(oldMindComp))
+        if (HasComp<HereticBodyComponent>(ent) && ent.Comp.LastMind is { } lastMind && lastMind != mind &&
+            TryComp(lastMind, out MindComponent? lastMindComp) && _mind.IsCharacterDeadIc(lastMindComp))
         {
             isHeretic = true;
-            otherMind = oldMind;
+            otherMind = lastMind;
             otherHeretic = CompOrNull<HereticComponent>(otherMind);
         }
         else
             isHeretic = _heretic.TryGetHereticComponent(ent.AsNullable(), out otherHeretic, out otherMind);
 
         var (isCommand, isSec) = IsCommandOrSec(ent);
-        if (IsSacrificeTarget((mind, heretic), ent))
+        if (_heretic.IsSacrificeTarget((mind, heretic), ent))
         {
             knowledgeGain += 2f;
             if (isSec || isCommand || isHeretic)
@@ -330,12 +155,5 @@ public abstract partial class SharedHereticRitualSystem
             return;
 
         SpawnHereticInfluence();
-    }
-
-    [SubscribeLocalEvent]
-    private void OnLookup(Entity<TransformComponent> ent, ref HereticRitualEffectEvent<LookupRitualEffect> args)
-    {
-        var look = _lookup.GetEntitiesInRange(ent, args.Effect.Range, args.Effect.Flags);
-        args.Ritual.Comp.Blackboard[args.Effect.Result] = look;
     }
 }

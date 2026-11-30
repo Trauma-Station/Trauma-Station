@@ -2,7 +2,16 @@
 
 using Content.Shared.EntityEffects;
 
-namespace Content.Trauma.Shared.Heretic.Rituals.EntityEffects;
+namespace Content.Trauma.Shared.EntityEffects;
+
+/// <summary>
+/// Raises local events on target
+/// </summary>
+public sealed partial class RaiseEvents : EntityEffectBase<RaiseEvents>
+{
+    [DataField(required: true), NonSerialized]
+    public object[] Events = default!;
+}
 
 public sealed class RaiseEventsEffectSystem : EntityEffectSystem<MetaDataComponent, RaiseEvents>
 {
@@ -13,9 +22,4 @@ public sealed class RaiseEventsEffectSystem : EntityEffectSystem<MetaDataCompone
             RaiseLocalEvent(entity, ev, true);
         }
     }
-}
-public sealed partial class RaiseEvents : EntityEffectBase<RaiseEvents>
-{
-    [DataField(required: true), NonSerialized]
-    public object[] Events = default!;
 }

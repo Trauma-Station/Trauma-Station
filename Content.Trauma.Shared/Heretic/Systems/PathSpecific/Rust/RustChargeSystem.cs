@@ -3,6 +3,7 @@
 using Content.Medical.Common.Targeting;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Destructible;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Standing;
@@ -16,33 +17,24 @@ using Robust.Shared.Physics.Events;
 
 namespace Content.Trauma.Shared.Heretic.Systems.PathSpecific.Rust;
 
-public abstract partial class SharedRustChargeSystem : EntitySystem
+public sealed partial class SharedRustChargeSystem : EntitySystem
 {
+    [Dependency] private SharedDestructibleSystem _destructible = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private TagSystem _tag = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
+    [Dependency] private EntityQuery<RustableSurfaceComponent> _rustableQuery = default!;
+    [Dependency] private EntityQuery<MobStateComponent> _mobQuery = default!;
 
-        SubscribeLocalEvent<RustChargeComponent, StartCollideEvent>(OnCollide);
-        SubscribeLocalEvent<RustChargeComponent, PreventCollideEvent>(OnPreventCollide);
-        SubscribeLocalEvent<RustChargeComponent, LandEvent>(OnLand);
-        SubscribeLocalEvent<RustChargeComponent, StopThrowEvent>(OnStopThrow);
-        SubscribeLocalEvent<RustChargeComponent, DownAttemptEvent>(OnDownAttempt);
-        SubscribeLocalEvent<RustChargeComponent, InteractionAttemptEvent>(OnInteractAttempt);
-        SubscribeLocalEvent<RustChargeComponent, KnockDownAttemptEvent>(OnKnockDownAttempt);
-        SubscribeLocalEvent<RustChargeComponent, ComponentShutdown>(OnRustChargeShutdown);
-        SubscribeLocalEvent<RustChargeComponent, HereticMagicCastAttemptEvent>(OnMagicAttempt);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMagicAttempt(Entity<RustChargeComponent> ent, ref HereticMagicCastAttemptEvent args)
     {
         args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnRustChargeShutdown(Entity<RustChargeComponent> ent, ref ComponentShutdown args)
     {
         if (TerminatingOrDeleted(ent) || ent.Comp.HadAoeRust)
@@ -51,21 +43,25 @@ public abstract partial class SharedRustChargeSystem : EntitySystem
         RemCompDeferred<RustObjectsInRadiusComponent>(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnKnockDownAttempt(Entity<RustChargeComponent> ent, ref KnockDownAttemptEvent args)
     {
         args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractAttempt(Entity<RustChargeComponent> ent, ref InteractionAttemptEvent args)
     {
         args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnDownAttempt(Entity<RustChargeComponent> ent, ref DownAttemptEvent args)
     {
         args.Cancel();
     }
 
+    [SubscribeLocalEvent]
     private void OnPreventCollide(Entity<RustChargeComponent> ent, ref PreventCollideEvent args)
     {
         if (!args.OtherFixture.Hard)
@@ -78,16 +74,19 @@ public abstract partial class SharedRustChargeSystem : EntitySystem
             args.Cancelled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnStopThrow(Entity<RustChargeComponent> ent, ref StopThrowEvent args)
     {
         RemCompDeferred(ent.Owner, ent.Comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnLand(Entity<RustChargeComponent> ent, ref LandEvent args)
     {
         RemCompDeferred(ent.Owner, ent.Comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnCollide(Entity<RustChargeComponent> ent, ref StartCollideEvent args)
     {
         if (!args.OtherFixture.Hard)
@@ -106,7 +105,7 @@ public abstract partial class SharedRustChargeSystem : EntitySystem
             return;
 
         // Damage mobs
-        if (HasComp<MobStateComponent>(other))
+        if (_mobQuery.HasComp(other))
         {
             _stun.KnockdownOrStun(other, ent.Comp.KnockdownTime);
 
@@ -118,10 +117,9 @@ public abstract partial class SharedRustChargeSystem : EntitySystem
         }
 
         // Destroy structures
-        DestroyStructure(other, ent);
-    }
+        if (_rustableQuery.TryComp(other, out var rustable) && rustable.MinPassiveLevel > 3)
+            return;
 
-    protected virtual void DestroyStructure(EntityUid uid, EntityUid user)
-    {
+        _destructible.DestroyEntity(other);
     }
 }

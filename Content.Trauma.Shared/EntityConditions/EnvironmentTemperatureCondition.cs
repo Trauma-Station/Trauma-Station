@@ -4,17 +4,11 @@ using Content.Shared.Atmos;
 using Content.Shared.EntityConditions;
 using Content.Trauma.Shared.Heretic.Components;
 
-namespace Content.Trauma.Shared.Heretic.Rituals.EntityEffects;
+namespace Content.Trauma.Shared.EntityConditions;
 
-public sealed class EnvironmentTemperatureConditionSystem : EntityConditionSystem<TemperatureTrackerComponent, EnvironmentTemperatureCondition>
-{
-    protected override void Condition(Entity<TemperatureTrackerComponent> entity,
-        ref EntityConditionEvent<EnvironmentTemperatureCondition> args)
-    {
-        args.Result = entity.Comp.Temperature < args.Condition.Threshold;
-    }
-}
-
+/// <summary>
+/// Checks if <see cref="TemperatureTrackerComponent"/> temperature is less than Threshold
+/// <summary>
 public sealed partial class EnvironmentTemperatureCondition : EntityConditionBase<EnvironmentTemperatureCondition>
 {
     [DataField]
@@ -25,5 +19,14 @@ public sealed partial class EnvironmentTemperatureCondition : EntityConditionBas
         return Loc.GetString("entity-condition-guidebook-environment-temperature",
             ("invert", Inverted),
             ("threshold", Threshold));
+    }
+}
+
+public sealed class EnvironmentTemperatureConditionSystem : EntityConditionSystem<TemperatureTrackerComponent, EnvironmentTemperatureCondition>
+{
+    protected override void Condition(Entity<TemperatureTrackerComponent> entity,
+        ref EntityConditionEvent<EnvironmentTemperatureCondition> args)
+    {
+        args.Result = entity.Comp.Temperature < args.Condition.Threshold;
     }
 }

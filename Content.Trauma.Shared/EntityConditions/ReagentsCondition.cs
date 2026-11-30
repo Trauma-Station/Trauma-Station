@@ -6,8 +6,11 @@ using Content.Shared.EntityConditions;
 using Content.Shared.FixedPoint;
 using Content.Shared.Fluids.Components;
 
-namespace Content.Trauma.Shared.Heretic.Rituals.EntityEffects;
+namespace Content.Trauma.Shared.EntityConditions;
 
+/// <summary>
+/// Checks if puddle contains certain reagents, by default blood
+/// </summary>
 public sealed partial class ReagentsCondition : EntityConditionBase<ReagentsCondition>
 {
     [DataField]

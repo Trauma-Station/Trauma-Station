@@ -7,8 +7,7 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_rust.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - BlacksmithTale
+    knowledge: BlacksmithTale
   cost:
     KnowledgePoint: 0
   categories:
@@ -35,8 +34,7 @@
   icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - GraspOfRust
+    knowledge: GraspOfRust
   cost:
     KnowledgePoint: 0
   categories:
@@ -56,8 +54,7 @@
   icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - MarkOfRust
+    knowledge: MarkOfRust
   cost:
     KnowledgePoint: 0
   categories:
@@ -77,8 +74,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: aggressive_spread }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - AggressiveSpread
+    knowledge: AggressiveSpread
   cost:
     KnowledgePoint: 2
   categories:
@@ -98,8 +94,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: construction }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - RustConstruction
+    knowledge: RustConstruction
   cost:
     KnowledgePoint: 2
   categories:
@@ -119,8 +114,7 @@
   icon: { sprite: _Goobstation/Heretic/Clothing/OuterClothing/rust_armor.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - ArmorRust
+    knowledge: ArmorRust
   cost:
     KnowledgePoint: 1
   categories:
@@ -140,8 +134,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: entropic_plume }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - EntropicPlume
+    knowledge: EntropicPlume
   cost:
     KnowledgePoint: 2
   categories:
@@ -161,8 +154,7 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_rust.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - ToxicBlade
+    knowledge: ToxicBlade
   cost:
     KnowledgePoint: 2
   categories:
@@ -182,8 +174,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: rust_charge }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - RustCharge
+    knowledge: RustCharge
   cost:
     KnowledgePoint: 2
   categories:
@@ -203,8 +194,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: ascension_rust }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - AscensionRust
+    knowledge: AscensionRust
   cost:
     KnowledgePoint: 2
   categories:

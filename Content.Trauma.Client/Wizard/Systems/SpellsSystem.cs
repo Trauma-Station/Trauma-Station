@@ -4,30 +4,15 @@ using Content.Client.Animations;
 using Content.Trauma.Shared.Wizard;
 using Content.Trauma.Shared.Wizard.SupermatterHalberd;
 using Content.Shared.StatusIcon.Components;
-using Robust.Client.Player;
 using Content.Trauma.Common.Wizard;
 
 namespace Content.Trauma.Client.Wizard.Systems;
 
 public sealed partial class SpellsSystem : SharedSpellsSystem
 {
-    [Dependency] private IPlayerManager _player = default!;
-    [Dependency] private ActionTargetMarkSystem _mark = default!;
     [Dependency] private RaysSystem _rays = default!;
 
-    public override event Action? StopTargeting;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<WizardComponent, GetStatusIconsEvent>(GetWizardIcon);
-        SubscribeLocalEvent<ApprenticeComponent, GetStatusIconsEvent>(GetApprenticeIcon);
-
-        SubscribeNetworkEvent<StopTargetingEvent>(OnStopTargeting);
-        SubscribeAllEvent<ChargeSpellRaysEffectEvent>(OnChargeEffect);
-    }
-
+    [EventSubscription]
     private void OnChargeEffect(ChargeSpellRaysEffectEvent ev)
     {
         var uid = GetEntity(ev.Uid);
@@ -56,38 +41,14 @@ public sealed partial class SpellsSystem : SharedSpellsSystem
         track.User = uid;
     }
 
-    public override void SetSwapSecondaryTarget(EntityUid user, EntityUid? target, EntityUid action)
-    {
-        if (!TryComp<LockOnMarkActionComponent>(action, out var lockOn))
-            return;
-
-        var actionLockOn = (action, lockOn);
-
-        if (target == null || user == target)
-        {
-            _mark.SetMark(actionLockOn, null);
-            RaisePredictiveEvent(new SetSwapSecondaryTarget(GetNetEntity(action), null));
-            return;
-        }
-
-        _mark.SetMark(actionLockOn, target);
-        RaisePredictiveEvent(new SetSwapSecondaryTarget(GetNetEntity(action), GetNetEntity(target.Value)));
-    }
-
-    private void OnStopTargeting(StopTargetingEvent msg, EntitySessionEventArgs args)
-    {
-        if (args.SenderSession != _player.LocalSession)
-            return;
-
-        StopTargeting?.Invoke();
-    }
-
+    [SubscribeLocalEvent]
     private void GetWizardIcon(Entity<WizardComponent> ent, ref GetStatusIconsEvent args)
     {
         if (ProtoMan.TryIndex(ent.Comp.StatusIcon, out var iconPrototype))
             args.StatusIcons.Add(iconPrototype);
     }
 
+    [SubscribeLocalEvent]
     private void GetApprenticeIcon(Entity<ApprenticeComponent> ent, ref GetStatusIconsEvent args)
     {
         if (ProtoMan.TryIndex(ent.Comp.StatusIcon, out var iconPrototype))
