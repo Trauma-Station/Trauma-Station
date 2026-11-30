@@ -53,3 +53,21 @@
     layers:
     - state: xenoborg_stealth
     - state: icon-xenoborg-zap
+  - type: ComponentBorgModule
+    components:
+    - type: Electrified
+      shockDelay: 1
+      shockTime: 0.25
+
+- type: entity
+  id: XenoborgModuleAdvancedTool
+  components:
+  - type: ItemBorgModule
+    hands: !Clear
+    - item: XenoborgJawsOfLife
+    - item: PowerDrill
+    - item: WelderExperimental
+    - item: Multitool
+    - item: trayScanner
+    - item: RCDXenoborg
+    - item: SelfRechargingFireExtinguisher

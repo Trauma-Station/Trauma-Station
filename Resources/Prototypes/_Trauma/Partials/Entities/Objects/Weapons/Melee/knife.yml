@@ -1,0 +1,12 @@
+﻿- type: entity
+  id: XenoborgBioKnife
+  components:
+  - type: MeleeWeapon
+    attackRate: 1.5
+  - type: BonusDamageOnMetabolism
+    excludedMetabolizers:
+    - Xenomorph
+    - Vampire
+    - Rat
+    - Cybernetic
+    - Animal
