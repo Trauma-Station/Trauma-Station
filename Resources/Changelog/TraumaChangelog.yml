@@ -16940,3 +16940,18 @@ Entries:
   id: 1827
   time: '2026-11-28T21:26:35.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5431
+- author: Wizard25671
+  changes:
+  - type: Tweak
+    message: >-
+      Increased the healing artificer constructs inflict upon hitting other
+      constructs with their melee
+  - type: Tweak
+    message: Increased the health on all 3 blood cult construct types
+  - type: Fix
+    message: >-
+      Fixed artificer using very low values for healing, they're better and now
+      heal burn + holy.
+  id: 1828
+  time: '2026-11-30T14:15:11.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5440
