@@ -265,3 +265,17 @@
     sprite: _Goobstation/Objects/Specific/Hydroponics/cherry.rsi
   - type: Item
     sprite: _Goobstation/Objects/Specific/Hydroponics/cherry.rsi
+
+- type: entity
+  id: PyrottonBol
+  components:
+  - type: IgnitionSource
+    ignited: true
+    temperature: 700
+
+- type: entity
+  id: FoodAnomalyBerry
+  parent: !Clear [SolutionNormal, FoodProduceBase, BaseSlicingRefinable]
+  components:
+  - type: ToolRefinable
+    refineResult: [] # This results in it spawning trash
