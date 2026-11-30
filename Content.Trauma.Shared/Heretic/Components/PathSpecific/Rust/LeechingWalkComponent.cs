@@ -5,7 +5,7 @@ using Content.Shared.FixedPoint;
 
 namespace Content.Trauma.Shared.Heretic.Components.PathSpecific.Rust;
 
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class LeechingWalkComponent : Component
 {
     public override bool SessionSpecific => true;

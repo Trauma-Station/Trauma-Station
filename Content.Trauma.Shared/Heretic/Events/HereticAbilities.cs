@@ -497,9 +497,6 @@ public sealed partial class EventHereticRealignment : InstantActionEvent
     [DataField]
     public EntProtoId RealignmentStatus = "RealignmentStatusEffect";
 
-    [DataField(required: true)]
-    public List<EntProtoId> RemovedEffects = new();
-
     [DataField]
     public TimeSpan EffectTime = TimeSpan.FromSeconds(10);
 }
