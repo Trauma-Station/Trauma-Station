@@ -6,9 +6,6 @@
   name: PSON-Chip (Purge Magical Talent)
   description: A sterilized microchip assembly that can directly interface with the brain. This one rewires the brain to remove taboo magical skill.
   components:
-  - type: OrganChip
-    canRemove: true
-    canSelfRemove: false
   - type: KnowledgeGrantOnWear
     skills:
       MagicalLiteracyKnowledge: -1000
