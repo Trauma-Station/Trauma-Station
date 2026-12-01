@@ -16955,3 +16955,29 @@ Entries:
   id: 1828
   time: '2026-11-30T14:15:11.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5440
+- author: Wizard25671
+  changes:
+  - type: Add
+    message: Added the ability to butcher anomaly berries with a knife
+  - type: Tweak
+    message: >-
+      Pyrotton plants, bols and the material are now all ignition sources,
+      Careful with phoron
+  id: 1829
+  time: '2026-12-01T03:19:29.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5441
+- author: Wizard25671
+  changes:
+  - type: Tweak
+    message: >-
+      Made maid in the mirrors take significantly more damage from being
+      inspected, Remember there is a 5s CD between inspecting
+  - type: Tweak
+    message: Made maid in the mirrors move 10% slower
+  - type: Tweak
+    message: Made maid in the mirrors have a much longer jaunt cooldown
+  - type: Tweak
+    message: Maid in the mirrors now have a ritual cap of 3
+  id: 1830
+  time: '2026-12-01T14:31:03.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5445
