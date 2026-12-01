@@ -302,7 +302,7 @@
   - type: MirrorMaid
     examineDamage:
       types:
-        Blunt: 25
+        Blunt: 30
 
   - type: MovementSpeedModifier
     baseWalkSpeed: 4.5
