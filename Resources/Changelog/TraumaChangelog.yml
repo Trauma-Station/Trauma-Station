@@ -16955,3 +16955,14 @@ Entries:
   id: 1828
   time: '2026-11-30T14:15:11.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5440
+- author: Wizard25671
+  changes:
+  - type: Add
+    message: Added the ability to butcher anomaly berries with a knife
+  - type: Tweak
+    message: >-
+      Pyrotton plants, bols and the material are now all ignition sources,
+      Careful with phoron
+  id: 1829
+  time: '2026-12-01T03:19:29.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5441
