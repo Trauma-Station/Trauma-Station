@@ -43,6 +43,7 @@
     layers:
     - state: box_security
     - state: writing
+<<<<<<< HEAD
 
 - type: entity
   parent: BoxSkillChipsBase
@@ -60,3 +61,5 @@
           amount: 5
         - id: SkillChipMagicalDampener
           amount: 2
+=======
+>>>>>>> parent of 4da6c576cc (added martial reductions to damper, made box and put in warden's locker)

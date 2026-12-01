@@ -58,7 +58,6 @@
     - id: WeaponEnergyShotgun
     - id: GunpowderBottlePartFull
     - id: ReinforcementCallerHos
-    - id: BoxSkillChipsCombatDampener
 
 - type: entityTable
   id: FillLockerSecurityTrauma
