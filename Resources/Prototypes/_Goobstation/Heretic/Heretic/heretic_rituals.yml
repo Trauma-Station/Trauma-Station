@@ -2721,7 +2721,7 @@
     sprite: _Goobstation/Heretic/eldritch_mobs.rsi
     state: maid
   - type: HereticRitual
-    limit: 4
+    limit: 3
     effects:
     - !type:LookupRitualEffect
       applyOn: Platform
