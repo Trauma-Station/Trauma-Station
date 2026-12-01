@@ -300,10 +300,6 @@
     actions:
     - ActionMirrorJaunt
   - type: MirrorMaid
-    examineDamage:
-      types:
-        Blunt: 25
-
   - type: MovementSpeedModifier
     baseWalkSpeed: 4.5
     baseSprintSpeed: 4.5
@@ -348,20 +344,20 @@
     - Alive
     damage: &alldamage
       types:
-        Blunt: -0.25
-        Slash: -0.25
-        Piercing: -0.25
-        Ballistic: -0.25
-        Heat: -0.25
-        Cold: -0.25
-        Shock: -0.25
-        Asphyxiation: -0.25
-        Bloodloss: -0.25
-        Caustic: -0.25
-        Poison: -0.25
-        Radiation: -0.25
-        Cellular: -0.25
-        Holy: -0.1
+        Blunt: -1
+        Slash: -1
+        Piercing: -1
+        Ballistic: -1
+        Heat: -1
+        Cold: -1
+        Shock: -1
+        Asphyxiation: -1
+        Bloodloss: -1
+        Caustic: -1
+        Poison: -1
+        Radiation: -1
+        Cellular: -1
+        Holy: -1
   - type: Insulated
   - type: Damageable
     damageModifierSet: MirrorMaid
