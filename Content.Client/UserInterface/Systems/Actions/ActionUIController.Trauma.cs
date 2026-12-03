@@ -1,21 +1,12 @@
 using System.Linq;
 using Content.Shared.Actions.Components;
 using Content.Trauma.Common.Wizard;
-using Robust.Client.GameObjects;
-using Robust.Client.Graphics;
-using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controllers;
 
 namespace Content.Client.UserInterface.Systems.Actions;
 
 public sealed partial class ActionUIController : IOnSystemChanged<CommonActionSpellSystem>
 {
-    [Dependency] private IEyeManager _eye = default!;
-
-    [UISystemDependency] private readonly TransformSystem _transform = default!;
-    [UISystemDependency] private readonly CommonActionSpellSystem? _spells = default;
-    [UISystemDependency] private readonly EntityLookupSystem _lookup = default!;
-
     private List<EntityUid?> _actions = new();
     private readonly Dictionary<EntityUid, List<EntityUid?>> _savedActions = new();
 
