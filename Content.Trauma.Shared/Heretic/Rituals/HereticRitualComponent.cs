@@ -18,7 +18,7 @@ public sealed partial class HereticRitualComponent : Component
     public EntityEffect[] Effects = default!;
 
     /// <summary>
-    /// Should this ritual play success animation if <see cref="Events"/> succeeded
+    /// Should this ritual play success animation if <see cref="Effects"/> succeeded
     /// </summary>
     [DataField]
     public bool SuccessEffects = true;
