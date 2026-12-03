@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Follower;
@@ -131,7 +130,7 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
 
     private bool RefreshBlades(Entity<ProtectiveBladesComponent> ent)
     {
-        ent.Comp.Blades = ent.Comp.Blades.Where(Exists).ToList();
+        ent.Comp.Blades.RemoveAll(x => !Exists(x));
         var count = ent.Comp.Blades.Count;
         if (ent.Comp.Blades.Count > 0)
         {

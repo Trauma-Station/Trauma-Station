@@ -102,31 +102,26 @@
     userWhitelist:
       components:
       - BloodCultist
-  - type: TriggerOnThrowDoHit
-  - type: EmitSoundOnTrigger
-    sound:
-      collection: GlassBreak
-    positional: true
-    predicted: false
-  - type: DeleteOnTrigger
-  - type: GenericTriggerCondition
-    checkUser: true
-    condition: !type:AllConditions
-      conditions:
-      - !type:ProtectedByNullRodCondition
-        inverted: true
-      - !type:WhitelistCondition
-        whitelist:
-          components:
-          - MobState
-        blacklist:
-          components:
-          - BloodCultMember
-  - type: EntityEffectOnTrigger
-    targetUser: true
-    effects:
+  - type: EntityEffectOnThrowDoHit
+    targetConditions:
+    conditions:
+    - !type:ProtectedByNullRodCondition
+      inverted: true
+    - !type:WhitelistCondition
+      whitelist:
+        components:
+        - MobState
+      blacklist:
+        components:
+        - BloodCultMember
+    targetEffects:
     - !type:ModifyParalysis
       time: 4
+    effects:
+    - !type:PlaySoundEffect
+      sound:
+        collection: GlassBreak
+    - !type:Delete
 
 - type: entity
   parent: [ BaseItem, BaseBloodContraband ]

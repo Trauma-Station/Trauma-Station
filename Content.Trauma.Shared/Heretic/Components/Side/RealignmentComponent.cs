@@ -8,4 +8,12 @@ public sealed partial class RealignmentComponent : Component
 {
     [DataField]
     public EntProtoId RealignmentStatus = "RealignmentStatusEffect";
+
+    [DataField]
+    public List<EntProtoId> RemovedEffects = new()
+    {
+       "StatusEffectStunned",
+       "StatusEffectForcedSleeping",
+       "StatusEffectDrowsiness",
+    };
 }

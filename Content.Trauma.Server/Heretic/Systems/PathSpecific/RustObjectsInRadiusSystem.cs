@@ -29,7 +29,8 @@ public sealed partial class RustObjectsInRadiusSystem : EntitySystem
                 rust.RustRadius,
                 rust.TileRune,
                 rust.LookupRange,
-                rust.RustStrength);
+                rust.RustStrength,
+                rust.BreakAlreadyRusted);
         }
     }
 }

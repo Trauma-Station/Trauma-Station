@@ -32,7 +32,6 @@
 
 - type: reagent
   id: EldritchEssence
-  parent: BaseDrink
   group: Unknown
   name: reagent-name-eldritch
   desc: reagent-desc-eldritch
@@ -42,6 +41,7 @@
   color: "#1f8016"
   metabolisms:
     Digestion:
+      metabolismRate : 0.25
       conditions:
       - !type:WhitelistCondition
         checkMind: true
@@ -60,7 +60,7 @@
           Airloss: -3
           Brute: -3
           Genetic: -3
-          Metaphysical: -5
+          Metaphysical: -3
       - !type:ModifyBleed
         amount: -1
       - !type:CleanBloodstream
@@ -94,8 +94,8 @@
         guidebookText: entity-condition-guidebook-not-heretic-or-ghoul
       effects:
       - !type:TakeStaminaDamage
-        amount: 10
-        immediate: false
+        amount: 15
+        immediate: true
       - !type:HealthChange
         damage:
           types:
@@ -105,7 +105,6 @@
 
 - type: reagent
   id: CrucibleSoul
-  parent: BaseDrink
   group: Unknown
   name: reagent-name-crucible-soul
   desc: reagent-desc-crucible-soul
@@ -155,7 +154,6 @@
 
 - type: reagent
   id: DuskAndDawn
-  parent: BaseDrink
   group: Unknown
   name: reagent-name-clarity
   desc: reagent-desc-clarity
@@ -200,7 +198,6 @@
 
 - type: reagent
   id: WoundedSoldier
-  parent: BaseDrink
   group: Unknown
   name: reagent-name-marshal
   desc: reagent-desc-marshal
@@ -294,7 +291,6 @@
 
 - type: reagent
   id: NewbornEther
-  parent: BaseDrink
   group: Unknown
   name: reagent-name-ether
   desc: reagent-desc-ether

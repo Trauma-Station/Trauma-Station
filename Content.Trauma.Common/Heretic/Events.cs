@@ -35,12 +35,6 @@ public record struct BeforeHolosignUsedEvent(EntityUid User, EntityCoordinates C
 public readonly record struct IconSmoothCornersInitializedEvent;
 
 [ByRefEvent]
-public record struct ValidateInstantWorldTargetActionEvent(EntityUid User, EntityUid Provider, bool Result = false);
-
-[ByRefEvent]
-public readonly record struct TryPerformInstantWorldTargetActionEvent;
-
-[ByRefEvent]
 public readonly record struct ConsumingFoodEvent(EntityUid Food, FixedPoint2 Volume);
 
 [ByRefEvent]

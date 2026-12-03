@@ -5,17 +5,14 @@ using Content.Trauma.Shared.Heretic.Systems.PathSpecific.Blade;
 
 namespace Content.Trauma.Shared.Heretic.EntityEffects;
 
-public sealed partial class AddUserProtectiveBlade : EntityEffectBase<AddUserProtectiveBlade>;
+public sealed partial class AddProtectiveBlade : EntityEffectBase<AddProtectiveBlade>;
 
-public sealed partial class AddProtectiveBladeEffectSystem : EntityEffectSystem<TransformComponent, AddUserProtectiveBlade>
+public sealed partial class AddProtectiveBladeEffectSystem : EntityEffectSystem<TransformComponent, AddProtectiveBlade>
 {
     [Dependency] private ProtectiveBladeSystem _pblade = default!;
 
-    protected override void Effect(Entity<TransformComponent> entity, ref EntityEffectEvent<AddUserProtectiveBlade> args)
+    protected override void Effect(Entity<TransformComponent> entity, ref EntityEffectEvent<AddProtectiveBlade> args)
     {
-        if (args.User is not { } user)
-            return;
-
-        _pblade.AddProtectiveBlade(user, user);
+        _pblade.AddProtectiveBlade(entity, args.User);
     }
 }

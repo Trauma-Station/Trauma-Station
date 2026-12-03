@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using Content.Shared.EntityConditions;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Localizations;
 
 namespace Content.Trauma.Shared.EntityConditions;
 
@@ -15,16 +17,19 @@ public sealed partial class SpeciesCondition : EntityConditionBase<SpeciesCondit
     /// The species to check.
     /// </summary>
     [DataField(required: true)]
-    public ProtoId<SpeciesPrototype> Species;
+    public HashSet<ProtoId<SpeciesPrototype>> Species = default!;
 
     public override string EntityConditionGuidebookText(IPrototypeManager prototype)
-        => Loc.GetString("entity-condition-guidebook-is-species", ("species", prototype.Index(Species).Name));
+    {
+        var formatted = ContentLocalizationManager.FormatListToOr(Species.Select(x => prototype.Index(x).Name).ToList());
+        return Loc.GetString("entity-condition-guidebook-is-species", ("species", formatted));
+    }
 }
 
 public sealed partial class SpeciesConditionSystem : EntityConditionSystem<HumanoidProfileComponent, SpeciesCondition>
 {
     protected override void Condition(Entity<HumanoidProfileComponent> ent, ref EntityConditionEvent<SpeciesCondition> args)
     {
-        args.Result = ent.Comp.Species == args.Condition.Species;
+        args.Result = args.Condition.Species.Contains(ent.Comp.Species);
     }
 }

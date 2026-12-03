@@ -332,7 +332,7 @@ public sealed partial class EventHereticRustConstruction : WorldTargetActionEven
     };
 }
 
-public sealed partial class EventHereticEntropicPlume : InstantActionEvent
+public sealed partial class EventHereticEntropicPlume : WorldTargetActionEvent
 {
     [DataField]
     public EntProtoId Proto = "EntropicPlume";
@@ -350,7 +350,7 @@ public sealed partial class EventHereticEntropicPlume : InstantActionEvent
     public float LookupRange = 0.1f;
 
     [DataField]
-    public int RustStrength = 7; // Toxic blade level
+    public int RustStrength = 2;
 
     [DataField]
     public EntProtoId TileRune = "TileHereticRustRune";
@@ -368,7 +368,7 @@ public sealed partial class EventHereticAggressiveSpread : InstantActionEvent
     public float LookupRange = 0.1f;
 
     [DataField]
-    public int RustStrength = 2;
+    public int RustStrength = 1;
 
     [DataField]
     public EntProtoId TileRune = "TileHereticRustRune";
@@ -390,7 +390,7 @@ public sealed partial class EventHereticCosmicRune : InstantActionEvent
     public EntProtoId Rune = "HereticRuneCosmos";
 }
 
-public sealed partial class EventHereticStarBlast : InstantWorldTargetActionEvent
+public sealed partial class EventHereticStarBlast : WorldTargetActionEvent
 {
     [DataField]
     public EntProtoId Projectile = "ProjectileStarBall";
@@ -398,6 +398,8 @@ public sealed partial class EventHereticStarBlast : InstantWorldTargetActionEven
     [DataField]
     public float ProjectileSpeed = 2f;
 }
+
+public sealed partial class EventHereticStarBlastTeleport : InstantActionEvent;
 
 public sealed partial class EventHereticCosmicExpansion : InstantActionEvent
 {
@@ -495,16 +497,11 @@ public sealed partial class EventHereticRealignment : InstantActionEvent
     [DataField]
     public EntProtoId RealignmentStatus = "RealignmentStatusEffect";
 
-    [DataField(required: true)]
-    public List<EntProtoId> RemovedEffects = new();
-
     [DataField]
     public TimeSpan EffectTime = TimeSpan.FromSeconds(10);
 }
 
 #endregion
-
-public abstract partial class InstantWorldTargetActionEvent : WorldTargetActionEvent;
 
 [Serializable, NetSerializable]
 public sealed class LaserBeamEndpointPositionEvent(NetCoordinates coords, bool shouldFire)

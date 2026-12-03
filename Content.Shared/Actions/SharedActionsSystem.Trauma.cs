@@ -2,6 +2,7 @@ using Content.Shared.Actions.Components;
 using Content.Shared.Actions.Events;
 using Content.Shared.Database;
 using Content.Shared.Ghost.Components;
+using Content.Trauma.Common.Actions;
 using Robust.Shared.Network;
 using Robust.Shared.Utility;
 
@@ -84,5 +85,16 @@ public abstract partial class SharedActionsSystem
 
     public virtual void LoadActions(EntityUid performer)
     {
+    }
+
+    /// <summary>
+    /// Can skip targeted action validation if it shouldn't be targeted
+    /// For example, action that is both instant and targeted depending on certain condition
+    /// </summary>
+    private bool ShouldValidateTargetAction(EntityUid action)
+    {
+        var ev = new ActionShouldTargetEvent(true);
+        RaiseLocalEvent(action, ref ev);
+        return ev.ShouldTarget;
     }
 }
