@@ -17009,3 +17009,10 @@ Entries:
   id: 1832
   time: '2026-12-03T13:15:10.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5443
+- author: Hoodsie
+  changes:
+  - type: Add
+    message: Insurgents now have a main battle tank
+  id: 1833
+  time: '2026-12-03T15:47:57.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5452
