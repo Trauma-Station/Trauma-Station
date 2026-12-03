@@ -301,8 +301,8 @@
     - ActionMirrorJaunt
   - type: MirrorMaid
   - type: MovementSpeedModifier
-    baseWalkSpeed: 5
-    baseSprintSpeed: 5
+    baseWalkSpeed: 4.5
+    baseSprintSpeed: 4.5
   - type: FlashImmunity
     showInExamine: false
   - type: NightVision

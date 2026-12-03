@@ -265,3 +265,9 @@
     sprite: _Goobstation/Objects/Specific/Hydroponics/cherry.rsi
   - type: Item
     sprite: _Goobstation/Objects/Specific/Hydroponics/cherry.rsi
+
+- type: entity
+  id: PyrottonBol
+  components:
+  - type: IgnitionSource
+    temperature: 700
