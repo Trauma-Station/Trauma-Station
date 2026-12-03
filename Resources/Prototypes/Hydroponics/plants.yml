@@ -1389,12 +1389,6 @@
     highHeatTolerance: 308 # 35°C
   - type: PlantChemicals
     chemicals:
-      # <Trauma>
-      Fresium:
-        min: 1
-        max: 5
-        potencyDivisor: 20
-      # </Trauma>
       CapsaicinOil:
         min: 1
         max: 10
@@ -2348,6 +2342,9 @@
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/pyrotton.rsi
+  - type: IgnitionSource
+    ignited: true
+    temperature: 400
   - type: PlantData
     name: seeds-pyrotton-name
     packetPrototype: PyrottonSeeds
