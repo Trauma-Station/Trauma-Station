@@ -42,7 +42,10 @@ public sealed partial class RitualKnowledgeTests : GameTest
 
             foreach (var effect in ritual.Effects)
             {
-                foreach (var cond in effect.Conditions)
+                if (effect.Conditions is not { } conditions)
+                    continue;
+
+                foreach (var cond in conditions)
                 {
                     if (cond is not ProcessIngredientsCondition ingCond)
                         continue;

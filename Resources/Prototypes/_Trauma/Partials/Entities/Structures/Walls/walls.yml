@@ -175,7 +175,7 @@
 - type: entity
   id: WallShuttleDiagonal
   components:
-  - !Remove Reflect # annoying, serves no purpose
+  - !Remove type: Reflect # annoying, serves no purpose
   - type: RustableSurface
     minPassiveLevel: 2
   - type: Penetratable
@@ -187,7 +187,7 @@
 - type: entity
   id: WallShuttle
   components:
-  - !Remove Reflect # annoying, serves no purpose
+  - !Remove type: Reflect # annoying, serves no purpose
   - type: RustableSurface
     minPassiveLevel: 2
   - type: Penetratable
