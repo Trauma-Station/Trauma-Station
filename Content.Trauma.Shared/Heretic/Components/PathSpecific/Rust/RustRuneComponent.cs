@@ -36,6 +36,8 @@ public sealed partial class RustRuneComponent : BaseSpriteOverlayComponent
         "small_rune_12",
     };
 
+    public override bool Unshaded { get; set; } = false;
+
     public override Enum Key { get; set; } = RustRuneKey.Key;
 
     [DataField]

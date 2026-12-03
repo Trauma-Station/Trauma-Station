@@ -14,7 +14,10 @@ public sealed partial class RustObjectsInRadiusComponent : Component
     public float LookupRange = 0.1f;
 
     [DataField]
-    public int RustStrength = 10;
+    public int RustStrength = 3;
+
+    [DataField]
+    public bool BreakAlreadyRusted;
 
     [DataField]
     public EntProtoId TileRune = "TileHereticRustRune";

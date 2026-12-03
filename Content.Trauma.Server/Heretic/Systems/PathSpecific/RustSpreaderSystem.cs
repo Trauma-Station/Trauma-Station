@@ -25,19 +25,13 @@ public sealed partial class RustSpreaderSystem : EntitySystem
     private static readonly TimeSpan RustSpreadInterval = TimeSpan.FromSeconds(2);
     private TimeSpan _nextUpdate = TimeSpan.Zero;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RustSpreaderComponent, MapInitEvent>(OnInit);
-        SubscribeLocalEvent<RustSpreaderComponent, HereticStateChangedEvent>(OnStateChanged);
-    }
-
+    [SubscribeLocalEvent]
     private void OnStateChanged(Entity<RustSpreaderComponent> ent, ref HereticStateChangedEvent args)
     {
         ent.Comp.Paused = args.IsDead;
     }
 
+    [SubscribeLocalEvent]
     private void OnInit(Entity<RustSpreaderComponent> ent, ref MapInitEvent args)
     {
         var coords = _xform.GetMapCoordinates(ent.Owner);
@@ -126,7 +120,7 @@ public sealed partial class RustSpreaderSystem : EntitySystem
 
                 foreach (var ent in toRust)
                 {
-                    _ability.TryMakeRustWall(ent);
+                    _ability.TryMakeRustWall(ent, 3, false);
                 }
 
                 for (var j = 0; j < 4; j++)

@@ -95,36 +95,29 @@
       - Heretic
       - Ghoul
     whitelistCheckMind: true
-  - type: TriggerOnThrowDoHit
-  - type: TriggerOnGotEquippedHand
-  - type: EmitSoundOnTrigger
-    sound:
-      collection: GlassBreak
-    positional: true
-    predicted: false
-  - type: DeleteOnTrigger
-  - type: GenericTriggerCondition
-    checkUser: true
-    condition: !type:AllConditions
-      conditions:
-      - !type:ProtectedByNullRodCondition
-        inverted: true
-      - !type:WhitelistCondition
-        whitelist:
-          components:
-          - MobState
-      - !type:WhitelistCondition
-        inverted: true
-        checkMind: true
-        whitelist:
-          components:
-          - Ghoul
-          - Heretic
-  - type: EntityEffectOnTrigger
-    targetUser: true
-    effects:
+  - type: EntityEffectOnThrowDoHit
+    targetConditions:
+    - !type:ProtectedByNullRodCondition
+      inverted: true
+    - !type:WhitelistCondition
+      whitelist:
+        components:
+        - MobState
+    - !type:WhitelistCondition
+      inverted: true
+      checkMind: true
+      whitelist:
+        components:
+        - Ghoul
+        - Heretic
+    targetEffects:
     - !type:AddComponents
       components:
       - type: IceCube
+    effects:
+    - !type:PlaySoundEffect
+      sound:
+        collection: GlassBreak
+    - !type:Delete
   - type: IgniteOnMeleeHit
     fireStacks: -5

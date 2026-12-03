@@ -7,8 +7,8 @@
   suffix: indestructible
   components:
   - type: Occluder
-  - type: RustRequiresPathStage
-    pathStage: 11 # Can't rust
+  - type: RustableSurface
+    minPassiveLevel: 4 # Can't rust
   - type: Penetratable
     penetrateDamage: 1000
     damagePenalty: 0.8

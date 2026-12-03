@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
 using Content.Shared.Body;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
@@ -16,7 +15,6 @@ public sealed partial class ContinuousBeamSystem : SharedContinuousBeamSystem
     [Dependency] private DamageableSystem _dmg = default!;
     [Dependency] private BodySystem _body = default!;
     [Dependency] private SharedEntityEffectsSystem _effects = default!;
-    [Dependency] private ComplexJointVisualsSystem _joint = default!;
 
     private readonly HashSet<Entity<DamageableComponent>> _targets = new();
 
@@ -87,11 +85,7 @@ public sealed partial class ContinuousBeamSystem : SharedContinuousBeamSystem
             Xform.SetCoordinates(endpoint, endpointXform, new EntityCoordinates(target.EntityId, ourPos + dir2 * newLen / len2));
         }
 
-        if (_joint.BeamCollision(uid, endpoint, gun.Data, false) is { } result && result.Count > 0)
-        {
-            var min = result.MinBy(x => x.Distance).HitPos;
-            Xform.SetCoordinates(endpoint, endpointXform, Xform.ToCoordinates(target.EntityId, new MapCoordinates(min, endpointXform.MapID)));
-        }
+        UpdateEndpointCollision((uid, gun), endpoint);
 
         return true;
     }

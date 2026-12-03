@@ -142,8 +142,11 @@
   components:
   - type: HereticBlade
     effects:
+    - !type:SetFireStacks
+      fireProtectionPenetration: 0.35
+      min: 0
     - !type:Flammable
-      multiplier: 2.5
+      multiplier: 2
       fireProtectionPenetration: 0.35
     - !type:Ignite
     path: Ash

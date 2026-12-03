@@ -18,7 +18,7 @@
     - !type:NameContainsCondition
       name: Snake
     - !type:SpeciesCondition
-      species: Human
+      species: [Human]
     - !type:SexCondition
       sex: Male
     - !type:HasMarking

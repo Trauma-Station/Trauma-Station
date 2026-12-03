@@ -120,7 +120,7 @@
     - HeadSide
 
 - type: entity
-  parent: [ ClothingOuterBaseToggleable, BaseMinorContraband ]
+  parent: [ ClothingOuterStorageBase, BaseMinorContraband ]
   id: ClothingOuterArmorHereticCostume
   name: occult robes
   description: A ragged, dusty set of robes. Strange smudgy eyes line the inside.
@@ -135,6 +135,10 @@
   - type: Tag
     tags:
       - HereticCostume
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot
+      storagebase: !type:Container
 
 - type: entity
   parent: ClothingOuterArmorHereticCostume

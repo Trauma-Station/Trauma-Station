@@ -19,7 +19,6 @@ using Content.Trauma.Common.Weapons;
 using Content.Trauma.Shared.Heretic.Components;
 using Content.Trauma.Shared.Heretic.Components.PathSpecific.Rust;
 using Content.Trauma.Shared.Heretic.Events;
-using Content.Trauma.Shared.Wizard;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
@@ -31,19 +30,13 @@ namespace Content.Trauma.Shared.Heretic.Systems.Abilities;
 public abstract partial class SharedHereticAbilitySystem
 {
     [Dependency] private EntityQuery<WallComponent> _wallQuery = default!;
+    [Dependency] private EntityQuery<RustedWallComponent> _rustedWallQuery = default!;
 
     public static readonly ProtoId<ContentTileDefinition> RustTile = "PlatingRust";
     public static readonly EntProtoId StatusEffectStunned = "StatusEffectStunned";
 
     private readonly HashSet<Entity<FixturesComponent>> _lookupFixtures = new();
     private readonly HashSet<Entity<MobStateComponent>> _lookupMobs = new();
-
-    // TODO: bruh make this a comp
-    public static readonly Dictionary<EntProtoId, EntProtoId> Transformations = new()
-    {
-        { "WallSolid", "WallSolidRust" },
-        { "WallReinforced", "WallReinforcedRust" },
-    };
 
     [SubscribeLocalEvent]
     private void OnModifyDamage(Entity<RustbringerComponent> ent, ref DamageModifyEvent args)
@@ -135,18 +128,20 @@ public abstract partial class SharedHereticAbilitySystem
 
         var xform = Transform(uid);
 
-        var (pos, rot) = _transform.GetWorldPositionRotation(xform);
+        var pos = _transform.GetWorldPosition(xform);
 
-        var dir = rot.ToWorldVec();
+        var mapTarget = _transform.ToMapCoordinates(args.Target);
+        var dir = mapTarget.Position - pos;
 
-        var mapPos = new MapCoordinates(pos + dir * args.Offset, xform.MapID);
+        if (dir.LengthSquared() < 0.001f)
+            return;
 
-        var plume = PredictedSpawnAtPosition(args.Proto, _transform.ToCoordinates(mapPos));
+        var mapPos = new MapCoordinates(pos + dir.Normalized() * args.Offset, xform.MapID);
 
-        RustObjectsInRadius(mapPos, args.Radius, args.TileRune, args.LookupRange, args.RustStrength);
+        RustObjectsInRadius(mapPos, args.Radius, args.TileRune, args.LookupRange, args.RustStrength, true);
 
-        _gun.ShootProjectile(plume, dir, Vector2.Zero, uid, uid, args.Speed);
-        _gun.SetTarget(plume, null, out _);
+        var spawnCoords = _transform.ToCoordinates(xform.ParentUid, mapPos);
+        var plume = ShootProjectileSpell(uid, args.Target, args.Proto, args.Speed, null, spawnCoords);
 
         if (TryComp(plume, out PhysicsComponent? body))
             _physics.SetBodyStatus(plume, body, BodyStatus.OnGround);
@@ -156,7 +151,8 @@ public abstract partial class SharedHereticAbilitySystem
         float radius,
         string tileRune,
         float lookupRange,
-        int rustStrength)
+        int rustStrength,
+        bool breakAlreadyRusted)
     {
         var circle = new Circle(mapPos.Position, radius);
         var grids = new List<Entity<MapGridComponent>>();
@@ -177,7 +173,7 @@ public abstract partial class SharedHereticAbilitySystem
 
             foreach (var toRust in Lookup.GetEntitiesInRange(coords, lookupRange, LookupFlags.Static))
             {
-                TryMakeRustWall(toRust, rustStrengthOverride: rustStrength);
+                TryMakeRustWall(toRust, rustStrength, breakAlreadyRusted);
             }
         }
     }
@@ -227,28 +223,9 @@ public abstract partial class SharedHereticAbilitySystem
 
             foreach (var toRust in Lookup.GetEntitiesInRange(coords, args.LookupRange, LookupFlags.Static))
             {
-                TryMakeRustWall(toRust, rustStrengthOverride: args.RustStrength);
+                TryMakeRustWall(toRust, args.RustStrength, true);
             }
         }
-    }
-
-    public bool CanSurfaceBeRusted(EntityUid target, EntityUid? user, HereticComponent? heretic, out int surfaceStrength)
-    {
-        surfaceStrength = 0;
-
-        if (!TryComp(target, out RustRequiresPathStageComponent? requiresPathStage))
-            return true;
-
-        var stage = heretic?.PathStage ?? 10;
-        surfaceStrength = requiresPathStage.PathStage;
-
-        if (surfaceStrength <= stage)
-            return true;
-
-        if (user != null)
-            Popup.PopupEntity(Loc.GetString("heretic-ability-fail-rust-stage-low"), user.Value, user.Value);
-
-        return false;
     }
 
     public bool CanRustTile(ContentTileDefinition tile)
@@ -267,37 +244,39 @@ public abstract partial class SharedHereticAbilitySystem
             Spawn(tileRune, new EntityCoordinates(gridUid, tileRef.GridIndices));
     }
 
-    public bool TryMakeRustWall(EntityUid target, EntityUid? user = null, HereticComponent? heretic = null, int? rustStrengthOverride = null)
+    public bool TryMakeRustWall(Entity<RustableSurfaceComponent?> ent, int passiveLevel, bool breakAlreadyRusted, EntityUid? user = null)
     {
-        var canRust = CanSurfaceBeRusted(target, user, heretic, out var surfaceStrength);
+        if (!Resolve(ent, ref ent.Comp, false))
+            return false;
 
-        if (TryComp(target, out RustedWallComponent? wall))
+        if (_rustedWallQuery.TryComp(ent, out var wall))
         {
             if (wall.LifeStage != ComponentLifeStage.Running)
                 return true;
 
-            if (surfaceStrength > (rustStrengthOverride ?? heretic?.PathStage ?? -1))
+            if (!breakAlreadyRusted)
                 return false;
 
-            Del(target);
+            Del(ent);
             return true;
         }
 
-        var proto = Prototype(target);
-
-        var targetEntity = target;
-
-        // Check transformations (walls into rusted walls)
-        if (proto != null && Transformations.TryGetValue(proto.ID, out var transformation))
+        if (ent.Comp.MinPassiveLevel > passiveLevel)
         {
-            if (!canRust)
-                return false;
+            if (user is { } uid)
+                Popup.PopupEntity(Loc.GetString("heretic-ability-fail-rust-stage-low"), uid, uid);
+            return false;
+        }
 
-            var xform = Transform(target);
+        var targetEntity = ent;
+
+        if (ent.Comp.TransformsInto is { } transformation)
+        {
+            var xform = Transform(ent);
             var rotation = xform.LocalRotation;
             var coords = xform.Coordinates;
 
-            Del(target);
+            Del(ent);
 
             targetEntity =
                 PredictedSpawnAttachedTo(transformation, coords, rotation: rotation);
@@ -306,19 +285,15 @@ public abstract partial class SharedHereticAbilitySystem
         if (TerminatingOrDeleted(targetEntity) || !_wallQuery.HasComp(targetEntity))
             return false;
 
-        if (targetEntity == target && !canRust)
-            return false;
-
         EnsureComp<RustedWallComponent>(targetEntity);
 
         // If targetEntity is target (which means no transformations were performed) - we add rust overlay
-        if (targetEntity == target)
+        if (targetEntity == ent)
             EnsureComp<RustOverlayComponent>(targetEntity);
 
         // Rune gets sprite and offset randomized clientside, predict would break it
         if (_net.IsServer)
             EnsureComp<RustRuneComponent>(targetEntity);
-
         return true;
     }
 
@@ -369,12 +344,12 @@ public abstract partial class SharedHereticAbilitySystem
 
         var coords = new EntityCoordinates(args.Target.EntityId, pos.Value);
         var wall = PredictedSpawnAttachedTo(args.RustedWall, coords);
-        EnsureComp<RustRuneComponent>(wall);
 
-        if (_net.IsServer)
-            RaiseNetworkEvent(new StopTargetingEvent(), args.Performer);
+        if (_net.IsServer) // Rune effect is randomized, breaks with prediction
+            EnsureComp<RustRuneComponent>(wall);
 
         _audio.PlayPredicted(args.Sound, args.Target, args.Performer);
+        _actionSpell.DoStopTargeting();
     }
 
     [SubscribeLocalEvent]

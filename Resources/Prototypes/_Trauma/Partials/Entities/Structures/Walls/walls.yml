@@ -1,0 +1,337 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: BaseStructureWall
+  components:
+  - type: RustableSurface
+  - type: Penetratable
+    penetrateDamage: 50
+    damagePenalty: 0.1
+  - type: ExaminableDamage
+    messages: WindowMessages
+  - type: SoundBlocker
+  - type: Damageable
+    damageModifierSet: Walls
+
+- type: entity
+  id: BaseWall
+  components:
+  - type: FreezableWall
+  - type: Appearance
+  - type: BulletHole
+
+- type: entity
+  id: WallBrick
+  components:
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+
+- type: entity
+  id: WallClock
+  components:
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+
+- type: entity
+  id: WallClown
+  components:
+  - type: RadiationBlocker
+    resistance: 40
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+
+- type: entity
+  id: WallCult
+  components:
+  - type: Construction
+    graph: CultGirder
+    node: wall
+
+- type: entity
+  id: WallDiamond
+  components:
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+
+- type: entity
+  id: WallGold
+  components:
+  - type: RadiationBlocker
+    resistance: 10
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+
+- type: entity
+  parent: !Clear
+  - BaseStructureWall # Don't inherit FreezableWall
+  id: WallIce
+  components:
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+  - type: Occluder # from BaseWall
+
+- type: entity
+  id: WallPlasma
+  components:
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+  - type: RadiationBlocker
+    resistance: 10
+
+- type: entity
+  id: WallPlastic
+  components:
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+
+- type: entity
+  id: WallPlastitaniumIndestructible
+  components:
+  - type: RustableSurface
+    minPassiveLevel: 4 # Can't rust
+  - type: Penetratable
+    penetrateDamage: 1000
+    damagePenalty: 0.8
+  - type: RadiationBlocker
+    resistance: 10
+
+- type: entity
+  id: WallPlastitanium
+  components:
+  - type: RustableSurface
+    minPassiveLevel: 3
+  - type: Penetratable
+    penetrateDamage: 200
+    damagePenalty: 0.5
+  - type: RadiationBlocker
+    resistance: 10
+
+- type: entity
+  id: WallReinforced
+  components:
+  - type: RustableSurface
+    transformsInto: WallReinforcedRust
+    minPassiveLevel: 2
+  - type: Penetratable
+    penetrateDamage: 100
+    damagePenalty: 0.25
+  - type: Solution
+    id: food
+    solution:
+      reagents:
+      - ReagentId: Iron
+        Quantity: 33
+      - ReagentId: Carbon
+        Quantity: 7
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+  - type: Sprite
+    sprite: _Trauma/Structures/Walls/solid.rsi
+  - type: Icon
+    sprite: _Trauma/Structures/Walls/solid.rsi
+
+- type: entity
+  id: WallReinforcedRust
+  components:
+  - type: RustedWall
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+
+- type: entity
+  id: WallReinforcedDiagonal
+  components:
+  - type: RustableSurface
+    minPassiveLevel: 2
+  - type: Tag
+    tags:
+    - Diagonal
+  - type: Destructible
+    thresholds: !Clear
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  id: WallRiveted
+  components:
+  - type: RustableSurface
+    minPassiveLevel: 3
+  - type: Penetratable
+    penetrateDamage: 200
+    damagePenalty: 0.5
+
+- type: entity
+  id: WallSilver
+  components:
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+
+- type: entity
+  id: WallShuttleDiagonal
+  components:
+  - !Remove type: Reflect # annoying, serves no purpose
+  - type: RustableSurface
+    minPassiveLevel: 2
+  - type: Penetratable
+    penetrateDamage: 90
+    damagePenalty: 0.3
+  - type: Damageable
+    damageModifierSet: StructuralMetallic
+
+- type: entity
+  id: WallShuttle
+  components:
+  - !Remove type: Reflect # annoying, serves no purpose
+  - type: RustableSurface
+    minPassiveLevel: 2
+  - type: Penetratable
+    penetrateDamage: 90
+    damagePenalty: 0.3
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+
+- type: entity
+  id: WallSolid
+  components:
+  - type: RustableSurface
+    transformsInto: WallSolidRust
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Iron
+        Quantity: 28
+      - ReagentId: Carbon
+        Quantity: 2
+  - type: Sprite
+    sprite: _Trauma/Structures/Walls/solid.rsi
+  - type: Icon
+    sprite: _Trauma/Structures/Walls/solid.rsi
+
+- type: entity
+  id: WallSolidDiagonal
+  components:
+  - type: Destructible
+    thresholds: !Clear
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  id: WallSolidRust
+  components:
+  - type: RustedWall
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+
+- type: entity
+  id: WallNecropolis
+  components:
+  - type: RustableSurface
+    minPassiveLevel: 2
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+
+- type: entity
+  id: WallMining
+  components:
+  - type: RustableSurface
+    minPassiveLevel: 2
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+
+- type: entity
+  id: WallVaultAlien
+  components:
+  - type: RustableSurface
+    minPassiveLevel: 2
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+
+- type: entity
+  id: WallForce
+  components:
+  - type: SpawnAnimation
+    animationLength: 1
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.SpawnAnimationVisuals.Spawned:
+        base:
+          True: { state: forcewall }
+          False: { state: forcewallspawn }
+  - type: PreventCollide
+    whitelist:
+      components:
+      - Wizard
+      - Apprentice
+      - BibleUser
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Clickable
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 350
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Tag
+    tags:
+    - BlockLightning
+  - type: TimedDespawn
+    lifetime: 15
+  - type: Sprite
+    state: null
+    layers:
+    - state: forcewall
+      map: [ "base" ]
+  - type: Icon
+    state: forcewallspawn
+
+# This one was fully migrated by wizden respritening
+- type: entity
+  id: WallCobblebrick
+  components:
+  - type: Destructible
+    thresholds: !Clear
+    - trigger:
+        !type:DamageTrigger
+        damage: 20
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  id: WallUranium
+  components:
+  - type: RadiationBlocker
+    resistance: 20
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult
+
+- type: entity
+  id: WallWood
+  components:
+  - type: CosmicCorruptible
+    convertTo: WallCosmicCult

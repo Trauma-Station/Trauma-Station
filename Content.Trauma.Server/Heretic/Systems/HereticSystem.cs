@@ -169,7 +169,7 @@ public sealed partial class HereticSystem : SharedHereticSystem
 
     private void SetMinionsMaster(Entity<HereticComponent> ent, EntityUid? newMaster)
     {
-        ent.Comp.Minions = ent.Comp.Minions.Where(Exists).ToHashSet();
+        ent.Comp.Minions.RemoveWhere(x => !Exists(x));
         foreach (var uid in ent.Comp.Minions)
         {
             if (!_minionQuery.TryComp(uid, out var minion))

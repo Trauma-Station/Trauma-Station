@@ -1,0 +1,665 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Helpers
+- type: entityEffect
+  id: SplitAndDelete
+  effects:
+  - !type:SplitIngredientsRitualEffect
+    inputTargets: Split
+  - !type:EffectsComplexEffect
+    applyOn: Delete
+    effects:
+    - !type:Delete
+
+- type: entityEffect
+  id: PassiveLevelupT2
+  effects:
+  - !type:EffectsComplexEffect
+    applyOn: Mind
+    effects:
+    - !type:RaiseEvents
+      events:
+      - !type:HereticSetPassiveLevelEvent
+        level: 2
+
+- type: entityCondition
+  id: AscendIndividualCondition
+  condition: !type:AllConditions
+    conditions:
+      - !type:WhitelistCondition
+        whitelist:
+          components:
+          - HumanoidProfile
+      - !type:SpeciesCondition
+        inverted: true
+        species: [Monkey, Kobold, Scurret]
+      - !type:MobStateCondition
+        mobstate: Alive
+        inverted: true
+
+- type: entityCondition
+  id: LowTemperatureCondition
+  condition: !type:ConditionsComplexCondition
+    applyOn: Platform
+    conditions:
+    - !type:EnvironmentTemperatureCondition
+    failMessage: heretic-ritual-fail-temperature-hot
+
+- type: entityCondition
+  id: CanAscendCondition
+  condition: !type:ConditionsComplexCondition
+    applyOn: Mind
+    conditions:
+    - !type:HereticCanAscendCondition
+      failMessage: heretic-ritual-fail-cannot-ascend
+    - !type:HereticObjectivesCompleteCondition
+      failMessage: heretic-ritual-fail-cannot-ascend-objectives
+
+# Ritual ingredients
+- type: entityCondition
+  id: GlassSheetWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - SheetGlass
+    failMessage: heretic-ritual-ingredient-glass-sheet
+
+- type: entityCondition
+  id: EyesWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - Eyes
+    failMessage: heretic-ritual-ingredient-eyes
+
+- type: entityCondition
+  id: FleshOrganWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      requireAll: true
+      components:
+      - Organ
+      - Edible
+    failMessage: heretic-ritual-ingredient-organ
+
+- type: entityCondition
+  id: PenWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Pen
+    failMessage: heretic-ritual-ingredient-pen
+
+- type: entityCondition
+  id: BookWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Book
+    failMessage: heretic-ritual-ingredient-book
+
+- type: entityCondition
+  id: SuitSensorWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - SuitSensor
+    failMessage: heretic-ritual-ingredient-suit-sensors
+
+- type: entityCondition
+  id: HeartWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - Heart
+    failMessage: heretic-ritual-ingredient-heart
+
+- type: entityCondition
+  id: KnifeWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Knife
+    failMessage: heretic-ritual-ingredient-knife
+
+- type: entityCondition
+  id: MatchstickWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Matchstick
+    failMessage: heretic-ritual-ingredient-matchstick
+
+- type: entityCondition
+  id: TableSuitWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Table
+      components:
+      - SuitSensor
+    failMessage: heretic-ritual-ingredient-table-suit
+
+- type: entityCondition
+  id: MaskWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Mask
+      - BreathMask
+    failMessage: heretic-ritual-ingredient-mask
+
+- type: entityCondition
+  id: FlashlightWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Flashlight
+    failMessage: heretic-ritual-ingredient-lantern-flashlight
+
+- type: entityCondition
+  id: FlareWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Flare
+    failMessage: heretic-ritual-ingredient-flare
+
+- type: entityCondition
+  id: LighterWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Lighter
+    failMessage: heretic-ritual-ingredient-lighter
+
+- type: entityCondition
+  id: AshWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Ash
+    failMessage: heretic-ritual-ingredient-ash
+
+- type: entityCondition
+  id: PuddleBloodReagent
+  condition: !type:AllConditions
+    conditions:
+    - !type:WhitelistCondition
+      whitelist:
+        components:
+        - Puddle
+    - !type:ReagentsCondition
+    failMessage: heretic-ritual-ingredient-blood
+
+- type: entityCondition
+  id: MuzzleWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Muzzle
+    failMessage: heretic-ritual-ingredient-muzzle
+
+- type: entityCondition
+  id: StomachWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - Stomach
+    failMessage: heretic-ritual-ingredient-stomach
+
+- type: entityCondition
+  id: LungWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - Lung
+    failMessage: heretic-ritual-ingredient-lung
+
+- type: entityCondition
+  id: TrashWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Trash
+    failMessage: heretic-ritual-ingredient-trash
+
+- type: entityCondition
+  id: CrowbarWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Crowbar
+    failMessage: heretic-ritual-ingredient-crowbar
+
+- type: entityCondition
+  id: MetalRodWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - RodMetal
+    failMessage: heretic-ritual-ingredient-metal-rod
+
+- type: entityCondition
+  id: DoorWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - Door
+    failMessage: heretic-ritual-ingredient-door
+
+- type: entityCondition
+  id: CrayonWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - Crayon
+    failMessage: heretic-ritual-ingredient-crayon
+
+- type: entityCondition
+  id: MultitoolWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Multitool
+    failMessage: heretic-ritual-ingredient-multitool
+
+- type: entityCondition
+  id: AnyInsulsWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      requireAll: true
+      components:
+      - Insulated
+      - Clothing
+      - FingerprintMask
+    failMessage: heretic-ritual-ingredient-insuls-any
+
+- type: entityCondition
+  id: WirecutterWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Wirecutter
+    failMessage: heretic-ritual-ingredient-wirecutter
+
+- type: entityCondition
+  id: ScrewdriverWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Screwdriver
+    failMessage: heretic-ritual-ingredient-screwdriver
+
+- type: entityCondition
+  id: ReagentTankWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - ReagentTank
+    blacklist:
+     components:
+     - Toilet
+     - Drain
+    failMessage: heretic-ritual-ingredient-tank
+
+- type: entityCondition
+  id: GlassShardWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - AnyGlassShard
+    failMessage: heretic-ritual-ingredient-glass-shard
+
+- type: entityCondition
+  id: BedsheetWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Bedsheet
+    failMessage: heretic-ritual-ingredient-bedsheet
+
+- type: entityCondition
+  id: WinterCoatWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - WinterCoat
+    failMessage: heretic-ritual-ingredient-winter-coat
+
+- type: entityCondition
+  id: LiverWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - Liver
+    failMessage: heretic-ritual-ingredient-liver
+
+- type: entityCondition
+  id: PlasmaSheetWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - SheetPlasma
+    failMessage: heretic-ritual-ingredient-plasma-sheet
+
+- type: entityCondition
+  id: BeakerWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - GlassBeaker
+    failMessage: heretic-ritual-ingredient-beaker
+
+- type: entityCondition
+  id: PuddleVomitReagent
+  condition: !type:AllConditions
+    conditions:
+    - !type:WhitelistCondition
+      whitelist:
+        components:
+        - Puddle
+    - !type:ReagentsCondition
+      reagents:
+      - Vomit
+    failMessage: heretic-ritual-ingredient-vomit
+
+- type: entityCondition
+  id: StunbatonWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Stunbaton
+    failMessage: heretic-ritual-ingredient-stun-baton
+
+- type: entityCondition
+  id: GoldOrSilverWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      requireAll: false
+      tags:
+      - GoldBar
+      - SilverBar
+    failMessage: heretic-ritual-ingredient-gold-silver
+
+- type: entityCondition
+  id: SpearWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Spear
+    failMessage: heretic-ritual-ingredient-spear
+
+- type: entityCondition
+  id: UtilityBeltWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - UtilityBelt
+    failMessage: heretic-ritual-ingredient-utility-belt
+
+- type: entityCondition
+  id: SteelWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Steel
+    failMessage: heretic-ritual-ingredient-steel
+
+- type: entityCondition
+  id: CableCoilWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - CableCoil
+    failMessage: heretic-ritual-ingredient-cable-coil
+
+- type: entityCondition
+  id: KnifeNoCarvingWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Knife
+    blacklist:
+      components:
+      - CarvingKnife
+    failMessage: heretic-ritual-ingredient-knife
+
+- type: entityCondition
+  id: PaperWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Paper
+    failMessage: heretic-ritual-ingredient-paper
+
+- type: entityCondition
+  id: CodexCicatrixWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - CodexCicatrix
+    failMessage: heretic-ritual-ingredient-codex-cicatrix
+
+- type: entityCondition
+  id: SilverWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - SilverBar
+    failMessage: heretic-ritual-ingredient-silver
+
+- type: entityCondition
+  id: MagOrCombatBootsWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - Magboots
+      - ClothingSlowOnDamageModifier
+    blacklist:
+      tags:
+      - HereticItem
+    failMessage: heretic-ritual-ingredient-combat-boots-magboots
+
+- type: entityCondition
+  id: MedicalGlovesWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - GlovesLatex
+      - GlovesNitrile
+    failMessage: heretic-ritual-ingredient-gloves-medical
+
+- type: entityCondition
+  id: OuterArmorWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      requireAll: true
+      components:
+      - AllowSuitStorage
+      - StaminaResistance
+      - Clothing
+      - Armor
+    failMessage: heretic-ritual-ingredient-armor-outer
+
+- type: entityCondition
+  id: TableWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Table
+    failMessage: heretic-ritual-ingredient-table
+
+- type: entityCondition
+  id: GoldWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - GoldBar
+    failMessage: heretic-ritual-ingredient-gold
+
+- type: entityCondition
+  id: HereticBladeWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - HereticBlade
+    failMessage: heretic-ritual-ingredient-heretic-blade
+
+- type: entityCondition
+  id: IdCardWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - IdCard
+    failMessage: heretic-ritual-ingredient-id-card
+
+- type: entityCondition
+  id: PdaWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - Pda
+    failMessage: heretic-ritual-ingredient-pda
+
+- type: entityCondition
+  id: WoodWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - WoodPlank
+    failMessage: heretic-ritual-ingredient-wood-plank
+
+- type: entityCondition
+  id: AmmoWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - CartridgeAmmo
+    blacklist:
+      tags:
+      - CartridgeLionhunter
+    failMessage: heretic-ritual-ingredient-cartridge-ammo
+
+- type: entityCondition
+  id: GrenadeWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      requireAll: true
+      tags:
+      - HandGrenade
+      components:
+      - PayloadCase
+    failMessage: heretic-ritual-ingredient-grenade-casing
+
+- type: entityCondition
+  id: RagWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Rag
+    failMessage: heretic-ritual-ingredient-rag
+
+- type: entityCondition
+  id: HandWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - HandOrgan
+    failMessage: heretic-ritual-ingredient-hand
+
+- type: entityCondition
+  id: BonfireWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Bonfire
+    failMessage: heretic-ritual-ingredient-bonfire
+
+- type: entityCondition
+  id: ArmWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - Arm
+    failMessage: heretic-ritual-ingredient-arm
+
+- type: entityCondition
+  id: LegWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - Leg
+    failMessage: heretic-ritual-ingredient-leg
+
+- type: entityCondition
+  id: ChairWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - Chair
+    failMessage: heretic-ritual-ingredient-chair
+
+- type: entityCondition
+  id: GasMaskWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - GasMask
+    failMessage: heretic-ritual-ingredient-gas-mask
+
+- type: entityCondition
+  id: MagbootsWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      components:
+      - Magboots
+    failMessage: heretic-ritual-ingredient-magboots
+
+- type: entityCondition
+  id: CombatBootsWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      requireAll: true
+      components:
+      - Clothing
+      - ClothingSlowOnDamageModifier
+      - ModifyStandingUpTime
+    failMessage: heretic-ritual-ingredient-combat-boots
+
+- type: entityCondition
+  id: RealInsulsWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      requireAll: true
+      components:
+      - Insulated
+      - Clothing
+      - FingerprintMask
+    blacklist:
+      tags:
+      - BudgetInsuls
+    failMessage: heretic-ritual-ingredient-insuls
+
+- type: entityCondition
+  id: CircularSawWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      tags:
+      - CircularSaw
+    failMessage: heretic-ritual-ingredient-circular-saw
+
+- type: entityCondition
+  id: SunglassesWhitelist
+  condition: !type:WhitelistCondition
+    whitelist:
+      requireAll: true
+      components:
+      - FlashImmunity
+      - Clothing
+    blacklist:
+      components:
+      - BreathMask
+      - IngestionBlocker
+      - Blindfold
+    failMessage: heretic-ritual-ingredient-sunglasses

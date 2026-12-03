@@ -84,31 +84,14 @@ public sealed partial class SpellsSystem : SharedSpellsSystem
     [Dependency] private KnowledgeSystem _knowledge = default!;
     [Dependency] private FadingTimedDespawnSystem _fadingDespawn = default!;
 
-    public override event Action? StopTargeting;
-
-    public override void SetSwapSecondaryTarget(EntityUid user, EntityUid? target, EntityUid action)
-    {
-        return;
-    }
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MindContainerComponent, SummonSimiansMaxedOutEvent>(OnMonkeyAscension);
-        SubscribeLocalEvent<BloodlossDamageMultiplierComponent, StoppedTakingBloodlossDamageEvent>(OnBloodlossStopped);
-        SubscribeLocalEvent<BloodlossDamageMultiplierComponent, GetBloodlossDamageMultiplierEvent>(OnGetBloodlossMultiplier);
-
-        SubscribeNetworkEvent<StopTargetingEvent>(OnStopTargeting);
-        SubscribeAllEvent<ChargeSpellRaysEffectEvent>(OnChargeEffect);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGetBloodlossMultiplier(Entity<BloodlossDamageMultiplierComponent> ent,
         ref GetBloodlossDamageMultiplierEvent args)
     {
         args.Multiplier *= ent.Comp.Multiplier;
     }
 
+    [EventSubscription]
     private void OnChargeEffect(ChargeSpellRaysEffectEvent ev)
     {
         var uid = GetEntity(ev.Uid);
@@ -116,25 +99,19 @@ public sealed partial class SpellsSystem : SharedSpellsSystem
         CreateChargeEffect(uid, ev);
     }
 
-    private void OnStopTargeting(StopTargetingEvent msg, EntitySessionEventArgs args)
-    {
-        if (args.SenderSession != _player.LocalSession)
-            return;
-
-        StopTargeting?.Invoke();
-    }
-
     protected override void CreateChargeEffect(EntityUid uid, ChargeSpellRaysEffectEvent ev)
     {
         RaiseNetworkEvent(ev, Filter.PvsExcept(uid));
     }
 
+    [SubscribeLocalEvent]
     private void OnBloodlossStopped(Entity<BloodlossDamageMultiplierComponent> ent,
         ref StoppedTakingBloodlossDamageEvent args)
     {
         RemCompDeferred(ent.Owner, ent.Comp);
     }
 
+    [SubscribeLocalEvent]
     private void OnMonkeyAscension(Entity<MindContainerComponent> ent, ref SummonSimiansMaxedOutEvent args)
     {
         var (uid, comp) = ent;
