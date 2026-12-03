@@ -26,9 +26,9 @@
     rules: !type:GroupSelector
       children:
       - id: InsurgencyShipVariantTide
-        weight: 0 # was 30 changed for promo
+        weight: 0
       - id: InsurgencyShipVariantInsurgents
-        weight: 0 # was 70 changed for promo
+        weight: 0
       - id: InsurgencyShipVariantTank
         weight: 100
 

@@ -4,7 +4,7 @@ meta:
   engineVersion: 295.0.1
   forkId: ""
   forkVersion: ""
-  time: 12/03/2026 13:13:20
+  time: 12/03/2026 13:29:15
   entityCount: 129
 maps: []
 grids:
@@ -888,6 +888,13 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: -0.5,4.5
+    - type: Battery
+      lastCharge: 40000
+    - type: ApcPowerReceiver
+      powerLoad: 1500
+    missingComponents:
+    - AmmoCounter
+    - BatterySelfRecharger
 - proto: WindowDirectional
   entities:
   - uid: 5
