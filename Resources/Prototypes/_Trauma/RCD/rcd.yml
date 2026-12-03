@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: rcd
+  id: AirlockXenoborgLocked
+  category: Main
+  sprite: _Trauma/Interface/Radial/RCD/xenoborg_airlock.png
+  mode: ConstructObject
+  prototype: AirlockXenoborgLocked
+  cost: 2
+  delay: 4
+  collisionMask: FullTileMask
+  rotation: Camera
+  fx: EffectRCDConstruct4
+
+- type: rcd
+  id: WallXenoborg
+  category: XenoborgWallsAndFlooring
+  sprite: _Trauma/Interface/Radial/RCD/xenoborg_wall.png
+  mode: ConstructObject
+  prototype: WallXenoborg
+  cost: 2
+  delay: 4
+  collisionMask: FullTileMask
+  rotation: Fixed
+  fx: EffectRCDConstruct4
+
+- type: rcd
+  id: XenoborgGrille
+  category: XenoborgWindowsAndGrilles
+  sprite: Interface/Radial/RCD/grille.png
+  mode: ConstructObject
+  prototype: Grille
+  cost: 1
+  delay: 2
+  collisionMask: Impassable
+  rotation: Fixed
+  fx: EffectRCDConstruct2
+
+- type: rcd
+  id: XenoborgWindow
+  category: XenoborgWindowsAndGrilles
+  sprite: _Trauma/Interface/Radial/RCD/xenoborg_window.png
+  mode: ConstructObject
+  prototype: XenoborgWindow
+  cost: 2
+  delay: 3
+  collisionMask: Impassable
+  rules:
+  - IsWindow
+  rotation: User
+  fx: EffectRCDConstruct3
+
+- type: rcd
+  id: FloorXenoborg
+  name: rcd-component-floor-xenoborg
+  category: XenoborgWallsAndFlooring
+  sprite: _Trauma/Interface/Radial/RCD/xenoborg_tile.png
+  mode: ConstructTile
+  prototype: FloorXenoborg
+  cost: 1
+  delay: 1
+  collisionMask: InteractImpassable
+  rules:
+  - CanBuildOnEmptyTile
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: XenoborgPlating # . . .
+  name: rcd-component-plating
+  category: XenoborgWallsAndFlooring
+  sprite: Interface/Radial/RCD/plating.png
+  mode: ConstructTile
+  prototype: PlatingRCD
+  cost: 1
+  delay: 1
+  collisionMask: InteractImpassable
+  rules:
+  - CanBuildOnEmptyTile
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: PoweredlightBlue
+  category: Lighting
+  sprite: _Trauma/Interface/Radial/RCD/tube_light_blue.png
+  mode: ConstructObject
+  prototype: PoweredlightBlue
+  cost: 2
+  delay: 1
+  collisionMask: TabletopMachineMask
+  collisionBounds: "-0.23,-0.49,0.23,-0.36"
+  rotation: User
+  fx: EffectRCDConstruct1
+  allowMultiDirection: true

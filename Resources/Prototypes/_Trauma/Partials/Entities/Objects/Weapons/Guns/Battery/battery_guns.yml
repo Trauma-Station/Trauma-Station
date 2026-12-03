@@ -48,3 +48,9 @@
   components:
   - type: Gun
     fireRate: 1
+
+- type: entity
+  id: WeaponBurstFireLaserXenoborg
+  components:
+  - type: BatterySelfRecharger
+    autoRechargeRate: 120
