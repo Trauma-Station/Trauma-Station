@@ -7,10 +7,4 @@ public sealed partial class Flammable
     /// </summary>
     [DataField]
     public float FireProtectionPenetration;
-
-    /// <summary>
-    /// If not null, first set target fire stacks to this value, if they were below it, then apply fire stacks normally
-    /// </summary>
-    [DataField]
-    public float? MinFireStacks;
 }

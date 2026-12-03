@@ -1111,22 +1111,20 @@
       proto: SplitAndDelete
       conditions:
       - !type:ProcessIngredientsCondition
-    - !type:RemoveHereticRituals
-      applyOn: Mind
-      ritualTags:
-      - RitualKnowledge
-    - !type:UpdateHereticKnowledge
-      applyOn: Mind
-      knowledge:
-        KnowledgePoint: 3
-        SideKnowledgePoint: 1
     - !type:EffectsComplexEffect
       applyOn: Mind
       effects:
+      - !type:UpdateHereticKnowledge
+        knowledge:
+          KnowledgePoint: 3
+          SideKnowledgePoint: 1
       - !type:RaiseEvents
         events:
         - !type:HereticSetPassiveLevelEvent
           level: 3
+      - !type:RemoveHereticRituals
+        ritualTags:
+        - RitualKnowledge
   - type: HereticKnowledgeRitual
     datasets:
       KnowledgeRitualEasy: 2
@@ -1604,9 +1602,10 @@
       conditions:
       - !type:ProcessIngredientsCondition
         ingredients:
-          GoldWhitelist: 2
-          HereticBladeWhitelist: 2
-          IdCardWhitelist: 2
+          BookWhitelist: 1
+          HereticBladeWhitelist: 1
+          IdCardWhitelist: 1
+          SteelWhitelist: 5
     - !type:SpawnComplexEffect
       applyOn: Platform
       output:

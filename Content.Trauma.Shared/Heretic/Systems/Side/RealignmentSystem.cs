@@ -10,7 +10,7 @@ namespace Content.Trauma.Shared.Heretic.Systems.Side;
 
 public sealed partial class RealignmentSystem : EntitySystem
 {
-    [Dependency] private StatusEffectsSystem _status = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _status = default!;
 
     private static readonly ProtoId<StatusEffectPrototype> Pacified = "Pacified";
 

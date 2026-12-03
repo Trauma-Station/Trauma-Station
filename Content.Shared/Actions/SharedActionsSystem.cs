@@ -365,6 +365,11 @@ public abstract partial class SharedActionsSystem : EntitySystem
             return;
         }
 
+        // <Trauma>
+        if (!ShouldValidateTargetAction(ent))
+            return;
+        // </Trauma>
+
         if (args.Input.EntityTarget is not {} netTarget)
         {
             args.Invalid = true;
@@ -401,6 +406,11 @@ public abstract partial class SharedActionsSystem : EntitySystem
 
     private void OnWorldValidate(Entity<WorldTargetActionComponent> ent, ref ActionValidateEvent args)
     {
+        // <Trauma>
+        if (!ShouldValidateTargetAction(ent))
+            return;
+        // </Trauma>
+
         if (args.Input.EntityCoordinatesTarget is not { } netTarget)
         {
             args.Invalid = true;

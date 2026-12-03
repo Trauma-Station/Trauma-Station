@@ -68,25 +68,15 @@
     checkCanAccess: false
   - type: WorldTargetAction
     event: !type:EventHereticStarBlast
+  - type: InstantAction
+    event: !type:EventHereticStarBlastTeleport
   - type: HereticAction
     requireMagicItem: true
   - type: SpeakOnAction
     sentence: heretic-speech-star-blast
   - type: StarBlastAction
-  - type: ItemToggle
-    onActivate: false
-    onUse: false
-    wieldToggle: false
-  - type: ComponentToggler
-    components:
-    - type: InstantAction
-      event: !type:EventHereticStarBlastTeleport
-    deactivateComponents:
-    - type: TargetAction
-      range: 0
-      checkCanAccess: false
-    - type: WorldTargetAction
-      event: !type:EventHereticStarBlast
+    teleportEvent: !type:EventHereticStarBlastTeleport
+    projectileEvent: !type:EventHereticStarBlast
 
 - type: entity
   id: ActionHereticCosmicExpansion

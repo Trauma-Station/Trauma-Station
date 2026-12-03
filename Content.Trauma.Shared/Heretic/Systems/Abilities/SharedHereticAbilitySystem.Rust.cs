@@ -16,7 +16,6 @@ using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
 using Content.Shared.Wall;
 using Content.Trauma.Common.Weapons;
-using Content.Trauma.Common.Wizard;
 using Content.Trauma.Shared.Heretic.Components;
 using Content.Trauma.Shared.Heretic.Components.PathSpecific.Rust;
 using Content.Trauma.Shared.Heretic.Events;
@@ -132,9 +131,12 @@ public abstract partial class SharedHereticAbilitySystem
         var pos = _transform.GetWorldPosition(xform);
 
         var mapTarget = _transform.ToMapCoordinates(args.Target);
-        var dir = (mapTarget.Position - pos).Normalized();
+        var dir = mapTarget.Position - pos;
 
-        var mapPos = new MapCoordinates(pos + dir * args.Offset, xform.MapID);
+        if (dir.LengthSquared() < 0.001f)
+            return;
+
+        var mapPos = new MapCoordinates(pos + dir.Normalized() * args.Offset, xform.MapID);
 
         RustObjectsInRadius(mapPos, args.Radius, args.TileRune, args.LookupRange, args.RustStrength, true);
 
@@ -343,13 +345,11 @@ public abstract partial class SharedHereticAbilitySystem
         var coords = new EntityCoordinates(args.Target.EntityId, pos.Value);
         var wall = PredictedSpawnAttachedTo(args.RustedWall, coords);
 
-        if (_net.IsServer)
-        {
-            EnsureComp<RustRuneComponent>(wall); // Rune effect is randomized, breaks with prediction
-            RaiseNetworkEvent(new StopTargetingEvent(), args.Performer);
-        }
+        if (_net.IsServer) // Rune effect is randomized, breaks with prediction
+            EnsureComp<RustRuneComponent>(wall);
 
         _audio.PlayPredicted(args.Sound, args.Target, args.Performer);
+        _actionSpell.DoStopTargeting();
     }
 
     [SubscribeLocalEvent]

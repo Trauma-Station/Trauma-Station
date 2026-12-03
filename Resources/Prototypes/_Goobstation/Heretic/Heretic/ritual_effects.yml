@@ -95,7 +95,7 @@
   condition: !type:WhitelistCondition
     whitelist:
       tags:
-      - Pen
+      - Book
     failMessage: heretic-ritual-ingredient-book
 
 - type: entityCondition
@@ -444,10 +444,9 @@
 - type: entityCondition
   id: SilverWhitelist
   condition: !type:WhitelistCondition
-    ingredients:
-      whitelist:
-        tags:
-        - SilverBar
+    whitelist:
+      tags:
+      - SilverBar
     failMessage: heretic-ritual-ingredient-silver
 
 - type: entityCondition

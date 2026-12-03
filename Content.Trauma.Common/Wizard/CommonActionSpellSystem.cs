@@ -2,9 +2,12 @@
 
 namespace Content.Trauma.Common.Wizard;
 
-public abstract partial class CommonActionSpellSystem : EntitySystem
+public sealed partial class CommonActionSpellSystem : EntitySystem
 {
-    public abstract event Action? StopTargeting;
+    public event Action? StopTargeting;
 
-    public abstract void SetSwapSecondaryTarget(EntityUid user, EntityUid? target, EntityUid action);
+    public void DoStopTargeting()
+    {
+        StopTargeting?.Invoke();
+    }
 }

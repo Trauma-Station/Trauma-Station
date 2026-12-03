@@ -22,7 +22,6 @@ using Content.Shared.Ensnaring;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
 using Content.Shared.Flash;
-using Content.Shared.Item.ItemToggle;
 using Content.Shared.Jaunt;
 using Content.Shared.Magic.Events;
 using Content.Shared.Mind;
@@ -37,6 +36,7 @@ using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Ranged.Systems;
 using Content.Trauma.Common.CollectiveMind;
+using Content.Trauma.Common.Wizard;
 using Content.Trauma.Shared.Heretic.Components;
 using Content.Trauma.Shared.Heretic.Components.Ghoul;
 using Content.Trauma.Shared.Heretic.Components.StatusEffects;
@@ -101,7 +101,7 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedFlashSystem _flash = default!;
     [Dependency] private TeleportSystem _teleport = default!;
-    [Dependency] private ItemToggleSystem _toggle = default!;
+    [Dependency] private CommonActionSpellSystem _actionSpell = default!;
 
     [Dependency] private EntityQuery<GhoulComponent> _ghoulQuery = default!;
     [Dependency] private EntityQuery<LimitedRitualComponent> _limitedQuery = default!;

@@ -928,8 +928,6 @@ public abstract partial class SharedSpellsSystem : EntitySystem
 
         swap.SecondaryTarget = null;
         Dirty(ev.Action, swap);
-        if (_net.IsServer)
-            RaiseNetworkEvent(new StopTargetingEvent(), ev.Performer); // Just in case
 
         ev.Handled = true;
     }

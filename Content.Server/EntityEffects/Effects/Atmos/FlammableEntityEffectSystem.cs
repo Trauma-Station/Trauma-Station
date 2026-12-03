@@ -20,12 +20,7 @@ public sealed partial class FlammableEntityEffectSystem : EntityEffectSystem<Fla
         // If both of these are true, we use the MultiplierOnExisting value, otherwise we use the standard Multiplier.
         var multiplier = entity.Comp.FireStacks == 0f || args.Effect.MultiplierOnExisting == null ? args.Effect.Multiplier : args.Effect.MultiplierOnExisting.Value;
 
-        // <Trauma> - added MinFireStacks check and passed FireProtectionPenetration to AdjustFireStacks
-        if (args.Effect.MinFireStacks is { } min && entity.Comp.FireStacks < min)
-            _flammable.SetFireStacks(entity, min, entity.Comp, penetration: args.Effect.FireProtectionPenetration);
-
         _flammable.AdjustFireStacks(entity, args.Scale * multiplier, entity.Comp,
-            penetration: args.Effect.FireProtectionPenetration);
-        // </Trauma>
+            penetration: args.Effect.FireProtectionPenetration); // Goob
     }
 }

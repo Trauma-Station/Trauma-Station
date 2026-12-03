@@ -205,14 +205,14 @@ namespace Content.Client.Actions
             CommandBinds.Unregister<ActionsSystem>();
         }
 
-        public void TriggerAction(Entity<ActionComponent> action, bool force = false) // Goob edit
+        public void TriggerAction(Entity<ActionComponent> action)
         {
             if (_playerManager.LocalEntity is not { } user)
                 return;
 
             // TODO: unhardcode this somehow
 
-            if (!force && !HasComp<InstantActionComponent>(action)) // Goob edit
+            if (!HasComp<InstantActionComponent>(action))
                 return;
 
             if (action.Comp.ClientExclusive)

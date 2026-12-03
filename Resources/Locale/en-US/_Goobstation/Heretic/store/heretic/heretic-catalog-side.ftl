@@ -165,7 +165,7 @@ knowledge-path-side-t2-sword-desc =
     The dark power from below pierces like a sharpened sword.
     The veil is torn. The seal is broken.
 
-    Transmute 2 heretic blades, 2 bars of gold and 2 ID cards to create Ragged Sword.
+    Transmute a book, heretic blade, ID card and 5 sheets of steel to create Ragged Sword.
     Ragged Sword deals moderate damage with increased melee attack range.
     More importantly, attacking with the sword will mark the target with combat mark of any Path of Decay.
     The sword cannot trigger the mark by itself - best used in combination with heretic blade.

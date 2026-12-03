@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Actions;
+using Content.Shared.Actions.Components;
+using Content.Shared.Actions.Events;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Projectiles;
+using Content.Trauma.Common.Actions;
 using Content.Trauma.Shared.Heretic.Components;
 using Content.Trauma.Shared.Heretic.Components.PathSpecific.Cosmos;
 using Content.Trauma.Shared.Heretic.Events;
@@ -36,9 +40,28 @@ public abstract partial class SharedHereticAbilitySystem
     }
 
     [SubscribeLocalEvent]
+    private void OnStarBlastShouldTarget(Entity<StarBlastActionComponent> ent, ref ActionShouldTargetEvent args)
+    {
+        args.ShouldTarget = !Exists(ent.Comp.Projectile);
+    }
+
+    [SubscribeLocalEvent(after: new[] { typeof(SharedActionsSystem) })]
+    private void OnStarBlastGetEvent(Entity<StarBlastActionComponent> ent, ref ActionGetEventEvent args)
+    {
+        if (!TryComp(ent, out InstantActionComponent? instant) || instant.Event is not { } instantEv ||
+            !TryComp(ent, out WorldTargetActionComponent? world) || world.Event is not { } worldEv)
+            return;
+
+        args.Event = Exists(ent.Comp.Projectile) ? instantEv : worldEv;
+    }
+
+    [SubscribeLocalEvent]
     private void OnStarBlastTeleport(Entity<StarBlastActionComponent> ent, ref EventHereticStarBlastTeleport args)
     {
         if (!TryUseAbility(args, false))
+            return;
+
+        if (!Exists(ent.Comp.Projectile))
             return;
 
         var user = args.Performer;
@@ -59,7 +82,6 @@ public abstract partial class SharedHereticAbilitySystem
         PullVictims(user, newCoords, strength);
 
         QueueDel(ent.Comp.Projectile);
-        _toggle.TryDeactivate(ent.Owner, predicted: false, showPopup: false, consciousAction: false);
         ent.Comp.Projectile = EntityUid.Invalid;
         Dirty(ent);
 
@@ -72,15 +94,12 @@ public abstract partial class SharedHereticAbilitySystem
         if (!TryUseAbility(args, false))
             return;
 
+        if (Exists(ent.Comp.Projectile))
+            return;
+
         var user = args.Performer;
 
         var strength = GetHereticPassiveLevel(user, out _, HereticPath.Cosmos);
-
-        if (Exists(ent.Comp.Projectile))
-        {
-            _toggle.TryActivate(ent.Owner, user, predicted: true, showPopup: false, consciousAction: false);
-            return;
-        }
 
         if (!args.Target.IsValid(EntityManager))
             return;
@@ -95,7 +114,6 @@ public abstract partial class SharedHereticAbilitySystem
         EnsureComp<CosmicTrailComponent>(ent.Comp.Projectile).Strength = strength;
         EnsureComp<StarBlastComponent>(ent.Comp.Projectile).Action = args.Action;
         Dirty(ent);
-        _toggle.TryActivate(ent.Owner, user, predicted: true, showPopup: false, consciousAction: false);
     }
 
     [SubscribeLocalEvent]
@@ -106,7 +124,6 @@ public abstract partial class SharedHereticAbilitySystem
             return;
 
         action.Projectile = EntityUid.Invalid;
-        _toggle.TryDeactivate(ent.Comp.Action, predicted: false, showPopup: false, consciousAction: false);
         Dirty(ent.Comp.Action, action);
     }
 
@@ -158,7 +175,7 @@ public abstract partial class SharedHereticAbilitySystem
         if (firstRuneResolved && secondRuneResolved)
         {
             _fadeDespawn.FadeDespawnEntity(runeAction.FirstRune!.Value, TimeSpan.Zero, TimeSpan.FromSeconds(1));
-            var newRune = Spawn(args.Rune, coords);
+            var newRune = SpawnAtPosition(args.Rune, coords);
             _transform.AttachToGridOrMap(newRune);
             var newRuneComp = EnsureComp<HereticCosmicRuneComponent>(newRune);
             var secondRuneComp = EnsureComp<HereticCosmicRuneComponent>(runeAction.SecondRune!.Value);
@@ -173,7 +190,7 @@ public abstract partial class SharedHereticAbilitySystem
 
         if (!firstRuneResolved)
         {
-            var newRune = Spawn(args.Rune, coords);
+            var newRune = SpawnAtPosition(args.Rune, coords);
             _transform.AttachToGridOrMap(newRune);
             runeAction.FirstRune = newRune;
 
@@ -192,7 +209,7 @@ public abstract partial class SharedHereticAbilitySystem
 
         if (!secondRuneResolved)
         {
-            var newRune = Spawn(args.Rune, coords);
+            var newRune = SpawnAtPosition(args.Rune, coords);
             _transform.AttachToGridOrMap(newRune);
             runeAction.SecondRune = newRune;
 

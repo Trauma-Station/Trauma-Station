@@ -225,7 +225,7 @@
         Slash: 0.6
         Piercing: 0.6
         Ballistic: 0.5
-        Heat: 0.4
+        Heat: 0.5
         Caustic: 0.8
       flatReductions:
         Ballistic: 2

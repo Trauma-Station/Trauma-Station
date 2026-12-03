@@ -109,7 +109,7 @@
       - !type:HealthChange
         damage:
           types:
-            Caustic: 1
+            Caustic: 0.5
 
 - type: entity
   id: BaseMobHereticGhoul
@@ -516,11 +516,13 @@
       types:
         Heat: 4
     effects:
+    - !type:SetFireStacks
+      fireProtectionPenetration: 0.35
+      min: 0
     - !type:Flammable
       multiplier: 2
       multiplierOnExisting: 1
       fireProtectionPenetration: 0.35
-      minFireStacks: 0
     - !type:Ignite
     data:
       id: ashspirit

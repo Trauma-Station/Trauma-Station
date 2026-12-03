@@ -25,11 +25,13 @@
         shader: unshaded
   - type: TileEntityEffect
     effects:
+    - !type:SetFireStacks
+      fireProtectionPenetration: 0.35
+      min: 0
     - !type:Flammable
       fireProtectionPenetration: 0.35
       multiplier: 3.75
       multiplierOnExisting: 0.75
-      minFireStacks: 0
     - !type:Ignite
   - type: Transform
     anchored: true
