@@ -124,7 +124,7 @@
   - type: Action
     predicted: false
     checkCanInteract: false
-    useDelay: 5
+    useDelay: 12
     itemIconStyle: NoItem
   - type: InstantAction
     event: !type:EventMirrorJaunt

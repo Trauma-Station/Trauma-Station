@@ -13,7 +13,7 @@ public sealed partial class MirrorMaidComponent : Component
     {
         DamageDict =
         {
-            { "Blunt", 15 },
+            { "Blunt", 25 },
         }
     };
 
