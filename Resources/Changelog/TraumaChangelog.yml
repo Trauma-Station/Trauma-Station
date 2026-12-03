@@ -16981,3 +16981,24 @@ Entries:
   id: 1830
   time: '2026-12-01T14:31:03.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5445
+- author: LordZirconium
+  changes:
+  - type: Tweak
+    message: Stealth xenoborg is now faster, but weaker.
+  - type: Tweak
+    message: The xenoborg jammer module comes with stealth chassis by default now
+  - type: Add
+    message: >-
+      Stealth xenoborg now gets a combat knife in the dartgun module as a
+      sidearm.
+  - type: Tweak
+    message: Scout xenoborg's primary weapon is now a circular saw.
+  - type: Tweak
+    message: Tha zap xenoborg module is now only compatible with stealth xenoborgs
+  - type: Add
+    message: Engineer xenoborgs can now hold explosive cord, detonators and triggers.
+  - type: Add
+    message: Mothership core can now print explosive cord, detonators and triggers.
+  id: 1831
+  time: '2026-12-03T13:08:18.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5422
