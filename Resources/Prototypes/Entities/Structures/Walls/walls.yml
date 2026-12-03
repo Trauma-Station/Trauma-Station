@@ -9,15 +9,6 @@
     snap:
     - Wall
   components:
-  # <Trauma>
-  - type: RustableSurface
-  - type: Penetratable
-    penetrateDamage: 50
-    damagePenalty: 0.1
-  - type: ExaminableDamage
-    messages: WindowMessages
-  - type: SoundBlocker
-  # </Trauma>
   - type: Anchorable
     flags:
     - Anchorable
@@ -40,7 +31,7 @@
   - type: PlacementReplacement
     key: walls
   - type: Damageable
-    damageModifierSet: Walls # Trauma - was StructuralMetallic
+    damageModifierSet: StructuralMetallic
   - type: Injurable
     damageContainer: StructuralInorganic
   - type: Physics
@@ -67,11 +58,6 @@
   parent: BaseStructureWall
   id: BaseWall
   components:
-    # <Trauma>
-  - type: FreezableWall
-  - type: Appearance
-  - type: BulletHole
-    # </Trauma>
   - type: Occluder # Breaks on diagonal walls
 
 - type: entity
@@ -116,10 +102,6 @@
   id: WallBrick
   name: brick wall
   components:
-  # <Trauma>
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/brick.rsi
   - type: Icon
@@ -150,10 +132,6 @@
   id: WallClock
   name: clock wall
   components:
-  # <Trauma>
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/clock.rsi
   - type: Icon
@@ -183,12 +161,6 @@
   id: WallClown
   name: bananium wall
   components:
-  # <Trauma>
-  - type: RadiationBlocker
-    resistance: 40
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/clown.rsi
   - type: Icon
@@ -267,11 +239,6 @@
   name: cult wall
   description: Keeps the cult in and the crew out.
   components:
-  # <Trauma>
-  - type: Construction
-    graph: CultGirder
-    node: wall
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/cult.rsi
   - type: Icon
@@ -325,10 +292,6 @@
   id: WallDiamond
   name: diamond wall
   components:
-  # <Trauma>
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/diamond.rsi
   - type: Icon
@@ -359,12 +322,6 @@
   id: WallGold
   name: gold wall
   components:
-  # <Trauma>
-  - type: RadiationBlocker
-    resistance: 10
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/gold.rsi
   - type: Icon
@@ -405,15 +362,10 @@
     base: gold
 
 - type: entity
-  parent: BaseStructureWall # Trauma - don't inherit FreezableWall
+  parent: BaseWall
   id: WallIce
   name: ice wall
   components:
-  # <Trauma>
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  - type: Occluder # from BaseWall
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/ice.rsi
   - type: Icon
@@ -440,10 +392,6 @@
   id: WallPlasma
   name: plasma wall
   components:
-  # <Trauma>
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/plasma.rsi
   - type: Icon
@@ -472,17 +420,13 @@
     key: walls
     base: plasma
   - type: RadiationBlocker
-    resistance: 10 # Trauma - was 5
+    resistance: 5
 
 - type: entity
   parent: BaseWall
   id: WallPlastic
   name: plastic wall
   components:
-  # <Trauma>
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/plastic.rsi
   - type: Icon
@@ -517,13 +461,6 @@
   name: plastitanium wall
   suffix: indestructible
   components:
-  # <Trauma>
-  - type: RustableSurface
-    minPassiveLevel: 4 # Can't rust
-  - type: Penetratable
-    penetrateDamage: 1000
-    damagePenalty: 0.8
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/plastitanium.rsi
   - type: Icon
@@ -547,7 +484,7 @@
   - type: Injurable
     damageContainer: StructuralInorganic
   - type: RadiationBlocker
-    resistance: 10 # Trauma - was 5
+    resistance: 5
   - type: Tag
     tags:
     - SmeltingImmune
@@ -558,13 +495,6 @@
   name: plastitanium wall
   suffix: ""
   components:
-  # <Trauma>
-  - type: RustableSurface
-    minPassiveLevel: 3
-  - type: Penetratable
-    penetrateDamage: 200
-    damagePenalty: 0.5
-  # </Trauma>
   - type: Destructible
     thresholds:
     - trigger:
@@ -597,7 +527,7 @@
   - type: Injurable
     damageContainer: StructuralInorganic
   - type: RadiationBlocker
-    resistance: 10 # Trauma - was 5
+    resistance: 5
   - type: Tag
     tags:
     - Diagonal
@@ -638,28 +568,10 @@
   id: WallReinforced
   name: reinforced wall
   components:
-  # <Trauma>
-  - type: RustableSurface
-    transformsInto: WallReinforcedRust
-    minPassiveLevel: 2
-  - type: Penetratable
-    penetrateDamage: 100
-    damagePenalty: 0.25
-  - type: Solution
-    id: food
-    solution:
-      reagents:
-      - ReagentId: Iron
-        Quantity: 33
-      - ReagentId: Carbon
-        Quantity: 7
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  # </Trauma>
   - type: Sprite
-    sprite: _Trauma/Structures/Walls/solid.rsi # Trauma
+    sprite: Structures/Walls/solid-reinforced.rsi
   - type: Icon
-    sprite: _Trauma/Structures/Walls/solid.rsi # Trauma
+    sprite: Structures/Walls/solid-reinforced.rsi
     state: rgeneric
   - type: Construction
     graph: Girder
@@ -718,11 +630,6 @@
   id: WallReinforcedRust
   suffix: rusted
   components:
-  # <Trauma>
-  - type: RustedWall
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/solid_rust.rsi
   - type: Icon
@@ -742,13 +649,6 @@
   id: WallReinforcedDiagonal
   name: reinforced wall
   components:
-  # <Trauma>
-  - type: RustableSurface
-    minPassiveLevel: 2
-  - type: Tag
-    tags:
-    - Diagonal
-  # </Trauma>
   - type: Sprite
     drawdepth: Walls
     sprite: Structures/Walls/reinforced_diagonal.rsi
@@ -766,8 +666,8 @@
         !type:DamageTrigger
         damage: 300
       behaviors:
-      #- !type:ChangeConstructionNodeBehavior # Trauma - it has no construction
-      #  node: girder
+      - !type:ChangeConstructionNodeBehavior
+        node: girder
       - !type:PlaySoundBehavior
         sound:
           collection: MetalSlam
@@ -782,13 +682,6 @@
   id: WallRiveted
   name: riveted wall
   components:
-  # <Trauma>
-  - type: RustableSurface
-    minPassiveLevel: 3
-  - type: Penetratable
-    penetrateDamage: 200
-    damagePenalty: 0.5
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/riveted.rsi
   - type: Icon
@@ -878,8 +771,6 @@
   - type: IconSmooth
     key: walls
     base: silver
-  - type: CosmicCorruptible # DeltaV - Cosmic Cult
-    convertTo: WallCosmicCult
 
 #shuttle walls
 - type: entity
@@ -887,13 +778,6 @@
   id: WallShuttleDiagonal
   name: shuttle wall
   components:
-  # <Trauma>
-  - type: RustableSurface
-    minPassiveLevel: 2
-  - type: Penetratable
-    penetrateDamage: 90
-    damagePenalty: 0.3
-  # </Trauma>
   - type: Sprite
     drawdepth: Walls
     sprite: Structures/Walls/shuttle_diagonal.rsi
@@ -901,8 +785,8 @@
   - type: Icon
     sprite: Structures/Walls/shuttle_diagonal.rsi
     state: state0
-  #- type: Reflect # Trauma - annoying, serves no purpose
-  #  reflectProb: 1
+  - type: Reflect
+    reflectProb: 1
   - type: Pullable
   - type: Airtight
     noAirWhenFullyAirBlocked: false
@@ -924,7 +808,7 @@
         - WallLayer
         density: 2000
   - type: Damageable
-    damageModifierSet: StructuralMetallic # Trauma - was StructuralMetallicStrong
+    damageModifierSet: StructuralMetallicStrong
   - type: Injurable
     damageContainer: StructuralInorganic
   - type: Destructible
@@ -953,15 +837,6 @@
   id: WallShuttle
   name: shuttle wall
   components:
-  # <Trauma>
-  - type: RustableSurface
-    minPassiveLevel: 2
-  - type: Penetratable
-    penetrateDamage: 90
-    damagePenalty: 0.3
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  # </Trauma>
   - type: Damageable
     damageModifierSet: StructuralMetallicStrong
   - type: Injurable
@@ -1006,8 +881,8 @@
           3: { state: shuttle_construct-3, visible: true}
           4: { state: shuttle_construct-4, visible: true}
           5: { state: shuttle_construct-5, visible: true}
-  #- type: Reflect # Trauma - annoying, serves no purpose
-  #  reflectProb: 1
+  - type: Reflect
+    reflectProb: 1
   - type: Fixtures
     fixtures:
       fix1:
@@ -1025,29 +900,14 @@
   id: WallSolid
   name: solid wall
   components:
-  # <Trauma>
-  - type: RustableSurface
-    transformsInto: WallSolidRust
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  - type: Solution
-    id: food
-    solution:
-      maxVol: 30
-      reagents:
-      - ReagentId: Iron
-        Quantity: 28
-      - ReagentId: Carbon
-        Quantity: 2
-  # </Trauma>
   - type: Sprite
-    sprite: _Trauma/Structures/Walls/solid.rsi # Trauma
+    sprite: Structures/Walls/solid.rsi
   - type: WallReplacementMarker
   - type: Construction
     graph: Girder
     node: wall
   - type: Icon
-    sprite: _Trauma/Structures/Walls/solid.rsi # Trauma
+    sprite: Structures/Walls/solid.rsi
   - type: RCDDeconstructable
     cost: 6
     delay: 8
@@ -1087,8 +947,8 @@
         !type:DamageTrigger
         damage: 200
       behaviors:
-      #- !type:ChangeConstructionNodeBehavior # Trauma - it has no construction
-      #  node: girder
+      - !type:ChangeConstructionNodeBehavior
+        node: girder
       - !type:PlaySoundBehavior
         sound:
           collection: MetalSlam
@@ -1100,11 +960,6 @@
   id: WallSolidRust
   suffix: rusted
   components:
-  # <Trauma>
-  - type: RustedWall
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/solid_rust.rsi
   - type: Icon
@@ -1186,9 +1041,7 @@
     key: walls
     base: uranium
   - type: RadiationBlocker
-    resistance: 20 # Goobstation - Radiation Overhaul
-  - type: CosmicCorruptible # DeltaV - Cosmic Cult
-    convertTo: WallCosmicCult
+    resistance: 6
 
 - type: entity
   parent: BaseWall
@@ -1219,8 +1072,6 @@
   - type: IconSmooth
     key: woods
     base: wood
-  - type: CosmicCorruptible # DeltaV - Cosmic Cult
-    convertTo: WallCosmicCult
 
 - type: entity
   parent: BaseWall
@@ -1270,12 +1121,6 @@
   id: WallNecropolis
   name: stone wall
   components:
-  # <Trauma>
-  - type: RustableSurface
-    minPassiveLevel: 2
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/necropolis.rsi
   - type: Icon
@@ -1297,12 +1142,6 @@
   id: WallMining
   name: mining wall
   components:
-  # <Trauma>
-  - type: RustableSurface
-    minPassiveLevel: 2
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/mining.rsi
   - type: Icon
@@ -1366,12 +1205,6 @@
   name: alien vault wall
   description: A mysterious ornate looking wall. There may be ancient dangers inside.
   components:
-  # <Trauma>
-  - type: RustableSurface
-    minPassiveLevel: 2
-  - type: CosmicCorruptible
-    convertTo: WallCosmicCult
-  # </Trauma>
   - type: Sprite
     sprite: Structures/Walls/vault.rsi
     state: alienvault
@@ -1438,43 +1271,8 @@
   id: WallForce
   name: force wall
   components:
-  # <Trauma>
-  - type: SpawnAnimation
-    animationLength: 1
-  - type: Appearance
-  - type: GenericVisualizer
-    visuals:
-      enum.SpawnAnimationVisuals.Spawned:
-        base:
-          True: { state: forcewall }
-          False: { state: forcewallspawn }
-  - type: PreventCollide
-    whitelist:
-      components:
-      - Wizard
-      - Apprentice
-      - BibleUser
-  - type: Damageable
-  - type: Injurable
-    damageContainer: Inorganic
-  - type: Clickable
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 350
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WindowShatter
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-  - type: Tag
-    tags:
-    - BlockLightning
-  # </Trauma>
   - type: TimedDespawn
-    lifetime: 15 # Trauma - was 10
+    lifetime: 10
   - type: Wall
   - type: Physics
     bodyType: Static
@@ -1491,14 +1289,10 @@
   - type: Airtight
   - type: Sprite
     sprite: Structures/Magic/forcewall.rsi
-    # <Trauma> - replace single state with a mapped layer, for animation to work
-    layers:
-    - state: forcewall
-      map: [ "base" ]
-    # </Trauma>
+    state: forcewall
   - type: Icon
     sprite: Structures/Magic/forcewall.rsi
-    state: forcewallspawn # Trauma - was forcewall
+    state: forcewall
 
 - type: entity
   parent: BaseWall
@@ -1518,15 +1312,13 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 20 # Goobstation
+        damage: 100
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: IconSmooth
     key: cobblebricks
     base: cobblebrick
-  - type: CosmicCorruptible # DeltaV - Cosmic Cult
-    convertTo: WallCosmicCult
 
 - type: entity
   parent: WallCobblebrick

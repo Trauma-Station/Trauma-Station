@@ -149,22 +149,6 @@ public abstract partial class SharedSpellsSystem : EntitySystem
     private static readonly EntProtoId BlurryVision = "StatusEffectBlurryVision";
     private static readonly EntProtoId MutedEffect = "StatusEffectMuted";
 
-    [EventSubscription]
-    private void OnSwapSecondaryTarget(SetSwapSecondaryTargetEvent ev)
-    {
-        var action = GetEntity(ev.Action);
-        var target = GetEntity(ev.Target);
-
-        if (!TryComp(action, out SwapSpellComponent? swap))
-            return;
-
-        if (!swap.AllowSecondaryTarget)
-            return;
-
-        swap.SecondaryTarget = target;
-        Dirty(action, swap);
-    }
-
     #region Spells
 
     [SubscribeLocalEvent]
