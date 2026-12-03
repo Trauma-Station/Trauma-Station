@@ -12,7 +12,6 @@ using Content.Shared.Popups;
 using Content.Shared.Stacks;
 using Content.Shared.Tag;
 using Content.Shared.Verbs;
-using Content.Shared.Whitelist;
 using Content.Trauma.Shared.ComplexEffects;
 using Content.Trauma.Shared.Heretic.Components;
 using Content.Trauma.Shared.Heretic.Components.Ghoul;
@@ -32,7 +31,6 @@ public abstract partial class SharedHereticRitualSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedUserInterfaceSystem _uiSystem = default!;
     [Dependency] private SharedStackSystem _stack = default!;
-    [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private GibbingSystem _gibbing = default!;
     [Dependency] private SharedHereticSystem _heretic = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -116,7 +114,7 @@ public abstract partial class SharedHereticRitualSystem : EntitySystem
         if (args.Handled && !args.Result)
             return;
 
-        ent.Comp.LimitedOutput = ent.Comp.LimitedOutput.Where(Exists).ToHashSet();
+        ent.Comp.LimitedOutput.RemoveWhere(x => !Exists(x));
         Dirty(ent, ent.Comp);
 
         // In case this is a ghoul creation ritual, we try to free up some space

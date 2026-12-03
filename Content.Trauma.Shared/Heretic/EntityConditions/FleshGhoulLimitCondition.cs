@@ -26,7 +26,7 @@ public sealed partial class FleshGhoulLimitConditionSystem : EntityConditionSyst
 
     protected override void Condition(Entity<FleshHereticMindComponent> ent, ref EntityConditionEvent<FleshGhoulLimitCondition> args)
     {
-        ent.Comp.Ghouls = ent.Comp.Ghouls.Where(Exists).ToList();
+        ent.Comp.Ghouls.RemoveAll(x => !Exists(x));
         args.Result = ent.Comp.Ghouls.Count < ent.Comp.GhoulLimit;
 
         // Below we kill 1 existing ghoul that is ssd to free up the limit

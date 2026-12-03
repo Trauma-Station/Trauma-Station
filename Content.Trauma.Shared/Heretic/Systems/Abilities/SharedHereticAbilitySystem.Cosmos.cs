@@ -45,7 +45,7 @@ public abstract partial class SharedHereticAbilitySystem
         args.ShouldTarget = !Exists(ent.Comp.Projectile);
     }
 
-    [SubscribeLocalEvent(after: new[] { typeof(SharedActionsSystem) })]
+    [SubscribeLocalEvent(after: [typeof(SharedActionsSystem)])]
     private void OnStarBlastGetEvent(Entity<StarBlastActionComponent> ent, ref ActionGetEventEvent args)
     {
         if (!TryComp(ent, out InstantActionComponent? instant) || instant.Event is not { } instantEv ||

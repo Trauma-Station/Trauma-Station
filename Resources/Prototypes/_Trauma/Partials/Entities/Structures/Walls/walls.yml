@@ -62,7 +62,8 @@
     convertTo: WallCosmicCult
 
 - type: entity
-  parent: BaseStructureWall # Don't inherit FreezableWall
+  parent: !Clear
+  - BaseStructureWall # Don't inherit FreezableWall
   id: WallIce
   components:
   - type: CosmicCorruptible

@@ -63,7 +63,7 @@ public sealed partial class InputCountCondition : BaseComplexCondition<InputCoun
         if (Result == string.Empty)
             return input.Count >= Min;
 
-        var toSave = Max >= Min ? input.Take(Max).ToHashSet() : input.ToHashSet();
+        var toSave = Max >= Min ? input.Take(Max).ToHashSet() : input;
 
         if (toSave.Count < Min)
             return false;

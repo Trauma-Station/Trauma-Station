@@ -135,6 +135,10 @@
   - type: Tag
     tags:
       - HereticCostume
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot
+      storagebase: !type:Container
 
 - type: entity
   parent: ClothingOuterArmorHereticCostume

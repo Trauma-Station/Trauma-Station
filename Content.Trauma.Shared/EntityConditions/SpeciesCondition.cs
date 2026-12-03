@@ -21,7 +21,7 @@ public sealed partial class SpeciesCondition : EntityConditionBase<SpeciesCondit
 
     public override string EntityConditionGuidebookText(IPrototypeManager prototype)
     {
-        var formatted = ContentLocalizationManager.FormatListToOr(Species.Select(x => x.Id).ToList());
+        var formatted = ContentLocalizationManager.FormatListToOr(Species.Select(x => prototype.Index(x).Name).ToList());
         return Loc.GetString("entity-condition-guidebook-is-species", ("species", formatted));
     }
 }

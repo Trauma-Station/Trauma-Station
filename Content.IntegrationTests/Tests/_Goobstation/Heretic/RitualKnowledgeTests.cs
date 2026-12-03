@@ -29,9 +29,15 @@ public sealed partial class RitualKnowledgeTests : GameTest
 
         var ingredients = new Dictionary<ProtoId<EntityConditionPrototype>, WhitelistCondition>();
 
+        var ritualName = SEntMan.ComponentFactory.CompName<HereticRitualComponent>();
+        var knowledgeRitualName = SEntMan.ComponentFactory.CompName<HereticKnowledgeRitualComponent>();
+
         foreach (var proto in rituals)
         {
-            Assert.That(proto.TryComp<HereticRitualComponent>(out var ritual, SEntMan.ComponentFactory),
+            if (proto.Abstract)
+                continue;
+
+            Assert.That(proto.TryComp(ritualName, out HereticRitualComponent ritual),
                 $"{proto.ID} has {Category.Id} category while missing HereticRitualComponent");
 
             foreach (var effect in ritual.Effects)
@@ -48,7 +54,7 @@ public sealed partial class RitualKnowledgeTests : GameTest
                 }
             }
 
-            if (!proto.TryComp<HereticKnowledgeRitualComponent>(out var knowledgeRitual, SEntMan.ComponentFactory))
+            if (!proto.TryComp(knowledgeRitualName, out HereticKnowledgeRitualComponent knowledgeRitual))
                 continue;
 
             foreach (var datasetId in knowledgeRitual.Datasets.Keys)
