@@ -17002,3 +17002,10 @@ Entries:
   id: 1831
   time: '2026-12-03T13:08:18.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5422
+- author: Endothermix
+  changes:
+  - type: Tweak
+    message: Armory override key now only requires 2 parts to create.
+  id: 1832
+  time: '2026-12-03T13:15:10.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5443
