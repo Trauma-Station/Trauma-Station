@@ -57,6 +57,14 @@
         - id: MobRatma
         - id: MobRatKing
       - !type:GroupSelector
+        prob: 0.1
+        children:
+        - id: CMMobXenoDroneSentient
+        - id: CMMobXenoBurrowerSentient
+        - id: CMMobXenoWarriorSentient
+        - id: CMMobXenoCrusherSentient
+        - id: CMMobXenoRavagerSentient
+      - !type:GroupSelector
         prob: 0.6
         children:
         - id: MobClownSpider
