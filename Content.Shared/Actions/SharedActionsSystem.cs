@@ -1,7 +1,3 @@
-// <Trauma>
-using Content.Trauma.Common.Actions;
-using Content.Trauma.Common.Heretic;
-// </Trauma>
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.ActionBlocker;
@@ -369,6 +365,11 @@ public abstract partial class SharedActionsSystem : EntitySystem
             return;
         }
 
+        // <Trauma>
+        if (!ShouldValidateTargetAction(ent))
+            return;
+        // </Trauma>
+
         if (args.Input.EntityTarget is not {} netTarget)
         {
             args.Invalid = true;
@@ -405,19 +406,18 @@ public abstract partial class SharedActionsSystem : EntitySystem
 
     private void OnWorldValidate(Entity<WorldTargetActionComponent> ent, ref ActionValidateEvent args)
     {
-        var provider = args.Provider; // Goob - used by Fallback below
-        var user = args.User; // Goob - moved from below so Fallback can use it
+        // <Trauma>
+        if (!ShouldValidateTargetAction(ent))
+            return;
+        // </Trauma>
 
         if (args.Input.EntityCoordinatesTarget is not { } netTarget)
         {
-            // <Trauma> - not necessarily invalid, check heretic shit
-            var evCheck = new CheckWorldInstantActionEvent(user, provider);
-            RaiseLocalEvent(ent, ref evCheck);
-            args.Invalid |= !evCheck.Handled;
-            // </Trauma>
+            args.Invalid = true;
             return;
         }
 
+        var user = args.User;
         var target = GetCoordinates(netTarget);
 
         if (ent.Comp.RotateOnUse)
@@ -425,11 +425,7 @@ public abstract partial class SharedActionsSystem : EntitySystem
 
         if (!ValidateWorldTarget(user, target, ent))
         {
-            // <Trauma> - not necessarily invalid, check heretic shit
-            var evCheck = new CheckWorldInstantActionEvent(user, provider);
-            RaiseLocalEvent(ent, ref evCheck);
-            args.Invalid |= !evCheck.Handled;
-            // </Trauma>
+            args.Invalid = true;
             return;
         }
 
@@ -439,11 +435,7 @@ public abstract partial class SharedActionsSystem : EntitySystem
             !TryComp<EntityTargetActionComponent>(ent, out var entTarget) ||
             !ValidateEntityTarget(user, targetEntity.Value, (ent, entTarget))))
         {
-            // <Trauma> - not necessarily invalid, check heretic shit
-            var evCheck = new CheckWorldInstantActionEvent(user, provider);
-            RaiseLocalEvent(ent, ref evCheck);
-            args.Invalid |= !evCheck.Handled;
-            // </Trauma>
+            args.Invalid = true;
             return;
         }
 

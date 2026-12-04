@@ -16933,3 +16933,135 @@ Entries:
   id: 1826
   time: '2026-11-24T12:41:27.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5373
+- author: VictorJob
+  changes:
+  - type: Tweak
+    message: Changed some interface sprites
+  id: 1827
+  time: '2026-11-28T21:26:35.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5431
+- author: Wizard25671
+  changes:
+  - type: Tweak
+    message: >-
+      Increased the healing artificer constructs inflict upon hitting other
+      constructs with their melee
+  - type: Tweak
+    message: Increased the health on all 3 blood cult construct types
+  - type: Fix
+    message: >-
+      Fixed artificer using very low values for healing, they're better and now
+      heal burn + holy.
+  id: 1828
+  time: '2026-11-30T14:15:11.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5440
+- author: Wizard25671
+  changes:
+  - type: Add
+    message: Added the ability to butcher anomaly berries with a knife
+  - type: Tweak
+    message: >-
+      Pyrotton plants, bols and the material are now all ignition sources,
+      Careful with phoron
+  id: 1829
+  time: '2026-12-01T03:19:29.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5441
+- author: Wizard25671
+  changes:
+  - type: Tweak
+    message: >-
+      Made maid in the mirrors take significantly more damage from being
+      inspected, Remember there is a 5s CD between inspecting
+  - type: Tweak
+    message: Made maid in the mirrors move 10% slower
+  - type: Tweak
+    message: Made maid in the mirrors have a much longer jaunt cooldown
+  - type: Tweak
+    message: Maid in the mirrors now have a ritual cap of 3
+  id: 1830
+  time: '2026-12-01T14:31:03.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5445
+- author: LordZirconium
+  changes:
+  - type: Tweak
+    message: Stealth xenoborg is now faster, but weaker.
+  - type: Tweak
+    message: The xenoborg jammer module comes with stealth chassis by default now
+  - type: Add
+    message: >-
+      Stealth xenoborg now gets a combat knife in the dartgun module as a
+      sidearm.
+  - type: Tweak
+    message: Scout xenoborg's primary weapon is now a circular saw.
+  - type: Tweak
+    message: Tha zap xenoborg module is now only compatible with stealth xenoborgs
+  - type: Add
+    message: Engineer xenoborgs can now hold explosive cord, detonators and triggers.
+  - type: Add
+    message: Mothership core can now print explosive cord, detonators and triggers.
+  id: 1831
+  time: '2026-12-03T13:08:18.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5422
+- author: Endothermix
+  changes:
+  - type: Tweak
+    message: Armory override key now only requires 2 parts to create.
+  id: 1832
+  time: '2026-12-03T13:15:10.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5443
+- author: Hoodsie
+  changes:
+  - type: Add
+    message: Insurgents now have a main battle tank
+  id: 1833
+  time: '2026-12-03T15:47:57.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5452
+- author: Aviu
+  changes:
+  - type: Add
+    message: >-
+      Ascension now requires any corpses except monkey/scurret/kobold. Removed
+      "had a soul" check from it.
+  - type: Fix
+    message: Fix not being able to access void cloak storage.
+  - type: Fix
+    message: Fixed rust mansus grasp resetting cooldown when failing to rust a wall.
+  - type: Fix
+    message: Fix entropic plume hitting caster.
+  - type: Fix
+    message: Fix realignment not removing baton delayed knockdown.
+  - type: Fix
+    message: Fix lock mansus grasp not disabling alert level locks.
+  - type: Tweak
+    message: Mansus grasp stamina damage 35 -> 65.
+  - type: Tweak
+    message: >-
+      Ragged sword now requires 1 book 1 id card 1 heretic blade 5 steel to
+      make.
+  - type: Tweak
+    message: Eldritch essence heals 2x slower.
+  - type: Tweak
+    message: Entropic plume is now a targeted spell, not instant action.
+  - type: Tweak
+    message: Rust mark knckdown time 5s -> 10s.
+  - type: Tweak
+    message: Strength of rusting walls is now tied to passive ability level.
+  - type: Tweak
+    message: Knowledge ritual requires 1 more random easy ingredient.
+  - type: Tweak
+    message: Fire sharks and ash spirits take less damage from water.
+  - type: Tweak
+    message: Ashen robe heat resist nerfed 60% -> 50%.
+  - type: Tweak
+    message: >-
+      Ashen path fiery abilities always ignite target even if it had negative
+      fire stacks.
+  - type: Tweak
+    message: Fiery blades fire stacks 2.5 -> 2.
+  - type: Remove
+    message: Removed ashen robes "toggle flames" ability, it is now always active.
+  - type: Remove
+    message: Removed ash path lantern igniting people on flash pending rework.
+  id: 1834
+  time: '2026-12-03T19:16:48.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5450

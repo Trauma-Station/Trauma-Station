@@ -8,17 +8,8 @@ namespace Content.Trauma.Shared.Heretic.Components;
 public sealed partial class MansusGraspComponent : Component
 {
     [DataField]
-    public TimeSpan KnockdownTime = TimeSpan.FromSeconds(5f);
+    public ProtoId<EntityEffectPrototype> DefaultEffect = "MansusGraspEffect";
 
     [DataField]
-    public float StaminaDamage = 40f;
-
-    [DataField]
-    public TimeSpan SpeechTime = TimeSpan.FromSeconds(10f);
-
-    [DataField]
-    public TimeSpan AffectedTime = TimeSpan.FromMinutes(5);
-
-    [DataField]
-    public EntityEffect[]? Effects;
+    public EntityEffect[]? SpecialEffects;
 }

@@ -7,8 +7,7 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_cosmos.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - EternalGate
+    knowledge: EternalGate
   cost:
     KnowledgePoint: 0
   categories:
@@ -35,8 +34,7 @@
   icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - GraspOfCosmos
+    knowledge: GraspOfCosmos
   cost:
     KnowledgePoint: 0
   categories:
@@ -56,8 +54,7 @@
   icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - MarkOfCosmos
+    knowledge: MarkOfCosmos
   cost:
     KnowledgePoint: 0
   categories:
@@ -77,8 +74,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: cosmic_rune }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - CosmicRunes
+    knowledge: CosmicRunes
   cost:
     KnowledgePoint: 2
   categories:
@@ -98,8 +94,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: star_blast }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - StarBlast
+    knowledge: StarBlast
   cost:
     KnowledgePoint: 2
   categories:
@@ -119,8 +114,7 @@
   icon: { sprite: _Goobstation/Heretic/Clothing/OuterClothing/cosmos_armor.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - ArmorCosmos
+    knowledge: ArmorCosmos
   cost:
     KnowledgePoint: 1
   categories:
@@ -140,8 +134,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: star_touch }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - StarTouch
+    knowledge: StarTouch
   cost:
     KnowledgePoint: 2
   categories:
@@ -161,8 +154,7 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_cosmos.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - CosmicBlade
+    knowledge: CosmicBlade
   cost:
     KnowledgePoint: 2
   categories:
@@ -182,8 +174,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: cosmic_domain }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - CosmicExpansion
+    knowledge: CosmicExpansion
   cost:
     KnowledgePoint: 2
   categories:
@@ -203,8 +194,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: stargazer }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - AscensionCosmos
+    knowledge: AscensionCosmos
   cost:
     KnowledgePoint: 2
   categories:

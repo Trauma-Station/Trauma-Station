@@ -4,7 +4,7 @@ using Content.Shared.AlertLevel;
 
 namespace Content.Trauma.Shared.Lockers;
 
-[RegisterComponent, NetworkedComponent, Access(typeof(StationAlertLevelLockSystem))]
+[RegisterComponent, NetworkedComponent]
 [AutoGenerateComponentState]
 public sealed partial class StationAlertLevelLockComponent : Component
 {

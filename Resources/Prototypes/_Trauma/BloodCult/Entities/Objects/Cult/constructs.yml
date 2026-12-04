@@ -134,7 +134,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      100: Dead
+      125: Dead
   - type: Damageable
     damageModifierSet: CultJuggernaut
   - type: MeleeWeapon
@@ -155,7 +155,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      65: Dead
+      75: Dead
   - type: MovementSpeedModifier
     baseWalkSpeed: 5
     baseSprintSpeed: 5
@@ -229,10 +229,16 @@
   - type: ArtificerHeal
     damage:
       types:
-        Blunt: -1
-        Slash: -1
-        Piercing: -1
-        Ballistic: -1
+        Blunt: -3.5
+        Slash: -3.5
+        Piercing: -3.5
+        Ballistic: -3.5
+        Heat: -3.5
+        Holy: -2
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Dead # It does 5 blunt per hit.
 
 - type: entity
   parent: ConstructWraithBase
@@ -335,6 +341,10 @@
         enum.ConstructVisualsState.Glow:
           True: { visible: false }
           False: { visible: true }
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Dead
   # ToDo: actions for purified
 
 - type: entity

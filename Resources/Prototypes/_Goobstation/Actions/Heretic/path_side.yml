@@ -16,10 +16,6 @@
     - state: realignment
   - type: InstantAction
     event: !type:EventHereticRealignment
-      removedEffects:
-      - StatusEffectStunned
-      - StatusEffectForcedSleeping
-      - StatusEffectDrowsiness
   - type: HereticAction
     requireMagicItem: false
   - type: SpeakOnAction
@@ -124,7 +120,7 @@
   - type: Action
     predicted: false
     checkCanInteract: false
-    useDelay: 5
+    useDelay: 12
     itemIconStyle: NoItem
   - type: InstantAction
     event: !type:EventMirrorJaunt

@@ -18,6 +18,9 @@ public sealed partial class MansusInfusedComponent : Component
 
     [DataField]
     public ProtoId<EntityEffectPrototype> InfusedHitEffect = "HereticBladeGraspEffect";
+
+    [DataField]
+    public ProtoId<EntityEffectPrototype> InfusedTouchEffect = "InfusedItemEffect";
 }
 
 [Serializable, NetSerializable]

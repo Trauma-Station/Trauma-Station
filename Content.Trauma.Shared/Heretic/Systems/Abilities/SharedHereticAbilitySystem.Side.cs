@@ -7,15 +7,12 @@ using Content.Shared.Body.Components;
 using Content.Shared.CombatMode.Pacification;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Damage.Components;
-using Content.Shared.Damage.Events;
 using Content.Shared.DoAfter;
 using Content.Shared.Ensnaring.Components;
 using Content.Shared.Mind.Components;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Trauma.Common.CollectiveMind;
-using Content.Trauma.Shared.Heretic.Components.Side;
 using Content.Trauma.Shared.Heretic.Components.StatusEffects;
 using Content.Trauma.Shared.Heretic.Events;
 
@@ -26,7 +23,6 @@ public abstract partial class SharedHereticAbilitySystem
     [Dependency] private EntityQuery<BloodstreamComponent> _bloodQuery = default!;
 
     private readonly List<EntityUid> _bloodStealTargets = new();
-    private static readonly ProtoId<StatusEffectPrototype> Pacified = "Pacified";
 
     [SubscribeLocalEvent]
     private void OnCloak(EventHereticCloak args)
@@ -52,27 +48,12 @@ public abstract partial class SharedHereticAbilitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnStatusEnded(Entity<RealignmentComponent> ent, ref StatusEffectEndedEvent args)
-    {
-        if (args.Key != Pacified)
-            return;
-
-        if (!StatusNew.TryRemoveStatusEffect(ent, ent.Comp.RealignmentStatus))
-            RemCompDeferred(ent.Owner, ent.Comp);
-    }
-
-    [SubscribeLocalEvent]
     private void OnRealignment(EventHereticRealignment args)
     {
         if (!TryUseAbility(args))
             return;
 
         var ent = args.Performer;
-
-        foreach (var effect in args.RemovedEffects)
-        {
-            StatusNew.TryRemoveStatusEffect(ent, effect);
-        }
 
         if (TryComp<StaminaComponent>(ent, out var stam))
         {
@@ -100,14 +81,6 @@ public abstract partial class SharedHereticAbilitySystem
             StatusNew.TryUpdateStatusEffectDuration(ent, args.RealignmentStatus, out _, args.EffectTime);
     }
 
-    [SubscribeLocalEvent]
-    private void OnBeforeRealignmentStamina(Entity<RealignmentComponent> ent, ref BeforeStaminaDamageEvent args)
-    {
-        if (args.Value <= 0)
-            return;
-
-        args.Cancelled = true;
-    }
 
     [SubscribeLocalEvent]
     private void OnEmp(EventEmp ev)

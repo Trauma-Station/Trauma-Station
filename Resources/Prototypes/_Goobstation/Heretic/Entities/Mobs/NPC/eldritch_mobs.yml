@@ -109,7 +109,7 @@
       - !type:HealthChange
         damage:
           types:
-            Caustic: 1
+            Caustic: 0.5
 
 - type: entity
   id: BaseMobHereticGhoul
@@ -301,8 +301,8 @@
     - ActionMirrorJaunt
   - type: MirrorMaid
   - type: MovementSpeedModifier
-    baseWalkSpeed: 5
-    baseSprintSpeed: 5
+    baseWalkSpeed: 4.5
+    baseSprintSpeed: 4.5
   - type: FlashImmunity
     showInExamine: false
   - type: NightVision
@@ -516,6 +516,9 @@
       types:
         Heat: 4
     effects:
+    - !type:SetFireStacks
+      fireProtectionPenetration: 0.35
+      min: 0
     - !type:Flammable
       multiplier: 2
       multiplierOnExisting: 1
@@ -754,7 +757,6 @@
         Ion: 25
         Structural: 200
   - type: RustObjectsInRadius
-    rustStrength: -1
     rustRadius: 3
   - type: ActionGrant
     actions:

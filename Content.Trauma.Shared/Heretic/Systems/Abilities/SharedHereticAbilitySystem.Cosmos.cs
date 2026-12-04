@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Actions;
+using Content.Shared.Actions.Components;
+using Content.Shared.Actions.Events;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Projectiles;
+using Content.Trauma.Common.Actions;
 using Content.Trauma.Shared.Heretic.Components;
 using Content.Trauma.Shared.Heretic.Components.PathSpecific.Cosmos;
 using Content.Trauma.Shared.Heretic.Events;
-using Content.Trauma.Shared.Teleportation;
-using Content.Trauma.Shared.Wizard;
 using Robust.Shared.Map;
 
 namespace Content.Trauma.Shared.Heretic.Systems.Abilities;
 
 public abstract partial class SharedHereticAbilitySystem
 {
-    [Dependency] private TeleportSystem _teleport = default!;
-
     [SubscribeLocalEvent]
     private void OnExpansion(EventHereticCosmicExpansion args)
     {
@@ -25,8 +25,7 @@ public abstract partial class SharedHereticAbilitySystem
 
         var coords = Transform(ent).Coordinates;
 
-        Heretic.TryGetHereticComponent(ent, out var heretic, out _);
-        var strength = heretic is { CurrentPath: HereticPath.Cosmos } ? heretic.PassiveLevel : 3;
+        var strength = GetHereticPassiveLevel(ent, out var heretic, HereticPath.Cosmos);
 
         _starMark.ApplyStarMarkInRange(coords, ent, args.Range);
         _starMark.SpawnCosmicFields(coords, 2, strength, true);
@@ -41,43 +40,66 @@ public abstract partial class SharedHereticAbilitySystem
     }
 
     [SubscribeLocalEvent]
+    private void OnStarBlastShouldTarget(Entity<StarBlastActionComponent> ent, ref ActionShouldTargetEvent args)
+    {
+        args.ShouldTarget = !Exists(ent.Comp.Projectile);
+    }
+
+    [SubscribeLocalEvent(after: [typeof(SharedActionsSystem)])]
+    private void OnStarBlastGetEvent(Entity<StarBlastActionComponent> ent, ref ActionGetEventEvent args)
+    {
+        if (!TryComp(ent, out InstantActionComponent? instant) || instant.Event is not { } instantEv ||
+            !TryComp(ent, out WorldTargetActionComponent? world) || world.Event is not { } worldEv)
+            return;
+
+        args.Event = Exists(ent.Comp.Projectile) ? instantEv : worldEv;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnStarBlastTeleport(Entity<StarBlastActionComponent> ent, ref EventHereticStarBlastTeleport args)
+    {
+        if (!TryUseAbility(args, false))
+            return;
+
+        if (!Exists(ent.Comp.Projectile))
+            return;
+
+        var user = args.Performer;
+
+        var strength = GetHereticPassiveLevel(user, out _, HereticPath.Cosmos);
+
+        _actions.SetIfBiggerCooldown(args.Action.AsNullable(), ent.Comp.Cooldown);
+        if (!_teleport.CanTeleport(user)) // don't want to apply star mark if teleporting is prevented
+            return;
+
+        var newCoords = Transform(ent.Comp.Projectile).Coordinates;
+        var oldCoords = Transform(user).Coordinates;
+
+        PredictedSpawnAtPosition(ent.Comp.Effect, oldCoords);
+        PullVictims(user, oldCoords, strength);
+        _teleport.Teleport(user, newCoords, ent.Comp.Sound, user);
+        PredictedSpawnAtPosition(ent.Comp.Effect, newCoords);
+        PullVictims(user, newCoords, strength);
+
+        QueueDel(ent.Comp.Projectile);
+        ent.Comp.Projectile = EntityUid.Invalid;
+        Dirty(ent);
+
+        // Don't do args.Handled = true because it resets cooldown
+    }
+
+    [SubscribeLocalEvent]
     private void OnStarBlast(Entity<StarBlastActionComponent> ent, ref EventHereticStarBlast args)
     {
         if (!TryUseAbility(args, false))
             return;
 
+        if (Exists(ent.Comp.Projectile))
+            return;
+
         var user = args.Performer;
 
-        Heretic.TryGetHereticComponent(user, out var heretic, out _);
-        var strength = heretic is { CurrentPath: HereticPath.Cosmos } ? heretic.PassiveLevel : 3;
-
-        if (Exists(ent.Comp.Projectile))
-        {
-            _actions.SetIfBiggerCooldown(args.Action.AsNullable(), ent.Comp.Cooldown);
-            if (!_teleport.CanTeleport(user)) // don't want to apply star mark if teleporting is prevented
-                return;
-
-            var newCoords = Transform(ent.Comp.Projectile).Coordinates;
-            var oldCoords = Transform(user).Coordinates;
-
-            PredictedSpawnAtPosition(ent.Comp.Effect, oldCoords);
-            PullVictims(user, oldCoords, strength);
-            _teleport.Teleport(user, newCoords, ent.Comp.Sound, user);
-            PredictedSpawnAtPosition(ent.Comp.Effect, newCoords);
-            PullVictims(user, newCoords, strength);
-
-            QueueDel(ent.Comp.Projectile);
-
-            ent.Comp.Projectile = EntityUid.Invalid;
-            Dirty(ent);
-
-            // Don't do args.Handled = true because it resets cooldown
-
-            if (_net.IsServer)
-                RaiseNetworkEvent(new StopTargetingEvent(), user);
-
-            return;
-        }
+        var strength = GetHereticPassiveLevel(user, out _, HereticPath.Cosmos);
 
         if (!args.Target.IsValid(EntityManager))
             return;
@@ -153,7 +175,7 @@ public abstract partial class SharedHereticAbilitySystem
         if (firstRuneResolved && secondRuneResolved)
         {
             _fadeDespawn.FadeDespawnEntity(runeAction.FirstRune!.Value, TimeSpan.Zero, TimeSpan.FromSeconds(1));
-            var newRune = Spawn(args.Rune, coords);
+            var newRune = SpawnAtPosition(args.Rune, coords);
             _transform.AttachToGridOrMap(newRune);
             var newRuneComp = EnsureComp<HereticCosmicRuneComponent>(newRune);
             var secondRuneComp = EnsureComp<HereticCosmicRuneComponent>(runeAction.SecondRune!.Value);
@@ -168,7 +190,7 @@ public abstract partial class SharedHereticAbilitySystem
 
         if (!firstRuneResolved)
         {
-            var newRune = Spawn(args.Rune, coords);
+            var newRune = SpawnAtPosition(args.Rune, coords);
             _transform.AttachToGridOrMap(newRune);
             runeAction.FirstRune = newRune;
 
@@ -187,7 +209,7 @@ public abstract partial class SharedHereticAbilitySystem
 
         if (!secondRuneResolved)
         {
-            var newRune = Spawn(args.Rune, coords);
+            var newRune = SpawnAtPosition(args.Rune, coords);
             _transform.AttachToGridOrMap(newRune);
             runeAction.SecondRune = newRune;
 

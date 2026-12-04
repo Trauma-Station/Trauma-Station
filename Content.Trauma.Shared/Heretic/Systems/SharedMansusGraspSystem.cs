@@ -4,8 +4,8 @@ using System.Linq;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Events;
 using Content.Shared.Crayon;
-using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
+using Content.Shared.EntityEffects;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
@@ -14,14 +14,13 @@ using Content.Shared.Maps;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
-using Content.Shared.Speech.EntitySystems;
-using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Content.Shared.Timing.Components;
 using Content.Shared.Timing.Systems;
 using Content.Shared.Trigger;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Whitelist;
+using Content.Trauma.Shared.ComplexEffects;
 using Content.Trauma.Shared.Heretic.Components;
 using Content.Trauma.Shared.Heretic.Components.Ghoul;
 using Content.Trauma.Shared.Heretic.Components.PathSpecific.Blade;
@@ -52,22 +51,21 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem
     [Dependency] private ItemToggleSystem _toggle = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private EntityLookupSystem _look = default!;
     [Dependency] private ExamineSystemShared _examine = default!;
-    [Dependency] private SharedStaminaSystem _stamina = default!;
-    [Dependency] private RatvarianLanguageSystem _language = default!;
     [Dependency] private UseDelaySystem _delay = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedHereticAbilitySystem _ability = default!;
     [Dependency] private SharedHereticSystem _heretic = default!;
     [Dependency] private SharedContainerSystem _container = default!;
-    [Dependency] private HereticRitualEffectSystem _effects = default!;
-    [Dependency] private SharedHereticRitualSystem _ritual = default!;
+    [Dependency] private ComplexEffectRaiserSystem _raiser = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedEntityEffectsSystem _effects = default!;
+
+    [Dependency] private EntityQuery<LimitedRitualComponent> _limtedQuery = default!;
 
     private readonly HashSet<Entity<MobStateComponent>> _lookupMobs = new();
 
@@ -88,6 +86,7 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem
 
     public const string Grasp = "Grasp";
     public const string InvokeGrasp = "InvokeGrasp";
+    public const string DelayGrasp = "DelayGrasp";
     public const string ApplyGraspDefaultEffects = "ApplyGraspDefaultEffects";
     public const string ApplyGraspMark = "ApplyGraspMark";
 
@@ -104,7 +103,8 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem
             heretic.CurrentPath != HereticPath.Blade || heretic.PathStage < 7)
             return false;
 
-        if (!_heretic.TryGetRitual((mind, heretic), BladeBladeRitualTag, out var ritual))
+        if (_heretic.GetRitual((mind, heretic), BladeBladeRitualTag) is not { } ritual ||
+            !_limtedQuery.TryComp(ritual, out var limited))
             return false;
 
         var containerEnt = uid;
@@ -112,7 +112,7 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem
             containerEnt = container.Owner;
 
         var success = false;
-        foreach (var blade in ritual.Value.Comp.LimitedOutput)
+        foreach (var blade in limited.LimitedOutput)
         {
             if (!Exists(blade))
                 continue;
@@ -147,19 +147,20 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem
         if (!_heretic.TryGetHereticComponent(user, out var heretic, out var mind))
             return;
 
-        TryApplyGraspEffectAndMark(user, (mind, heretic), target, ent, out var invokeGrasp, out var triggerGrasp);
+        TryApplyGraspEffectAndMark(user, (mind, heretic), target, ent, out var invokeGrasp, out var delayGrasp, out var triggerGraspEffect);
 
-        args.Invoke = true;
         if (!invokeGrasp)
-            args.CooldownOverride = TimeSpan.Zero;
-
-        if (!triggerGrasp || !HasComp<MobStateComponent>(target))
             return;
 
-        _stun.TryKnockdown(target, ent.Comp.KnockdownTime);
-        _stamina.TakeStaminaDamage(target, ent.Comp.StaminaDamage, source: args.User, ignoreResist: true);
-        _language.DoRatvarian(target, ent.Comp.SpeechTime, true);
-        Status.TryUpdateStatusEffectDuration(target, GraspAffectedStatus, out _, ent.Comp.AffectedTime);
+        args.Invoke = true;
+
+        if (!delayGrasp)
+            args.CooldownOverride = TimeSpan.Zero;
+
+        if (!triggerGraspEffect)
+            return;
+
+        _effects.TryApplyEffect(target, ent.Comp.DefaultEffect);
     }
 
     [SubscribeLocalEvent]
@@ -305,17 +306,22 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem
         EntityUid target,
         Entity<MansusGraspComponent> grasp,
         out bool invokeGrasp,
-        out bool triggerGrasp)
+        out bool delayGrasp,
+        out bool triggerGraspEffect)
     {
-        triggerGrasp = true;
+        // R'CH T'H TR'TH!
         invokeGrasp = true;
+        // Also delay grasp action if above is true
+        delayGrasp = true;
+        // Apply normal grasp effects (kncokdown + speech slurring + stamina damage) in invokeGrasp is true
+        triggerGraspEffect = true;
 
         if (heretic.Comp.CurrentPath is not { } path)
             return;
 
         if (heretic.Comp.PathStage >= 2)
         {
-            ApplyGraspEffect(user, heretic, target, grasp, out invokeGrasp, out var applyMark, out triggerGrasp);
+            ApplyGraspEffect(user, heretic, target, grasp, out invokeGrasp, out delayGrasp, out var applyMark, out triggerGraspEffect);
 
             if (!applyMark)
                 return;
@@ -343,7 +349,7 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem
             return;
 
         var cosmosMark = EnsureComp<HereticCosmicMarkComponent>(target);
-        cosmosMark.CosmicDiamondUid = Spawn(cosmosMark.CosmicDiamond, Transform(target).Coordinates);
+        cosmosMark.CosmicDiamondUid = SpawnAtPosition(cosmosMark.CosmicDiamond, Transform(target).Coordinates);
         cosmosMark.PassiveLevel = passiveLevel;
         _transform.AttachToGridOrMap(cosmosMark.CosmicDiamondUid.Value);
         Dirty(target, cosmosMark);
@@ -354,32 +360,42 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem
         EntityUid target,
         Entity<MansusGraspComponent> grasp,
         out bool invokeGrasp,
+        out bool delayGrasp,
         out bool applyMark,
-        out bool triggerGrasp)
+        out bool triggerGraspEffect)
     {
-        var raiser = EnsureComp<HereticRitualRaiserComponent>(grasp);
+        invokeGrasp = true;
+        delayGrasp = true;
+        applyMark = true;
+        triggerGraspEffect = true;
 
-        Entity<HereticRitualRaiserComponent> ent = (grasp, raiser);
+        if (grasp.Comp.SpecialEffects is not { } effects)
+            return;
+
+        var raiser = EnsureComp<ComplexEffectRaiserComponent>(grasp);
+
+        Entity<ComplexEffectRaiserComponent> ent = (grasp, raiser);
 
         ResetBlackboard(ent, performer, heretic);
 
-        if (grasp.Comp.Effects is { } effects)
-            _effects.ApplyEffects(target, effects, ent, performer);
+        _raiser.ApplyEffects(target, effects, ent, performer);
 
-        _ritual.TryGetValue(ent, InvokeGrasp, out invokeGrasp);
-        _ritual.TryGetValue(ent, ApplyGraspMark, out applyMark);
-        _ritual.TryGetValue(ent, ApplyGraspDefaultEffects, out triggerGrasp);
+        _raiser.TryGetValue(ent, InvokeGrasp, out invokeGrasp);
+        _raiser.TryGetValue(ent, DelayGrasp, out delayGrasp);
+        _raiser.TryGetValue(ent, ApplyGraspMark, out applyMark);
+        _raiser.TryGetValue(ent, ApplyGraspDefaultEffects, out triggerGraspEffect);
         raiser.Blackboard.Clear();
     }
 
-    private void ResetBlackboard(Entity<HereticRitualRaiserComponent> grasp, EntityUid performer, EntityUid mind)
+    private void ResetBlackboard(Entity<ComplexEffectRaiserComponent> grasp, EntityUid performer, EntityUid mind)
     {
         grasp.Comp.Blackboard.Clear();
         grasp.Comp.Blackboard[Grasp] = grasp.Owner;
         grasp.Comp.Blackboard[InvokeGrasp] = true;
+        grasp.Comp.Blackboard[DelayGrasp] = true;
         grasp.Comp.Blackboard[ApplyGraspDefaultEffects] = true;
         grasp.Comp.Blackboard[ApplyGraspMark] = true;
-        grasp.Comp.Blackboard[SharedHereticRitualSystem.Performer] = performer;
+        grasp.Comp.Blackboard[SharedHereticRitualSystem.User] = performer;
         grasp.Comp.Blackboard[SharedHereticRitualSystem.Mind] = mind;
     }
 

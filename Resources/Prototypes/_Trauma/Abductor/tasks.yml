@@ -25,7 +25,7 @@
   id: RemoveWings
   valid:
   - !type:SpeciesCondition
-    species: Moth
+    species: [Moth]
   - !type:HasOrgan
     organCategory: Wings
   completed: # no moth check here
@@ -37,7 +37,7 @@
   id: FixWings
   valid:
   - !type:SpeciesCondition
-    species: Moth
+    species: [Moth]
   - !type:HasOrgan
     inverted: true
     organCategory: Wings
@@ -55,7 +55,7 @@
   id: EndRacism # lizard lives matter
   valid:
   - !type:SpeciesCondition
-    species: Human # must be racist
+    species: [Human] # must be racist
   - !type:HasOrgan
     inverted: true # must not already have a tail...
     organCategory: Tail
@@ -124,7 +124,7 @@
   id: BurnMoth
   valid:
   - !type:SpeciesCondition
-    species: Moth
+    species: [Moth]
   completed:
   - !type:TypedDamageCondition
     damage:
@@ -175,7 +175,7 @@
   valid:
   - !type:SpeciesCondition
     inverted: true
-    species: SlimePerson # thats debraining...
+    species: [SlimePerson] # thats debraining...
   - !type:HasOrgan
     organCategory: Stomach
   completed:

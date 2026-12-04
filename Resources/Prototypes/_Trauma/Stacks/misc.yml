@@ -6,4 +6,4 @@
   name: stack-override-key-components
   icon: { sprite: /Textures/_Trauma/Objects/Tools/overridecomponents.rsi, state: icon }
   spawn: ArmoryOverrideKeyComponents
-  maxCount: 3
+  maxCount: 2

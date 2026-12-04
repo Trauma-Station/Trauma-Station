@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using Content.Shared.CombatMode;
 using Content.Shared.Hands;
 using Content.Shared.Hands.EntitySystems;
@@ -79,6 +80,9 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
             return gun.Comp.Endpoint.Value;
 
         var endpoint = PredictedSpawnAttachedTo(null, coords);
+
+        UpdateEndpointCollision(gun!, endpoint);
+
         var comp = Factory.GetComponent<LaserBeamEndpointComponent>();
         comp.Gun = gun;
         AddComp(endpoint, comp, true);
@@ -156,6 +160,17 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
     public bool ValidateGun(EntityUid user, Entity<ContinuousBeamGunComponent> gun)
     {
         return user == gun.Owner || _hands.IsHolding(user, gun);
+    }
+
+    protected void UpdateEndpointCollision(Entity<ContinuousBeamGunComponent> gun, EntityUid endpoint)
+    {
+        var xform = Transform(endpoint);
+
+        if (_joint.BeamCollision(gun, endpoint, gun.Comp.Data, false) is { } result && result.Count > 0)
+        {
+            var min = result.MinBy(x => x.Distance).HitPos;
+            Xform.SetCoordinates(endpoint, xform, Xform.ToCoordinates(xform.Coordinates.EntityId, new MapCoordinates(min, xform.MapID)));
+        }
     }
 
     public bool TryGetGun(EntityUid user, [NotNullWhen(true)] out Entity<ContinuousBeamGunComponent>? gun)

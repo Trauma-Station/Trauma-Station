@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
 using Content.Shared.Mind;
 using Content.Shared.Physics;
 using Content.Shared.Random.Helpers;
@@ -29,19 +28,13 @@ public sealed partial class LabyrinthPortalSystem : EntitySystem
     private const int CollisionMask = (int) (CollisionGroup.Impassable | CollisionGroup.HighImpassable |
                                              CollisionGroup.LowImpassable | CollisionGroup.MidImpassable);
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<LabyrinthPortalComponent, HereticStateChangedEvent>(OnStateChanged);
-        SubscribeLocalEvent<LabyrinthPortalComponent, SetGhoulBoundHereticEvent>(OnBoundHeretic);
-    }
-
+    [SubscribeLocalEvent]
     private void OnBoundHeretic(Entity<LabyrinthPortalComponent> ent, ref SetGhoulBoundHereticEvent args)
     {
         ent.Comp.HereticMind = args.HereticMind;
     }
 
+    [SubscribeLocalEvent]
     private void OnStateChanged(Entity<LabyrinthPortalComponent> ent, ref HereticStateChangedEvent args)
     {
         ent.Comp.Paused = args.IsDead;
@@ -67,7 +60,7 @@ public sealed partial class LabyrinthPortalSystem : EntitySystem
             if (!_random.Prob(portal.SpawnChance))
                 continue;
 
-            portal.SpawnedMobs = portal.SpawnedMobs.Where(Exists).ToList();
+            portal.SpawnedMobs.RemoveAll(x => !Exists(x));
 
             if (portal.SpawnedMobs.Count >= portal.MaxMobs)
                 continue;

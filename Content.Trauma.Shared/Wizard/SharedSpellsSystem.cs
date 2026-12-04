@@ -19,7 +19,6 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.EntityEffects;
 using Content.Shared.Examine;
-using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Friction;
@@ -52,7 +51,6 @@ using Content.Shared.Roles;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Speech.Components;
 using Content.Shared.Speech.EntitySystems;
-using Content.Shared.Speech.Muting;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
@@ -86,7 +84,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Trauma.Shared.Wizard;
 
-public abstract partial class SharedSpellsSystem : CommonSpellsSystem
+public abstract partial class SharedSpellsSystem : EntitySystem
 {
     #region Dependencies
 
@@ -150,22 +148,6 @@ public abstract partial class SharedSpellsSystem : CommonSpellsSystem
     private static readonly EntProtoId ClumsyWizard = "StatusEffectClumsyWizard";
     private static readonly EntProtoId BlurryVision = "StatusEffectBlurryVision";
     private static readonly EntProtoId MutedEffect = "StatusEffectMuted";
-
-    [SubscribeLocalEvent, SubscribeNetworkEvent]
-    private void OnSwapSecondaryTarget(SetSwapSecondaryTarget ev)
-    {
-        var action = GetEntity(ev.Action);
-        var target = GetEntity(ev.Target);
-
-        if (!TryComp(action, out SwapSpellComponent? swap))
-            return;
-
-        if (!swap.AllowSecondaryTarget)
-            return;
-
-        swap.SecondaryTarget = target;
-        Dirty(action, swap);
-    }
 
     #region Spells
 
@@ -930,8 +912,6 @@ public abstract partial class SharedSpellsSystem : CommonSpellsSystem
 
         swap.SecondaryTarget = null;
         Dirty(ev.Action, swap);
-        if (_net.IsServer)
-            RaiseNetworkEvent(new StopTargetingEvent(), ev.Performer); // Just in case
 
         ev.Handled = true;
     }
@@ -1455,15 +1435,4 @@ public abstract partial class SharedSpellsSystem : CommonSpellsSystem
         _randomTeleport.RandomTeleport(user, ev.Radius, user: user);
     }
     #endregion
-}
-
-[Serializable, NetSerializable]
-public sealed class StopTargetingEvent : EntityEventArgs;
-
-[Serializable, NetSerializable]
-public sealed class SetSwapSecondaryTarget(NetEntity action, NetEntity? target) : EntityEventArgs
-{
-    public NetEntity Action = action;
-
-    public NetEntity? Target = target;
 }

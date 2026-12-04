@@ -12,7 +12,6 @@ using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
 using Content.Server.Polymorph.Components;
 using Content.Server.Polymorph.Systems;
-using Content.Server.Roles;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared.Administration.Systems;
 using Content.Shared.Antag;
@@ -258,7 +257,7 @@ public sealed partial class GhoulSystem : SharedGhoulSystem
                     Dirty(masterMind, heretic);
             }
 
-            if (Exists(minion.CreationRitual) && TryComp(minion.CreationRitual.Value, out HereticRitualComponent? ritual))
+            if (Exists(minion.CreationRitual) && TryComp(minion.CreationRitual.Value, out LimitedRitualComponent? ritual))
             {
                 ritual.LimitedOutput.Remove(ent);
                 Dirty(minion.CreationRitual.Value, ritual);
@@ -372,12 +371,12 @@ public sealed partial class GhoulSystem : SharedGhoulSystem
             // If the body had a mind at some point (for example if head got decapped) and old mind is not controlling
             // any mob - return old mind to the body, otherwise let npc control it
             if (!hasMind && TryComp(ent, out MindContainerComponent? mindContainer) &&
-                TryComp(mindContainer.OldMind, out MindComponent? oldMindComp) &&
-                oldMindComp.UserId != null &&
-                !HasComp<MobStateComponent>(oldMindComp.OwnedEntity))
+                TryComp(mindContainer.LastMind, out MindComponent? lastMindComp) &&
+                lastMindComp.UserId != null &&
+                !HasComp<MobStateComponent>(lastMindComp.OwnedEntity))
             {
-                _mind.TransferTo(mindContainer.OldMind.Value, ent, mind: oldMindComp);
-                _mind.UnVisit(mindContainer.OldMind.Value, oldMindComp);
+                _mind.TransferTo(mindContainer.LastMind.Value, ent, mind: lastMindComp);
+                _mind.UnVisit(mindContainer.LastMind.Value, lastMindComp);
                 hasMind = true;
             }
             else

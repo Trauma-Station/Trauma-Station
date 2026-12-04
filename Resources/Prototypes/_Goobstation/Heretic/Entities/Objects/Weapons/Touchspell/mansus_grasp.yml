@@ -81,7 +81,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: MansusGrasp
-    effects:
+    specialEffects:
     - !type:ModifyStatusEffect
       effectProto: StatusEffectBlindness
       time: 5
@@ -92,7 +92,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: MansusGrasp
-    effects:
+    specialEffects:
     - !type:VoidCurse
       stacks: 2
 
@@ -102,17 +102,20 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: MansusGrasp
-    effects:
-    - !type:NestedRitualEffect
+    specialEffects:
+    - !type:NestedComplexEffect
       proto: HereticBladeGraspEffect
     - !type:AddComponents
       conditions:
-      - !type:HereticMinStageCondition
-        minStage: 7
       - !type:WhitelistCondition
         whitelist:
           tags:
           - HereticBladeBlade
+      - !type:ConditionsComplexCondition
+        applyOn: User
+        conditions:
+        - !type:HereticStageCondition
+          minPathStage: 7
       components:
       - type: MansusInfused
 
@@ -122,10 +125,10 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: MansusGrasp
-    effects:
+    specialEffects:
     - !type:StarMark
-    - !type:EffectsRitualEffect
-      applyOn: Performer
+    - !type:EffectsComplexEffect
+      applyOn: User
       effects:
       - !type:SpawnCosmicField
 
@@ -140,11 +143,10 @@
       rust:
         length: 3
   - type: MansusGrasp
-    effects:
-    - !type:KillAi
-    - !type:NestedRitualEffect
+    specialEffects:
+    - !type:NestedComplexEffect
       proto: HereticRustGraspCatwalkEffect
-    - !type:NestedRitualEffect
+    - !type:NestedComplexEffect
       proto: HereticRustGraspWallEffect
     - !type:HealthChange
       conditions:
@@ -194,8 +196,8 @@
   - type: UseDelay
     delay: 1.5
   - type: MansusGrasp
-    effects:
-    - !type:NestedRitualEffect
+    specialEffects:
+    - !type:NestedComplexEffect
       proto: HereticFleshGraspEffect
 
 - type: entity
@@ -208,10 +210,10 @@
     sound: null
     speech: null
   - type: MansusGrasp
-    effects:
-    - !type:NestedRitualEffect
+    specialEffects:
+    - !type:NestedComplexEffect
       proto: HereticLockGraspMechEffect
-    - !type:NestedRitualEffect
+    - !type:NestedComplexEffect
       proto: HereticLockGraspDoorEffect
-    - !type:NestedRitualEffect
+    - !type:NestedComplexEffect
       proto: HereticLockGraspAccessReaderEffect

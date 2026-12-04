@@ -31,6 +31,8 @@ public sealed partial class RCDMenuBoundUserInterface : BoundUserInterface
             ["Electrical"] = ("rcd-component-electrical", 3, new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/Radial/RCD/multicoil.png"))),
             ["Lighting"] = ("rcd-component-lighting", 4, new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/Radial/RCD/lighting.png"))),
             // <Trauma>
+            ["XenoborgWallsAndFlooring"] = ("rcd-component-xenoborg-walls-and-flooring", 4, new SpriteSpecifier.Texture(new ResPath("/Textures/_Trauma/Interface/Radial/RCD/xenoborg_walls_and_flooring.png"))),
+            ["XenoborgWindowsAndGrilles"] = ("rcd-component-xenoborg-windows-and-grilles", 3, new SpriteSpecifier.Texture(new ResPath("/Textures/_Trauma/Interface/Radial/RCD/xenoborg_windows_and_grilles.png"))),
             ["Piping"] = ("rcd-component-piping", 5, new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/Radial/RPD/fourway.png"))),
             ["AtmosphericUtility"] = ("rcd-component-atmosphericutility", 6, new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/Radial/RPD/port.png"))),
             ["PumpsValves"] = ("rcd-component-pumpsvalves", 7, new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/Radial/RPD/pump_volume.png"))),

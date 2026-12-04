@@ -2,7 +2,5 @@
 
 namespace Content.Trauma.Shared.Heretic.Components.PathSpecific.Rust;
 
-[RegisterComponent]
-public sealed partial class RustedWallComponent : Component
-{
-}
+[RegisterComponent, NetworkedComponent]
+public sealed partial class RustedWallComponent : Component;

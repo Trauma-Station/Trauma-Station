@@ -25,6 +25,9 @@
         shader: unshaded
   - type: TileEntityEffect
     effects:
+    - !type:SetFireStacks
+      fireProtectionPenetration: 0.35
+      min: 0
     - !type:Flammable
       fireProtectionPenetration: 0.35
       multiplier: 3.75
@@ -301,8 +304,6 @@
     sprite: _Goobstation/Heretic/Effects/effects.rsi
     layers:
     - state: cosmic_carpet
-  - type: RustRequiresPathStage
-    pathStage: 11 # Can't rust
   - type: CosmicField
   - type: SpeedModifierContacts
     walkSpeedModifier: 1.25
@@ -357,8 +358,6 @@
   - type: Icon
     sprite: _Goobstation/Heretic/Entities/paper_wall.rsi
     state: icon
-  - type: RustRequiresPathStage
-    pathStage: 11 # Can't rust
   - type: LabyrinthWall
   - type: ContainmentField
     throwForce: 50
