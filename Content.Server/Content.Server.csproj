@@ -10,6 +10,23 @@
   </PropertyGroup>
   <Import Project="../MSBuild/Content.props" />
   <ItemGroup>
+    <Compile Remove="Connection\NewFolder\**" />
+    <EmbeddedResource Remove="Connection\NewFolder\**" />
+    <None Remove="Connection\NewFolder\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Connection\Blacklist\ipv4_blacklist.txt" />
+    <None Remove="Connection\Blacklist\ipv6_blacklist.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Connection\Blacklist\ipv4_blacklist.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Connection\Blacklist\ipv6_blacklist.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="JetBrains.Annotations" PrivateAssets="All" />
     <PackageReference Include="NetCord" />
     <PackageReference Include="prometheus-net" />
