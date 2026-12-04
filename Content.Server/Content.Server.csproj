@@ -10,11 +10,6 @@
   </PropertyGroup>
   <Import Project="../MSBuild/Content.props" />
   <ItemGroup>
-    <Compile Remove="Connection\NewFolder\**" />
-    <EmbeddedResource Remove="Connection\NewFolder\**" />
-    <None Remove="Connection\NewFolder\**" />
-  </ItemGroup>
-  <ItemGroup>
     <None Remove="Connection\Blacklist\ipv4_blacklist.txt" />
     <None Remove="Connection\Blacklist\ipv6_blacklist.txt" />
   </ItemGroup>
