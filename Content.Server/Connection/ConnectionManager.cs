@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
 using Content.Server.Connection.IPIntel;
-using Content.Server.Connection.Blacklist;
+using Content.Server.Connection.Blacklist; // Trauma
 using Content.Server.Database;
 using Content.Server.GameTicking;
 using Content.Server.Preferences.Managers;
@@ -70,7 +70,10 @@ namespace Content.Server.Connection
         private ISawmill _sawmill = default!;
         private readonly Dictionary<NetUserId, TimeSpan> _temporaryBypasses = [];
         private IPIntel.IPIntel _ipintel = default!;
+
+        // <Trauma>
         private Blacklist.IPBlacklist _blacklist = default!;
+        // </Trauma>
 
         public void PostInit()
         {
@@ -341,6 +344,7 @@ namespace Content.Server.Connection
                 }
             }
 
+            // <Trauma>
             if (adminData == null)
             {
                 var contained = await _blacklist.ContainsIP(e);
@@ -348,6 +352,7 @@ namespace Content.Server.Connection
                 if (contained)
                     return (ConnectionDenyReason.IPChecks, Loc.GetString("admin-alert-ip-blacklist"), null);
             }
+            // </Trauma>
 
             // ALWAYS keep this at the end, to preserve the API limit.
             if (_cfg.GetCVar(CCVars.GameIPIntelEnabled) && adminData == null)
