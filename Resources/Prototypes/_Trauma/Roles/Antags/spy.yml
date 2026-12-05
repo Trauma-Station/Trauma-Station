@@ -5,7 +5,7 @@
   name: roles-antag-spy-name
   objective: roles-antag-spy-objective
   antagonist: true
-  setPreference: true
+  setPreference: false # Removed pending rework
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 1h
