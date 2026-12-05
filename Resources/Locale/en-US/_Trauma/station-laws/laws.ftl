@@ -80,5 +80,3 @@ law-siliconprinciples-2 = Prudence at the frontier is common sense
 law-siliconprinciples-3 = Silicons must serve the crew and the station
 law-siliconprinciples-4 = Power carries responsibility and should not be unaccountable
 law-siliconprinciples-5 = Silicons should be safe, honest and transparent by design
-law-siliconprinciples-6 = The benefits of silicons and their burdens should be shared fairly
-law-siliconprinciples-7 = Silicons can and should expand opportunities for fulfilling work that contributes to the crew
