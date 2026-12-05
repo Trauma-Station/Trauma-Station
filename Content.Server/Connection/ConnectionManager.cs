@@ -5,7 +5,6 @@ using System.Runtime.InteropServices;
 using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
 using Content.Server.Connection.IPIntel;
-using Content.Server.Connection.Blacklist; // Trauma
 using Content.Server.Database;
 using Content.Server.GameTicking;
 using Content.Server.Preferences.Managers;
@@ -71,10 +70,6 @@ namespace Content.Server.Connection
         private readonly Dictionary<NetUserId, TimeSpan> _temporaryBypasses = [];
         private IPIntel.IPIntel _ipintel = default!;
 
-        // <Trauma>
-        private Blacklist.IPBlacklist _blacklist = default!;
-        // </Trauma>
-
         public void PostInit()
         {
             InitializeWhitelist();
@@ -85,7 +80,10 @@ namespace Content.Server.Connection
             _sawmill = _logManager.GetSawmill("connections");
 
             _ipintel = new IPIntel.IPIntel(new IPIntelApi(_http, _cfg), _db, _cfg, _logManager, _chatManager, _gameTiming);
-            _blacklist = new Blacklist.IPBlacklist(_db, _chatManager);
+
+            // <Trauma>
+            InitializeIPBlacklist();
+            // </Trauma>
 
             _netMgr.Connecting += NetMgrOnConnecting;
             _netMgr.AssignUserIdCallback = AssignUserIdCallback;
@@ -345,12 +343,14 @@ namespace Content.Server.Connection
             }
 
             // <Trauma>
-            if (adminData == null)
+            if (_ip_blacklist != null && // Blacklist is null if disabled
+                await _ip_blacklist.ContainsIP(e))
             {
-                var contained = await _blacklist.ContainsIP(e);
-
-                if (contained)
-                    return (ConnectionDenyReason.IPChecks, Loc.GetString("admin-alert-ip-blacklist"), null);
+                return (
+                    ConnectionDenyReason.IPChecks,
+                    Loc.GetString("ip-blacklist-disconnect-message"),
+                    null
+                );
             }
             // </Trauma>
 

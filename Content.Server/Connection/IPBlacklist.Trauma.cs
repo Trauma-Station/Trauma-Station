@@ -1,43 +1,44 @@
 using Content.Server.Chat.Managers;
+using Content.Trauma.Common.CCVar;
 using Content.Server.Database;
 using Content.Shared.Players.PlayTimeTracking;
+using Robust.Shared.Configuration;
 using Robust.Shared.Network;
 using System.Threading.Tasks;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
+using Robust.Shared.Utility;
 
-namespace Content.Server.Connection.Blacklist;
-
-public interface IIPBlacklist
+namespace Content.Server.Connection;
+public sealed class IPBlacklist
 {
-    Task<bool> ContainsIP(NetConnectingArgs e);
-}
-
-public sealed class IPBlacklist : IIPBlacklist
-{
+    private readonly IConfigurationManager _cfg;
     private readonly IServerDbManager _db;
     private readonly IChatManager _chatManager;
     private readonly List<CidrRange> _ipv4Ranges = [];
     private readonly List<CidrRange> _ipv6Ranges = [];
 
-    private TimeSpan _exemptPlaytime;
+    private readonly TimeSpan _exemptPlaytime;
 
-    public IPBlacklist(IServerDbManager db,
-        IChatManager chatManager)
+    private readonly ISawmill _sawmill;
+
+    public IPBlacklist(IConfigurationManager cfg,
+        IServerDbManager db,
+        IChatManager chatManager,
+        ILogManager logManager)
     {
+        _cfg = cfg;
         _db = db;
         _chatManager = chatManager;
 
-        var basePath = Path.Combine(
-            AppContext.BaseDirectory,
-            "Connection",
-            "Blacklist"
-        );
+        _sawmill = logManager.GetSawmill("blacklist");
 
-        LoadRanges(Path.Combine(basePath, "ipv4_blacklist.txt"), _ipv4Ranges);
-        LoadRanges(Path.Combine(basePath, "ipv6_blacklist.txt"), _ipv6Ranges);
+        var basePath = AppContext.BaseDirectory;
+
+        LoadRanges(Path.Combine(basePath, _cfg.GetCVar(TraumaCVars.IPv4Blacklist)), _ipv4Ranges);
+        LoadRanges(Path.Combine(basePath, _cfg.GetCVar(TraumaCVars.IPv6Blacklist)), _ipv6Ranges);
     }
 
     public async Task<bool> ContainsIP(NetConnectingArgs e)
@@ -50,7 +51,6 @@ public sealed class IPBlacklist : IIPBlacklist
         }
 
         // Check playtime, if 0 we skip this check. If player has more playtime then _exemptPlaytime is configured for then they get to skip this check.
-        // Helps with saving your limited request limit.
         if (_exemptPlaytime != TimeSpan.Zero)
         {
             var overallTime = (await _db.GetPlayTimes(e.UserId)).Find(p => p.Tracker == PlayTimeTrackingShared.TrackerOverall);
@@ -68,13 +68,13 @@ public sealed class IPBlacklist : IIPBlacklist
 
         if (contains_ip)
         {
-            _chatManager.SendAdminAlert(Loc.GetString("admin-alert-ip-blacklist-blocked", ("player", username)));
+            _chatManager.SendAdminAlert(Loc.GetString("ip-blacklist-blocked", ("player", username)));
         }
 
         return contains_ip;
     }
 
-    private static void LoadRanges(string filename, List<CidrRange> ranges)
+    private void LoadRanges(string filename, List<CidrRange> ranges)
     {
         var path = Path.Combine(AppContext.BaseDirectory, filename);
 
@@ -90,11 +90,13 @@ public sealed class IPBlacklist : IIPBlacklist
 
             if (CidrRange.TryParse(cidr, out var range))
                 ranges.Add(range);
+            else
+                _sawmill.Error($"Invalid CIDR: {cidr} while parsing blacklist file {path}");
         }
     }
 
     // Could be faster with a Trie data structure, but good enough for now
-    private sealed class CidrRange
+    private readonly struct CidrRange
     {
         private readonly byte[] _network;
         private readonly int _prefixLength;
@@ -108,6 +110,9 @@ public sealed class IPBlacklist : IIPBlacklist
         public bool Contains(IPAddress ip)
         {
             var address = ip.GetAddressBytes();
+
+            if (address.Length != _network.Length)
+                return false;
 
             var fullBytes = _prefixLength / 8;
             var remainingBits = _prefixLength % 8;
@@ -128,7 +133,7 @@ public sealed class IPBlacklist : IIPBlacklist
 
         public static bool TryParse(string cidr, out CidrRange range)
         {
-            range = null!;
+            range = default;
 
             var parts = cidr.Split('/');
 
