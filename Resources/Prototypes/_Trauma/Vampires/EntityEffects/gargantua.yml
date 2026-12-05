@@ -58,6 +58,10 @@
         Caustic: -10
         Radiation: -10
         Poison: -10
+  - !type:ModifyBloodLevel
+    amount: 30 # 10% of your blood level
+  - !type:ModifyBleed
+    amount: -10
   - !type:AdjustReagentGroup
     amount: -10
     group: Toxins
