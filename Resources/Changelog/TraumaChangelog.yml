@@ -17074,3 +17074,12 @@ Entries:
   id: 1835
   time: '2026-12-05T00:25:56.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5453
+- author: Wizard25671
+  changes:
+  - type: Fix
+    message: >-
+      Fixed Rejuvenate II, Gargantua's Rejuv and Coffin not healing blood
+      levels/stopping bleeding
+  id: 1836
+  time: '2026-12-05T15:01:39.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5459
