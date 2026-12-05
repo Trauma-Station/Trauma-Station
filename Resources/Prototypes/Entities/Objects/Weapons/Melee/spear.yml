@@ -52,17 +52,26 @@
       visible: false
   - type: MeleeWeapon
     # <Trauma>
-    canWideSwing: false
     range: 2.2
     attackRate: 0.6
+    lightWideswingAnimation: WeaponArcThrust
+    lightAnimationRotation: -135
     animationRotation: -135
+    heavyWindup: 0.5
+    heavyHitSound:
+      collection: GenericHit
+    heavyDamage:
+      types:
+        Blunt: 10
+    heavyRange: 1.5
+    heavyAngle: 60
     # </Trauma>
     wideAnimationRotation: -135
     damage:
       types:
         Piercing: 10 # Trauma - was 12
     angle: 0
-    animation: WeaponArcThrust
+    animation: WeaponArcSlash # Trauma
     soundHit:
       path: /Audio/Weapons/bladeslice.ogg
   - type: DamageOtherOnHit

@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Damage;
 using Content.Shared.Whitelist;
+using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.Weapons.Melee;
 
@@ -12,12 +15,6 @@ public sealed partial class MeleeWeaponComponent
     /// </summary>
     [DataField]
     public bool CanBeParried = true;
-
-    /// <summary>
-    /// If true, alt attack will use click rather than wide swing
-    /// </summary>
-    [DataField]
-    public bool AltClickAttack;
 
     /// <summary>
     /// Whitelist for the entities that can be hit on click attacks
@@ -37,12 +34,6 @@ public sealed partial class MeleeWeaponComponent
     /// </summary>
     [DataField]
     public bool CanMiss = true;
-
-    /// <summary>
-    /// Applies stamina damage on each successful wideswing hit to the attacker.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public float HeavyStaminaCost = 10f;
 
     [DataField, AutoNetworkedField]
     public EntProtoId MissAnimation = "WeaponArcPunch";
@@ -72,9 +63,65 @@ public sealed partial class MeleeWeaponComponent
     [DataField, AutoNetworkedField]
     public float HeavyPartDamageMultiplier = 1f;
 
+    /// <summary>
+    /// If false, the weapon will not do anything on right click. This also disables disarm attacks!
+    /// </summary>
     [DataField, AutoNetworkedField]
-    public bool CanWideSwing = true;
+    public bool CanHeavyAttack = true;
 
+    /// <summary>
+    /// If true, any light attack that misses the target will become a wideswing instead.
+    /// </summary>
+    [DataField]
+    public bool LightAttackWideswing;
+
+    /// <summary>
+    /// Weapon animation for light attack wideswings.
+    /// </summary>
+    [DataField]
+    public EntProtoId LightWideswingAnimation = "WeaponArcSlash";
+
+    /// <summary>
+    /// Rotation of the animation for light attacks.
+    /// </summary>
+    [DataField]
+    public Angle LightAnimationRotation = Angle.Zero;
+
+    /// <summary>
+    /// Damage that is dealt by a heavy attack. If null, will use base damage instead.
+    /// </summary>
     [DataField, AutoNetworkedField]
-    public float HeavyAttackWoundMultiplier = 0.5f;
+    public DamageSpecifier? HeavyDamage;
+
+    /// <summary>
+    /// Range override for heavy attacks.
+    /// </summary>
+    [DataField]
+    public float? HeavyRange;
+
+    [DataField]
+    public Angle? HeavyAngle;
+
+    [DataField]
+    public SoundSpecifier? HeavyHitSound;
+
+    /// <summary>
+    /// The delay this weapon will have before making a heavy attack.
+    /// </summary>
+    [DataField]
+    public TimeSpan? Windup;
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField]
+    [AutoPausedField]
+    public TimeSpan? WindupTimer;
+
+    /// <summary>
+    /// After windup ends, an attack will be made in this direction.
+    /// Set when the user presses the attack button, so you have to aim in advance.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public Angle? WindupDirection;
+
+    [DataField]
+    public SoundSpecifier WindupSound = new SoundPathSpecifier("/Audio/Effects/thudswoosh.ogg");
 }
