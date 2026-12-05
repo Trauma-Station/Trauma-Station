@@ -81,6 +81,10 @@ namespace Content.Server.Connection
 
             _ipintel = new IPIntel.IPIntel(new IPIntelApi(_http, _cfg), _db, _cfg, _logManager, _chatManager, _gameTiming);
 
+            // <Trauma>
+            InitializeIPBlacklist();
+            // </Trauma>
+
             _netMgr.Connecting += NetMgrOnConnecting;
             _netMgr.AssignUserIdCallback = AssignUserIdCallback;
             _plyMgr.PlayerStatusChanged += PlayerStatusChanged;
@@ -337,6 +341,18 @@ namespace Content.Server.Connection
                     break;
                 }
             }
+
+            // <Trauma>
+            if (_ip_blacklist != null && // Blacklist is null if disabled
+                await _ip_blacklist.ContainsIP(e))
+            {
+                return (
+                    ConnectionDenyReason.IPChecks,
+                    Loc.GetString("ip-blacklist-disconnect-message"),
+                    null
+                );
+            }
+            // </Trauma>
 
             // ALWAYS keep this at the end, to preserve the API limit.
             if (_cfg.GetCVar(CCVars.GameIPIntelEnabled) && adminData == null)
