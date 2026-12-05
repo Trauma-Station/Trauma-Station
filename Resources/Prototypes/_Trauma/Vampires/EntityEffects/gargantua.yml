@@ -59,7 +59,7 @@
         Radiation: -10
         Poison: -10
   - !type:ModifyBloodLevel
-    amount: 50 # 20% of your blood level
+    amount: 30 # 10% of your blood level
   - !type:ModifyBleed
     amount: -10
   - !type:AdjustReagentGroup

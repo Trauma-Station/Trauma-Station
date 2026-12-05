@@ -59,7 +59,7 @@
       Burn: -10
       Airloss: -50
   - !type:ModifyBloodLevel
-    amount: 50 # 20% of your blood level
+    amount: 30 # 10% of your blood level
   - !type:ModifyBleed
     amount: -10
   - !type:AdjustReagentGroup
