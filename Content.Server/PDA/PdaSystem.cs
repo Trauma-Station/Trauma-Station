@@ -232,8 +232,9 @@ namespace Content.Server.PDA
                 pda.StationName,
                 showUplink,
                 hasInstrument,
-                address)
-            { HasJobBoard = showUplink && HasComp<RemoteJobListingsComponent>(uid) }; // Trauma
+                address);
+
+            state.HasJobBoard = showUplink && HasComp<RemoteJobListingsComponent>(uid); // Trauma
 
             _ui.SetUiState(uid, PdaUiKey.Key, state);
         }
