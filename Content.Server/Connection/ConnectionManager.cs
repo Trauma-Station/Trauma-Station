@@ -343,8 +343,7 @@ namespace Content.Server.Connection
             }
 
             // <Trauma>
-            if (_ip_blacklist != null && // Blacklist is null if disabled
-                await _ip_blacklist.ContainsIP(e))
+            if (await _ip_blacklist.ContainsIP(e))
             {
                 return (
                     ConnectionDenyReason.IPChecks,

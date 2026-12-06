@@ -13,6 +13,12 @@ public sealed partial class TraumaCVars
         CVarDef.Create("trauma.ip_blacklist_enabled", false, CVar.SERVERONLY);
 
     /// <summary>
+    /// Amount of playtime, in minutes, needed to be exempt from IP blacklisting. 0 to disable.
+    /// </summary>
+    public static readonly CVarDef<uint> IPBlacklistExemptPlaytime =
+        CVarDef.Create("trauma.ip_blacklist_exempt_playtime", 0u, CVar.SERVERONLY);
+
+    /// <summary>
     /// Path from BaseDirectory to text file containing IPv4 CIDR ranges to blacklist.
     /// </summary>
     public static readonly CVarDef<string> IPv4Blacklist =

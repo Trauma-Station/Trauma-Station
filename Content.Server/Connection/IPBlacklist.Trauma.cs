@@ -17,10 +17,18 @@ public sealed class IPBlacklist
     private readonly IConfigurationManager _cfg;
     private readonly IServerDbManager _db;
     private readonly IChatManager _chatManager;
-    private readonly List<CidrRange> _ipv4Ranges = [];
-    private readonly List<CidrRange> _ipv6Ranges = [];
 
-    private readonly TimeSpan _exemptPlaytime;
+    // IPv4 list
+    private List<CidrRange> _ipv4Ranges = [];
+    private string _ipv4Path = string.Empty;
+
+    // IPv6 list
+    private List<CidrRange> _ipv6Ranges = [];
+    private string _ipv6Path = string.Empty;
+
+    // Cooldowns
+    private readonly Dictionary<Guid, DateTime> _alertCooldowns = [];
+    private static readonly TimeSpan AlertCooldown = TimeSpan.FromMinutes(2);
 
     private readonly ISawmill _sawmill;
 
@@ -33,53 +41,81 @@ public sealed class IPBlacklist
         _db = db;
         _chatManager = chatManager;
 
-        _sawmill = logManager.GetSawmill("blacklist");
-
-        var basePath = AppContext.BaseDirectory;
-
-        LoadRanges(Path.Combine(basePath, _cfg.GetCVar(TraumaCVars.IPv4Blacklist)), _ipv4Ranges);
-        LoadRanges(Path.Combine(basePath, _cfg.GetCVar(TraumaCVars.IPv6Blacklist)), _ipv6Ranges);
+        _sawmill = logManager.GetSawmill("ip_blacklist");
     }
 
     public async Task<bool> ContainsIP(NetConnectingArgs e)
     {
-        // Check Exemption flags, let them skip if they have them.
-        var flags = await _db.GetBanExemption(e.UserId);
-        if ((flags & (ServerBanExemptFlags.Datacenter | ServerBanExemptFlags.BlacklistedRange)) != 0)
-        {
+        if (!_cfg.GetCVar(TraumaCVars.IPBlacklistEnabled))
             return false;
-        }
 
-        // Check playtime, if 0 we skip this check. If player has more playtime then _exemptPlaytime is configured for then they get to skip this check.
-        if (_exemptPlaytime != TimeSpan.Zero)
-        {
-            var overallTime = (await _db.GetPlayTimes(e.UserId)).Find(p => p.Tracker == PlayTimeTrackingShared.TrackerOverall);
-            if (overallTime != null && overallTime.TimeSpent >= _exemptPlaytime)
-            {
-                return false;
-            }
-        }
+        EnsureBlacklistsLoaded();
 
         var ip = e.IP.Address;
-        var username = e.UserName;
+        if (ip.IsIPv4MappedToIPv6)
+            ip = ip.MapToIPv4();
 
-        var ranges = ip.AddressFamily == AddressFamily.InterNetwork ? _ipv4Ranges : _ipv6Ranges;
-        var contains_ip = ranges.Any(range => range.Contains(ip));
+        var ranges = ip.AddressFamily == AddressFamily.InterNetwork
+            ? _ipv4Ranges
+            : _ipv6Ranges;
 
-        if (contains_ip)
+        // If IP isn't blacklisted, everything gud
+        if (!ranges.Any(range => range.Contains(ip.GetAddressBytes())))
+            return false;
+
+        // If player has exemption, everything oki
+        var flags = await _db.GetBanExemption(e.UserId);
+        if ((flags & (ServerBanExemptFlags.Datacenter | ServerBanExemptFlags.BlacklistedRange)) != 0)
+            return false;
+
+        // If enough playtime, everything fine
+        var exemptPlaytimeMinutes = _cfg.GetCVar(TraumaCVars.IPBlacklistExemptPlaytime);
+        if (exemptPlaytimeMinutes > 0)
         {
-            _chatManager.SendAdminAlert(Loc.GetString("ip-blacklist-blocked", ("player", username)));
+            var overallTime = (await _db.GetPlayTimes(e.UserId)).Find(p => p.Tracker == PlayTimeTrackingShared.TrackerOverall);
+            if (overallTime != null && overallTime.TimeSpent >= TimeSpan.FromMinutes(exemptPlaytimeMinutes))
+                return false;
         }
 
-        return contains_ip;
+        var now = DateTime.UtcNow;
+        if (!_alertCooldowns.TryGetValue(e.UserId, out var lastAlert) || now - lastAlert >= AlertCooldown)
+        {
+            _alertCooldowns[e.UserId] = now;
+            _chatManager.SendAdminAlert(
+                Loc.GetString("ip-blacklist-blocked", ("player", e.UserName)));
+        }
+
+        return true;
     }
 
-    private void LoadRanges(string filename, List<CidrRange> ranges)
+    private void EnsureBlacklistsLoaded()
     {
+        var ipv4Path = _cfg.GetCVar(TraumaCVars.IPv4Blacklist);
+        var ipv6Path = _cfg.GetCVar(TraumaCVars.IPv6Blacklist);
+
+        if (_ipv4Path != ipv4Path)
+        {
+            _ipv4Ranges = LoadBlacklist(ipv4Path);
+            _ipv4Path = ipv4Path;
+        }
+
+        if (_ipv6Path != ipv6Path)
+        {
+            _ipv6Ranges = LoadBlacklist(ipv6Path);
+            _ipv6Path = ipv6Path;
+        }
+    }
+
+    private List<CidrRange> LoadBlacklist(string filename)
+    {
+        var ranges = new List<CidrRange>();
         var path = Path.Combine(AppContext.BaseDirectory, filename);
 
         if (!File.Exists(path))
-            throw new FileNotFoundException($"IP blacklist file not found: {path}");
+        {
+            _sawmill.Error($"IP blacklist file not found: {path}");
+            return ranges;
+        }
 
         foreach (var line in File.ReadLines(path))
         {
@@ -93,6 +129,9 @@ public sealed class IPBlacklist
             else
                 _sawmill.Error($"Invalid CIDR: {cidr} while parsing blacklist file {path}");
         }
+
+        _sawmill.Info($"Loaded IP blacklist file: {path}");
+        return ranges;
     }
 
     // Could be faster with a Trie data structure, but good enough for now
@@ -107,10 +146,8 @@ public sealed class IPBlacklist
             _prefixLength = prefixLength;
         }
 
-        public bool Contains(IPAddress ip)
+        public bool Contains(ReadOnlySpan<byte> address)
         {
-            var address = ip.GetAddressBytes();
-
             if (address.Length != _network.Length)
                 return false;
 
@@ -128,7 +165,8 @@ public sealed class IPBlacklist
 
             var mask = (byte) (0xFF << (8 - remainingBits));
 
-            return (address[fullBytes] & mask) == (_network[fullBytes] & mask);
+            return (address[fullBytes] & mask) ==
+                   (_network[fullBytes] & mask);
         }
 
         public static bool TryParse(string cidr, out CidrRange range)
