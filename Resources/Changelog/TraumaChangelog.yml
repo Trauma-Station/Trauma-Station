@@ -17083,3 +17083,10 @@ Entries:
   id: 1836
   time: '2026-12-05T15:01:39.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5459
+- author: Pi-tanium
+  changes:
+  - type: Tweak
+    message: Vial profit reduced to $6 per vial, or $180 per crate.
+  id: 1837
+  time: '2026-12-06T20:35:09.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5455
