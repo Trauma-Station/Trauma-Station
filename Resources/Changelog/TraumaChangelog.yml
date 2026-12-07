@@ -17126,3 +17126,12 @@ Entries:
   id: 1841
   time: '2026-12-07T16:14:15.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5463
+- author: Endothermix
+  changes:
+  - type: Add
+    message: >-
+      Warden's locker now contains combat, magic and neural dampener skillchips,
+      useful for containing martial artists.
+  id: 1842
+  time: '2026-12-07T16:16:07.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5442
