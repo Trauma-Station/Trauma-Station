@@ -29,13 +29,6 @@ public sealed partial class SpyRoleComponent : BaseMindRoleComponent
     public EntityUid? Rule;
 
     /// <summary>
-    /// Rewards that are available for collection
-    /// Either SpyRewardPrototype or ListingPrototype
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public List<string> AvailableRewards = new();
-
-    /// <summary>
     /// How many bounties did we claim
     /// Used for roundend manifest
     /// </summary>
