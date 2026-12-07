@@ -17112,3 +17112,10 @@ Entries:
   id: 1839
   time: '2026-12-07T09:43:39.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5437
+- author: effigyofdarkness
+  changes:
+  - type: Add
+    message: Added a new lawset Silicon Principles, Ion storms can roll it.
+  id: 1840
+  time: '2026-12-07T09:55:56.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5461
