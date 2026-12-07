@@ -1,22 +1,21 @@
 using Content.Server.Chat.Managers;
-using Content.Trauma.Common.CCVar;
 using Content.Server.Database;
 using Content.Shared.Players.PlayTimeTracking;
+using Content.Trauma.Common.CCVar;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
-using System.Threading.Tasks;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
-using Robust.Shared.Utility;
+using System.Threading.Tasks;
 
 namespace Content.Server.Connection;
-public sealed class IPBlacklist
+public sealed class IPBlacklist(IConfigurationManager cfg,
+    IServerDbManager db,
+    IChatManager chatManager,
+    ILogManager logManager)
 {
-    private readonly IConfigurationManager _cfg;
-    private readonly IServerDbManager _db;
-    private readonly IChatManager _chatManager;
 
     // IPv4 list
     private List<CidrRange> _ipv4Ranges = [];
@@ -30,23 +29,11 @@ public sealed class IPBlacklist
     private readonly Dictionary<Guid, DateTime> _alertCooldowns = [];
     private static readonly TimeSpan AlertCooldown = TimeSpan.FromMinutes(2);
 
-    private readonly ISawmill _sawmill;
-
-    public IPBlacklist(IConfigurationManager cfg,
-        IServerDbManager db,
-        IChatManager chatManager,
-        ILogManager logManager)
-    {
-        _cfg = cfg;
-        _db = db;
-        _chatManager = chatManager;
-
-        _sawmill = logManager.GetSawmill("ip_blacklist");
-    }
+    private readonly ISawmill _sawmill = logManager.GetSawmill("ip_blacklist");
 
     public async Task<bool> ContainsIP(NetConnectingArgs e)
     {
-        if (!_cfg.GetCVar(TraumaCVars.IPBlacklistEnabled))
+        if (!cfg.GetCVar(TraumaCVars.IPBlacklistEnabled))
             return false;
 
         EnsureBlacklistsLoaded();
@@ -64,15 +51,15 @@ public sealed class IPBlacklist
             return false;
 
         // If player has exemption, everything oki
-        var flags = await _db.GetBanExemption(e.UserId);
+        var flags = await db.GetBanExemption(e.UserId);
         if ((flags & (ServerBanExemptFlags.Datacenter | ServerBanExemptFlags.BlacklistedRange)) != 0)
             return false;
 
         // If enough playtime, everything fine
-        var exemptPlaytimeMinutes = _cfg.GetCVar(TraumaCVars.IPBlacklistExemptPlaytime);
+        var exemptPlaytimeMinutes = cfg.GetCVar(TraumaCVars.IPBlacklistExemptPlaytime);
         if (exemptPlaytimeMinutes > 0)
         {
-            var overallTime = (await _db.GetPlayTimes(e.UserId)).Find(p => p.Tracker == PlayTimeTrackingShared.TrackerOverall);
+            var overallTime = (await db.GetPlayTimes(e.UserId)).Find(p => p.Tracker == PlayTimeTrackingShared.TrackerOverall);
             if (overallTime != null && overallTime.TimeSpent >= TimeSpan.FromMinutes(exemptPlaytimeMinutes))
                 return false;
         }
@@ -81,7 +68,7 @@ public sealed class IPBlacklist
         if (!_alertCooldowns.TryGetValue(e.UserId, out var lastAlert) || now - lastAlert >= AlertCooldown)
         {
             _alertCooldowns[e.UserId] = now;
-            _chatManager.SendAdminAlert(
+            chatManager.SendAdminAlert(
                 Loc.GetString("ip-blacklist-blocked", ("player", e.UserName)));
         }
 
@@ -90,8 +77,8 @@ public sealed class IPBlacklist
 
     private void EnsureBlacklistsLoaded()
     {
-        var ipv4Path = _cfg.GetCVar(TraumaCVars.IPv4Blacklist);
-        var ipv6Path = _cfg.GetCVar(TraumaCVars.IPv6Blacklist);
+        var ipv4Path = cfg.GetCVar(TraumaCVars.IPv4Blacklist);
+        var ipv6Path = cfg.GetCVar(TraumaCVars.IPv6Blacklist);
 
         if (_ipv4Path != ipv4Path)
         {

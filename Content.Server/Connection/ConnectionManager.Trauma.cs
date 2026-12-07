@@ -1,5 +1,3 @@
-using Content.Trauma.Common.CCVar;
-
 namespace Content.Server.Connection;
 
 public sealed partial class ConnectionManager
