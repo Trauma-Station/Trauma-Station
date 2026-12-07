@@ -258,13 +258,6 @@
 
 - type: spyBounty
   parent: MediumBountyBase
-  id: Teg
-  departmentBlacklist: [Engineering]
-  selector: !type:SpyStealTargetBountySelectorEvent
-    stealTarget: Teg
-
-- type: spyBounty
-  parent: MediumBountyBase
   id: PlantRD
   jobBlacklist: [ResearchDirector]
   selector: !type:SpyStealTargetBountySelectorEvent
