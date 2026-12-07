@@ -92,3 +92,12 @@
   components:
   - type: SiliconLawProvider
     laws: StrategySimulatorLawset
+
+- type: entity
+  parent: BaseSiliconLawboard
+  id: SiliconPrinciplesCircuitBoard
+  name: law board (Silicon Principles)
+  description: An electronics board containing the Silicon Principles lawset.
+  components:
+  - type: SiliconLawProvider
+    laws: SiliconPrinciplesLawset

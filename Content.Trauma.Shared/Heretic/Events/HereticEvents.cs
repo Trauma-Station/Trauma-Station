@@ -35,7 +35,7 @@ public sealed partial class EventHereticResolveStarGazer : EntityEventArgs;
 public sealed partial class EventHereticAddKnowledge : EntityEventArgs
 {
     [DataField(required: true)]
-    public List<ProtoId<HereticKnowledgePrototype>> Knowledge;
+    public ProtoId<HereticKnowledgePrototype> Knowledge;
 }
 
 [DataDefinition]

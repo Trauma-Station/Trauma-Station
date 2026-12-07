@@ -60,11 +60,11 @@ knowledge-path-ash-s6-desc =
     The Nightwatcher was lost. That's what the Watch believed. Yet he walked the world, unnoticed by the masses.
 
     Allows you to transmute a lantern or a flashlight, a flare, a pile of ash and a lighter to create a Cracked Lantern.
-    The lantern works as a flash that also ignites victims.
     It is a home to Hint, a creature that reveals itself when you hold lantern in your hand.
     Hint follows behind you and attacks enemies when nearby.
     You can hit a person with the lantern, which will force Hint to follow that person.
     After taking enough damage or moving too far away from the lantern, hint will return to you.
+    The lantern also works as a flash when used in hand.
 
 knowledge-path-ash-s7-name = Fiery Blade
 knowledge-path-ash-s7-desc =

@@ -14,7 +14,8 @@ public sealed partial class SharedEntityEffectsSystem
         bool predicted = true) // Trauma
     {
         var proto = ProtoMan.Index(id);
-        if (_condition.TryConditions(target, proto.Conditions))
+        if (_condition.TryConditions(target, proto.Conditions,
+            user)) // Trauma
             ApplyEffects(target, proto.Effects, scale, user,
                 predicted: predicted); // Trauma
     }

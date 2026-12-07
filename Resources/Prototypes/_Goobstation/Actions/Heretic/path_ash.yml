@@ -122,24 +122,3 @@
     requireMagicItem: true
   - type: SpeakOnAction
     sentence: heretic-speech-ash-cascade
-
-- type: entity
-  parent: BaseToggleAction
-  id: ActionHereticScorchedMantleToggleFlames
-  name: Toggle Flames
-  description: Toggles passive fire stack generation.
-  components:
-  - type: Action
-    checkCanInteract: false
-    checkConsciousness: false
-    raiseOnAction: true
-    itemIconStyle: NoItem
-  - type: Sprite
-    sprite: _Goobstation/Heretic/abilities_heretic.rsi
-    layers:
-    - state: flames
-      map: [ "enum.ActionVisuals.Icon" ]
-    - state: flames_on
-      visible: false
-      map: [ "enum.ActionVisuals.IconToggled" ]
-  - type: ToggleAction

@@ -36,12 +36,15 @@ using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Ranged.Systems;
 using Content.Trauma.Common.CollectiveMind;
+using Content.Trauma.Common.Wizard;
 using Content.Trauma.Shared.Heretic.Components;
 using Content.Trauma.Shared.Heretic.Components.Ghoul;
 using Content.Trauma.Shared.Heretic.Components.StatusEffects;
 using Content.Trauma.Shared.Heretic.Events;
+using Content.Trauma.Shared.Heretic.Rituals;
 using Content.Trauma.Shared.Heretic.Systems.PathSpecific.Cosmos;
 using Content.Trauma.Shared.Heretic.Systems.PathSpecific.Void;
+using Content.Trauma.Shared.Teleportation;
 using Content.Trauma.Shared.Wizard.FadingTimedDespawn;
 using Content.Trauma.Shared.Wizard.SanguineStrike;
 using Robust.Shared.Audio.Systems;
@@ -97,8 +100,11 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
     [Dependency] private SharedSanguineStrikeSystem _lifesteal = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedFlashSystem _flash = default!;
+    [Dependency] private TeleportSystem _teleport = default!;
+    [Dependency] private CommonActionSpellSystem _actionSpell = default!;
 
     [Dependency] private EntityQuery<GhoulComponent> _ghoulQuery = default!;
+    [Dependency] private EntityQuery<LimitedRitualComponent> _limitedQuery = default!;
 
     private CompName _graspName;
 
@@ -115,6 +121,20 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
         SubscribeBlade();
 
         CacheDamageTypes();
+    }
+
+    private int GetHereticPassiveLevel(EntityUid ent,
+        out HereticComponent? heretic,
+        HereticPath? requiredPath = null,
+        int nonHereticFallback = 3)
+    {
+        if (!Heretic.TryGetHereticComponent(ent, out heretic, out _))
+            return nonHereticFallback;
+
+        if (requiredPath is { } path && heretic.CurrentPath != path)
+            return 1;
+
+        return heretic.PassiveLevel;
     }
 
     [SubscribeLocalEvent]
@@ -270,26 +290,24 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
         EntityCoordinates coords,
         EntProtoId toSpawn,
         float speed,
-        EntityUid? target)
+        EntityUid? target,
+        EntityCoordinates? fromCoords = null)
     {
         var xform = Transform(performer);
-        var fromCoords = xform.Coordinates;
-        var toCoords = coords;
+        fromCoords ??= xform.Coordinates;
 
-        var fromMap = _transform.ToMapCoordinates(fromCoords);
+        var fromMap = _transform.ToMapCoordinates(fromCoords.Value);
         var spawnCoords = _map.TryFindGridAt(fromMap, out var gridUid, out _)
-            ? _transform.WithEntityId(fromCoords, gridUid)
+            ? _transform.WithEntityId(fromCoords.Value, gridUid)
             : new(_map.GetMap(fromMap.MapId), fromMap.Position);
 
         var userVelocity = _physics.GetMapLinearVelocity(spawnCoords);
 
         var projectile = PredictedSpawnAtPosition(toSpawn, spawnCoords);
-        var direction = _transform.ToMapCoordinates(toCoords).Position -
-                        _transform.ToMapCoordinates(spawnCoords).Position;
+        var direction = _transform.ToMapCoordinates(coords).Position -
+                        _transform.ToMapCoordinates(xform.Coordinates).Position;
         _gun.ShootProjectile(projectile, direction, userVelocity, performer, performer, speed);
-
-        if (target != null)
-            _gun.SetTarget(projectile, target.Value, out _);
+        _gun.SetTarget(projectile, target, out _);
 
         return projectile;
     }

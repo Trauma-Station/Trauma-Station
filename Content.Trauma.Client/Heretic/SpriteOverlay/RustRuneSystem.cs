@@ -13,15 +13,7 @@ public sealed partial class RustRuneSystem : SpriteOverlaySystem<RustRuneCompone
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private IRobustRandom _random = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<RustRuneComponent, IconSmoothCornersInitializedEvent>(OnIconSmoothInit);
-
-        SubscribeLocalEvent<SpriteRandomOffsetComponent, ComponentStartup>(OnStartup);
-    }
-
+    [SubscribeLocalEvent]
     private void OnStartup(Entity<SpriteRandomOffsetComponent> ent, ref ComponentStartup args)
     {
         var (uid, comp) = ent;
@@ -29,6 +21,7 @@ public sealed partial class RustRuneSystem : SpriteOverlaySystem<RustRuneCompone
         Sprite.SetOffset(uid, _random.NextVector2Box(comp.MinX, comp.MinY, comp.MaxX, comp.MaxY));
     }
 
+    [SubscribeLocalEvent]
     private void OnIconSmoothInit(Entity<RustRuneComponent> ent, ref IconSmoothCornersInitializedEvent args)
     {
         RemoveOverlay(ent.Owner, ent.Comp);

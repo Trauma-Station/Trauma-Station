@@ -7,8 +7,7 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_blade.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - CuttingEdge
+    knowledge: CuttingEdge
   cost:
     KnowledgePoint: 0
   categories:
@@ -35,8 +34,7 @@
   icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - GraspOfBlade
+    knowledge: GraspOfBlade
   cost:
     KnowledgePoint: 0
   categories:
@@ -56,8 +54,7 @@
   icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - MarkOfBlade
+    knowledge: MarkOfBlade
   cost:
     KnowledgePoint: 0
   categories:
@@ -78,8 +75,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: hook_on }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - ChampionHook
+    knowledge: ChampionHook
   cost:
     KnowledgePoint: 2
   categories:
@@ -99,8 +95,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: sacraments }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - SacramentsOfPower
+    knowledge: SacramentsOfPower
   cost:
     KnowledgePoint: 2
   categories:
@@ -120,8 +115,7 @@
   icon: { sprite: _Goobstation/Heretic/Clothing/OuterClothing/blade_armor.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - ArmorBlade
+    knowledge: ArmorBlade
   cost:
     KnowledgePoint: 1
   categories:
@@ -142,8 +136,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: furious_steel }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - FuriousSteel
+    knowledge: FuriousSteel
   cost:
     KnowledgePoint: 2
   categories:
@@ -163,8 +156,7 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_blade.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - EmpoweredBlades
+    knowledge: EmpoweredBlades
   cost:
     KnowledgePoint: 2
   categories:
@@ -185,8 +177,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: among_sheep }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - WolvesAmongSheep
+    knowledge: WolvesAmongSheep
   cost:
     KnowledgePoint: 2
   categories:
@@ -206,8 +197,7 @@
   icon: { sprite: _Goobstation/Heretic/items.rsi, state: protective_blade }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - AscensionBlade
+    knowledge: AscensionBlade
   cost:
     KnowledgePoint: 2
   categories:

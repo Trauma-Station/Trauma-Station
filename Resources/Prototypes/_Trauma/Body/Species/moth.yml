@@ -91,9 +91,7 @@
   - !type:AnyCondition
     conditions:
     - !type:SpeciesCondition
-      species: Moth
-    - !type:SpeciesCondition
-      species: Vox
+      species: [Moth, Vox]
   effects:
   - !type:Emote
     emote: Flip

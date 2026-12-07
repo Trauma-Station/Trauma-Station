@@ -16,7 +16,6 @@ public sealed class HadMindSystem : EntitySystem
     private void OnAdded(Entity<MindContainerComponent> ent, ref MindAddedMessage args)
     {
         ent.Comp.HadMind = true;
-        ent.Comp.OldMind = args.Mind;
         Dirty(ent);
     }
 }

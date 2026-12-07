@@ -1,35 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared.EntityConditions;
-using Content.Shared.EntityEffects;
+using Content.Trauma.Shared.ComplexEffects;
 
 namespace Content.Trauma.Shared.Heretic.Rituals;
 
-[ByRefEvent]
-public readonly record struct HereticRitualEffectEvent<T>(T Effect, Entity<HereticRitualRaiserComponent> Ritual, EntityUid? User, bool Predicted)
-    where T : EntityEffectBase<T>
-{
-    public readonly T Effect = Effect;
-
-    public readonly Entity<HereticRitualRaiserComponent> Ritual = Ritual;
-
-    public readonly EntityUid? User = User;
-
-    public readonly bool Predicted = Predicted;
-}
-
-[ByRefEvent]
-public record struct HereticRitualConditionEvent<T>(T Condition, Entity<HereticRitualRaiserComponent> Ritual, EntityUid? user)
-    where T : EntityConditionBase<T>
-{
-    public bool Result;
-
-    public readonly T Condition = Condition;
-
-    public readonly Entity<HereticRitualRaiserComponent> Ritual = Ritual;
-
-    public readonly EntityUid? User = user;
-}
-
+/// <summary>
+/// Raised on ritual after heretic is set as ritual's owner
+/// </summary>
 [ByRefEvent]
 public readonly record struct HereticRitualOwnerSetEvent(EntityUid Owner);
+
+/// <summary>
+/// Raised on ritual on invoke attempt for additional logic that can cancel it (like output limit)
+/// </summary>
+[ByRefEvent]
+public record struct HereticRitualInvokeAttemptEvent(EntityUid User,
+    Entity<ComplexEffectRaiserComponent, HereticRitualComponent> Ritual,
+    bool Result = false,
+    bool Handled = false,
+    string? FailMessage = null);

@@ -20,10 +20,11 @@ public abstract partial class SharedHereticAbilitySystem
     [SubscribeLocalEvent]
     private void OnIncreaseFleshGhoulLimit(Entity<HereticComponent> ent, ref IncreaseFleshGhoulLimitEvent args)
     {
-        if (Heretic.TryGetRitual(ent.Owner, args.ImperfectRitual, out var ritual))
+        if (Heretic.GetRitual(ent.Owner, args.ImperfectRitual) is { } ritual &&
+            _limitedQuery.TryComp(ritual, out var limited))
         {
-            ritual.Value.Comp.Limit += args.VoicelessDeadLimitIncrease;
-            Dirty(ritual.Value);
+            limited.Limit += args.VoicelessDeadLimitIncrease;
+            Dirty(ritual, limited);
         }
 
         if (!TryComp(ent, out FleshHereticMindComponent? fleshMind))
@@ -49,7 +50,7 @@ public abstract partial class SharedHereticAbilitySystem
     [SubscribeLocalEvent]
     private void OnTouchSpellUsed(Entity<FleshSurgeryComponent> ent, ref TouchSpellUsedEvent args)
     {
-        if (!TryComp(args.Target, out GhoulComponent? ghoul))
+        if (!_ghoulQuery.TryComp(args.Target, out var ghoul))
             return;
         args.Invoke = true;
         HealGhoul((args.Target, ghoul));

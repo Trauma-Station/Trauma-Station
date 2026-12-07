@@ -1,121 +1,56 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared.EntityConditions;
 using Content.Shared.EntityEffects;
-using Content.Shared.FixedPoint;
-using Content.Shared.Polymorph;
-using Content.Shared.Store;
-using Content.Shared.Tag;
-using Content.Trauma.Shared.Heretic.Components;
 using Content.Trauma.Shared.Heretic.Components.Ghoul;
+using Content.Trauma.Shared.ComplexEffects;
+using Content.Trauma.Shared.ComplexEffects.Effects;
 
 namespace Content.Trauma.Shared.Heretic.Rituals;
 
-public abstract partial class BaseRitualEffect<T> : EntityEffectBase<T>, IHereticRitualEntry
-    where T : EntityEffectBase<T>
-{
-    [DataField]
-    public string ApplyOn = string.Empty;
-
-    [DataField]
-    public EntityCondition[]? IndividualConditions;
-
-    public virtual bool ForceApplyOnRitual => false;
-
-    public override void RaiseEvent(EntityUid target, IEntityEffectRaiser raiser, float scale, EntityUid? user, bool predicted)
-    {
-        if (raiser is not HereticRitualRaiser ritualRaiser)
-            return;
-
-        if (ApplyOn == string.Empty || ForceApplyOnRitual)
-        {
-            if (ritualRaiser.TryConditions(target, IndividualConditions))
-                base.RaiseEvent(target, raiser, scale, user, predicted);
-            return;
-        }
-
-        foreach (var t in ritualRaiser.GetTargets<EntityUid>(ApplyOn))
-        {
-            if (!ritualRaiser.TryConditions(t, IndividualConditions))
-                continue;
-
-            base.RaiseEvent(t, raiser, scale, user, predicted);
-        }
-    }
-}
-
-public abstract partial class OutputRitualEffect<T> : BaseRitualEffect<T> where T : BaseRitualEffect<T>
+/// <summary>
+/// Same as <see cref="SaveResultComplexEffect"/> but also checks if heretic ritual's limit isn't reached and adds
+/// entities to limited output
+/// </summary>
+public sealed partial class AddToLimitRitualEffect : BaseComplexEffect<AddToLimitRitualEffect>
 {
     [DataField(required: true)]
     public string Result;
-}
 
-public sealed partial class AddToLimitRitualEffect : OutputRitualEffect<AddToLimitRitualEffect>
-{
     public override void RaiseEvent(EntityUid target, IEntityEffectRaiser raiser, float scale, EntityUid? user, bool predicted)
     {
-        if (ApplyOn == string.Empty || ForceApplyOnRitual)
+        if (ApplyOn == string.Empty)
             return;
 
-        if (raiser is not HereticRitualRaiser ritualRaiser)
+        if (raiser is not ComplexEffectRaiser ritualRaiser)
             return;
 
-        var ritual = ritualRaiser.EntMan.GetComponent<HereticRitualComponent>(ritualRaiser.Ritual);
-
-        if (ritual.Limit <= 0)
-            return;
+        var comp = ritualRaiser.EntMan.GetComponent<LimitedRitualComponent>(ritualRaiser.Raiser);
 
         var result = new HashSet<EntityUid>();
         foreach (var t in ritualRaiser.GetTargets<EntityUid>(ApplyOn))
         {
-            if (ritual.LimitedOutput.Count >= ritual.Limit)
+            if (comp.LimitedOutput.Count >= comp.Limit)
                 break;
 
-            if (!ritualRaiser.TryConditions(t, IndividualConditions))
+            if (!ritualRaiser.TryConditions(t, IndividualConditions, user))
                 continue;
 
-            ritual.LimitedOutput.Add(t);
+            comp.LimitedOutput.Add(t);
             result.Add(t);
         }
 
-        if (result.Count > 0)
-            ritualRaiser.SaveResult(Result, result);
-    }
-}
-
-public sealed partial class SaveResultRitualEffect : OutputRitualEffect<SaveResultRitualEffect>
-{
-    public override void RaiseEvent(EntityUid target, IEntityEffectRaiser raiser, float scale, EntityUid? user, bool predicted)
-    {
-        if (ApplyOn == string.Empty || ForceApplyOnRitual)
+        if (result.Count == 0)
             return;
-
-        if (raiser is not HereticRitualRaiser ritualRaiser)
-            return;
-
-        var result = new HashSet<EntityUid>();
-        foreach (var t in ritualRaiser.GetTargets<EntityUid>(ApplyOn))
-        {
-            if (!ritualRaiser.TryConditions(t, IndividualConditions))
-                continue;
-
-            result.Add(t);
-        }
 
         ritualRaiser.SaveResult(Result, result);
+        ritualRaiser.EntMan.Dirty(ritualRaiser.Raiser, comp);
     }
 }
 
-public sealed partial class LookupRitualEffect : OutputRitualEffect<LookupRitualEffect>
-{
-    [DataField]
-    public float Range = 1.5f;
-
-    [DataField]
-    public LookupFlags Flags = LookupFlags.Uncontained;
-}
-
-public sealed partial class SacrificeEffect : BaseRitualEffect<SacrificeEffect>
+/// <summary>
+/// Gibs the target, and adds knowledge and objective progress to heretic
+/// </summary>
+public sealed partial class SacrificeEffect : BaseComplexEffect<SacrificeEffect>
 {
     [DataField]
     public EntProtoId SacrificeObjective = "HereticSacrificeObjective";
@@ -124,57 +59,28 @@ public sealed partial class SacrificeEffect : BaseRitualEffect<SacrificeEffect>
     public EntProtoId SacrificeHeadObjective = "HereticSacrificeHeadObjective";
 }
 
-public sealed partial class EffectsRitualEffect : BaseRitualEffect<EffectsRitualEffect>
+/// <summary>
+/// Locates limited output around the origin, with distance to origin more than MinRange,
+/// saves the closest one as Result
+/// </summary>
+public sealed partial class FindLostLimitedOutputEffect : BaseComplexEffect<FindLostLimitedOutputEffect>
 {
     [DataField(required: true)]
-    public EntityEffect[] Effects = default!;
-}
+    public string Result;
 
-public sealed partial class SpawnRitualEffect : BaseRitualEffect<SpawnRitualEffect>
-{
-    [DataField]
-    public ProtoId<TagPrototype> ForceMinionTag = "ForceHereticMinion";
-
-    [DataField(required: true)]
-    public Dictionary<EntProtoId, int> Output;
-}
-
-public sealed partial class PathBasedSpawnEffect : BaseRitualEffect<PathBasedSpawnEffect>
-{
-    [DataField(required: true)]
-    public EntProtoId FallbackOutput;
-
-    [DataField(required: true)]
-    public Dictionary<HereticPath, EntProtoId> Output;
-}
-
-public sealed partial class FindLostLimitedOutputEffect : OutputRitualEffect<FindLostLimitedOutputEffect>
-{
     [DataField]
     public float MinRange = 1.5f;
 }
 
-public sealed partial class UpdateKnowledgeEffect : BaseRitualEffect<UpdateKnowledgeEffect>
-{
-    [DataField(required: true)]
-    public Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> Knowledge;
-}
+/// <summary>
+/// Teleports targets to ritual rune
+/// </summary>
+public sealed partial class TeleportToRuneEffect : BaseComplexEffect<TeleportToRuneEffect>;
 
-public sealed partial class RemoveRitualsEffect : BaseRitualEffect<RemoveRitualsEffect>
-{
-    [DataField(required: true)]
-    public List<ProtoId<TagPrototype>> RitualTags = new();
-}
-
-public sealed partial class OpenRuneBuiEffect : BaseRitualEffect<OpenRuneBuiEffect>
-{
-    [DataField(required: true)]
-    public Enum Key;
-}
-
-public sealed partial class TeleportToRuneEffect : BaseRitualEffect<TeleportToRuneEffect>;
-
-public sealed partial class GhoulifyEffect : EntityEffectBase<GhoulifyEffect>, IHereticRitualEntry
+/// <summary>
+/// Ghoulifies the target
+/// </summary>
+public sealed partial class GhoulifyEffect : EntityEffectBase<GhoulifyEffect>, IComplexEffectEntry
 {
     [DataField]
     public bool GiveBlade = true;
@@ -189,60 +95,11 @@ public sealed partial class GhoulifyEffect : EntityEffectBase<GhoulifyEffect>, I
     public GhoulDeathBehavior DeathBehavior = GhoulDeathBehavior.Deconvert;
 }
 
-public sealed partial class SplitIngredientsRitualEffect : BaseRitualEffect<SplitIngredientsRitualEffect>
-{
-    public override bool ForceApplyOnRitual => true;
-}
-
-// Can't use PolymorphEffect because result entity of polymorph should be saved
-public sealed partial class PolymorphRitualEffect : OutputRitualEffect<PolymorphRitualEffect>
-{
-    public override bool ForceApplyOnRitual => true;
-
-    [DataField(required: true)]
-    public ProtoId<PolymorphPrototype> Polymorph;
-}
-
-public sealed partial class IfElseRitualEffect : BaseRitualEffect<IfElseRitualEffect>
-{
-    public override bool ForceApplyOnRitual => true;
-
-    [DataField(required: true)]
-    public EntityEffect[] EffectsA;
-
-    [DataField(required: true)]
-    public EntityCondition[] IfConditions;
-
-    [DataField]
-    public EntityEffect[]? EffectsB;
-
-    [DataField]
-    public string? SaveResultKey;
-}
-
-public sealed partial class NestedRitualEffect : EntityEffectBase<NestedRitualEffect>, IHereticRitualEntry
+/// <summary>
+/// Splits ingredients required for heretic ritual
+/// </summary>
+public sealed partial class SplitIngredientsRitualEffect : EntityEffectBase<SplitIngredientsRitualEffect>, IComplexEffectEntry
 {
     [DataField(required: true)]
-    public ProtoId<EntityEffectPrototype> Proto;
+    public string InputTargets;
 }
-
-public sealed partial class SpawnCosmicField : EntityEffectBase<SpawnCosmicField>, IHereticRitualEntry
-{
-    [DataField]
-    public float Lifetime = 30f;
-}
-
-public sealed partial class ResetRustGraspDelayEffect : EntityEffectBase<ResetRustGraspDelayEffect>, IHereticRitualEntry
-{
-    [DataField]
-    public float Multiplier = 1f;
-}
-
-public sealed partial class SetBlackboardValuesRitualEffect : EntityEffectBase<SetBlackboardValuesRitualEffect>,
-    IHereticRitualEntry
-{
-    [DataField(required: true)]
-    public Dictionary<string, bool> Values;
-}
-
-public sealed partial class AddToFleshGhoulLimit : EntityEffectBase<AddToFleshGhoulLimit>, IHereticRitualEntry;

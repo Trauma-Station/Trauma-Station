@@ -38,6 +38,7 @@
         - BulletImpassable
         - Opaque
   - type: Projectile
+    delayToAcknowledgeShooter: 5
     impactEffect: null
     deleteOnCollide: false
     penetrate: true

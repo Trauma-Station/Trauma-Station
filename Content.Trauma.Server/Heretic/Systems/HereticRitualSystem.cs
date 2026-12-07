@@ -2,7 +2,6 @@
 
 using System.Text;
 using Content.Server.Chat.Managers;
-using Content.Server.Polymorph.Systems;
 using Content.Server.Revolutionary.Components;
 using Content.Shared.Chat;
 using Content.Shared.Mind;
@@ -16,7 +15,6 @@ namespace Content.Trauma.Server.Heretic.Systems;
 
 public sealed partial class HereticRitualSystem : SharedHereticRitualSystem
 {
-    [Dependency] private PolymorphSystem _polymorph = default!;
     [Dependency] private HereticRuleSystem _rule = default!;
     [Dependency] private IRobustRandom _rand = default!;
     [Dependency] private IPlayerManager _player = default!;
@@ -24,33 +22,6 @@ public sealed partial class HereticRitualSystem : SharedHereticRitualSystem
 
     [Dependency] private EntityQuery<CommandStaffComponent> _commandQuery = default!;
     [Dependency] private EntityQuery<SecurityStaffComponent> _secQuery = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<HereticRitualComponent, HereticRitualEffectEvent<PolymorphRitualEffect>>(OnPolymorph);
-
-        SubscribeLocalEvent<HereticKnowledgeRitualComponent, MapInitEvent>(OnKnowledgeInit);
-        SubscribeLocalEvent<HereticKnowledgeRitualComponent, HereticRitualOwnerSetEvent>(OnSetOwner);
-    }
-
-    private void OnPolymorph(Entity<HereticRitualComponent> ent,
-        ref HereticRitualEffectEvent<PolymorphRitualEffect> args)
-    {
-        if (args.Effect.ApplyOn == string.Empty)
-            return;
-
-        HashSet<EntityUid> result = new();
-        foreach (var uid in args.Ritual.Comp.Raiser.GetTargets<EntityUid>(args.Effect.ApplyOn))
-        {
-            if (_polymorph.PolymorphEntity(uid, args.Effect.Polymorph) is { } newUid)
-                result.Add(newUid);
-        }
-
-        if (result.Count > 0)
-            args.Ritual.Comp.Blackboard[args.Effect.Result] = result;
-    }
 
     protected override (bool isCommand, bool isSec) IsCommandOrSec(EntityUid uid)
     {
@@ -62,6 +33,7 @@ public sealed partial class HereticRitualSystem : SharedHereticRitualSystem
         _rule.SpawnInfluence(amount);
     }
 
+    [SubscribeLocalEvent]
     private void OnKnowledgeInit(Entity<HereticKnowledgeRitualComponent> ent, ref MapInitEvent args)
     {
         SelectKnowledgeIngredients(ent);
@@ -72,12 +44,14 @@ public sealed partial class HereticRitualSystem : SharedHereticRitualSystem
         if (ent.Comp.Ingredients.Count > 0)
             return true;
 
-        foreach (var (id, amount) in ent.Comp.Datasets)
+        foreach (var (id, rolls) in ent.Comp.Datasets)
         {
             var dataset = ProtoMan.Index(id);
-            for (var i = 0; i < amount; i++)
+            for (var i = 0; i < rolls; i++)
             {
-                ent.Comp.Ingredients.Add(_rand.Pick(dataset.Ingredients));
+                var cond = _rand.Pick(dataset.Values);
+                if (!ent.Comp.Ingredients.TryAdd(cond, 1))
+                    ent.Comp.Ingredients[cond]++;
             }
 
             Dirty(ent);
@@ -86,6 +60,7 @@ public sealed partial class HereticRitualSystem : SharedHereticRitualSystem
         return ent.Comp.Ingredients.Count > 0;
     }
 
+    [SubscribeLocalEvent]
     private void OnSetOwner(Entity<HereticKnowledgeRitualComponent> ent, ref HereticRitualOwnerSetEvent args)
     {
         if (!SelectKnowledgeIngredients(ent))
@@ -96,9 +71,9 @@ public sealed partial class HereticRitualSystem : SharedHereticRitualSystem
             return;
 
         var sb = new StringBuilder();
-        foreach (var ingredient in ent.Comp.Ingredients)
+        foreach (var (cond, amount) in ent.Comp.Ingredients)
         {
-            sb.Append($"{Loc.GetString(ingredient.Name)} x{ingredient.Amount} ");
+            sb.Append($"{Loc.GetString(ProtoMan.Index(cond).Condition.FailMessage ?? ent.Comp.FallbackIngredientName)} x{amount} ");
         }
 
         sb.Remove(sb.Length - 1, 1);

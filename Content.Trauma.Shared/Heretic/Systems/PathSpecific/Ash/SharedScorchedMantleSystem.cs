@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared.Actions;
-using Content.Shared.Actions.Components;
 using Content.Shared.Atmos;
 using Content.Shared.Inventory;
 using Content.Trauma.Common.Heretic;
@@ -33,8 +31,6 @@ public abstract partial class SharedScorchedMantleSystem : EntitySystem
         Subs.SubscribeWithRelay<ScorchedMantleComponent, GetFireProtectionEvent>(OnGetProtection,
             baseEvent: true,
             held: false);
-
-        SubscribeLocalEvent<ScorchedMantleComponent, GetItemActionsEvent>(OnGetActions);
     }
 
     private void OnGetProtection(Entity<ScorchedMantleComponent> ent, ref GetFireProtectionEvent args)
@@ -44,28 +40,14 @@ public abstract partial class SharedScorchedMantleSystem : EntitySystem
 
     private void OnNoFirestacks(Entity<ScorchedMantleComponent> ent, ref NoFirestacksUpdateEvent args)
     {
-        if (!TryComp(ent.Comp.Action, out ActionComponent? action) || !action.Toggled)
-            return;
-
         args.Handled = true;
         UpdateFirestacks(args.Uid);
-    }
-
-    private void OnGetActions(Entity<ScorchedMantleComponent> ent, ref GetItemActionsEvent args)
-    {
-        args.AddAction(ref ent.Comp.Action, ent.Comp.ActionProto);
     }
 
     private void OnGetFirestackModifier(Entity<ScorchedMantleComponent> ent, ref GetFirestackPassiveModifierEvent args)
     {
         if (!args.OnFire || args.Resisting)
             return;
-
-        if (!TryComp(ent.Comp.Action, out ActionComponent? action) || !action.Toggled)
-        {
-            args.Modifier = 0f;
-            return;
-        }
 
         args.Modifier *= -ent.Comp.FireStackIncreaseMultiplier;
     }

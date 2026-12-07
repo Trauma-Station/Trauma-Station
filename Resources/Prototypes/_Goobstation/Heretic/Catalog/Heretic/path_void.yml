@@ -7,8 +7,7 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_void.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - GlimmerOfWinter
+    knowledge: GlimmerOfWinter
   cost:
     KnowledgePoint: 0
   categories:
@@ -35,8 +34,7 @@
   icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - GraspOfVoid
+    knowledge: GraspOfVoid
   cost:
     KnowledgePoint: 0
   categories:
@@ -56,8 +54,7 @@
   icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - MarkOfVoid
+    knowledge: MarkOfVoid
   cost:
     KnowledgePoint: 0
   categories:
@@ -77,8 +74,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: void_phase }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - VoidPhase
+    knowledge: VoidPhase
   cost:
     KnowledgePoint: 2
   categories:
@@ -98,8 +94,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: voidball }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - VoidPrison
+    knowledge: VoidPrison
   cost:
     KnowledgePoint: 2
   categories:
@@ -119,8 +114,7 @@
   icon: { sprite: _Goobstation/Heretic/Clothing/OuterClothing/void_armor.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - ArmorVoid
+    knowledge: ArmorVoid
   cost:
     KnowledgePoint: 1
   categories:
@@ -140,8 +134,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: void_pull }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - VoidPull
+    knowledge: VoidPull
   cost:
     KnowledgePoint: 2
   categories:
@@ -161,8 +154,7 @@
   icon: { sprite: _Goobstation/Heretic/Blades/blade_void.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - SeekingBlade
+    knowledge: SeekingBlade
   cost:
     KnowledgePoint: 2
   categories:
@@ -182,8 +174,7 @@
   icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: void_rift }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - VoidConduit
+    knowledge: VoidConduit
   cost:
     KnowledgePoint: 2
   categories:
@@ -203,8 +194,7 @@
   icon: { sprite: Interface/Alerts/temperature.rsi, state: cold3 }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
-    knowledge:
-    - AscensionVoid
+    knowledge: AscensionVoid
   cost:
     KnowledgePoint: 2
   categories:

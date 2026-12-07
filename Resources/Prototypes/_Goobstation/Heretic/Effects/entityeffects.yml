@@ -1,6 +1,45 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entityEffect
+  id: MansusGraspEffect
+  conditions:
+  - !type:WhitelistCondition
+    whitelist:
+      components:
+      - MobState
+  effects:
+  - !type:ModifyKnockdown
+    time: 5
+    drop: true
+  - !type:TakeStaminaDamage
+    amount: 65
+    immediate: true
+    ignoreResist: true
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectRatvarianLanguage
+    time: 10
+  - !type:ModifyStatusEffect
+    effectProto: MansusGraspAffectedStatusEffect
+    time: 300
+
+- type: entityEffect
+  id: InfusedItemEffect
+  conditions:
+  - !type:WhitelistCondition
+    whitelist:
+      components:
+      - MobState
+  effects:
+  - !type:PlaySoundEffect
+    sound:
+      path: /Audio/Items/welder.ogg
+  - !type:ModifyParalysis
+    time: 5
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectRatvarianLanguage
+    time: 10
+
+- type: entityEffect
   id: HereticBladeGraspEffect
   conditions:
   - !type:WhitelistCondition
@@ -26,14 +65,14 @@
       - Catwalk
   effects:
   - !type:Delete
-  - !type:EffectsRitualEffect
+  - !type:EffectsComplexEffect
     applyOn: Grasp
     effects:
-    - !type:ResetRustGraspDelayEffect
+    - !type:ResetRustGraspDelay
       multiplier: 0.15
-    - !type:SetBlackboardValuesRitualEffect
+    - !type:SetBlackboardValuesComplexEffect
       values:
-        InvokeGrasp: false
+        DelayGrasp: false
         ApplyGraspDefaultEffects: false
         ApplyGraspMark: false
 
@@ -44,22 +83,33 @@
     whitelist:
       components:
       - Wall
-  - !type:TryMakeRustWallCondition
   effects:
-  - !type:EffectsRitualEffect
-    applyOn: Grasp
-    effects:
-    - !type:ResetRustGraspDelayEffect
-    - !type:SetBlackboardValuesRitualEffect
-      values:
-        InvokeGrasp: false
-        ApplyGraspDefaultEffects: false
-        ApplyGraspMark: false
+  - !type:IfElseComplexEffect
+    condition: !type:TryMakeRustWallCondition
+    trueEffects:
+    - !type:EffectsComplexEffect
+      applyOn: Grasp
+      effects:
+      - !type:ResetRustGraspDelay
+      - !type:SetBlackboardValuesComplexEffect
+        values:
+          DelayGrasp: false
+          ApplyGraspDefaultEffects: false
+          ApplyGraspMark: false
+    falseEffects:
+    - !type:EffectsComplexEffect
+      applyOn: Grasp
+      effects:
+      - !type:SetBlackboardValuesComplexEffect
+        values:
+          InvokeGrasp: false
+          DelayGrasp: false
+          ApplyGraspDefaultEffects: false
+          ApplyGraspMark: false
 
 - type: entityEffect
   id: HereticFleshGraspEffect
   conditions:
-  - !type:FleshGhoulLimitCondition
   - !type:WhitelistCondition
     whitelist:
       components:
@@ -71,11 +121,15 @@
   - !type:MobStateCondition
     mobstate: Alive
     inverted: true
+  - !type:ConditionsComplexCondition
+    applyOn: Mind
+    conditions:
+    - !type:FleshGhoulLimitCondition
   effects:
   - !type:GhoulifyEffect
     health: 50
   - !type:AddToFleshGhoulLimit
-  - !type:SetBlackboardValuesRitualEffect
+  - !type:SetBlackboardValuesComplexEffect
     values:
       ApplyGraspDefaultEffects: false
       ApplyGraspMark: false
@@ -86,20 +140,18 @@
   - !type:PlaySoundEffect
     sound:
       path: /Audio/_Goobstation/Heretic/hereticknock.ogg
-  - !type:EffectsRitualEffect
-    applyOn: Performer
+  - !type:EffectsComplexEffect
+    applyOn: User
     effects:
     - !type:PopupMessage
       messages:
       - heretic-lock-unlocked
-  - !type:SetBlackboardValuesRitualEffect
+  - !type:SetBlackboardValuesComplexEffect
     conditions:
-    - !type:HereticMinPassiveLevelCondition
-      minLevel: 2
+    - !type:HereticStageCondition
+      minPassiveLevel: 2
     values:
-      InvokeGrasp: false
-      ApplyGraspDefaultEffects: false
-      ApplyGraspMark: false
+      DelayGrasp: false
 
 - type: entityEffect
   id: HereticLockGraspMechEffect
@@ -111,7 +163,7 @@
   effects:
   - !type:EjectMechPilot
     paralyzeDuration: 5
-  - !type:NestedRitualEffect
+  - !type:NestedComplexEffect
     proto: HereticLockGraspUnlockEffect
 
 - type: entityEffect
@@ -127,7 +179,7 @@
   effects:
   - !type:SetBoltsDown
   - !type:OpenDoor
-  - !type:NestedRitualEffect
+  - !type:NestedComplexEffect
     proto: HereticLockGraspUnlockEffect
 
 - type: entityEffect
@@ -143,18 +195,21 @@
       - Door
       - Mech
   effects:
+  - !type:SetAlertLevelLockEnabled
+    value: false
   - !type:ClearAccesses
-  - !type:NestedRitualEffect
+  - !type:NestedComplexEffect
     proto: HereticLockGraspUnlockEffect
 
 - type: entityEffect
   id: HereticMarkAsh
   effects:
-  - !type:ReduceActionsCooldown
-    actionWhitelist:
-      components:
-      - HereticAction
-    targetUser: true
+  - !type:RelayUser
+    effects:
+    - !type:ReduceActionsCooldown
+      actionWhitelist:
+        components:
+        - HereticAction
   - !type:HealthChange
     damage:
       types:
@@ -164,7 +219,9 @@
 - type: entityEffect
   id: HereticMarkBlade
   effects:
-  - !type:AddUserProtectiveBlade
+  - !type:RelayUser
+    effects:
+    - !type:AddProtectiveBlade
 
 - type: entityEffect
   id: HereticMarkFlesh
@@ -189,7 +246,7 @@
   effects:
   - !type:Vomit
   - !type:ModifyKnockdown
-    time: 5
+    time: 10
 
 - type: entityEffect
   id: HereticMarkVoid

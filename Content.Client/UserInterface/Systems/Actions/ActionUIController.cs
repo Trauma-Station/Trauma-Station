@@ -1,8 +1,5 @@
 // <Trauma>
-using Content.Trauma.Common.Wizard;
-using Content.Shared.Damage.Components;
-using Content.Shared.Mobs.Components;
-using Content.Trauma.Common.Heretic;
+using Content.Trauma.Common.Actions;
 // </Trauma>
 using System.Linq;
 using System.Numerics;
@@ -47,18 +44,6 @@ namespace Content.Client.UserInterface.Systems.Actions;
 
 public sealed partial class ActionUIController : UIController, IOnStateChanged<GameplayState>, IOnSystemChanged<ActionsSystem>
 {
-    // <Trauma>
-    [Dependency] private IEyeManager _eye = default!;
-
-    [UISystemDependency] private readonly TransformSystem _transform = default!;
-    [UISystemDependency] private readonly CommonSpellsSystem? _spells = default!;
-    [UISystemDependency] private readonly CommonActionTargetMarkSystem? _mark = default!;
-    [UISystemDependency] private readonly EntityLookupSystem _lookup = default!;
-
-    private List<EntityUid?> _actions = new();
-    private readonly Dictionary<EntityUid, List<EntityUid?>> _savedActions = new();
-    private ISawmill _sawmill = default!;
-    // </Trauma>
     [Dependency] private IOverlayManager _overlays = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
@@ -103,8 +88,6 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         var gameplayStateLoad = UIManager.GetUIController<GameplayStateLoadController>();
         gameplayStateLoad.OnScreenLoad += OnScreenLoad;
         gameplayStateLoad.OnScreenUnload += OnScreenUnload;
-
-        _sawmill = Logger.GetSawmill("action_ui_controller"); // Goobstation
     }
 
     private void OnScreenLoad()
@@ -124,14 +107,11 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
             _actionsSystem.OnActionAdded += OnActionAdded;
             _actionsSystem.OnActionRemoved += OnActionRemoved;
             _actionsSystem.ActionsUpdated += OnActionsUpdated;
-            // Gooobstation start
+            // <Trauma>
             _actionsSystem.ActionsSaved += OnActionsSaved;
             _actionsSystem.ActionsLoaded += OnActionsLoaded;
-            // Goobstation end
+            // </Trauma>
         }
-
-        if (_spells is { }) // Goobstation
-            _spells.StopTargeting += StopTargeting;
 
         UpdateFilterLabel();
         QueueWindowUpdate();
@@ -160,7 +140,6 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
                 InputCmdHandler.FromDelegate(_ => ToggleWindow()))
             .BindBefore(EngineKeyFunctions.Use, new PointerInputCmdHandler(TargetingOnUse, outsidePrediction: true),
                     typeof(ConstructionSystem), typeof(DragDropSystem))
-                .BindBefore(ContentKeyFunctions.AltActivateItemInWorld, new PointerInputCmdHandler(AltTargeting, outsidePrediction: true)) // Goobstation
                 .BindBefore(EngineKeyFunctions.UIRightClick, new PointerInputCmdHandler(TargetingCancel, outsidePrediction: true))
             .Register<ActionUIController>();
     }
@@ -252,14 +231,11 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
             _actionsSystem.OnActionAdded -= OnActionAdded;
             _actionsSystem.OnActionRemoved -= OnActionRemoved;
             _actionsSystem.ActionsUpdated -= OnActionsUpdated;
-            // Gooobstation start
+            // <Trauma>
             _actionsSystem.ActionsSaved -= OnActionsSaved;
             _actionsSystem.ActionsLoaded -= OnActionsLoaded;
-            // Goobstation end
+            // </Trauma>
         }
-
-        if (_spells is { }) // Goobstation
-            _spells.StopTargeting -= StopTargeting;
 
         CommandBinds.Unregister<ActionUIController>();
     }
@@ -278,144 +254,6 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         else
             _actionsSystem?.TriggerAction(action);
     }
-
-    // Goobstation start
-    private bool AltTargeting(in PointerInputCmdArgs args)
-    {
-        if (!_timing.IsFirstTimePredicted || _actionsSystem == null || SelectingTargetFor is not { } actionId)
-            return false;
-
-        if (_playerManager.LocalEntity is not { } user)
-            return false;
-
-        if (_actionsSystem.GetAction(actionId) is not { } action)
-            return false;
-
-        if (!EntityManager.TryGetComponent(actionId, out TargetActionComponent? targetComp))
-            return false;
-
-        // Is the action currently valid?
-        if (!_actionsSystem.ValidAction(action))
-        {
-            // The user is targeting with this action, but it is not valid. Maybe mark this click as
-            // handled and prevent further interactions.
-            return !targetComp.InteractOnMiss;
-        }
-
-        if (!EntityManager.TryGetComponent(actionId, out EntityTargetActionComponent? entityTarget))
-            return false;
-
-        if (!EntityManager.TryGetComponent(actionId, out SwapSpellComponent? swap))
-            return false;
-
-        if (!swap.AllowSecondaryTarget)
-            return false;
-
-        if (_actionsSystem == null || _spells is not { })
-            return false;
-
-        var entity = args.EntityUid;
-
-        if (!_actionsSystem.ValidateEntityTarget(user, entity, (actionId, entityTarget)))
-        {
-            if (targetComp.DeselectOnMiss)
-                StopTargeting();
-
-            return false;
-        }
-
-        _spells.SetSwapSecondaryTarget(user, entity, actionId);
-
-        return true;
-    }
-
-    private void OnActionsSaved(EntityUid entity)
-    {
-        if (entity == default)
-            return;
-
-        if (_actions.Count == 0)
-            return;
-
-        _savedActions[entity] = new(_actions);
-        _sawmill.Debug($"Saved actions for entity {entity}");
-    }
-
-    private void OnActionsLoaded(EntityUid entity)
-    {
-        _sawmill.Debug($"Trying to load actions for entity {entity}");
-        if (entity == default)
-        {
-            _savedActions.Remove(entity);
-            return;
-        }
-
-        if (_playerManager.LocalEntity == null)
-            return;
-        var localEntity = _playerManager.LocalEntity.Value;
-
-        if (!_savedActions.TryGetValue(entity, out var savedActions))
-            return;
-        if (savedActions.Count == 0 || _actions.Count == 0 || _actions.SequenceEqual(savedActions))
-            return;
-        var metaQuery = EntityManager.GetEntityQuery<MetaDataComponent>();
-        var actionQuery = EntityManager.GetEntityQuery<ActionComponent>();
-
-        (EntityUid?, Type)? GetActionContainerAndType(EntityUid action)
-        {
-            if (actionQuery.TryComp(action, out var actionComp))
-                return (actionComp.Container, typeof(ActionComponent));
-            return null;
-        }
-
-        bool IdsEqual(EntityUid? a, EntityUid? b)
-        {
-            if (a == null && b == null)
-                return true;
-            if (a == null || b == null)
-                return false;
-            // Goobstation start
-            if (a.Value == b.Value)
-                return true;
-            if (entity == localEntity) // Action EntityUids are not equal but this is the same entity
-                return false;
-            // Goobstation end
-            if (!metaQuery.TryGetComponent(a.Value, out var metaA) ||
-                !metaQuery.TryGetComponent(b.Value, out var metaB))
-                return false;
-            if (metaA.EntityPrototype?.ID != metaB.EntityPrototype?.ID)
-                return false;
-
-            var containerAndTypeA = GetActionContainerAndType(a.Value);
-            var containerAndTypeB = GetActionContainerAndType(b.Value);
-
-            if (containerAndTypeA == null || containerAndTypeB == null)
-                return false;
-            var (containerA, typeA) = containerAndTypeA.Value;
-            var (containerB, typeB) = containerAndTypeB.Value;
-            if (typeA != typeB)
-                return false;
-            if (containerA == containerB)
-                return true;
-            // Container for entity before ling polymorph is null for some reason
-            return containerA == localEntity && containerB == null || containerA == null && containerB == localEntity;
-        }
-
-        List<EntityUid?> newActions = new();
-        foreach (var savedAction in savedActions)
-        {
-            if (_actions.FirstOrDefault(x => IdsEqual(x, savedAction)) is { } action)
-            {
-                newActions.Add(action);
-            }
-        }
-        var addedActions = _actions.Except(newActions);
-        _actions = newActions.Concat(addedActions).ToList();
-        OnActionsUpdated();
-        _savedActions.Remove(entity);
-        _sawmill.Debug($"Loaded actions for entity {entity}");
-    }
-    // Goobstation end
 
     private void OnActionAdded(EntityUid actionId)
     {
@@ -752,8 +590,14 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         if (button.Action is not {} action)
             return;
 
+        // <Trauma>
+        var targetEv = new ActionShouldTargetEvent(true);
+        EntityManager.EventBus.RaiseLocalEvent(action, ref targetEv);
+        // </Trauma>
+
         // TODO: make this an event
-        if (!EntityManager.TryGetComponent<TargetActionComponent>(action, out var target))
+        if (!EntityManager.TryGetComponent<TargetActionComponent>(action, out var target)
+            || !targetEv.ShouldTarget) // Trauma
         {
             _actionsSystem?.TriggerAction(action);
             return;
@@ -925,50 +769,6 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
             UpdateActionBarBackgrounds();
         if (_window is {UpdateNeeded: true})
             SearchAndDisplay();
-
-        // <Goob>
-        if (_mark == null)
-            return;
-
-        if (EntityManager.HasComponent<SwapSpellComponent>(SelectingTargetFor))
-            return;
-
-        if (!EntityManager.TryGetComponent(SelectingTargetFor, out LockOnMarkActionComponent? lockOnMark))
-            return;
-
-        var coords = _eye.PixelToMap(_input.MouseScreenPosition);
-
-        var targets = _lookup.GetEntitiesInRange<MobStateComponent>(coords, lockOnMark.LockOnRadius, LookupFlags.Dynamic);
-        var xformQuery = EntityManager.GetEntityQuery<TransformComponent>();
-        var damageableQuery = EntityManager.GetEntityQuery<DamageableComponent>();
-        List<(float range, EntityUid target)> selectedTargets = new();
-        foreach (var (target, _) in targets)
-        {
-            if (target == _playerManager.LocalEntity)
-                continue;
-
-            if (!damageableQuery.HasComp(target))
-                continue;
-
-            if (!xformQuery.TryGetComponent(target, out var targetXform))
-                continue;
-
-            var range = (_transform.GetMapCoordinates(target, targetXform).Position - coords.Position).Length();
-            selectedTargets.Add((range, target));
-        }
-
-        var targeting = (SelectingTargetFor.Value, lockOnMark);
-
-        // STINKS
-        if (selectedTargets.Count == 0)
-        {
-            _mark.SetMark(targeting, null);
-            return;
-        }
-
-        var bestTarget = selectedTargets.MinBy(x => x.range).target;
-        _mark.SetMark(targeting, bestTarget);
-        // </Goob>
     }
 
     private void OnComponentLinked(ActionsComponent component)
@@ -1030,10 +830,6 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         // If we were targeting something else we should stop
         StopTargeting();
 
-        // Goobstation
-        var ev = new TryPerformInstantWorldTargetActionEvent();
-        EntityManager.EventBus.RaiseLocalEvent(ent, ref ev);
-
         SelectingTargetFor = uid;
         // TODO inform the server
         _actionsSystem?.SetToggled(uid, true);
@@ -1071,9 +867,6 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         if (!EntityManager.TryGetComponent<EntityTargetActionComponent>(uid, out var entity))
             return;
 
-        if (EntityManager.HasComponent<SwapSpellComponent>(uid) && _playerManager.LocalEntity != null) // Goobstation
-            _spells?.SetSwapSecondaryTarget(_playerManager.LocalEntity.Value, null, uid);
-
         Func<EntityUid, bool>? predicate = null;
         var attachedEnt = action.AttachedEntity;
 
@@ -1091,21 +884,12 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
     /// </summary>
     private void StopTargeting()
     {
-        // <Goob>
-        if (SelectingTargetFor is { } target && EntityManager.TryGetComponent<LockOnMarkActionComponent>(SelectingTargetFor, out var lockOnMark))
-            _mark?.SetMark((target, lockOnMark), null);
-        // </Goob>
-
         if (SelectingTargetFor == null)
             return;
 
         var oldAction = SelectingTargetFor;
         // TODO inform the server
         _actionsSystem?.SetToggled(oldAction, false);
-
-        // Goobstation
-        if (EntityManager.HasComponent<SwapSpellComponent>(oldAction.Value) && _playerManager.LocalEntity != null)
-            _spells?.SetSwapSecondaryTarget(_playerManager.LocalEntity.Value, null, oldAction.Value);
 
         SelectingTargetFor = null;
 
