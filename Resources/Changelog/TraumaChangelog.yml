@@ -17119,3 +17119,10 @@ Entries:
   id: 1840
   time: '2026-12-07T09:55:56.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5461
+- author: VictorJob
+  changes:
+  - type: Tweak
+    message: Changed the sprites for the Lecter and the rifle magazine
+  id: 1841
+  time: '2026-12-07T16:14:15.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5463
