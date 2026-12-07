@@ -5,7 +5,7 @@
   parent: BaseRejuvAction
   id: ActionVampGargRejuv
   name: Rejuvenate
-  description: Removes any and all stuns. Purges 10u of any harmful reagent. Rejuvenates more health the more damage you've taken, to a maximum of 50 health at 100 damage.
+  description: Removes any and all stuns. Purges 10u of any harmful reagent. Rejuvenates more health the more damage you've taken, to a maximum of 50 health at 100 damage, and finally restores blood level and stops bleeding.
   components:
   - type: EffectAction
     effects:

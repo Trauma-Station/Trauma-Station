@@ -14,5 +14,7 @@
   - type: RoleEffects
     singleUse: true
     added:
+    - !type:AddFaction
+      faction: Syndicate
     - !type:NestedEffect
       proto: TraitorSkills
