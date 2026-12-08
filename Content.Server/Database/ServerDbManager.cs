@@ -70,6 +70,8 @@ namespace Content.Server.Database
         Task<bool> HasPlayerVotedAsync(int pollId, NetUserId userId, CancellationToken cancel = default);
         Task<Dictionary<int, int>> GetPollResultsAsync(int pollId, CancellationToken cancel = default);
         #endregion
+
+        Task<bool> IsExemptAltAsync(NetUserId altId, NetUserId mainId, CancellationToken cancel = default);
         // </Trauma>
         void Init();
 

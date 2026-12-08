@@ -348,4 +348,13 @@ public abstract partial class ServerDbBase
     }
 
     #endregion
+
+    public async Task<bool> IsExemptAltAsync(NetUserId altId, NetUserId mainId, CancellationToken cancel = default)
+    {
+        await using var db = await GetDb(cancel);
+        return await db.DbContext.Player
+            .Where(p => p.UserId == mainId.UserId)
+            .Select(p => p.ExemptAltUserIds.Contains(altId.UserId))
+            .SingleOrDefaultAsync(cancel);
+    }
 }

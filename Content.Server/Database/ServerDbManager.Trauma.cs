@@ -167,4 +167,10 @@ public sealed partial class ServerDbManager
     }
 
     #endregion
+
+    public Task<bool> IsExemptAltAsync(NetUserId altId, NetUserId mainId, CancellationToken cancel)
+    {
+        DbReadOpsMetric.Inc();
+        return RunDbCommand(() => _db.IsExemptAltAsync(altId, mainId, cancel));
+    }
 }
