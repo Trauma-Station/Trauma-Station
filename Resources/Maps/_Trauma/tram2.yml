@@ -4,8 +4,8 @@ meta:
   engineVersion: 297.0.0
   forkId: ""
   forkVersion: ""
-  time: 12/05/2026 10:30:01
-  entityCount: 27641
+  time: 12/07/2026 09:33:28
+  entityCount: 27669
 maps:
 - 1
 grids:
@@ -269,7 +269,7 @@ entities:
           version: 7
         5,-1:
           ind: 5,-1
-          tiles: EAAAAAAAADEAAAAAAQAxAAAAAAAAMQAAAAACAAoAAAAAAABiAAAAAAEAYgAAAAAAAGIAAAAAAABiAAAAAAMACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAxAAAAAAMAMQAAAAACADEAAAAAAQAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAMQAAAAACADEAAAAAAwAxAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAGIAAAAAAABiAAAAAAAAYgAAAAAAAGIAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAbAAAAAAAAGwAAAAAAABsAAAAAAABiAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAGwAAAAAAABsAAAAAAAAbAAAAAAAAYgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAABsAAAAAAAAbAAAAAAAAGwAAAAAAAGIAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAABiAAAAAAAAYgAAAAAAAGIAAAAAAABiAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+          tiles: EAAAAAAAADEAAAAAAQAxAAAAAAAAMQAAAAACAAoAAAAAAABiAAAAAAEAYgAAAAAAAGIAAAAAAABiAAAAAAMACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAxAAAAAAMAMQAAAAACADEAAAAAAQAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAMQAAAAACADEAAAAAAwAxAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAGIAAAAAAABiAAAAAAAAYgAAAAAAAGIAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAbAAAAAAAAGwAAAAAAABsAAAAAAABiAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAGwAAAAAAABsAAAAAAAAbAAAAAAAAYgAAAAAAABMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAABsAAAAAAAAbAAAAAAAAGwAAAAAAAGIAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAABiAAAAAAAAYgAAAAAAAGIAAAAAAABiAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAA==
           version: 7
         5,0:
           ind: 5,0
@@ -401,7 +401,7 @@ entities:
           version: 7
         2,1:
           ind: 2,1
-          tiles: CgAAAAAAAAIAAAAAAwAKAAAAAAAACgAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAwACAAAAAAIAAgAAAAADAAIAAAAAAgAKAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAACAAIAAAAAAQACAAAAAAMACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAIAAAAAAgAKAAAAAAAACgAAAAAAAAoAAAAAAAACAAAAAAMAAgAAAAADAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAMAAgAAAAAAAAIAAAAAAAACAAAAAAMAAgAAAAABAAIAAAAAAAAKAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAwACAAAAAAAACgAAAAAAAAIAAAAAAAACAAAAAAEACgAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAIAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABsAAAAAAgAbAAAAAAAAGwAAAAACABsAAAAAAQAKAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbAAAAAAEAGwAAAAAAABsAAAAAAgAbAAAAAAMAGwAAAAADABsAAAAAAAAbAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAIAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAAGwAAAAADAAAAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAwACAAAAAAAAAgAAAAABAAIAAAAAAwAgAAAAAAAACgAAAAAAABsAAAAAAQAAAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAMAAgAAAAADAAIAAAAAAAACAAAAAAMAIAAAAAAAAAoAAAAAAAAbAAAAAAMAGwAAAAACAAAAAAAAAAAKAAAAAAAACgAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAoAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAgAAAAAAACAAAAAAAAAKAAAAAAAACgAAAAAAABsAAAAAAwAAAAAAAAAACgAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAKAAAAAAAAAAAAAAAAAAoAAAAAAAAYAAAAAAAACgAAAAAAAAIAAAAAAQAgAAAAAAAAIAAAAAAAAAoAAAAAAAAbAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACgAAAAAAAAAAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAACAAAAAAIAAgAAAAADACAAAAAAAAAKAAAAAAAAGwAAAAACAAAAAAAAAAAKAAAAAAAACgAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAoAAAAAAAAIAAAAAAAACgAAAAAAACAAAAAAAAAKAAAAAAAAAgAAAAACACAAAAAAAAAgAAAAAAAACgAAAAAAABsAAAAAAQAAAAAAAAAACgAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+          tiles: CgAAAAAAAAIAAAAAAwAKAAAAAAAACgAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAwACAAAAAAIAAgAAAAADAAIAAAAAAgAKAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAACAAIAAAAAAQACAAAAAAMACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAIAAAAAAgAKAAAAAAAACgAAAAAAAAoAAAAAAAACAAAAAAMAAgAAAAADAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAMAAgAAAAAAAAIAAAAAAAACAAAAAAMAAgAAAAABAAIAAAAAAAAKAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAwACAAAAAAAACgAAAAAAAAIAAAAAAAACAAAAAAEACgAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAIAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABsAAAAAAgAbAAAAAAAAGwAAAAACABsAAAAAAQAKAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbAAAAAAEAGwAAAAAAABsAAAAAAgAbAAAAAAMAGwAAAAADABsAAAAAAAAbAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAIAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAAGwAAAAADAAAAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAwACAAAAAAAAAgAAAAABAAIAAAAAAwAgAAAAAAAACgAAAAAAABsAAAAAAQAAAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAMAAgAAAAADAAIAAAAAAAACAAAAAAMAIAAAAAAAAAoAAAAAAAAbAAAAAAMAGwAAAAACAAAAAAAAAAAKAAAAAAAACgAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAoAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAgAAAAAAACAAAAAAAAAKAAAAAAAACgAAAAAAABsAAAAAAwAAAAAAAAAACgAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAKAAAAAAAAAAAAAAAAAAoAAAAAAAAYAAAAAAAACgAAAAAAAAIAAAAAAQAgAAAAAAAAIAAAAAAAAAoAAAAAAAAbAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACgAAAAAAAAAAAAAAAAAgAAAAAAAACgAAAAAAACAAAAAAAAACAAAAAAIAAgAAAAADACAAAAAAAAAKAAAAAAAAGwAAAAACAAAAAAAAAAAKAAAAAAAACgAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAoAAAAAAAAIAAAAAAAACgAAAAAAAAIAAAAAAAAKAAAAAAAAAgAAAAACACAAAAAAAAAgAAAAAAAACgAAAAAAABsAAAAAAQAAAAAAAAAACgAAAAAAAAoAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
           version: 7
         1,2:
           ind: 1,2
@@ -4465,14 +4465,14 @@ entities:
         - volume: 2500
           moles: {}
           immutable: True
+        - temperature: 293.15
+          volume: 2500
+          moles: {}
         - temperature: 235
           volume: 2500
           moles:
             Oxygen: 27.225372
             Nitrogen: 102.419266
-        - temperature: 293.15
-          volume: 2500
-          moles: {}
         - temperature: 293.15
           volume: 2500
           moles:
@@ -4502,7 +4502,7 @@ entities:
           -4,-5:
             1: 24576
             0: 3824
-            3: 6
+            2: 6
           -4,-3:
             1: 26150
           -3,-4:
@@ -4539,7 +4539,7 @@ entities:
             0: 62719
           -1,0:
             0: 79
-            2: 52736
+            3: 52736
           -1,-5:
             0: 36784
           0,-4:
@@ -4550,12 +4550,12 @@ entities:
             0: 61167
           0,0:
             0: 35979
-            2: 13056
+            3: 13056
           0,1:
-            2: 51
+            3: 51
             0: 2184
           -1,1:
-            2: 204
+            3: 204
             0: 17
             1: 32768
           0,2:
@@ -4616,11 +4616,11 @@ entities:
             0: 51635
           4,2:
             0: 40686
-            3: 24576
+            2: 24576
           4,3:
             0: 9
             1: 24320
-            3: 6
+            2: 6
           -5,0:
             0: 61408
           -4,1:
@@ -4662,19 +4662,19 @@ entities:
             1: 4371
             0: 34824
           -5,-8:
-            3: 15
+            2: 15
             1: 61680
           -4,-7:
             0: 15
-            3: 4080
+            2: 4080
           -5,-7:
             0: 15
-            3: 4080
+            2: 4080
           -5,-5:
             0: 65535
           -3,-7:
             0: 15
-            3: 4080
+            2: 4080
           -3,-5:
             0: 4082
           -3,-8:
@@ -4770,13 +4770,13 @@ entities:
           5,-5:
             0: 12082
             1: 32768
-            3: 136
+            2: 136
           6,-4:
             0: 4096
             1: 16384
           6,-3:
             0: 4369
-            3: 68
+            2: 68
             1: 1024
           6,-2:
             0: 29457
@@ -4791,20 +4791,20 @@ entities:
             0: 59391
           7,-5:
             1: 61440
-            3: 255
+            2: 255
             0: 3840
           8,-3:
             0: 26231
           8,-2:
             0: 12276
           7,-1:
-            3: 34952
+            2: 34952
           8,-1:
-            3: 44936
+            2: 44936
             1: 20480
             0: 34
           7,0:
-            3: 34952
+            2: 34952
             1: 1536
           4,-9:
             0: 63271
@@ -4812,16 +4812,16 @@ entities:
             0: 4090
           5,-7:
             0: 575
-            3: 2176
+            2: 2176
           5,-9:
             0: 14095
           6,-8:
             0: 1919
           6,-7:
             0: 15
-            3: 4080
+            2: 4080
           6,-5:
-            3: 255
+            2: 255
             0: 3840
             1: 61440
           7,-8:
@@ -4829,18 +4829,18 @@ entities:
             1: 61440
           7,-7:
             0: 15
-            3: 4080
+            2: 4080
           7,-9:
             0: 13090
-            3: 2048
+            2: 2048
           8,-8:
             1: 63616
-            3: 14
+            2: 14
           8,-7:
             0: 15
-            3: 4080
+            2: 4080
           8,-5:
-            3: 255
+            2: 255
             0: 12032
           4,4:
             1: 17476
@@ -4862,31 +4862,31 @@ entities:
             1: 30719
           7,3:
             1: 26368
-            3: 34952
+            2: 34952
           7,1:
             1: 96
-            3: 34952
+            2: 34952
           7,4:
             1: 51
             0: 14464
           8,0:
             1: 21845
-            3: 43690
+            2: 43690
           8,1:
             1: 21845
-            3: 43690
+            2: 43690
           7,2:
-            3: 34952
+            2: 34952
           8,2:
             1: 21845
-            3: 43690
+            2: 43690
           8,3:
             1: 1365
-            3: 64170
+            2: 64170
           8,-4:
             0: 25702
           9,-2:
-            3: 32
+            2: 32
             0: 34952
           9,-4:
             0: 51328
@@ -4894,7 +4894,7 @@ entities:
             0: 34956
           9,-5:
             1: 61440
-            3: 255
+            2: 255
             0: 3840
           9,-1:
             0: 34952
@@ -4908,7 +4908,7 @@ entities:
             0: 48059
           10,-5:
             1: 61440
-            3: 255
+            2: 255
             0: 3840
           11,-4:
             0: 57596
@@ -4920,7 +4920,7 @@ entities:
             0: 61695
           11,-5:
             1: 4096
-            3: 17
+            2: 17
             0: 4036
           12,-4:
             0: 56475
@@ -4986,7 +4986,7 @@ entities:
             1: 30583
           -5,-9:
             1: 3919
-            3: 61440
+            2: 61440
           -3,-12:
             0: 7423
           -3,-11:
@@ -5021,7 +5021,7 @@ entities:
             1: 65535
           -5,-16:
             1: 65484
-            3: 1
+            2: 1
           -4,-15:
             1: 248
             0: 61440
@@ -5036,7 +5036,7 @@ entities:
             0: 65518
           -3,-16:
             1: 1911
-            3: 2176
+            2: 2176
           -3,-15:
             1: 16
             0: 58572
@@ -5165,7 +5165,7 @@ entities:
           8,-10:
             0: 4095
           8,-9:
-            3: 61439
+            2: 61439
           4,-16:
             0: 3822
           4,-17:
@@ -5199,26 +5199,26 @@ entities:
           8,-15:
             0: 61183
           9,-8:
-            3: 3
+            2: 3
             1: 61440
           9,-7:
             0: 15
-            3: 4080
+            2: 4080
           9,-9:
-            3: 16247
+            2: 16247
           10,-8:
             1: 4096
             0: 3142
           10,-7:
             0: 15
-            3: 4080
+            2: 4080
           10,-9:
             0: 26222
           11,-8:
             0: 3855
           11,-7:
             0: 1231
-            3: 272
+            2: 272
           11,-9:
             0: 65535
           12,-8:
@@ -5297,13 +5297,13 @@ entities:
           12,-13:
             0: 61167
           -8,-8:
-            3: 4095
+            2: 4095
           -9,-8:
-            3: 3276
+            2: 3276
             0: 273
           -8,-7:
             0: 287
-            3: 3264
+            2: 3264
           -9,-7:
             0: 251
           -8,-5:
@@ -5313,17 +5313,17 @@ entities:
           -8,-4:
             0: 64443
           -8,-9:
-            3: 32768
+            2: 32768
             1: 3822
           -7,-8:
-            3: 273
+            2: 273
             1: 49288
           -7,-7:
             0: 15
-            3: 4080
+            2: 4080
           -7,-5:
             0: 3840
-            3: 238
+            2: 238
             1: 57344
           -7,-4:
             1: 14
@@ -5331,15 +5331,15 @@ entities:
           -7,-9:
             1: 35775
           -6,-8:
-            3: 15
+            2: 15
             1: 61680
           -6,-7:
             0: 15
-            3: 4080
+            2: 4080
           -6,-5:
             0: 61422
           -6,-9:
-            3: 61440
+            2: 61440
             1: 3887
           -6,-4:
             0: 56776
@@ -5400,7 +5400,7 @@ entities:
             0: 30591
           -6,-16:
             1: 65281
-            3: 28
+            2: 28
           -6,-15:
             1: 15
             0: 65280
@@ -5408,9 +5408,9 @@ entities:
             0: 65535
           -6,-17:
             1: 4352
-            3: 52255
+            2: 52255
           -5,-17:
-            3: 4355
+            2: 4355
             1: 52428
           -19,-17:
             1: 30702
@@ -6370,7 +6370,7 @@ entities:
           -20,-13:
             1: 56524
           -21,-12:
-            3: 255
+            2: 255
             1: 3840
           -20,-11:
             1: 4044
@@ -6650,10 +6650,10 @@ entities:
             1: 17663
           -15,-20:
             1: 4383
-            3: 52224
+            2: 52224
           -15,-19:
             1: 7441
-            3: 12
+            2: 12
           -15,-18:
             1: 273
             0: 52428
@@ -6661,10 +6661,10 @@ entities:
             1: 4607
           -14,-20:
             1: 15
-            3: 30464
+            2: 30464
             0: 2048
           -14,-19:
-            3: 7
+            2: 7
             1: 768
             0: 3072
           -14,-18:
@@ -6674,10 +6674,10 @@ entities:
           -13,-20:
             1: 15
             0: 4864
-            3: 52224
+            2: 52224
           -13,-19:
             0: 5905
-            3: 12
+            2: 12
             1: 2048
           -13,-18:
             0: 65535
@@ -6685,9 +6685,9 @@ entities:
             1: 22015
           -12,-20:
             1: 15
-            3: 30464
+            2: 30464
           -12,-19:
-            3: 7
+            2: 7
             1: 2816
           -12,-18:
             0: 48059
@@ -6717,9 +6717,9 @@ entities:
             1: 35071
           -11,-20:
             1: 15
-            3: 56592
+            2: 56592
           -11,-19:
-            3: 797
+            2: 797
             0: 4096
             1: 3072
           -11,-18:
@@ -6728,9 +6728,9 @@ entities:
             1: 16369
           -10,-20:
             1: 15
-            3: 26112
+            2: 26112
           -10,-19:
-            3: 2310
+            2: 2310
             1: 1536
           -10,-18:
             0: 65535
@@ -6738,10 +6738,10 @@ entities:
             1: 40944
           -9,-20:
             1: 15
-            3: 13056
+            2: 13056
             4: 34816
           -9,-19:
-            3: 1027
+            2: 1027
             1: 2816
             4: 8
           -9,-18:
@@ -6751,11 +6751,11 @@ entities:
           -8,-20:
             1: 15
             4: 4352
-            3: 17472
+            2: 17472
           -8,-19:
             4: 1
             1: 256
-            3: 3652
+            2: 3652
             0: 16384
           -8,-18:
             0: 65535
@@ -6767,20 +6767,20 @@ entities:
           -7,-19:
             5: 7
             1: 1792
-            3: 2048
+            2: 2048
           -7,-18:
             0: 30583
           -7,-21:
             1: 36848
           -6,-20:
             1: 52431
-            3: 4368
+            2: 4368
           -6,-19:
-            3: 7953
+            2: 7953
             1: 12
           -6,-18:
             1: 273
-            3: 4096
+            2: 4096
             6: 3276
           -6,-21:
             1: 12272
@@ -6788,11 +6788,11 @@ entities:
             1: 32639
           -5,-19:
             1: 19527
-            3: 768
+            2: 768
           -5,-18:
             6: 273
             1: 3140
-            3: 49152
+            2: 49152
           -5,-21:
             1: 53232
           -4,-20:
@@ -6801,7 +6801,7 @@ entities:
             1: 13107
           -4,-18:
             1: 4083
-            3: 61440
+            2: 61440
           12,-20:
             1: 65280
           11,-20:
@@ -6868,22 +6868,22 @@ entities:
             1: 4919
           6,6:
             1: 1
-            3: 32768
+            2: 32768
           7,5:
             0: 32959
           6,7:
-            3: 34952
+            2: 34952
           7,6:
-            3: 4375
+            2: 4375
             0: 52232
           6,8:
-            3: 136
+            2: 136
             1: 4096
           7,7:
             0: 61164
           7,8:
             0: 204
-            3: 61712
+            2: 61712
           8,5:
             0: 62207
           8,6:
@@ -6892,18 +6892,18 @@ entities:
             0: 43183
           8,8:
             0: 255
-            3: 61440
+            2: 61440
           9,5:
             0: 103
           9,6:
-            3: 50247
+            2: 50247
             0: 4352
           9,7:
             0: 13105
-            3: 34952
+            2: 34952
           9,8:
             0: 17
-            3: 29896
+            2: 29896
           10,5:
             1: 52967
           10,6:
@@ -6922,7 +6922,7 @@ entities:
             1: 15121
           3,8:
             1: 39699
-            3: 1024
+            2: 1024
           5,9:
             1: 2798
           5,10:
@@ -6937,7 +6937,7 @@ entities:
             1: 239
           8,9:
             1: 61440
-            3: 7
+            2: 7
           8,10:
             1: 223
           9,9:
@@ -7095,7 +7095,7 @@ entities:
             1: 4096
           -3,-18:
             1: 4080
-            3: 28672
+            2: 28672
           -2,-18:
             1: 2288
           -1,-18:
@@ -9676,11 +9676,6 @@ entities:
     - type: Transform
       parent: 15
       pos: -43.5,-72.5
-  - uid: 20889
-    components:
-    - type: Transform
-      parent: 15
-      pos: -29.5,-72.5
   - uid: 22076
     components:
     - type: Transform
@@ -9782,6 +9777,11 @@ entities:
         26176:
         - - DoorStatus
           - DoorBolt
+  - uid: 27649
+    components:
+    - type: Transform
+      parent: 15
+      pos: -29.5,-72.5
 - proto: AirlockExternalGlassLocked
   entities:
   - uid: 890
@@ -10007,12 +10007,6 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: -81.5,-22.5
-  - uid: 2969
-    components:
-    - type: Transform
-      parent: 15
-      rot: 3.141592653589793 rad
-      pos: -88.5,-22.5
   - uid: 3102
     components:
     - type: Transform
@@ -10023,6 +10017,12 @@ entities:
     - type: Transform
       parent: 15
       pos: -88.5,-12.5
+  - uid: 26929
+    components:
+    - type: Transform
+      parent: 15
+      rot: 3.141592653589793 rad
+      pos: -88.5,-22.5
 - proto: AirlockExternalGlassShuttleEmergencyLocked
   entities:
   - uid: 1182
@@ -10051,35 +10051,40 @@ entities:
       pos: 94.5,-17.5
 - proto: AirlockExternalGlassShuttleEscape
   entities:
-  - uid: 4529
-    components:
-    - type: Transform
-      parent: 15
-      rot: 1.5707963267948966 rad
-      pos: -19.5,-7.5
-  - uid: 6726
-    components:
-    - type: Transform
-      parent: 15
-      pos: -81.5,-30.5
   - uid: 11299
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -19.5,-10.5
-  - uid: 16431
+  - uid: 24246
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: -19.5,-7.5
+  - uid: 26932
     components:
     - type: Transform
       parent: 15
       pos: -88.5,-30.5
-  - uid: 18693
+  - uid: 26978
+    components:
+    - type: Transform
+      parent: 15
+      pos: -81.5,-30.5
+  - uid: 27650
     components:
     - type: Transform
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 8.5,-73.5
-  - uid: 22348
+  - uid: 27651
+    components:
+    - type: Transform
+      parent: 15
+      pos: 7.5,-76.5
+  - uid: 27652
     components:
     - type: Transform
       parent: 15
@@ -10087,12 +10092,6 @@ entities:
       pos: 6.5,-73.5
 - proto: AirlockExternalGlassShuttleLocked
   entities:
-  - uid: 1171
-    components:
-    - type: Transform
-      parent: 15
-      rot: 3.141592653589793 rad
-      pos: 61.5,9.5
   - uid: 1174
     components:
     - type: Transform
@@ -10149,7 +10148,7 @@ entities:
       pos: -41.5,-24.5
 - proto: AirlockExternalGlassShuttleMining
   entities:
-  - uid: 7158
+  - uid: 27648
     components:
     - type: Transform
       parent: 15
@@ -10520,6 +10519,8 @@ entities:
       parent: 15
       rot: -1.5707963267948966 rad
       pos: -91.5,-38.5
+    - type: DeviceLinkSink
+      invokeCounter: 1
   - uid: 18677
     components:
     - type: Transform
@@ -10548,11 +10549,6 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 81.5,-59.5
-  - uid: 24396
-    components:
-    - type: Transform
-      parent: 15
-      pos: 7.5,-76.5
 - proto: AirlockHeadOfPersonnelLocked
   entities:
   - uid: 286
@@ -10828,7 +10824,7 @@ entities:
         DoorBoltStatus: False
     - type: Door
       state: Opening
-      secondsUntilStateChange: -47089.51
+      secondsUntilStateChange: -48373.223
   - uid: 2316
     components:
     - type: Transform
@@ -10941,6 +10937,13 @@ entities:
     - type: Transform
       parent: 15
       pos: -23.5,-9.5
+    - type: DeviceLinkSource
+      lastSignals:
+        DoorStatus: True
+        DoorBoltStatus: False
+    - type: Door
+      state: Opening
+      secondsUntilStateChange: -1060.9993
   - uid: 9239
     components:
     - type: Transform
@@ -11431,7 +11434,7 @@ entities:
       pos: 62.5,-40.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -47233.38
+      secondsUntilStateChange: -48517.09
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -12301,12 +12304,6 @@ entities:
     - type: Transform
       parent: 15
       pos: 0.5,-12.5
-  - uid: 8805
-    components:
-    - type: Transform
-      parent: 15
-      rot: 1.5707963267948966 rad
-      pos: -58.5,-37.5
   - uid: 9218
     components:
     - type: Transform
@@ -12836,6 +12833,12 @@ entities:
       pos: -31.669796,-14.109636
 - proto: AtmosDeviceFanDirectional
   entities:
+  - uid: 97
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: 6.5,-73.5
   - uid: 162
     components:
     - type: Transform
@@ -12857,6 +12860,11 @@ entities:
     - type: Transform
       parent: 15
       pos: 4.5,-19.5
+  - uid: 1171
+    components:
+    - type: Transform
+      parent: 15
+      pos: -88.5,-30.5
   - uid: 1581
     components:
     - type: Transform
@@ -12868,6 +12876,12 @@ entities:
     - type: Transform
       parent: 15
       pos: 55.5,-19.5
+  - uid: 2366
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: -19.5,-10.5
   - uid: 2815
     components:
     - type: Transform
@@ -13122,6 +13136,18 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: -81.5,-22.5
+  - uid: 4852
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: 84.5,-9.5
+  - uid: 5428
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: 94.5,-17.5
   - uid: 5989
     components:
     - type: Transform
@@ -13378,6 +13404,11 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: -88.5,-22.5
+  - uid: 25834
+    components:
+    - type: Transform
+      parent: 15
+      pos: -81.5,-30.5
   - uid: 25847
     components:
     - type: Transform
@@ -13389,6 +13420,46 @@ entities:
     - type: Transform
       parent: 17588
       pos: -40.5,-24.5
+  - uid: 26970
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: -91.5,-38.5
+  - uid: 27642
+    components:
+    - type: Transform
+      parent: 15
+      pos: -86.5,-42.5
+  - uid: 27643
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: 8.5,-73.5
+  - uid: 27644
+    components:
+    - type: Transform
+      parent: 15
+      pos: 7.5,-76.5
+  - uid: 27645
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: 94.5,-19.5
+  - uid: 27646
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: 94.5,-25.5
+  - uid: 27647
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: 94.5,-27.5
 - proto: AtmosFixBlockerMarker
   entities:
   - uid: 264
@@ -15880,11 +15951,6 @@ entities:
     - type: Transform
       parent: 15
       pos: -65.771385,-5.4337344
-  - uid: 25093
-    components:
-    - type: Transform
-      parent: 17588
-      pos: -37.984634,-22.374495
 - proto: BananaPhoneInstrument
   entities:
   - uid: 14464
@@ -17783,17 +17849,17 @@ entities:
       pos: -40.7284,19.77559
 - proto: BoxingBell
   entities:
-  - uid: 16414
-    components:
-    - type: Transform
-      parent: 17588
-      rot: 3.141592653589793 rad
-      pos: -38.5,-23.5
   - uid: 24973
     components:
     - type: Transform
       parent: 15
       pos: 35.5,-37.5
+  - uid: 27663
+    components:
+    - type: Transform
+      parent: 17588
+      rot: 3.141592653589793 rad
+      pos: -39.5,-23.5
 - proto: BoxLatexGloves
   entities:
   - uid: 748
@@ -18133,18 +18199,18 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: -31.5,-31.5
-  - uid: 25899
-    components:
-    - type: Transform
-      parent: 17588
-      rot: -1.5707963267948966 rad
-      pos: -36.5,-21.5
   - uid: 27212
     components:
     - type: Transform
       parent: 15
       rot: -1.5707963267948966 rad
       pos: -24.5,-62.5
+  - uid: 27665
+    components:
+    - type: Transform
+      parent: 17588
+      rot: -1.5707963267948966 rad
+      pos: -38.5,-21.5
 - proto: ButtonFrameExit
   entities:
   - uid: 21992
@@ -18154,18 +18220,18 @@ entities:
       pos: 6.5,-38.5
 - proto: ButtonFrameGrey
   entities:
-  - uid: 25834
-    components:
-    - type: Transform
-      parent: 17588
-      rot: -1.5707963267948966 rad
-      pos: -36.5,-22.5
   - uid: 27499
     components:
     - type: Transform
       parent: 15
       rot: 3.141592653589793 rad
       pos: -29.5,-32.5
+  - uid: 27661
+    components:
+    - type: Transform
+      parent: 17588
+      rot: 1.5707963267948966 rad
+      pos: -38.5,-21.5
 - proto: ButtonFrameJanitor
   entities:
   - uid: 25129
@@ -53354,6 +53420,12 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: 81.5,-1.5
+  - uid: 2367
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: -81.5,-30.5
   - uid: 2381
     components:
     - type: Transform
@@ -53396,6 +53468,12 @@ entities:
       parent: 15
       rot: -1.5707963267948966 rad
       pos: 81.5,-5.5
+  - uid: 2431
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: -19.5,-10.5
   - uid: 2468
     components:
     - type: Transform
@@ -53450,6 +53528,12 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: -78.5,-11.5
+  - uid: 2969
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: -88.5,-30.5
   - uid: 3064
     components:
     - type: Transform
@@ -53672,6 +53756,12 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: -17.5,-56.5
+  - uid: 4529
+    components:
+    - type: Transform
+      parent: 15
+      rot: 3.141592653589793 rad
+      pos: 8.5,-73.5
   - uid: 4614
     components:
     - type: Transform
@@ -53683,6 +53773,12 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: 23.5,19.5
+  - uid: 4718
+    components:
+    - type: Transform
+      parent: 15
+      rot: 3.141592653589793 rad
+      pos: 6.5,-73.5
   - uid: 4730
     components:
     - type: Transform
@@ -53883,6 +53979,12 @@ entities:
     - type: Transform
       parent: 15
       pos: 49.5,-32.5
+  - uid: 5576
+    components:
+    - type: Transform
+      parent: 15
+      rot: 3.141592653589793 rad
+      pos: 7.5,-76.5
   - uid: 5586
     components:
     - type: Transform
@@ -54958,6 +55060,12 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 33.5,15.5
+  - uid: 11927
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: -19.5,-7.5
   - uid: 11950
     components:
     - type: Transform
@@ -59684,6 +59792,12 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 38.5,-49.5
+  - uid: 25094
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: -88.5,-12.5
   - uid: 25589
     components:
     - type: Transform
@@ -59774,6 +59888,24 @@ entities:
       parent: 17588
       rot: -1.5707963267948966 rad
       pos: -37.5,-21.5
+  - uid: 25835
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: -81.5,-22.5
+  - uid: 25899
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: -88.5,-22.5
+  - uid: 25900
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: -81.5,-12.5
   - uid: 26036
     components:
     - type: Transform
@@ -65409,7 +65541,7 @@ entities:
       pos: -78.5,-6.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -573242.3
+      secondsUntilStateChange: -574526
 - proto: CurtainsPurpleOpen
   entities:
   - uid: 2426
@@ -77530,18 +77662,16 @@ entities:
       pos: 11.5,-37.5
     - type: FaxMachine
       name: Medical
-  - uid: 24246
-    components:
-    - type: Transform
-      parent: 17588
-      pos: -39.5,-23.5
-    - type: FaxMachine
-      name: Tram
   - uid: 24859
     components:
     - type: Transform
       parent: 15
       pos: -46.5,7.5
+  - uid: 27662
+    components:
+    - type: Transform
+      parent: 17588
+      pos: -39.5,-21.5
 - proto: FaxMachineCaptain
   entities:
   - uid: 21751
@@ -112373,11 +112503,11 @@ entities:
       pos: -63.5,5.5
 - proto: GravityGeneratorMini
   entities:
-  - uid: 24242
+  - uid: 27664
     components:
     - type: Transform
       parent: 17588
-      pos: -38.5,-21.5
+      pos: -39.5,-23.5
 - proto: GrenadeFoamDart
   entities:
   - uid: 21029
@@ -120348,12 +120478,6 @@ entities:
       parent: 15
       rot: -1.5707963267948966 rad
       pos: 34.5,29.5
-  - uid: 24006
-    components:
-    - type: Transform
-      parent: 15
-      rot: 3.141592653589793 rad
-      pos: 33.5,30.5
 - proto: IntercomCommand
   entities:
   - uid: 11584
@@ -123941,39 +124065,6 @@ entities:
 
 
         DO NOT PANIC.
-  - uid: 24890
-    components:
-    - type: Transform
-      parent: 17588
-      pos: -38.55547,-22.503256
-    - type: Paper
-      content: >-
-        [color=#1b67a5]█▄ █ ▀█▀    [head=3]Memo[/head]
-
-        █ ▀█     █        Tram Procedure[/color]
-
-        ──────────────────────────────────────────
-
-        To NT Tram operators,
-
-
-        Welcome to a brand new NT job experience! Some notes that will help you have a smooth an uneventful ride:
-
-
-        1: Anchor the generator, switch to HV and set to the lowest power setting that still meets the power demands.
-
-
-        2: Make sure to be seated and buckled when operating the Tram
-
-
-        3: Announce each stop when arriving at a station and announce the next station
-
-
-        4: DO NOT EXIT THE TRAM WHEN IN MOTION
-
-
-
-        Have a safe and pleasant shift!
   - uid: 25901
     components:
     - type: Transform
@@ -123987,7 +124078,7 @@ entities:
       content: >
         This is a tram made for trasportation (not a kinetic battering ram).
 
-        There are 2 buttons to your right, the grey outlined one opens the doors and holds them, if you press it again the doors will close and the red/black framed one, which only closes the doors (useful if one of the doors gets jammed open).
+        There are 2 buttons to the left of the console, the grey outlined one opens the doors and holds them, if you press it again the doors will close and the red/black framed one, which only closes the doors (useful if one of the doors gets jammed open).
 
 
         There will also be a shuttle console in front of you, use A/D keys on the console itself to move the tram left and right respectively, use Space bar on the console to slow down and stop, if the tram gets jammed in the platform (usually happens when the station anchor is off) use Q/E keys on the console while holding either A or D key on the console to unjam the tram.
@@ -124358,11 +124449,11 @@ entities:
     - type: Transform
       parent: 15
       pos: -67.45086,-23.351406
-  - uid: 25094
+  - uid: 27659
     components:
     - type: Transform
       parent: 17588
-      pos: -38.082043,-23.591156
+      pos: -37.48757,-22.499819
 - proto: PetCarrier
   entities:
   - uid: 21843
@@ -128340,6 +128431,29 @@ entities:
     - type: Transform
       parent: 15
       pos: -30.5,-29.5
+  - uid: 27653
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: -54.5,-40.5
+  - uid: 27654
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: -57.5,-37.5
+  - uid: 27655
+    components:
+    - type: Transform
+      parent: 15
+      pos: -55.5,-33.5
+  - uid: 27656
+    components:
+    - type: Transform
+      parent: 15
+      rot: 3.141592653589793 rad
+      pos: -56.5,-43.5
 - proto: PoweredlightExterior
   entities:
   - uid: 24723
@@ -135949,6 +136063,19 @@ entities:
     - type: Transform
       parent: 15
       pos: -47.612236,7.582792
+- proto: RMCRotaryPhoneWallmount
+  entities:
+  - uid: 27658
+    components:
+    - type: MetaData
+      name: Tram phone
+      desc: You should probably answer this.
+    - type: Transform
+      parent: 17588
+      rot: 3.141592653589793 rad
+      pos: -38.5,-23.5
+    - type: RotaryPhoneHolder
+      name: Tram
 - proto: RobocopCircuitBoard
   entities:
   - uid: 7663
@@ -136034,18 +136161,6 @@ entities:
       pos: 6.5,-43.5
     - type: RotaryPhoneHolder
       name: Medbay
-- proto: RotaryPhoneStandNoRot
-  entities:
-  - uid: 26978
-    components:
-    - type: MetaData
-      name: Tram shuttle phone
-      desc: Please notify engineering about any issues with the tram via this phone.
-    - type: Transform
-      parent: 17588
-      pos: -39.5,-21.5
-    - type: RotaryPhoneHolder
-      name: Tram
 - proto: RotaryPhoneStandScience
   entities:
   - uid: 24180
@@ -137606,86 +137721,6 @@ entities:
         22261:
         - - Pressed
           - Toggle
-  - uid: 25835
-    components:
-    - type: Transform
-      parent: 17588
-      rot: -1.5707963267948966 rad
-      pos: -36.5,-22.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        26628:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - AutoClose
-        26629:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - AutoClose
-        26633:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - AutoClose
-        26630:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - AutoClose
-        26631:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - AutoClose
-        26627:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - AutoClose
-        26632:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - AutoClose
-        26626:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - AutoClose
-  - uid: 25900
-    components:
-    - type: Transform
-      parent: 17588
-      rot: -1.5707963267948966 rad
-      pos: -36.5,-21.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        26631:
-        - - Pressed
-          - Close
-        26627:
-        - - Pressed
-          - Close
-        26632:
-        - - Pressed
-          - Close
-        26628:
-        - - Pressed
-          - Close
-        26629:
-        - - Pressed
-          - Close
-        26633:
-        - - Pressed
-          - Close
-        26630:
-        - - Pressed
-          - Close
-        26626:
-        - - Pressed
-          - Close
   - uid: 27500
     components:
     - type: MetaData
@@ -137717,6 +137752,86 @@ entities:
         27492:
         - - Pressed
           - Toggle
+  - uid: 27666
+    components:
+    - type: Transform
+      parent: 17588
+      rot: -1.5707963267948966 rad
+      pos: -38.5,-21.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        26631:
+        - - Pressed
+          - Close
+        26627:
+        - - Pressed
+          - Close
+        26632:
+        - - Pressed
+          - Close
+        26628:
+        - - Pressed
+          - Close
+        26626:
+        - - Pressed
+          - Close
+        26630:
+        - - Pressed
+          - Close
+        26633:
+        - - Pressed
+          - Close
+        26629:
+        - - Pressed
+          - Close
+  - uid: 27669
+    components:
+    - type: Transform
+      parent: 17588
+      rot: 1.5707963267948966 rad
+      pos: -38.5,-21.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        26631:
+        - - Pressed
+          - Toggle
+        - - Pressed
+          - AutoClose
+        26627:
+        - - Pressed
+          - Toggle
+        - - Pressed
+          - AutoClose
+        26632:
+        - - Pressed
+          - Toggle
+        - - Pressed
+          - AutoClose
+        26628:
+        - - Pressed
+          - Toggle
+        - - Pressed
+          - AutoClose
+        26626:
+        - - Pressed
+          - Toggle
+        - - Pressed
+          - AutoClose
+        26630:
+        - - Pressed
+          - Toggle
+        - - Pressed
+          - AutoClose
+        26633:
+        - - Pressed
+          - Toggle
+        - - Pressed
+          - AutoClose
+        26629:
+        - - Pressed
+          - Toggle
+        - - Pressed
+          - AutoClose
 - proto: SignalButtonDirectional
   entities:
   - uid: 3408
@@ -140926,11 +141041,11 @@ entities:
       pos: -7.5,-2.5
 - proto: SpawnPointCaptain
   entities:
-  - uid: 2431
+  - uid: 16414
     components:
     - type: Transform
       parent: 15
-      pos: -45.5,1.5
+      pos: -46.5,1.5
 - proto: SpawnPointCargoTechnician
   entities:
   - uid: 3381
@@ -140981,25 +141096,25 @@ entities:
       pos: -3.5,-33.5
 - proto: SpawnPointChiefEngineer
   entities:
-  - uid: 4852
+  - uid: 12039
     components:
     - type: Transform
       parent: 15
-      pos: -43.5,-0.5
+      pos: -43.5,0.5
 - proto: SpawnPointChiefMedicalOfficer
   entities:
-  - uid: 4718
+  - uid: 25093
     components:
     - type: Transform
       parent: 15
-      pos: -45.5,-2.5
+      pos: -47.5,-1.5
 - proto: SpawnPointClown
   entities:
-  - uid: 10963
+  - uid: 16431
     components:
     - type: Transform
       parent: 15
-      pos: -47.5,-2.5
+      pos: -44.5,-2.5
   - uid: 22493
     components:
     - type: Transform
@@ -141014,16 +141129,16 @@ entities:
       pos: -32.5,-13.5
 - proto: SpawnPointExtraAiCore
   entities:
-  - uid: 97
+  - uid: 24242
     components:
     - type: Transform
       parent: 15
-      pos: -45.5,-0.5
-  - uid: 26929
+      pos: 34.5,30.5
+  - uid: 24890
     components:
     - type: Transform
       parent: 15
-      pos: 33.5,31.5
+      pos: 32.5,30.5
 - proto: SpawnPointGeneticist
   entities:
   - uid: 25463
@@ -141045,11 +141160,11 @@ entities:
       pos: -44.5,1.5
 - proto: SpawnPointHeadOfSecurity
   entities:
-  - uid: 2366
+  - uid: 8805
     components:
     - type: Transform
       parent: 15
-      pos: -47.5,-0.5
+      pos: -47.5,0.5
 - proto: SpawnPointJanitor
   entities:
   - uid: 4446
@@ -141139,11 +141254,11 @@ entities:
       pos: 7.5,-41.5
 - proto: SpawnPointMime
   entities:
-  - uid: 5576
+  - uid: 11928
     components:
     - type: Transform
       parent: 15
-      pos: -47.5,1.5
+      pos: -45.5,-0.5
   - uid: 22494
     components:
     - type: Transform
@@ -141256,11 +141371,11 @@ entities:
       pos: 51.5,-40.5
 - proto: SpawnPointResearchDirector
   entities:
-  - uid: 2367
+  - uid: 10963
     components:
     - type: Transform
       parent: 15
-      pos: -44.5,-2.5
+      pos: -43.5,-1.5
 - proto: SpawnPointRoboticist
   entities:
   - uid: 19016
@@ -143052,11 +143167,11 @@ entities:
       id: Escape Pods
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
-  - uid: 5428
+  - uid: 6726
     components:
     - type: Transform
       parent: 15
-      pos: 12.5,-27.5
+      pos: -43.5,-27.5
   - uid: 9080
     components:
     - type: Transform
@@ -143068,6 +143183,12 @@ entities:
       id: Courtroom Entrance
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
+  - uid: 17667
+    components:
+    - type: Transform
+      parent: 15
+      rot: 3.141592653589793 rad
+      pos: 0.5,-17.5
   - uid: 17807
     components:
     - type: Transform
@@ -143079,6 +143200,12 @@ entities:
       id: Arrivals Bay
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
+  - uid: 18693
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: 68.5,-21.5
   - uid: 18915
     components:
     - type: Transform
@@ -143115,13 +143242,8 @@ entities:
     components:
     - type: Transform
       parent: 15
-      rot: 3.141592653589793 rad
-      pos: 12.5,-17.5
-    - type: SurveillanceCamera
-      nameSet: True
-      id: Service Hallway East
-      setupAvailableNetworks:
-      - SurveillanceCameraGeneral
+      rot: -1.5707963267948966 rad
+      pos: -53.5,-22.5
   - uid: 20766
     components:
     - type: Transform
@@ -143131,17 +143253,6 @@ entities:
     - type: SurveillanceCamera
       nameSet: True
       id: Science Hallway West
-      setupAvailableNetworks:
-      - SurveillanceCameraGeneral
-  - uid: 20767
-    components:
-    - type: Transform
-      parent: 15
-      rot: 3.141592653589793 rad
-      pos: 2.5,-17.5
-    - type: SurveillanceCamera
-      nameSet: True
-      id: Service Hallway West
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20768
@@ -143263,16 +143374,6 @@ entities:
     - type: SurveillanceCamera
       nameSet: True
       id: Engineering Hallway South
-      setupAvailableNetworks:
-      - SurveillanceCameraGeneral
-  - uid: 20836
-    components:
-    - type: Transform
-      parent: 15
-      pos: -39.5,-27.5
-    - type: SurveillanceCamera
-      nameSet: True
-      id: Engineering Hallway East
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
   - uid: 20837
@@ -143472,28 +143573,6 @@ entities:
       id: Docking Arm
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
-  - uid: 24444
-    components:
-    - type: Transform
-      parent: 15
-      rot: -1.5707963267948966 rad
-      pos: -0.5,-26.5
-    - type: SurveillanceCamera
-      nameSet: True
-      id: Med Entrance West
-      setupAvailableNetworks:
-      - SurveillanceCameraGeneral
-  - uid: 24445
-    components:
-    - type: Transform
-      parent: 15
-      rot: 1.5707963267948966 rad
-      pos: 15.5,-26.5
-    - type: SurveillanceCamera
-      nameSet: True
-      id: Med Entrance East
-      setupAvailableNetworks:
-      - SurveillanceCameraGeneral
   - uid: 24449
     components:
     - type: Transform
@@ -143537,6 +143616,11 @@ entities:
       id: Materials Room
       setupAvailableNetworks:
       - SurveillanceCameraGeneral
+  - uid: 27657
+    components:
+    - type: Transform
+      parent: 15
+      pos: 4.5,-27.5
 - proto: SurveillanceCameraMedical
   entities:
   - uid: 1003
@@ -143906,6 +143990,12 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: -22.5,-16.5
+  - uid: 20767
+    components:
+    - type: Transform
+      parent: 15
+      rot: 3.141592653589793 rad
+      pos: 10.5,-16.5
   - uid: 20805
     components:
     - type: Transform
@@ -145447,11 +145537,6 @@ entities:
     - type: Transform
       parent: 15
       pos: 72.5,-10.5
-  - uid: 17667
-    components:
-    - type: Transform
-      parent: 17588
-      pos: -39.5,-23.5
   - uid: 17790
     components:
     - type: Transform
@@ -145682,11 +145767,6 @@ entities:
     - type: Transform
       parent: 15
       pos: 90.5,-22.5
-  - uid: 26970
-    components:
-    - type: Transform
-      parent: 17588
-      pos: -39.5,-21.5
 - proto: TableCarpet
   entities:
   - uid: 221
@@ -146267,6 +146347,18 @@ entities:
       parent: 15
       rot: -1.5707963267948966 rad
       pos: -31.5,-31.5
+  - uid: 27660
+    components:
+    - type: Transform
+      parent: 17588
+      rot: -1.5707963267948966 rad
+      pos: -39.5,-21.5
+  - uid: 27667
+    components:
+    - type: Transform
+      parent: 17588
+      rot: -1.5707963267948966 rad
+      pos: -38.5,-21.5
 - proto: TableReinforcedGlass
   entities:
   - uid: 104
@@ -147784,7 +147876,7 @@ entities:
       parent: 15
       pos: -16.5,-45.5
     - type: Turbine
-      statorLoad: 40000
+      statorLoad: 20000
       flowRate: 1000
     - type: DeviceLinkSource
       linkedPorts:
@@ -148636,18 +148728,17 @@ entities:
       pos: -32.47916,-31.34791
 - proto: WallmountTelescreen
   entities:
-  - uid: 12038
+  - uid: 24248
     components:
     - type: Transform
       parent: 15
-      rot: 1.5707963267948966 rad
-      pos: 34.5,30.5
-  - uid: 12039
+      rot: 3.141592653589793 rad
+      pos: 34.5,25.5
+  - uid: 24396
     components:
     - type: Transform
       parent: 15
-      rot: -1.5707963267948966 rad
-      pos: 32.5,30.5
+      pos: 33.5,34.5
 - proto: WallmountTelevision
   entities:
   - uid: 23170
@@ -156717,16 +156808,6 @@ entities:
     - type: Transform
       parent: 15
       pos: 37.5,28.5
-  - uid: 11927
-    components:
-    - type: Transform
-      parent: 15
-      pos: 32.5,30.5
-  - uid: 11928
-    components:
-    - type: Transform
-      parent: 15
-      pos: 34.5,30.5
   - uid: 11929
     components:
     - type: Transform
@@ -166988,6 +167069,12 @@ entities:
       pos: -29.551102,11.458996
 - proto: WeaponEnergyTurretAI
   entities:
+  - uid: 7158
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: 33.5,31.5
   - uid: 11942
     components:
     - type: Transform
@@ -167494,6 +167581,11 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -59.5,-53.5
+  - uid: 12038
+    components:
+    - type: Transform
+      parent: 15
+      pos: 33.5,32.5
   - uid: 23887
     components:
     - type: Transform
@@ -167505,17 +167597,24 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: -59.5,-54.5
+  - uid: 24444
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: 35.5,30.5
+  - uid: 24445
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: 31.5,30.5
   - uid: 26931
     components:
     - type: Transform
       parent: 15
       rot: 3.141592653589793 rad
       pos: 33.5,28.5
-  - uid: 26932
-    components:
-    - type: Transform
-      parent: 15
-      pos: 33.5,32.5
 - proto: WindoorSecureEngineeringLocked
   entities:
   - uid: 7617
@@ -169343,6 +169442,18 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: 32.5,28.5
+  - uid: 20836
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: 31.5,29.5
+  - uid: 20889
+    components:
+    - type: Transform
+      parent: 15
+      rot: 1.5707963267948966 rad
+      pos: 31.5,31.5
   - uid: 21088
     components:
     - type: Transform
@@ -169378,6 +169489,12 @@ entities:
       parent: 15
       rot: -1.5707963267948966 rad
       pos: 37.5,-49.5
+  - uid: 22348
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: 35.5,31.5
   - uid: 23034
     components:
     - type: Transform
@@ -169424,6 +169541,12 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: 34.5,28.5
+  - uid: 24006
+    components:
+    - type: Transform
+      parent: 15
+      rot: -1.5707963267948966 rad
+      pos: 35.5,29.5
   - uid: 24443
     components:
     - type: Transform
@@ -169632,16 +169755,16 @@ entities:
     - type: Transform
       parent: 15
       pos: -33.52344,27.489649
-  - uid: 24248
-    components:
-    - type: Transform
-      parent: 17588
-      pos: -39.24684,-23.358011
   - uid: 25139
     components:
     - type: Transform
       parent: 15
       pos: 50.93603,-37.39886
+  - uid: 27668
+    components:
+    - type: Transform
+      parent: 17588
+      pos: -37.47397,-23.494108
 - proto: WristwatchGold
   entities:
   - uid: 18821
