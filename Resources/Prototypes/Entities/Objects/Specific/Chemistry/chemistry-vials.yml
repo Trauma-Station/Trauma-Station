@@ -3,16 +3,6 @@
   parent: [ DrinkBaseMaterialGlass, DrinkBase, DrinkBaseOpenable, DrinkBaseEmptyTrash, DrinkVisualsAll ]
   id: BaseChemistryVial
   components:
-  # <Trauma>
-  - type: PhysicalComposition
-    materialComposition:
-      Glass: 25
-  - type: ThrowableBlocked
-    behavior: Damage
-    damage:
-      types:
-        Blunt: 15
-  # </Trauma>
   - type: Item
     size: Tiny
   - type: Openable

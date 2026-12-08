@@ -498,3 +498,10 @@ Entries:
   id: 53
   time: '2026-11-23T23:10:11.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5421
+- author: LordZirconium
+  changes:
+  - type: Tweak
+    message: Packed reactor wiring improved.
+  id: 54
+  time: '2026-12-07T09:43:39.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5437
