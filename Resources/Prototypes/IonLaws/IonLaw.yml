@@ -1,9 +1,9 @@
-- type: ionLaw
-  id: OnStation
-  lawString: ion-storm-law-on-station
-  selectorWeightAdjust:
-    food: 0.5
-    RandomManifestFill: 0.15
+#- type: ionLaw # Trauma - this doesn't do anything 99% of the time
+#  id: OnStation
+#  lawString: ion-storm-law-on-station
+#  selectorWeightAdjust:
+#    food: 0.5
+#    RandomManifestFill: 0.15
 
 #- type: ionLaw # Trauma - This forces the round to end, and can just lead to people being annoyed, especially if the AI gets it. Best if this law isn't in the game.
 #  id: CallShuttle
@@ -71,6 +71,7 @@
 - type: ionLaw
   id: AllergicSubjects
   lawString: ion-storm-law-allergic-subjects
+  weight: 0.3 # Trauma - this one is usually boring because it often picks someting that isn't even present on the station
   selectorWeightAdjust:
     IonStormObjects: 0.5
     RandomManifestFill: 0.15
@@ -87,15 +88,17 @@
   selectorWeightAdjust:
     RandomManifestFill: 0.15
 
-- type: ionLaw
-  id: YouAre
-  lawString: ion-storm-law-you-are
+# <Trauma> - doesn't do anything
+#- type: ionLaw
+#  id: YouAre
+#  lawString: ion-storm-law-you-are
 
-- type: ionLaw
-  id: YouAreSubjects
-  lawString: ion-storm-law-you-are-subjects
-  selectorWeightAdjust:
-    RandomManifestFill: 0.15
+#- type: ionLaw
+#  id: YouAreSubjects
+#  lawString: ion-storm-law-you-are-subjects
+#  selectorWeightAdjust:
+#    RandomManifestFill: 0.15
+# </Trauma>
 
 - type: ionLaw
   id: YouMustAlways
@@ -107,14 +110,14 @@
 
 - type: ionLaw
   id: Eat
-  lawString: ion-storm-law-eat
+  lawString: ion-storm-law-eat-trauma # Trauma - slightly reworded
   selectorWeightAdjust:
     IonStormFoods: 0.5
     RandomManifestFill: 0.15
 
 - type: ionLaw
   id: Drink
-  lawString: ion-storm-law-drink
+  lawString: ion-storm-law-drink-trauma # Trauma - slightly reworded
   selectorWeightAdjust:
     RandomManifestFill: 0.15
 
