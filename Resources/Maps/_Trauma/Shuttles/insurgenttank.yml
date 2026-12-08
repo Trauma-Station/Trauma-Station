@@ -4,8 +4,8 @@ meta:
   engineVersion: 297.0.0
   forkId: ""
   forkVersion: ""
-  time: 12/08/2026 02:06:43
-  entityCount: 134
+  time: 12/08/2026 02:10:13
+  entityCount: 135
 maps: []
 grids:
 - 2
@@ -807,6 +807,22 @@ entities:
     - type: Transform
       parent: 2
       pos: 1.2512839,-0.22180623
+- proto: TwoWayLever
+  entities:
+  - uid: 126
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,3.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        125:
+        - - Left
+          - Open
+        - - Right
+          - Open
+        - - Middle
+          - Close
 - proto: WallSolid
   entities:
   - uid: 56
