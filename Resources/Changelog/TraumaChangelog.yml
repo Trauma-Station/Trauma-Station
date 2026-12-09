@@ -17142,3 +17142,10 @@ Entries:
   id: 1843
   time: '2026-12-09T03:13:22.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5473
+- author: assripper.
+  changes:
+  - type: Fix
+    message: fixed xenomorphs not getting their antag role
+  id: 1844
+  time: '2026-12-09T18:30:07.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5474
