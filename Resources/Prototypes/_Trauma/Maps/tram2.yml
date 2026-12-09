@@ -3,7 +3,7 @@
   mapName: 'Tram'
   mapPath: /Maps/_Trauma/tram2.yml
   maxRandomOffset: 0
-  minPlayers: 40
+  minPlayers: 30 # We are NOT getting feedback if this is 40
   stations:
     Tram2:
       stationProto: StandardNanotrasenStation
