@@ -5,14 +5,16 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Ban)]
-public sealed partial class AltExemptionUpdateCommand : LocalizedCommands
+public sealed partial class AltExemptionUpdateCommand : IConsoleCommand
 {
     [Dependency] private IServerDbManager _dbManager = default!;
     [Dependency] private IPlayerLocator _playerLocator = default!;
 
-    public override string Command => "alt_exemption_update";
+    public string Command => "alt_exemption_update";
+    public string Description => "Add or remove an alt ban exemption for a player.";
+    public string Help => "Usage: alt_exemption_update <player> <alt-player> OR alt_exemption_update <player> remove <alt-player>";
 
-    public override async void Execute(IConsoleShell shell, string argStr, string[] args)
+    public async void Execute(IConsoleShell shell, string argStr, string[] args)
     {
         if (args.Length != 2 && args.Length != 3)
         {
@@ -68,7 +70,7 @@ public sealed partial class AltExemptionUpdateCommand : LocalizedCommands
             : $"Added '{altName}' ({altData.UserId}) as an exempt alt of '{playerName}'.");
     }
 
-    public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)
+    public CompletionResult GetCompletion(IConsoleShell shell, string[] args)
     {
         if (args.Length == 1)
             return CompletionResult.FromHint("Player");
@@ -86,14 +88,16 @@ public sealed partial class AltExemptionUpdateCommand : LocalizedCommands
 }
 
 [AdminCommand(AdminFlags.Ban)]
-public sealed partial class AltExemptionGetCommand : LocalizedCommands
+public sealed partial class AltExemptionGetCommand : IConsoleCommand
 {
     [Dependency] private IServerDbManager _dbManager = default!;
     [Dependency] private IPlayerLocator _playerLocator = default!;
 
-    public override string Command => "alt_exemption_get";
+    public string Command => "alt_exemption_get";
+    public string Description => "Show exempt alt accounts for a certain player.";
+    public string Help => "Usage: alt_exemption_get <player>";
 
-    public override async void Execute(IConsoleShell shell, string argStr, string[] args)
+    public async void Execute(IConsoleShell shell, string argStr, string[] args)
     {
         if (args.Length != 1)
         {
@@ -126,7 +130,7 @@ public sealed partial class AltExemptionGetCommand : LocalizedCommands
         }
     }
 
-    public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)
+    public CompletionResult GetCompletion(IConsoleShell shell, string[] args)
     {
         if (args.Length == 1)
             return CompletionResult.FromHint("Player");
