@@ -72,10 +72,7 @@
   - type: SyndicateConvertible
     convertTo: BorgModuleMartyr
     alertValue: 2
-    conversionTime: 30
-    materialCost:
-      Plasma: 3000
-      Gold: 1500
+    conversionCategory: ElectronicsHigh
   # </Trauma>
   - type: BorgModule
     borgFitTypes:
@@ -109,10 +106,7 @@
   - type: SyndicateConvertible
     convertTo: BorgModuleMartyr
     alertValue: 2
-    conversionTime: 30
-    materialCost:
-      Plasma: 3000
-      Gold: 1500
+    conversionCategory: ElectronicsHigh
   # </Trauma>
   - type: BorgModule
     borgFitTypes:
@@ -148,10 +142,7 @@
   - type: SyndicateConvertible
     convertTo: BorgModuleMartyr
     alertValue: 2
-    conversionTime: 30
-    materialCost:
-      Plasma: 3000
-      Gold: 1500
+    conversionCategory: ElectronicsHigh
   # </Trauma>
   - type: BorgModule
     borgFitTypes:
@@ -187,10 +178,7 @@
   - type: SyndicateConvertible
     convertTo: BorgModuleMartyr
     alertValue: 2
-    conversionTime: 30
-    materialCost:
-      Plasma: 3000
-      Gold: 1500
+    conversionCategory: ElectronicsHigh
   # </Trauma>
   - type: BorgModule
     borgFitTypes:
@@ -226,10 +214,7 @@
   - type: SyndicateConvertible
     convertTo: BorgModuleMartyr
     alertValue: 2
-    conversionTime: 30
-    materialCost:
-      Plasma: 3000
-      Gold: 1500
+    conversionCategory: ElectronicsHigh
   # </Trauma>
   - type: BorgModule
     borgFitTypes:
@@ -265,10 +250,7 @@
   - type: SyndicateConvertible
     convertTo: BorgModuleMartyr
     alertValue: 2
-    conversionTime: 30
-    materialCost:
-      Plasma: 3000
-      Gold: 1500
+    conversionCategory: ElectronicsHigh
   # </Trauma>
   - type: BorgModule
     borgFitTypes:
@@ -1481,10 +1463,7 @@
     - type: SyndicateConvertible
       convertTo: BorgModuleSyndicateWeapon
       alertValue: 2
-      conversionTime: 20
-      materialCost:
-        Plasma: 3000
-        Gold: 1500
+      conversionCategory: ElectronicsHigh
     # </Trauma>
     - type: Sprite
       layers:

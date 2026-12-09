@@ -9,10 +9,7 @@
   - type: SyndicateConvertible
     convertTo: AccessBreakerUnlimited
     alertValue: 2
-    conversionTime: 30
-    materialCost:
-      Plasma: 3000
-      Gold: 3000
+    conversionCategory: ElectronicsHigh
   # </Trauma>
   - type: Emag
   - type: Sprite
@@ -34,10 +31,7 @@
   - type: SyndicateConvertible
     convertTo: AccessBreaker
     alertValue: 2
-    conversionTime: 30
-    materialCost:
-      Plasma: 1500
-      Gold: 1500
+    conversionCategory: ElectronicsHigh
   # </Trauma>
   - type: LimitedCharges
   - type: AutoRecharge

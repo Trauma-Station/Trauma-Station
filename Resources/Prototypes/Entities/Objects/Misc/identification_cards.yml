@@ -134,10 +134,7 @@
   - type: SyndicateConvertible
     convertTo: AccessBreaker
     alertValue: 2
-    conversionTime: 30
-    materialCost:
-      Plasma: 3000
-      Gold: 1500
+    conversionCategory: ElectronicsHigh
   # </Trauma>
   - type: Sprite
     layers:

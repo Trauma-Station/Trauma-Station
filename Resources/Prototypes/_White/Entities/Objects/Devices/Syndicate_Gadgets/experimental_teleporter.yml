@@ -10,10 +10,7 @@
   - type: SyndicateConvertible
     convertTo: HandTeleporter
     alertValue: 1
-    conversionTime: 20
-    materialCost:
-      Plasma: 1500
-      Gold: 1500
+    conversionCategory: ElectronicsHigh
   # </Trauma
   - type: Sprite
     sprite: /Textures/_White/Objects/Devices/experimentalsyndicateteleporter.rsi

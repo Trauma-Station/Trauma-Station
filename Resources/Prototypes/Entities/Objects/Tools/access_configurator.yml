@@ -8,10 +8,7 @@
     - type: SyndicateConvertible
       convertTo: AccessConfiguratorSyndicate
       alertValue: 1
-      conversionTime: 15
-      materialCost:
-        Plasma: 1500
-        Gold: 1500
+      conversionCategory: ElectronicsHigh
     # </Trauma>
     - type: EmitSoundOnLand
       sound:

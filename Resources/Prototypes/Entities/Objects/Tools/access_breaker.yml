@@ -9,10 +9,7 @@
   - type: SyndicateConvertible
     convertTo: EmagUnlimited
     alertValue: 3
-    conversionTime: 45
-    materialCost:
-      Plasma: 6000
-      Gold: 6000
+    conversionCategory: ElectronicsHigh
   # </Trauma>
   - type: Emag
     emagImmuneTag: AccessBreakerImmune
@@ -35,10 +32,7 @@
   - type: SyndicateConvertible
     convertTo: Emag
     alertValue: 3
-    conversionTime: 45
-    materialCost:
-      Plasma: 3000
-      Gold: 3000
+    conversionCategory: ElectronicsHigh
   # </Trauma>
   - type: LimitedCharges
   - type: AutoRecharge
