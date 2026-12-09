@@ -12003,12 +12003,6 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 83.5,-51.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 4304
-      - 4313
-      configurators:
-      - invalid
   - uid: 6332
     components:
     - type: Transform
@@ -79188,12 +79182,6 @@ entities:
     - type: Transform
       parent: 15
       pos: 81.5,-50.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 4304
-      - 4313
-      configurators:
-      - invalid
   - uid: 4487
     components:
     - type: Transform
@@ -79612,25 +79600,11 @@ entities:
     - type: Transform
       parent: 15
       pos: 72.5,-32.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 4213
-      - 21721
-      - 22749
-      configurators:
-      - invalid
   - uid: 18927
     components:
     - type: Transform
       parent: 15
       pos: 72.5,-31.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 4213
-      - 21721
-      - 22749
-      configurators:
-      - invalid
   - uid: 18929
     components:
     - type: Transform
@@ -109754,12 +109728,6 @@ entities:
       parent: 15
       rot: -1.5707963267948966 rad
       pos: 82.5,-48.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 4304
-      - 4313
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 4996
@@ -110797,12 +110765,6 @@ entities:
       parent: 15
       rot: -1.5707963267948966 rad
       pos: 55.5,-32.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 21721
-      - 4213
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 20720
@@ -111287,12 +111249,6 @@ entities:
       parent: 15
       rot: -1.5707963267948966 rad
       pos: 82.5,-49.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 4304
-      - 4313
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#990000FF'
   - uid: 4216
@@ -112271,12 +112227,6 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 65.5,-32.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 21721
-      - 4213
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#990000FF'
   - uid: 20721
