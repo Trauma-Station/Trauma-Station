@@ -57,7 +57,7 @@
   parent: BaseRejuvAction
   id: ActionVampRejuvenateII
   name: Rejuvenate II
-  description: Removes any and all stuns. Purges 10u of any harmful reagent. Heals 10 points each of brute, burn, toxin, and heals 50 points of oxyloss.
+  description: Removes any and all stuns. Purges 10u of any harmful reagent. Heals 10 points each of brute, burn, toxin, stops all bleeding, refills your blood level, and heals 50 points of oxyloss.
   components:
   - type: EffectAction
     effects:
