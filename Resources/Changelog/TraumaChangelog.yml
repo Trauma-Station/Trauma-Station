@@ -17065,3 +17065,73 @@ Entries:
   id: 1834
   time: '2026-12-03T19:16:48.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5450
+- author: Wizard25671
+  changes:
+  - type: Remove
+    message: >-
+      Removed xeno queens/kings, heretic creatures and plague rats from spawning
+      from the maintenance monster pool
+  id: 1835
+  time: '2026-12-05T00:25:56.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5453
+- author: Wizard25671
+  changes:
+  - type: Fix
+    message: >-
+      Fixed Rejuvenate II, Gargantua's Rejuv and Coffin not healing blood
+      levels/stopping bleeding
+  id: 1836
+  time: '2026-12-05T15:01:39.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5459
+- author: Pi-tanium
+  changes:
+  - type: Tweak
+    message: Vial profit reduced to $6 per vial, or $180 per crate.
+  id: 1837
+  time: '2026-12-06T20:35:09.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5455
+- author: Aviu
+  changes:
+  - type: Add
+    message: Spy uplink is now accessed in pda settings tab instead of using verb.
+  - type: Add
+    message: >-
+      Non-spies can now see spy uplink's rewards tab if it has any uncollected
+      rewards. They can also collect said rewards.
+  - type: Fix
+    message: Fix spies missing syndicate faction.
+  - type: Remove
+    message: Removed spy steal teg bounty.
+  id: 1838
+  time: '2026-12-07T09:40:52.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5462
+- author: LordZirconium
+  changes:
+  - type: Tweak
+    message: Reduced Reach max pop to 5.
+  id: 1839
+  time: '2026-12-07T09:43:39.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5437
+- author: effigyofdarkness
+  changes:
+  - type: Add
+    message: Added a new lawset Silicon Principles, Ion storms can roll it.
+  id: 1840
+  time: '2026-12-07T09:55:56.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5461
+- author: VictorJob
+  changes:
+  - type: Tweak
+    message: Changed the sprites for the Lecter and the rifle magazine
+  id: 1841
+  time: '2026-12-07T16:14:15.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5463
+- author: Endothermix
+  changes:
+  - type: Add
+    message: >-
+      Warden's locker now contains combat, magic and neural dampener skillchips,
+      useful for containing martial artists.
+  id: 1842
+  time: '2026-12-07T16:16:07.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5442
