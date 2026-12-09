@@ -14,7 +14,7 @@ public sealed partial class AdminInfoSystem : EntitySystem
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private IPlayerLocator _locator = default!;
-    [Dependency] private IServerDbManager _db = default!; // Trauma
+    [Dependency] private IServerDbManager _db = default!;
 
     public override void Initialize()
     {
