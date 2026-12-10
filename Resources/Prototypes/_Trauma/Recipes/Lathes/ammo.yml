@@ -22,6 +22,7 @@
   materials:
     Steel: 190
     Plasteel: 100
+    Gunpowder: 1000
 
 - type: latheRecipe
   parent: [ BaseBlueAlert, BaseAmmoRecipe ]

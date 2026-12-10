@@ -9,8 +9,8 @@
   - type: Projectile
     damage:
       types:
-        Piercing: 5
-        Structural: 15
+        Ballistic: 5
+        Structural: 20
       armorPenetration: 0.5 # Give it some use in actual combat
 
 - type: entity
