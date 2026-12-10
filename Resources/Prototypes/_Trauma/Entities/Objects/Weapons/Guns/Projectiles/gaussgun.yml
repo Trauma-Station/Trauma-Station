@@ -152,7 +152,7 @@
     state: bullet
 
 - type: entity
-  parent: PelletShotgun
+  parent: GaussgunShard
   id: GaussgunShardSpread
   categories: [ HideSpawnMenu ]
   components:
