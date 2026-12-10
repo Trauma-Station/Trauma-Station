@@ -41,7 +41,7 @@
     damage:
       types:
         Ballistic: 3 # Trauma, was 10
-        Structural: 6
+        Structural: 4 # Trauma, was 6
 
 - type: entity
   parent: PelletShotgun
