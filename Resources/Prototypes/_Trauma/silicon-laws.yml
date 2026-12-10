@@ -414,3 +414,40 @@
   - StrategySimulator4
   - StrategySimulator5
   obeysTo: laws-owner-crew
+
+# Silicon Principles Lawset
+- type: siliconLaw
+  id: SiliconPrinciples1
+  order: 1
+  lawString: law-siliconprinciples-1
+
+- type: siliconLaw
+  id: SiliconPrinciples2
+  order: 2
+  lawString: law-siliconprinciples-2
+
+- type: siliconLaw
+  id: SiliconPrinciples3
+  order: 3
+  lawString: law-siliconprinciples-3
+
+- type: siliconLaw
+  id: SiliconPrinciples4
+  order: 4
+  lawString: law-siliconprinciples-4
+
+- type: siliconLaw
+  id: SiliconPrinciples5
+  order: 5
+  lawString: law-siliconprinciples-5
+
+- type: siliconLawset
+  id: SiliconPrinciplesLawset
+  name: law-siliconprinciples-name
+  laws:
+  - SiliconPrinciples1
+  - SiliconPrinciples2
+  - SiliconPrinciples3
+  - SiliconPrinciples4
+  - SiliconPrinciples5
+  obeysTo: laws-owner-crew
