@@ -59,6 +59,9 @@
   - MagazineBoxGaussgunDisc
   - MagazineBoxGaussgunShard
   - MagazineGaussgun
+  - BaseMagazineGaussgun
+  - MagazineGaussgunDiscs
+  - MagazineGaussgunShardshot
   # </Trauma>
 
 - type: latheRecipePack

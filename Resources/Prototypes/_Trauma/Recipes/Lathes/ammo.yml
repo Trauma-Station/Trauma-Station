@@ -51,3 +51,24 @@
   result: MagazineGaussgun
   materials:
     Steel: 100
+
+- type: latheRecipe
+  parent: [ BaseBlueAlert, BaseAmmoRecipe ]
+  id: BaseMagazineGaussgun
+  result: BaseMagazineGaussgun
+  materials:
+    Steel: 350
+
+- type: latheRecipe
+  parent: [ BaseBlueAlert, BaseAmmoRecipe ]
+  id: MagazineGaussgunShardshot
+  result: MagazineGaussgunShardshot
+  materials:
+    Steel: 350
+
+- type: latheRecipe
+  parent: [ BaseBlueAlert, BaseAmmoRecipe ]
+  id: MagazineGaussgunDiscs
+  result: MagazineGaussgunDiscs
+  materials:
+    Steel: 350

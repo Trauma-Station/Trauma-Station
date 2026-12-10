@@ -3,7 +3,7 @@
 - type: entity
   parent: [ BaseItem, BaseSecurityContraband ]
   id: BaseMagazineGaussgun
-  name: gauss magazine
+  name: gauss magazine (bearings)
   suffix: Full
   description:  15 round magazine for Gaussguns, can contain a variety of ammo types.
   components:
@@ -28,7 +28,26 @@
 
 - type: entity
   parent: [ BaseMagazineGaussgun ]
+  id: MagazineGaussgunShardshot
+  name: gauss magazine (shardshot)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeShard
+    capacity: 15
+
+- type: entity
+  parent: [ BaseMagazineGaussgun ]
+  id: MagazineGaussgunDiscs
+  name: gauss magazine (discs)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeDisc
+    capacity: 15
+
+- type: entity
+  parent: [ BaseMagazineGaussgun ]
   id: MagazineGaussgun
+  name: gauss magazine
   suffix: Empty
   components:
   - type: BallisticAmmoProvider
