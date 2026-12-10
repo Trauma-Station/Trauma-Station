@@ -6,7 +6,7 @@
     neck: SecurityWhistle
 
 - type: loadout
-  id: TramPills
+  id: Tramadol
   storage:
     back:
     - PillCanisterTramadol

@@ -192,7 +192,7 @@
   maxLimit: 1
   loadouts:
   - SecWhistle
-  - TramPills
+  - Tramadol
 
 - type: loadoutGroup
   id: TramDriverEnvirohelm

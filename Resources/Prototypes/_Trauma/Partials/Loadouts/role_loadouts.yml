@@ -1,0 +1,8 @@
+﻿- type: roleLoadout
+  id: JobTramDriver
+  groups:
+  - TramDriverJobTrinkets
+  - TramDriverEnvirohelm
+  - TramDriverEnvirosuit
+  - TramDriverEnvirogloves
+  - ExclusiveItems
