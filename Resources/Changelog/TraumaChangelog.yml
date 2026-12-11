@@ -17172,3 +17172,10 @@ Entries:
   id: 1847
   time: '2026-12-11T01:12:06.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5475
+- author: Pi-tanium
+  changes:
+  - type: Add
+    message: Master silos can now be ordered.
+  id: 1848
+  time: '2026-12-11T04:40:56.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5467
