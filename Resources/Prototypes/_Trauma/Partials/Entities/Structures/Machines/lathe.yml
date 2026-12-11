@@ -13,3 +13,11 @@
   - type: Lathe
     staticPacks:
     - SecurityPreciseDemolitionStatic
+
+- type: entity
+  id: ExosuitFabricator
+  components:
+  - type: Lathe
+    staticPacks:
+    - RoboticsFactoryMachinesStatic
+    - !Remove PartsStatic
