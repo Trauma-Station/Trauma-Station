@@ -30,9 +30,9 @@
     entity: RanchIncubator
 
 - type: entity
+  abstract: true
   parent: BaseFlatpack
   id: BaseRoboticsFactoryFlatpack
-  abstract: true
   components:
   - type: Item
     size: Normal
