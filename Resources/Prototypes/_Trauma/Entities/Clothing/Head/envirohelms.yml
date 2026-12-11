@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: ClothingHeadEnvirohelmCustomBase
+  id: ClothingHeadEnvirohelmEnviroslacksTramDriver
+  name: Tram driver's enviroslacks helmet
+  description: This one is older than time. Just wearing this makes you feel like a museum exponate.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#ffffff"
+    - state: accent-icon
+      color: "#363636"
+    - state: visor-icon
+    - state: icon-flash
+      visible: false
+      shader: unshaded
+      map: [ "light" ]
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#ffffff"
+      - state: accent-inhand-left
+        color: "#363636"
+      - state: visor-inhand-left
+      right:
+      - state: inhand-right
+        color: "#ffffff"
+      - state: accent-inhand-right
+        color: "#363636"
+      - state: visor-inhand-right
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#ffffff"
+      - state: accent-equipped-HELMET
+        color: "#363636"
+      - state: visor-equipped-HELMET
+  - type: FaceHuggerBlocker
+
+- type: entity
+  parent: ClothingHeadEnvirohelmCustomBase
+  id: ClothingHeadEnvirohelmEnviroslacksTramDriverAlt
+  name: Tram driver's enviroslacks helmet
+  description: This one is older than time. Just wearing this makes you feel like a museum exponate.
+  suffix: Alternative
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#3b3b3b"
+    - state: accent-icon
+      color: "#d6d6d6"
+    - state: visor-icon
+    - state: icon-flash
+      visible: false
+      shader: unshaded
+      map: [ "light" ]
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3b3b3b"
+      - state: accent-inhand-left
+        color: "#d6d6d6"
+      - state: visor-inhand-left
+      right:
+      - state: inhand-right
+        color: "#3b3b3b"
+      - state: accent-inhand-right
+        color: "#d6d6d6"
+      - state: visor-inhand-right
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#3b3b3b"
+      - state: accent-equipped-HELMET
+        color: "#d6d6d6"
+      - state: visor-equipped-HELMET
+  - type: FaceHuggerBlocker

@@ -1,6 +1,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: cargoProduct
+  id: MaterialSiloMaster
+  icon:
+    sprite: Structures/Machines/silo.rsi
+    state: silo
+  product: MaterialSiloMasterFlatpack
+  cost: 5000
+  category: cargoproduct-category-name-materials
+  group: market
+
+# Material crates
+
+- type: cargoProduct
   id: MaterialWood
   icon:
     sprite: _Trauma/Objects/Materials/materials.rsi

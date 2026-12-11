@@ -17163,3 +17163,19 @@ Entries:
   id: 1846
   time: '2026-12-09T18:37:23.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5464
+- author: LordZirconium
+  changes:
+  - type: Add
+    message: Added Tram station to the map pool.
+  - type: Tweak
+    message: Refined Tram station to meet Trauma's standards.
+  id: 1847
+  time: '2026-12-11T01:12:06.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5475
+- author: Pi-tanium
+  changes:
+  - type: Add
+    message: Master silos can now be ordered.
+  id: 1848
+  time: '2026-12-11T04:40:56.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5467
