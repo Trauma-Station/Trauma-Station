@@ -10,6 +10,6 @@
 - type: latheRecipe
   id: CableDetStack1
   materials:
-    Plastic: 25
-    Plasma: 25
+    Plastic: 100
+    Plasma: 100
     Gold: !Remove
