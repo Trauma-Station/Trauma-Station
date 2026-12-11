@@ -606,7 +606,7 @@
   name: tramdriver
   components:
   - type: SpawnPoint
-    job_id: Passenger # Trauma - disabled until map is updated
+    job_id: TramDriver
   - type: Sprite
     layers:
       - state: green

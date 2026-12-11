@@ -17119,3 +17119,56 @@ Entries:
   id: 1840
   time: '2026-12-07T09:55:56.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5461
+- author: VictorJob
+  changes:
+  - type: Tweak
+    message: Changed the sprites for the Lecter and the rifle magazine
+  id: 1841
+  time: '2026-12-07T16:14:15.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5463
+- author: Endothermix
+  changes:
+  - type: Add
+    message: >-
+      Warden's locker now contains combat, magic and neural dampener skillchips,
+      useful for containing martial artists.
+  id: 1842
+  time: '2026-12-07T16:16:07.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5442
+- author: hoodsie
+  changes:
+  - type: Tweak
+    message: Starving self is required to work at CC
+  id: 1843
+  time: '2026-12-09T03:13:22.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5473
+- author: assripper.
+  changes:
+  - type: Fix
+    message: fixed xenomorphs not getting their antag role
+  id: 1844
+  time: '2026-12-09T18:30:07.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5474
+- author: NoElkaTheGod
+  changes:
+  - type: Remove
+    message: Removed Random option from automatic map votes.
+  id: 1845
+  time: '2026-12-09T18:34:15.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5470
+- author: VictorJob
+  changes:
+  - type: Tweak
+    message: Changed the sprites for the Bible, Quran, and Necronomicon
+  id: 1846
+  time: '2026-12-09T18:37:23.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5464
+- author: LordZirconium
+  changes:
+  - type: Add
+    message: Added Tram station to the map pool.
+  - type: Tweak
+    message: Refined Tram station to meet Trauma's standards.
+  id: 1847
+  time: '2026-12-11T01:12:06.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5475
