@@ -761,3 +761,9 @@
   - type: SolutionTransfer
     maxTransferAmount: 2
   - type: ThrowableBlocked
+  - type: Wieldable
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 5
+        Holy: 5

@@ -301,6 +301,10 @@
     userWhitelist:
       components:
       - Body
+      - BorgChassis
+      - Silicon
+      tags:
+      - Bot
   - type: Reflective
     reflective: Magic
   - type: Ammo
