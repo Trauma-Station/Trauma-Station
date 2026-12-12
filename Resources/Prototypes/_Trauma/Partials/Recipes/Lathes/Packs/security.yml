@@ -57,8 +57,6 @@
   - !Remove MagazineLightRifleUranium
 
 - type: latheRecipePack
-  parent:
-  - TraumaSecurityWeapons
   id: SecurityWeapons
   recipes:
   - !Remove WeaponAdvancedLaser
