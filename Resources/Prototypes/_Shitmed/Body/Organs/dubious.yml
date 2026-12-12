@@ -174,10 +174,11 @@
     - state: spider
   - type: RandomOrganEffects
     minActivationTime: 120
-    maxActivationTime: 360
+    maxActivationTime: 300
     effects:
     - !type:SpawnEntity
-      entity: EggSpiderFertilized
+      entity: MobBabySpider
+      number: 3
 
 - type: entity
   parent: OrganDubiousBase
@@ -188,11 +189,11 @@
     layers:
     - state: slime
   - type: RandomOrganEffects
-    minActivationTime: 120
-    maxActivationTime: 360
+    minActivationTime: 60
+    maxActivationTime: 240
     effects:
     - !type:SpawnFriendly
-      entity: MobAdultSlimesBlueAngry
+      entity: MobAdultSlimesGreenAngry
 
 - type: entity
   parent: OrganDubiousBase

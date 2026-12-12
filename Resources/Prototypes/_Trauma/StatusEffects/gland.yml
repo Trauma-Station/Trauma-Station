@@ -1,0 +1,43 @@
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectGrow
+  name: grown
+  components:
+  - type: ShrunkStatusEffect
+    height: 1.5
+    width: 1.5
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectShrink
+  name: shrink
+  components:
+  - type: ShrunkStatusEffect
+
+- type: entityEffect
+  id: FreezeGland
+  effects:
+  - !type:AddComponents
+    components:
+    - type: IceCube
+      breakFreeDelay: 2
+      frozenTemperature: 200
+      unfrozenTemperature: 250
+
+# Damage Modifiers
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectDamageModShrunken
+  components:
+  - type: ChangeDamageModiferSetStatusEffect
+    damageModifierSet: ShrunkenByGland
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectDamageModGrown
+  components:
+  - type: ChangeDamageModiferSetStatusEffect
+    damageModifierSet: GrownByGland
