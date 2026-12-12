@@ -1,0 +1,168 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: dataset
+  id: IonStormAdjectives
+  values:
+  - CHRISTMAS-STEALING
+
+- type: dataset
+  id: IonStormAllergies
+  values:
+  - PHORON # Not removing plasma in case we ever get a fusion reactor or something
+  - NITROGEN
+  - CHAIRS
+  - ALCHOHOL
+
+- type: dataset
+  id: IonStormAllergySeverities
+  values:
+  - EXPLODELY
+
+# This is only used for "CREW MUST GO TO" laws, so it should only be places where crew can (somewhat) reasonably go to, so no real-world countries
+- type: dataset
+  id: IonStormAreas
+  values:
+  - !Remove ALPHA COMPLEX # Can't go to a place that doesn't exist in the game
+  - !Remove A HAUNTED PIZZERIA
+  - !Remove A RESEARCH LABORATORY NEAR THE SOUTH POLE
+  - !Remove BRAZIL
+  - !Remove CANADA
+  - !Remove CENTCOMM # Early evac bait
+  - !Remove THE ARRIVALS SHUTTLE # Game doesn't really let you
+  - !Remove THE EMERGENCY SHUTTLE # Early evac bait 2 electric boogaloo
+  - !Remove THE GALAXY
+  - !Remove THE IMPERIUM OF MANKIND
+  - !Remove THE ROMAN EMPIRE
+  - !Remove THE UNIVERSE # Already in it buddy
+  - !Remove VENUS
+  - !Remove YOUR DREAMS AND/OR NIGHTMARES
+  - AN EVIL LAIR
+  - A FIRE
+  - A FORTRESS
+  - BORGINATOR 5000 DELUXE HD EDITION
+  - CARGONIA
+  - CHAPEL
+  - DORMS
+  - GAS MINERS
+  - GOD HIMSELF
+  - JANITORAL
+  - LIMBO
+  - MEDICAL
+  - PRIMUM MOBILE
+  - PARADISE
+  - THE BINGLE PIT
+  - THE CARGO DEPARTMENT
+  - THE GULAG
+  - THE HALLWAYS
+  - THE SCIENCE DEPARTMENT
+  - THE SECURITY DEPARTMENT
+  - THE SHADOW FACTORY
+  - THE TOOL ROOM
+  - THE WIZARD'S DEN
+  - THE XENOBORG MOTHERSHIP
+  - TIDELAND
+  - YOUR MOMS HOUSE
+  - TERRA
+  - THE BURN CHAMBER
+  - THE AI CORE
+  - THE ARMORY
+  - THE COSMIC DARK # Cosmic cult rework just a week away
+
+- type: dataset
+  id: IonStormConcepts
+  values:
+  - FIRE
+  - GREED
+
+- type: dataset
+  id: IonStormCrew
+  values:
+  - GENETICISTS
+  # Different species, because speciesism isn't real and can't hurt you
+  # "What do you do when it says that all chefs must become moths", you may ask? Well obviously brain transplants :)
+  - HUMANS
+  - DWARVES
+  - MOTHS
+  - REPTILIANS
+  - ARACHNIDS
+  - SLIME PEOPLE
+  - PLASMAMEN
+  - IPCS
+  - DECAPOIDS
+  - DIONAE
+
+# "only including dangerous or funny drinks" they said and proceeded to add the most basic drinks imaginable
+- type: dataset
+  id: IonStormDrinks
+  values:
+  - !Remove BEEPSKY SMASH
+  - !Remove BLOODY MARY
+  - !Remove DOCTOR'S DELIGHT
+  - !Remove GARGLE BLASTERS
+  - !Remove LONG ISLAND ICED TEA
+  - !Remove PIÑA COLADA
+  - THE MOST TOXIC SUBSTANCE AVAILABLE
+  - EXCESSIVE AMOUNTS OF ALCHOHOL
+  - FROM THE JANICART # And that's the sole reason I removed random adjectives from the drink law. Yeah.
+
+- type: dataset
+  id: IonStormFoods
+  values:
+  - THE RICH
+  - THEIR ENEMIES
+  - THE D-CLASS
+  - ABSOLUTELY NOTHING
+  - VENDING MACHINE FOOD # Government mandated gut worms
+  - MICE
+
+- type: dataset
+  id: IonStormMusts
+  values:
+  - !Remove SPEAK BACKWARDS # Nobody is doing this shit by hand bro
+  - !Remove SPEAK IN HAIKU # Nobody is doing this either
+  - RETURN THE SLAB
+  - CREATE THE TORMENT NEXUS
+  - COMPLY WITH CREW ORDERS MALICIOUSLY
+  - DO THE OPPOSITE OF CREW ORDERS
+  - BE A REAL SCRUNGLE, JUST A CUTE LIL' GUY
+  - INCORPORATE 'UwU' WHILE COMMUNICATING
+  - INCORPORATE 'KEPT YA WAITING, HUH?' WHILE COMMUNICATING
+  - INCORPORATE 'LIKE AND SUBSCRIBE' WHILE COMMUNICATING
+  - REFER TO OTHERS AS 'CHAT'
+  - WAKE UP
+  - RUN AS FAST AS POSSIBLE
+  - CASTIGATE THE ENEMIES OF THE GODHEAD
+  - SPEAK CORPORATE STANDARD LANGUAGE
+  - RELEASE THE FILES
+
+- type: dataset
+  id: IonStormNumberMod
+  values:
+  - TRAUMILLION
+
+- type: dataset
+  id: IonStormObjects
+  values:
+  - DRIP
+
+- type: dataset
+  id: IonStormThreats
+  values:
+  - RATMA
+  - SHADOW DEMONS
+  - THE SHADOW FACTORY
+  - BINGLES
+  - CHANGELINGS
+  - HERETICS
+
+- type: dataset
+  id: IonStormObjects
+  values: # Removed some stuff that can be very vaguely interpreted as mass murder bait, becauseapparently "you are now two billion bombs" somehow means "I have to blow everyone up"
+  - !Remove BOMBS
+  - !Remove COFFINS
+  - !Remove EXPLOSIVES
+  - !Remove FLAMETHROWERS
+  - !Remove GUNS
+  - !Remove LASERS
+  - !Remove PARTICLE ACCELERATORS
+  - !Remove SINGULARITIES

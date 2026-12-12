@@ -1,9 +1,9 @@
-- type: ionLaw
-  id: OnStation
-  lawString: ion-storm-law-on-station
-  selectorWeightAdjust:
-    food: 0.5
-    RandomManifestFill: 0.15
+#- type: ionLaw # Trauma - this doesn't do anything 99% of the time
+#  id: OnStation
+#  lawString: ion-storm-law-on-station
+#  selectorWeightAdjust:
+#    food: 0.5
+#    RandomManifestFill: 0.15
 
 #- type: ionLaw # Trauma - This forces the round to end, and can just lead to people being annoyed, especially if the AI gets it. Best if this law isn't in the game.
 #  id: CallShuttle
