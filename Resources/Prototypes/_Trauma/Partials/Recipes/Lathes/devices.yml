@@ -13,16 +13,3 @@
     Plastic: 100
     Plasma: 100
     Gold: !Remove
-
-- type: latheRecipe
-  id: ShrapnelPayload
-  result: ShrapnelPayload
-  categories:
-  - Weapons
-  completetime: 4
-  materials:
-    Steel: 100
-    Plastic: 100
-    Glass: 50
-    Plasma: 50
-    Silver: 50
