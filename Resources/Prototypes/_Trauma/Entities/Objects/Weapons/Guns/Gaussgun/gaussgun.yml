@@ -150,6 +150,9 @@
   - type: Construction
     graph: GaussPistolGraph
     node: finish
+  - type: Tag
+    tags:
+    - Sidearm
 
 # crafting
 

@@ -1,8 +1,64 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+## Static recipes
+
+- type: latheRecipePack
+  id: SecurityEquipmentStatic
+  parent: TraumaSecurityEquipmentStatic
+
+# Practice ammo/mags and practice weapons
+- type: latheRecipePack
+  id: SecurityPracticeStatic
+  recipes:
+  - !Remove MagazineBoxLightRiflePractice
+  - !Remove WeaponFlareGunSecurity
+
+# Shared between secfab and emagged autolathe
+- type: latheRecipePack
+  id: SecurityAmmoStatic
+  recipes:
+  - BoxShotgunBreaching
+  - !Remove MagazineBoxLightRifle
+  - !Remove MagazineLightRifle
+  - !Remove MagazineLightRifleEmpty
+  - MagazineBoxGaussgunBullet
+  - MagazineBoxGaussgunDisc
+  - MagazineBoxGaussgunShard
+  - MagazineGaussgun
+  - BaseMagazineGaussgun
+  - MagazineGaussgunDiscs
+  - MagazineGaussgunShardshot
+
+## Dynamic recipes
+
+- type: latheRecipePack
+  id: SecurityEquipment
+  recipes:
+  - HoloprojectorSecurityAdvanced
+  - AntiMindControlDevice
+
 - type: latheRecipePack
   id: SecurityExplosives
   recipes:
-  # made roundstart
+    # made roundstart
   - !Remove CableDetStack1
   - !Remove EmptyDetonator
+  - !Remove ExplosivePayload
+  - ShrapnelPayload
+
+# Shared between secfab and emagged protolathe
+- type: latheRecipePack
+  id: SecurityAmmo
+  recipes:
+  - !Remove MagazineBoxLightRifleIncendiary
+  - !Remove MagazineBoxLightRifleUranium
+  - !Remove MagazineLightRifleIncendiary
+  - !Remove MagazineLightRifleUranium
+
+- type: latheRecipePack
+  parent:
+  - TraumaSecurityWeapons
+  id: SecurityWeapons
+  recipes:
+  - !Remove WeaponAdvancedLaser
+  - !Remove WeaponTemperatureGun

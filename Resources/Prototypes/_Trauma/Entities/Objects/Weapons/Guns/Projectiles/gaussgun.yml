@@ -152,7 +152,7 @@
     state: bullet
 
 - type: entity
-  parent: PelletShotgun
+  parent: GaussgunShard
   id: GaussgunShardSpread
   categories: [ HideSpawnMenu ]
   components:
@@ -184,9 +184,9 @@
   - type: Projectile
     damage:
       types:
-        Ballistic: 10
-        Slash: 5
-      armorPenetration: 0.1
+        Ballistic: 8
+        Slash: 9
+      armorPenetration: 0.3
   - type: Sprite
     state: disk
 
