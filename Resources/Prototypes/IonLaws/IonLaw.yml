@@ -87,17 +87,15 @@
   selectorWeightAdjust:
     RandomManifestFill: 0.15
 
-# <Trauma> - doesn't do anything
-#- type: ionLaw
-#  id: YouAre
-#  lawString: ion-storm-law-you-are
+- type: ionLaw
+  id: YouAre
+  lawString: ion-storm-law-you-are
 
-#- type: ionLaw
-#  id: YouAreSubjects
-#  lawString: ion-storm-law-you-are-subjects
-#  selectorWeightAdjust:
-#    RandomManifestFill: 0.15
-# </Trauma>
+- type: ionLaw
+  id: YouAreSubjects
+  lawString: ion-storm-law-you-are-subjects
+  selectorWeightAdjust:
+    RandomManifestFill: 0.15
 
 - type: ionLaw
   id: YouMustAlways

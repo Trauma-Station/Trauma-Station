@@ -154,3 +154,15 @@
   - BINGLES
   - CHANGELINGS
   - HERETICS
+
+- type: dataset
+  id: IonStormObjects
+  values: # Removed some stuff that can be very vaguely interpreted as mass murder bait, becauseapparently "you are now two billion bombs" somehow means "I have to blow everyone up"
+  - !Remove BOMBS
+  - !Remove COFFINS
+  - !Remove EXPLOSIVES
+  - !Remove FLAMETHROWERS
+  - !Remove GUNS
+  - !Remove LASERS
+  - !Remove PARTICLE ACCELERATORS
+  - !Remove SINGULARITIES
