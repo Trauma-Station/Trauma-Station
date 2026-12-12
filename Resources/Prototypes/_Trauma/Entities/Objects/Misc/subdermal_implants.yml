@@ -11,3 +11,19 @@
     radioChannels:
     - Revolutionary
     - HeadRevolutionary
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: AutoCombustImplant
+  name: auto-combust implant
+  description: This implant allows the user to ignite themself at will
+  components:
+  - type: SubdermalImplant
+    implantAction: ActionActivateAutoCombustImplant
+  - type: TriggerOnActivateImplant
+  - type: EntityEffectOnTrigger
+    targetUser: true
+    effects:
+    - !type:Flammable
+      multiplier: 3
+    - !type:Ignite
