@@ -17193,3 +17193,10 @@ Entries:
   id: 1850
   time: '2026-12-12T01:17:35.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5488
+- author: LordZirconium
+  changes:
+  - type: Add
+    message: Added factory related flatpacks to the exosuit fabricator
+  id: 1851
+  time: '2026-12-12T07:42:50.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5483
