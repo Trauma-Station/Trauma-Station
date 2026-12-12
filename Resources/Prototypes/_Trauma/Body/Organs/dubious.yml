@@ -1,0 +1,136 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: OrganDubiousBase
+  id: OrganDubiousComms
+  suffix: Comms
+  components:
+  - type: Sprite
+    layers:
+    - state: viral
+  - type: OrganComponents
+    onAdd:
+    - type: IntrinsicRadioReceiver
+    - type: IntrinsicRadioTransmitter
+      channels:
+      - Common
+      - Command
+      - Engineering
+      - Medical
+      - Science
+      - Security
+      - Service
+      - Supply
+    - type: ActiveRadio
+      channels:
+      - Common
+      - Command
+      - Engineering
+      - Medical
+      - Science
+      - Security
+      - Service
+      - Supply
+
+- type: entity
+  parent: OrganDubiousBase
+  id: OrganDubiousIronFoam
+  suffix: Iron Foam
+  components:
+  - type: Sprite
+    layers:
+    - state: emp
+  - type: RandomOrganEffects
+    minActivationTime: 60
+    maxActivationTime: 240
+    effects:
+    - !type:DoSmokeEffect
+      duration: 20
+      spreadAmount: 30
+      smokePrototype: IronMetalFoam
+
+- type: entity
+  parent: OrganDubiousBase
+  id: OrganDubiousShrink
+  suffix: Shrinking
+  components:
+  - type: Sprite
+    layers:
+    - state: health
+  - type: OrganStatusEffects
+    statusEffects:
+    - StatusEffectShrink
+    - StatusEffectDamageModShrunken
+
+- type: entity
+  parent: OrganDubiousBase
+  id: OrganDubiousGrow
+  suffix: Grow
+  components:
+  - type: Sprite
+    layers:
+    - state: health
+  - type: OrganStatusEffects
+    statusEffects:
+    - StatusEffectGrow
+    - StatusEffectDamageModGrown
+
+- type: entity
+  parent: OrganDubiousBase
+  id: OrganDubiousTick
+  suffix: Ticks
+  components:
+  - type: Sprite
+    layers:
+    - state: spider
+  - type: RandomOrganEffects
+    minActivationTime: 60
+    maxActivationTime: 240
+    effects:
+    - !type:SpawnFriendly
+      entity: MobTick
+      number: 3
+
+- type: entity
+  parent: OrganDubiousBase
+  id: OrganDubiousFreeze
+  suffix: Freeze
+  components:
+  - type: Sprite
+    layers:
+    - state: emp
+  - type: RandomOrganEffects
+    minActivationTime: 60
+    maxActivationTime: 180
+    effects:
+    - !type:PlaySoundEffect
+      sound:
+        path: /Audio/_Goobstation/Wraith/flameswoosh.ogg
+    - !type:RelayNearby
+      compName: Body
+      range: 6
+      effect: !type:NestedEffect
+        proto: FreezeGland
+
+- type: entity
+  parent: OrganDubiousBase
+  id: OrganDubiousRepulsive
+  suffix: Whitehole
+  components:
+  - type: Sprite
+    layers:
+    - state: emp
+  - type: RandomOrganEffects
+    minActivationTime: 60 # Much weaker effect then the singularity
+    maxActivationTime: 180
+    effects:
+    - !type:PlaySoundEffect
+      sound:
+        path: /Audio/Effects/Grenades/Supermatter/supermatter_start.ogg
+    - !type:PlaySoundEffect
+      sound:
+        path: /Audio/Effects/Grenades/Supermatter/supermatter_loop.ogg
+    - !type:ModifyStatusEffect
+      effectProto: WhiteHoleStatusEffect
+      type: Add
+      time: 2

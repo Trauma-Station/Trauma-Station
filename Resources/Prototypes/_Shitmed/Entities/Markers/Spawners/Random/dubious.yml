@@ -17,6 +17,9 @@
       - id: OrganDubiousVentcrawler
       - id: OrganDubiousSteptriggerImmune
       - id: OrganDubiousRepairable
+      - id: OrganDubiousGrow
+      - id: OrganDubiousShrink
+      - id: OrganDubiousComms
 
     # Annoying/Disruptive Organs Group - 35% chance
     - !type:GroupSelector
@@ -30,6 +33,10 @@
       - id: OrganDubiousSmoke
       - id: OrganDubiousSpiderEggs
       - id: OrganDubiousSlimeEggs
+      - id: OrganDubiousIronFoam
+      - id: OrganDubiousRepulsive
+      - id: OrganDubiousFreeze
+
     # Very Disruptive Organs Group - 20% chance
     - !type:GroupSelector
       weight: 20
@@ -37,6 +44,7 @@
       - id: OrganDubiousAA
       - id: OrganDubiousGravityWell
       - id: OrganDubiousGas
+      - id: OrganDubiousTick
 
 
 - type: entity
