@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: ionLaw
   id: Eat
   lawString: ion-storm-law-eat-trauma
