@@ -21,7 +21,21 @@
 # This is only used for "CREW MUST GO TO" laws, so it should only be places where crew can (somewhat) reasonably go to, so no real-world countries
 - type: dataset
   id: IonStormAreas
-  values: !Clear # Most existing ones are surprisingly shit
+  values:
+  - !Remove ALPHA COMPLEX # Can't go to a place that doesn't exist in the game
+  - !Remove A HAUNTED PIZZERIA
+  - !Remove A RESEARCH LABORATORY NEAR THE SOUTH POLE
+  - !Remove BRAZIL
+  - !Remove CANADA
+  - !Remove CENTCOMM # Early evac bait
+  - !Remove THE ARRIVALS SHUTTLE # Game doesn't really let you
+  - !Remove THE EMERGENCY SHUTTLE # Early evac bait 2 electric boogaloo
+  - !Remove THE GALAXY
+  - !Remove THE IMPERIUM OF MANKIND
+  - !Remove THE ROMAN EMPIRE
+  - !Remove THE UNIVERSE # Already in it buddy
+  - !Remove VENUS
+  - !Remove YOUR DREAMS AND/OR NIGHTMARES
   - AN EVIL LAIR
   - A FIRE
   - A FORTRESS
@@ -38,7 +52,7 @@
   - PARADISE
   - THE BINGLE PIT
   - THE CARGO DEPARTMENT
-  - THE GULAG # I'll let this one slide
+  - THE GULAG
   - THE HALLWAYS
   - THE SCIENCE DEPARTMENT
   - THE SECURITY DEPARTMENT
@@ -49,34 +63,10 @@
   - TIDELAND
   - YOUR MOMS HOUSE
   - TERRA
-  - A HAUNTED PIZZERIA
-  - AN ALTERNATE DIMENSION
-  - AN ALTERNATE UNIVERSE
-  - ATMOSPHERICS
-  - BOTANY
-  - CHEMICAL LAB
-  - ENGINEERING
-  - HELL
-  - LAVALAND
-  - MAINTENANCE
-  - MR. NANOTRASEN'S PRIVATE LUXURY MOONBASE
-  - PERMABRIG
-  - ROBOTICS
-  - SPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACE
-  - SPACE
-  - THE BATHROOM
-  - THE BRIDGE
-  - THE GAS GIANT, WHICH IS TOTALLY REAL
-  - THE INTERNET
-  - THE KITCHEN
-  - THE LIBRARY
-  - THE MAINTENANCE BAR
-  - THE MIME'S INVISIBLE BOX
-  - URANUS # keeping this exclusively for "ur anus" jokes
   - THE BURN CHAMBER
   - THE AI CORE
   - THE ARMORY
-  - THE COSMIC DARK # Cosmic cult rework just a week awway
+  - THE COSMIC DARK # Cosmic cult rework just a week away
 
 - type: dataset
   id: IonStormConcepts

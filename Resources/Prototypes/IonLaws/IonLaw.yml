@@ -71,7 +71,6 @@
 - type: ionLaw
   id: AllergicSubjects
   lawString: ion-storm-law-allergic-subjects
-  weight: 0.3 # Trauma - this one is usually boring because it often picks someting that isn't even present on the station
   selectorWeightAdjust:
     IonStormObjects: 0.5
     RandomManifestFill: 0.15
@@ -110,14 +109,14 @@
 
 - type: ionLaw
   id: Eat
-  lawString: ion-storm-law-eat-trauma # Trauma - slightly reworded
+  lawString: ion-storm-law-eat
   selectorWeightAdjust:
     IonStormFoods: 0.5
     RandomManifestFill: 0.15
 
 - type: ionLaw
   id: Drink
-  lawString: ion-storm-law-drink-trauma # Trauma - slightly reworded
+  lawString: ion-storm-law-drink
   selectorWeightAdjust:
     RandomManifestFill: 0.15
 
