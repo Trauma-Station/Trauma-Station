@@ -78,9 +78,8 @@
           False: {state: implanter1}
 
 - type: entity
-  parent: [BaseImplantOnlyImplanter]
+  parent: BaseImplantOnlyImplanter
   id: AutoCombustImplanter
-  suffix: Auto Combust
   name: auto combust implanter
   components:
   - type: Implanter
