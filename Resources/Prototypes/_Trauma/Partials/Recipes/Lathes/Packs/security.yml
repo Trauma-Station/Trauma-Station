@@ -4,7 +4,8 @@
 
 - type: latheRecipePack
   id: SecurityEquipmentStatic
-  parent: TraumaSecurityEquipmentStatic
+  recipes:
+  - ClothingOuterStraightjacket
 
 # Practice ammo/mags and practice weapons
 - type: latheRecipePack
@@ -62,3 +63,7 @@
   recipes:
   - !Remove WeaponAdvancedLaser
   - !Remove WeaponTemperatureGun
+  - PolymerBaton
+  - SpearTelescopic
+  - WeaponBillyClub
+  - WeaponLaserSidearm
