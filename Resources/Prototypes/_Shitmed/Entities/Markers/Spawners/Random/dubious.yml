@@ -33,7 +33,6 @@
       - id: OrganDubiousSmoke
       - id: OrganDubiousSpiderEggs
       - id: OrganDubiousSlimeEggs
-      - id: OrganDubiousGlueFoam
       - id: OrganDubiousIronFoam
       - id: OrganDubiousRepulsive
       - id: OrganDubiousFreeze
@@ -46,7 +45,6 @@
       - id: OrganDubiousGravityWell
       - id: OrganDubiousGas
       - id: OrganDubiousTick
-      - id: OrganDubiousLubeFoam
 
 
 - type: entity

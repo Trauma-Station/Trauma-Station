@@ -42,40 +42,12 @@
     - state: emp
   - type: RandomOrganEffects
     minActivationTime: 60
-    maxActivationTime: 120
-    effects:
-    - !type:SpawnAttached
-      entity: AdminInstantEffectIronFoam
-
-- type: entity
-  parent: OrganDubiousBase
-  id: OrganDubiousLubeFoam
-  suffix: Lube Foam
-  components:
-  - type: Sprite
-    layers:
-    - state: emp
-  - type: RandomOrganEffects
-    minActivationTime: 120
     maxActivationTime: 240
     effects:
-    - !type:SpawnAttached
-      entity: AdminInstantEffectLubeFoam
-
-- type: entity
-  parent: OrganDubiousBase
-  id: OrganDubiousGlueFoam
-  suffix: Glue Foam
-  components:
-  - type: Sprite
-    layers:
-    - state: emp
-  - type: RandomOrganEffects
-    minActivationTime: 90
-    maxActivationTime: 180
-    effects:
-    - !type:SpawnAttached
-      entity: AdminInstantEffectGlueFoam
+    - !type:DoSmokeEffect
+      duration: 20
+      spreadAmount: 30
+      smokePrototype: IronMetalFoam
 
 - type: entity
   parent: OrganDubiousBase
