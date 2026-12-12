@@ -1,4 +1,4 @@
-# partialing a dataset sure does feel weird
+# SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: dataset
   id: IonStormAdjectives
