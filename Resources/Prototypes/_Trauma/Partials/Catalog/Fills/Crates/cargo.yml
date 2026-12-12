@@ -1,0 +1,5 @@
+- type: entityTable
+  id: LotteryNotUsefulEntityTable
+  table: !type:GroupSelector
+    children:
+    - id: AutoCombustImplanter
