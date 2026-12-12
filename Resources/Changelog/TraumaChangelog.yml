@@ -17179,3 +17179,10 @@ Entries:
   id: 1848
   time: '2026-12-11T04:40:56.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5467
+- author: LordZirconium
+  changes:
+  - type: Tweak
+    message: Increased the cost of explosive cord for sec and engi.
+  id: 1849
+  time: '2026-12-11T21:30:37.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5482
