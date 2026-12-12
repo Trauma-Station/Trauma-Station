@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseBulletKinetic # Trauma
+  parent: BaseBullet
   id: PelletShotgunSlug
   categories: [ HideSpawnMenu ]
   name: pellet (.50 slug)
@@ -10,9 +10,8 @@
   - type: Projectile
     damage:
       types:
-        Ballistic: 40 # Trauma
-        Structural: 15
-
+        Piercing: 45
+        Structural: 30
 
 - type: entity
   parent: BaseBullet
@@ -32,7 +31,7 @@
     damage: 27 # 4 hits to stun
 
 - type: entity
-  parent: BaseBulletKinetic # Trauma
+  parent: BaseBullet
   id: PelletShotgun
   categories: [ HideSpawnMenu ]
   name: pellet (.50)
@@ -40,8 +39,8 @@
   - type: Projectile
     damage:
       types:
-        Ballistic: 3 # Trauma, was 10
-        Structural: 4 # Trauma, was 6
+        Piercing: 10
+        Structural: 6
 
 - type: entity
   parent: PelletShotgun
@@ -50,11 +49,11 @@
   components:
   - type: ProjectileSpread
     proto: PelletShotgun
-    count: 15 # Trauma, was 6
-    spread: 10 # Trauma, was 15
+    count: 6
+    spread: 15
 
 - type: entity
-  parent: [BaseBulletIncendiary, BaseBulletKinetic] # Trauma
+  parent: BaseBulletIncendiary
   id: PelletShotgunIncendiary
   categories: [ HideSpawnMenu ]
   name: pellet (.50 incendiary)
@@ -62,8 +61,8 @@
   - type: Projectile
     damage:
       types:
-        Ballistic: 2 # Trauma, was 7
-        # Heat: 3 # Trauma
+        Piercing: 7
+        Heat: 3
   - type: IgnitionSource
     ignited: true
 
@@ -74,8 +73,8 @@
   components:
   - type: ProjectileSpread
     proto: PelletShotgunIncendiary
-    count: 15 # Trauma, was 4
-    spread: 10 # Trauma, was 15
+    count: 6
+    spread: 15
 
 - type: entity
   parent: BaseBulletPractice
@@ -95,11 +94,11 @@
   components:
   - type: ProjectileSpread
     proto: PelletShotgunPractice
-    count: 15 # Trauma, was 6
-    spread: 10 # Trauma, was 15
+    count: 6
+    spread: 15
 
 - type: entity
-  parent: BaseBulletKinetic # Trauma
+  parent: BaseBullet
   id: PelletShotgunImprovised
   categories: [ HideSpawnMenu ]
   name: improvised pellet
@@ -112,8 +111,8 @@
   - type: Projectile
     damage:
       types:
-        Ballistic: 1.5
-        Slash: 1.5
+        Piercing: 3
+        Slash: 3
 
 - type: entity
   parent: PelletShotgunImprovised
@@ -187,7 +186,7 @@
         Heat: 5
 
 - type: entity
-  parent: [BaseBulletUranium, BaseBulletKinetic] # Trauma
+  parent: BaseBulletUranium
   id: PelletShotgunUranium
   categories: [ HideSpawnMenu ]
   name: pellet (.50 uranium)
@@ -195,11 +194,8 @@
   - type: Projectile
     damage:
       types:
-      # <Trauma>
-      #  Radiation: 5
-        Ballistic: 4 # was 5
-      armorPenetration: 0.5
-      # </Trauma>
+        Radiation: 5
+        Piercing: 5
 
 - type: entity
   parent: PelletShotgunUranium
@@ -208,8 +204,8 @@
   components:
   - type: ProjectileSpread
     proto: PelletShotgunUranium
-    count: 10 # Trauma, was 5
-    spread: 10 # Trauma, was 6
+    count: 5
+    spread: 6
 
 - type: entity
   parent: BaseBullet
@@ -226,8 +222,7 @@
   - type: Projectile
     damage:
       types:
-        Ballistic: 25
-        Structural: 5
+        Piercing: 25
 
 - type: entity
   parent: PelletGrapeshot
