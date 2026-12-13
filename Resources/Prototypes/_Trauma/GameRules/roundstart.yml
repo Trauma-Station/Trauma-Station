@@ -26,11 +26,11 @@
     rules: !type:GroupSelector
       children:
       - id: InsurgencyShipVariantTide
-        weight: 0
+        weight: 30
       - id: InsurgencyShipVariantInsurgents
-        weight: 0
+        weight: 60
       - id: InsurgencyShipVariantTank
-        weight: 100
+        weight: 10
 
 - type: entity
   parent: BaseGameRule
