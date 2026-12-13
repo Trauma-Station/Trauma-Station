@@ -17,34 +17,28 @@
     Digestion:
       metabolismRate: 0.01 # Effectively one unit every 100 seconds.
       metabolites:
-        LabGrownNutriment: 1
+        Microplastics: 0.01
       effects:
       - !type:Satiate
         satiationType: Hunger
         factor: 0.015 # same as regular nutriment per u
+      - !type:Vomit
+        probability: 0.005
     Bloodstream:
       metabolismRate: 0.01
       conditions:
       - !type:MetabolizerTypeCondition
-        type: [ Vox, Slime ] # Vox literally eat trash, and slimes are highly resistant to various poisons
+        type: [ Vox, Slime, Rat ] # Vox literally eat trash, and slimes are highly resistant to various poisons
         inverted: true
       effects:
       - !type:PopupMessage
         type: Local
         messages: [ "reagent-popup-lab-grown-nutriment" ]
         probability: 0.05
-      - !type:InfectDisease
-        probability: 0.005
-        scaleProbability: true
-        conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Rat, Vox ]
-          inverted: true
-        - !type:ReagentCondition
-          reagent: LabGrownNutriment
-          min: 0.01
-        disease: DiseaseGutWorms
-        mutate: false
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.05
 
 - type: reagent
   id: FullFatOils

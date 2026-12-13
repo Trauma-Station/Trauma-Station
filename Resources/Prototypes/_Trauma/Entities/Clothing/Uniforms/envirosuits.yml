@@ -1,0 +1,138 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: ClothingUniformEnvirosuitCustomBase
+  id: ClothingUniformEnvirosuitEnviroslacksTramDriver
+  name: Tram driver's enviroslacks
+  description: This one is older than time. Just wearing this makes you feel like a museum exponate.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#ffffff"
+    - state: plaintop-icon
+      color: "#ffffff"
+    - state: tie-icon
+      color: "#363636"
+    - state: accent-icon
+      color: "#ffffff"
+    - state: pants-icon
+      color: "#292929"
+    - state: belt-icon
+      color: "#737373"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#ffffff"
+      - state: plaintop-inhand-left
+        color: "#ffffff"
+      - state: tie-inhand-left
+        color: "#363636"
+      - state: accent-inhand-left
+        color: "#ffffff"
+      - state: pants-inhand-left
+        color: "#292929"
+      - state: belt-inhand-left
+        color: "#737373"
+      right:
+      - state: inhand-right
+        color: "#ffffff"
+      - state: plaintop-inhand-right
+        color: "#ffffff"
+      - state: tie-inhand-right
+        color: "#363636"
+      - state: accent-inhand-right
+        color: "#ffffff"
+      - state: pants-inhand-right
+        color: "#292929"
+      - state: belt-inhand-right
+        color: "#737373"
+  - type: Clothing
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#ffffff"
+      - state: plaintop-equipped-INNERCLOTHING
+        color: "#ffffff"
+      - state: tie-equipped-INNERCLOTHING
+        color: "#363636"
+      - state: accentalt-equipped-INNERCLOTHING # upper accent
+        color: "#ffffff"
+      - state: pants-equipped-INNERCLOTHING
+        color: "#292929"
+      - state: belt-equipped-INNERCLOTHING
+        color: "#737373"
+      - state: loweraccent-equipped-INNERCLOTHING
+        color: "#292929"
+      - state: soles-equipped-INNERCLOTHING
+        color: "#ffffff"
+
+- type: entity
+  parent: ClothingUniformEnvirosuitCustomBase
+  id: ClothingUniformEnvirosuitEnviroslacksTramDriverAlt
+  name: Tram driver's enviroslacks
+  description: This one is older than time. Just wearing this makes you feel like a museum exponate.
+  suffix: Alternative
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#3b3b3b"
+    - state: plaintop-icon
+      color: "#3b3b3b"
+    - state: tie-icon
+      color: "#d6d6d6"
+    - state: accent-icon
+      color: "#d6d6d6"
+    - state: pants-icon
+      color: "#f2f2f2"
+    - state: belt-icon
+      color: "#737373"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3b3b3b"
+      - state: plaintop-inhand-left
+        color: "#3b3b3b"
+      - state: tie-inhand-left
+        color: "#d6d6d6"
+      - state: accent-inhand-left
+        color: "#d6d6d6"
+      - state: pants-inhand-left
+        color: "#f2f2f2"
+      - state: belt-inhand-left
+        color: "#737373"
+      right:
+      - state: inhand-right
+        color: "#3b3b3b"
+      - state: plaintop-inhand-right
+        color: "#3b3b3b"
+      - state: tie-inhand-right
+        color: "#d6d6d6"
+      - state: accent-inhand-right
+        color: "#d6d6d6"
+      - state: pants-inhand-right
+        color: "#f2f2f2"
+      - state: belt-inhand-right
+        color: "#737373"
+  - type: Clothing
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#3b3b3b"
+      - state: plaintop-equipped-INNERCLOTHING
+        color: "#3b3b3b"
+      - state: tie-equipped-INNERCLOTHING
+        color: "#d6d6d6"
+      - state: accentalt-equipped-INNERCLOTHING
+        color: "#3b3b3b"
+      - state: pants-equipped-INNERCLOTHING
+        color: "#f2f2f2"
+      - state: belt-equipped-INNERCLOTHING
+        color: "#737373"
+      - state: loweraccent-equipped-INNERCLOTHING
+        color: "#f2f2f2"
+      - state: soles-equipped-INNERCLOTHING
+        color: "#f2f2f2"

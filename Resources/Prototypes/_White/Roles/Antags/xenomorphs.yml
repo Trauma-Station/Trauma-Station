@@ -17,6 +17,8 @@
   prefRoles: [ Xenomorph ]
   spawnerPrototype: SpawnPointGhostXenomorph
   allowNonHumans: true
+  mindRoles:
+  - MindRoleXenomorph
   briefing:
     text: xenomorph-role-greeting
     color: "#8c3986"
