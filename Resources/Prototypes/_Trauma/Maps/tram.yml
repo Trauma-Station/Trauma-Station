@@ -2,18 +2,17 @@
 
 - type: gameMap
   id: Tram
-  mapName: 'Tram'
-  mapPath: /Maps/_Trauma/tram2.yml
+  mapName: 'Tram Station'
+  mapPath: /Maps/_Trauma/tram.yml
   maxRandomOffset: 0
   minPlayers: 30 # We are NOT getting feedback if this is 40
   stations:
-    Tram2:
+    Tram:
       stationProto: StandardNanotrasenStation
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Tram2'
-          nameGenerator:
-            !type:NanotrasenNameGenerator
+          mapNameTemplate: '{0} Tram Station {1}'
+          nameGenerator: !type:NanotrasenNameGenerator
             prefixCreator: '14'
         - type: StationEmergencyShuttle
           emergencyShuttlePath: /Maps/Shuttles/emergency_accordia.yml
@@ -33,7 +32,7 @@
             ChiefEngineer: [ 1, 1 ]
             AtmosphericTechnician: [ 3, 3 ]
             Roboticist: [ 2, 2 ]
-            StationEngineer: [ 6, 6  ]
+            StationEngineer: [ 6, 6 ]
             TechnicalAssistant: [ 4, 4 ]
             # Medical
             ChiefMedicalOfficer: [ 1, 1 ]
@@ -73,3 +72,7 @@
             # Silicon
             StationAi: [ 1, 1 ]
             Borg: [ 2, 2 ]
+        - type: StationBlobConfig
+          stageBegin: 40
+          stageCritical: 450
+          stageTheEnd: 900

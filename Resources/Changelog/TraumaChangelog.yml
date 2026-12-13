@@ -17200,3 +17200,10 @@ Entries:
   id: 1851
   time: '2026-12-12T07:42:50.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5483
+- author: Zirconium
+  changes:
+  - type: Tweak
+    message: Fixed the initial issues of the Tram station.
+  id: 1852
+  time: '2026-12-13T01:16:08.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5492
