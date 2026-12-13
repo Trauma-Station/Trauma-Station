@@ -55,6 +55,8 @@
   - !Remove MagazineBoxLightRifleUranium
   - !Remove MagazineLightRifleIncendiary
   - !Remove MagazineLightRifleUranium
+  - MagazineShotgunBeanbag
+  - MagazineShotgunIncendiary
 
 - type: latheRecipePack
   id: SecurityWeapons
