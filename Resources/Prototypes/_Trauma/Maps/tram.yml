@@ -3,15 +3,15 @@
 - type: gameMap
   id: Tram
   mapName: 'Tram'
-  mapPath: /Maps/_Trauma/tram2.yml
+  mapPath: /Maps/_Trauma/tram.yml
   maxRandomOffset: 0
   minPlayers: 30 # We are NOT getting feedback if this is 40
   stations:
-    Tram2:
+    Tram:
       stationProto: StandardNanotrasenStation
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Tram2'
+          mapNameTemplate: 'Tram'
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'
@@ -33,7 +33,7 @@
             ChiefEngineer: [ 1, 1 ]
             AtmosphericTechnician: [ 3, 3 ]
             Roboticist: [ 2, 2 ]
-            StationEngineer: [ 6, 6  ]
+            StationEngineer: [ 6, 6 ]
             TechnicalAssistant: [ 4, 4 ]
             # Medical
             ChiefMedicalOfficer: [ 1, 1 ]
