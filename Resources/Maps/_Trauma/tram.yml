@@ -7387,7 +7387,7 @@ entities:
   - uid: 17588
     components:
     - type: MetaData
-      name: Transit tram
+      name: Tram
       desc: The Tram!
     - type: Transform
       parent: 1
