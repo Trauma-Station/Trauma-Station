@@ -317,28 +317,22 @@
       cluster-payload: !type:Container
 
 - type: entity
-  parent: [ BasePayload, BaseSyndicateContraband ]
-  id: ExplosivePayload
-  name: explosive payload
-  description: Explodes when triggered, moderately strong.
+  name: shrapnel payload # Goobstation - shrapnel payload
+  parent: [ BasePayload, BaseSecurityContraband ]
+  id: ShrapnelPayload
   components:
   - type: Sprite
-    sprite: _Goobstation/Objects/Devices/payload.rsi
-    state: icon
-  - type: Explosive
-    explosionType: Default
-    maxIntensity: 10
-    intensitySlope: 3
-    totalIntensity: 120
-    canCreateVacuum: false
-  - type: ExplodeOnTrigger
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 25
-      behaviors:
-      - !type:TriggerBehavior
+    sprite: Objects/Devices/payload.rsi
+    state: payload-explosive-armed
+  # <Trauma> - shrapnel replaces explosion
+  - type: DeleteOnTrigger
+  - type: ContainerContainer
+    containers:
+      cluster-payload: !type:Container
+  - type: ProjectileGrenade # Should be worse than the syndicate one
+    fillPrototype: PelletClusterLethalWeak
+    capacity: 20
+  # <Trauma>
 
 - type: entity
   parent: [ BasePayload, BaseSecurityContraband ]
