@@ -139,3 +139,74 @@
     Steel: 100
     Plastic: 100
     Glass: 100
+
+- type: latheRecipe
+  id: RoboticArmFlatPack
+  result: RoboticArmFlatPack
+  categories:
+  - Engineering
+  completetime: 5
+  materials:
+    Steel: 500
+    Glass: 500
+    Gold: 50
+
+- type: latheRecipe
+  id: ConstructorFlatPack
+  result: ConstructorFlatPack
+  categories:
+  - Engineering
+  completetime: 5
+  materials:
+    Steel: 500
+    Glass: 500
+
+- type: latheRecipe
+  id: InteractorFlatPack
+  result: InteractorFlatPack
+  categories:
+  - Engineering
+  completetime: 5
+  materials:
+    Steel: 500
+    Glass: 500
+
+- type: latheRecipe
+  id: ConveyorBeltAssemblyExosuitFabricator
+  result: ConveyorBeltAssembly
+  categories:
+  - Engineering
+  completetime: 2
+  materials:
+    Steel: 250
+    Plastic: 50
+
+- type: latheRecipe
+  id: DisposalUnitFlatPack
+  result: DisposalUnitFlatPack
+  categories:
+  - Engineering
+  completetime: 5
+  materials:
+    Steel: 200
+    Plastic: 200
+
+- type: latheRecipe
+  id: ScreenTimerElectronicsExosuitFabricator
+  result: ScreenTimerElectronics
+  categories:
+  - Engineering
+  completetime: 2
+  materials:
+    Steel: 50
+    Plastic: 50
+
+- type: latheRecipe
+  id: SignalTimerElectronicsExosuitFabricator
+  result: SignalTimerElectronics
+  categories:
+  - Engineering
+  completetime: 2
+  materials:
+    Steel: 50
+    Plastic: 50
