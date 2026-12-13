@@ -8,9 +8,9 @@
   components:
   - type: Appearance
   - type: Sprite
-    sprite: _Trauma/Objects/Materials/materials.rsi # Trauma
+    sprite: _Trauma/Objects/Materials/materials.rsi
   - type: Item
-    sprite: _Trauma/Objects/Materials/materials.rsi # Trauma
+    sprite: _Trauma/Objects/Materials/materials.rsi
     size: Normal
   - type: Material
   - type: Tag
