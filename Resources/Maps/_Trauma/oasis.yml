@@ -4,8 +4,8 @@ meta:
   engineVersion: 297.0.0
   forkId: ""
   forkVersion: ""
-  time: 11/25/2026 20:06:36
-  entityCount: 30476
+  time: 12/13/2026 21:01:41
+  entityCount: 30485
 maps:
 - 1
 grids:
@@ -13257,7 +13257,7 @@ entities:
       pos: 6.5,-68.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -49737.035
+      secondsUntilStateChange: -50011.44
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -13610,7 +13610,7 @@ entities:
       pos: -44.5,-30.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -111100.78
+      secondsUntilStateChange: -111375.19
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -14354,7 +14354,7 @@ entities:
       pos: 18.5,-46.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -114809.79
+      secondsUntilStateChange: -115084.195
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -94165,7 +94165,7 @@ entities:
       pos: 2.5,17.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -18565.46
+      secondsUntilStateChange: -18839.867
     - type: Firelock
       emergencyCloseCooldown: 6973.9596947
     - type: DeviceNetwork
@@ -94555,7 +94555,7 @@ entities:
       pos: -16.5,-1.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -17499.428
+      secondsUntilStateChange: -17773.834
     - type: Firelock
       emergencyCloseCooldown: 8039.991962
     - type: DeviceNetwork
@@ -94653,7 +94653,7 @@ entities:
       pos: -1.5,11.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -18519.127
+      secondsUntilStateChange: -18793.533
     - type: Firelock
       emergencyCloseCooldown: 7020.2929817
     - type: DeviceNetwork
@@ -95264,7 +95264,7 @@ entities:
       pos: 29.5,-0.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -29784.354
+      secondsUntilStateChange: -30058.76
     - type: Firelock
       emergencyCloseCooldown: 11370.0219653
     - type: DeviceNetwork
@@ -163223,6 +163223,56 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 24.5,-10.5
+  - uid: 30477
+    components:
+    - type: Transform
+      parent: 2
+      pos: -9.5,-16.5
+  - uid: 30478
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -16.5,-9.5
+  - uid: 30479
+    components:
+    - type: Transform
+      parent: 2
+      pos: 15.5,13.5
+  - uid: 30480
+    components:
+    - type: Transform
+      parent: 2
+      pos: -15.5,-16.5
+  - uid: 30481
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 10.5,19.5
+  - uid: 30482
+    components:
+    - type: Transform
+      parent: 2
+      pos: 13.5,20.5
+  - uid: 30483
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 17.5,10.5
+  - uid: 30484
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 3.5,15.5
+  - uid: 30485
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 3.5,2.5
 - proto: SurveillanceCameraMedical
   entities:
   - uid: 19666
