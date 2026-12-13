@@ -17207,3 +17207,10 @@ Entries:
   id: 1852
   time: '2026-12-13T01:16:08.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5492
+- author: q7i9vcws2
+  changes:
+  - type: Remove
+    message: Removed gutworms from vendor food
+  id: 1853
+  time: '2026-12-13T15:14:21.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5495
