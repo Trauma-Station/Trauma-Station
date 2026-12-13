@@ -28,7 +28,7 @@
       metabolismRate: 0.01
       conditions:
       - !type:MetabolizerTypeCondition
-        type: [ Vox, Slime ] # Vox literally eat trash, and slimes are highly resistant to various poisons
+        type: [ Vox, Slime, Rat ] # Vox literally eat trash, and slimes are highly resistant to various poisons
         inverted: true
       effects:
       - !type:PopupMessage
