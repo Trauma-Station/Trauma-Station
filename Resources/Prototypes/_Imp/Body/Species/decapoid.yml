@@ -194,9 +194,6 @@
       293: 1.0
       280: 1.0
       260: 1.0
-  - type: PermanentStatusEffects
-    statusEffects:
-    - StatusEffectClumsyDecapoid
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
