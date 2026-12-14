@@ -1,14 +1,19 @@
 using Content.Server.GameTicking.Rules.Components;
 using Content.Shared.Antag.Components;
-using Robust.Shared.Prototypes;
 using Content.Shared.Preferences;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
+using System.Linq;
 
 namespace Content.Server.Antag;
 
 public sealed partial class ServerAntagSelectionSystem
 {
     [Dependency] private EntityQuery<AntagSelectionComponent> _query = default!;
+
+    [DataField] public List<string> PreferredDepartments = ["Security", "Command"];
+
+    [DataField] public float PreferredDepartmentAntagWeight = 1.25f;
 
     public override Entity<AntagSelectionComponent>? ForceGetGameRuleEnt([ForbidLiteral] EntProtoId id, [ForbidLiteral] CompName comp)
     {
@@ -35,9 +40,9 @@ public sealed partial class ServerAntagSelectionSystem
             if (priority != JobPriority.High)
                 continue;
 
-            if (Jobs.JobIsInDepartment(jobId, "Security") || Jobs.JobIsInDepartment(jobId, "Command"))
+            if (PreferredDepartments.Any(department => Jobs.JobIsInDepartment(jobId, department)))
             {
-                return 1.25f;
+                return PreferredDepartmentAntagWeight;
             }
         }
 
