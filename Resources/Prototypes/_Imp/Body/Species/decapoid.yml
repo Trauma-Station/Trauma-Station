@@ -162,7 +162,7 @@
         shape:
           !type:PhysShapeCircle
           radius: 0.35
-        density: 210 # they're a little heavier than everyone else.
+        density: 250 # they're a little heavier than everyone else.
         restitution: 0.0
         mask:
         - MobMask
@@ -175,7 +175,7 @@
   - type: Vocal
     emoteSounds: UnisexDecapoid
   - type: MovementSpeedModifier
-    weightlessAcceleration: 1.5 # move more easily in space
+    weightlessAcceleration: 2 # move more easily in space
     weightlessFrictionNoInput: 2 # more control over movement in space
     weightlessModifier: 1
   - type: TemperatureDamage
