@@ -41,12 +41,12 @@
     layers:
     - state: emp
   - type: RandomOrganEffects
-    minActivationTime: 60
+    minActivationTime: 80
     maxActivationTime: 240
     effects:
     - !type:DoSmokeEffect
-      duration: 20
-      spreadAmount: 30
+      duration: 15
+      spreadAmount: 25
       smokePrototype: IronMetalFoam
 
 - type: entity
