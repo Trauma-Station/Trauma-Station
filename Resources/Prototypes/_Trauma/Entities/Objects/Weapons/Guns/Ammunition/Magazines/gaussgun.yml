@@ -5,7 +5,7 @@
   id: BaseMagazineGaussgun
   name: gauss magazine (bearings)
   suffix: Full
-  description:  15 round magazine for Gaussguns, can contain a variety of ammo types.
+  description: 15 round magazine for gauss guns. Intended to hold general-purpose kinetic ammunition.
   components:
   - type: Tag
     tags:
@@ -30,6 +30,7 @@
   parent: [ BaseMagazineGaussgun ]
   id: MagazineGaussgunShardshot
   name: gauss magazine (shardshot)
+  description: 15 round magazine for gauss guns. Intended to hold splitting shardshot ammunition.
   components:
   - type: BallisticAmmoProvider
     proto: CartridgeShard
@@ -39,6 +40,7 @@
   parent: [ BaseMagazineGaussgun ]
   id: MagazineGaussgunDiscs
   name: gauss magazine (discs)
+  description: 15 round magazine for gauss guns. Intended to hold minorly armour-piercing razor disc ammunition.
   components:
   - type: BallisticAmmoProvider
     proto: CartridgeDisc
@@ -47,7 +49,8 @@
 - type: entity
   parent: [ BaseMagazineGaussgun ]
   id: MagazineGaussgun
-  name: gauss magazine
+  name: gauss magazine (any)
+  description: 15 round magazine for gauss guns.
   suffix: Empty
   components:
   - type: BallisticAmmoProvider

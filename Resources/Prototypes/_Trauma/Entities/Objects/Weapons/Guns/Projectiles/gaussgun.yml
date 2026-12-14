@@ -235,6 +235,7 @@
   parent: MagazineBoxGaussgunBase
   id: MagazineBoxGaussgunBullet
   name: ammunition box (bearings)
+  description: A cardboard box of gauss gun ammo. Intended to hold general-purpose kinetic ammunition.
   components:
   - type: BallisticAmmoProvider
     proto: CartridgeBallBearing
@@ -243,6 +244,7 @@
   parent: MagazineBoxGaussgunBase
   id: MagazineBoxGaussgunDisc
   name: ammunition box (discs)
+  description: A cardboard box of gauss gun ammo. Intended to hold minorly armour-piercing razor disc ammunition.
   components:
   - type: BallisticAmmoProvider
     proto: CartridgeDisc
@@ -251,6 +253,7 @@
   parent: MagazineBoxGaussgunBase
   id: MagazineBoxGaussgunShard
   name: ammunition box (shardshot)
+  description: A cardboard box of gauss gun ammo. Intended to hold splitting shardshot ammunition.
   components:
   - type: BallisticAmmoProvider
     proto: CartridgeShard
