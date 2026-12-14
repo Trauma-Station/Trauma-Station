@@ -59,6 +59,10 @@
   - type: SurgeryTool
     startSound: /Audio/_Impstation/Items/Decapoid/switch.ogg
     endSound: /Audio/_Impstation/Items/Decapoid/claw_prying.ogg
+  - type: Tag
+    tags:
+    - Write
+    - Pen
 
 - type: entity
   parent: ClothingMaskGas
