@@ -10,11 +10,11 @@
     sprite: _Funkystation/Objects/Specific/Medical/geneticanalyzer.rsi
     state: icon
     layers:
-      - state: icon
-      - state: analyzer
-        shader: unshaded
-        visible: true
-        map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+    - state: icon
+    - state: analyzer
+      shader: unshaded
+      visible: true
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
   - type: GeneticsScanner
   - type: HandheldGeneticsScanner
   - type: GeneticsPrintout
