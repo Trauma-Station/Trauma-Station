@@ -1,11 +1,11 @@
 {
     "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "https://github.com/tgstation/tgstation/blob/0797cd8b58f862b195b5843c502d5bfcae3742df/icons/obj/devices/scanner.dmi",
     "size": {
         "x": 32,
         "y": 32
     },
-    "license": "CC-BY-SA-3.0",
-    "copyright": "https://github.com/tgstation/tgstation/",
     "states": [
         {
             "name": "analyzer",
