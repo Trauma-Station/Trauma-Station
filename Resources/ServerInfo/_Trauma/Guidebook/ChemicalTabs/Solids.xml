@@ -135,6 +135,106 @@ Sutures can be created by microwaving the following ingredients for 10 seconds:
 
   Once created you can grind synthmeat into synthflesh to then be centrifuged into synthcells which are an extremely effective treatment for toxin damage when sprayed upon someone
 
+  ## Soaps
+  <Box>
+    <GuideEntityEmbed Entity="Soap" Caption="Soap"/>
+  </Box>
+
+  There are a variety of types of soaps to make each having a mostly unique function and appearance, All soap recipes all share 1 same requirement, They must be heating to 373k
+
+  Basic Soap can be created by combining the following ingredients at 373k
+  - 30 Lye
+  - 20 Oil
+  - 10 Table Salt
+
+  <Box>
+    <GuideEntityEmbed Entity="SoapNT" Caption="Nanotrasen Soap"/>
+  </Box>
+
+  Nanotrasen Soap can be created by combining the following ingredients at 373k
+  - 25 Lye
+  - 20 Oil
+  - 10 Table Salt
+  - 5 Phoron
+
+  <Box>
+    <GuideEntityEmbed Entity="SoapDeluxe" Caption="Deluxe Soap"/>
+  </Box>
+
+  Deluxe Soap can be created by combining the following ingredients at 373k
+  - 25 Lye
+  - 20 Oil
+  - 10 Table Salt
+  - 5 Berry Juice
+
+  <Box>
+    <GuideEntityEmbed Entity="SoapHomemade" Caption="Homemade Soap"/>
+  </Box>
+
+  Homemade Soap can be created by combining the following ingredients at 373k
+  - 25 Lye
+  - 15 Fat
+  - 10 Table Salt
+  - 10 Blood
+
+  ## Special Soaps
+  All the soaps below have enhanced/unique effects
+
+  <Box>
+    <GuideEntityEmbed Entity="SoapHomemadeBanana" Caption="Banana Soap"/>
+  </Box>
+
+  Banana Soap can be created by combining the following ingredients at 373k
+  - 15 Space Lube
+  - 15 Banana Juice
+  - 15 Lye
+  - 10 Oil
+  - 5 Table Salt
+
+  <Box>
+    <GuideEntityEmbed Entity="SoapGold" Caption="Gold Soap"/>
+  </Box>
+
+  Gold Soap can be created by combining the following ingredients at 373k
+  - 20 Gold
+  - 15 Lye
+  - 10 Fresium
+  - 10 Oil
+  - 5 Table Salt
+
+  <Box>
+    <GuideEntityEmbed Entity="SoapOmega" Caption="Omega Soap"/>
+  </Box>
+
+  Omega Soap can be created by combining the following ingredients at 373k
+  - 10 Oil
+  - 10 Lye
+  - 10 Space Lube
+  - 10 Uranium
+  - 5 Fat
+  - 5 Table Salt
+  - 3 Space Mirage
+  - 3 THC
+  - 3 Omnizine
+  - 2 Amatoxin
+
+  <Box>
+    <GuideEntityEmbed Entity="SoapSyndie" Caption="Syndicate Soap"/>
+  </Box>
+
+  Syndicate Soap can be created by combining the following ingredients at 373k
+  - 25 Lye
+  - 20 Oil
+  - 10 Table Salt
+  - 5 Hyperzine
+
+  Syndicate Slipocalypse Clustersoap can be created by combining the following ingredients at 373k
+  - 20 Hyperzine
+  - 15 Lye
+  - 10 Oil
+  - 10 Fluorosulfactant
+  - 5 Table Salt
+
   <GuideReagentGroupEmbed Group="Solids"/>
 
 </Document>

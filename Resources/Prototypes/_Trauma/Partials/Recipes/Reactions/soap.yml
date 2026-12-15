@@ -1,0 +1,25 @@
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: reaction
+  id: CreateSoapOmega
+  reactants: !Clear #Removed Bananadine and Honk and replaced it with uranium and increased some of the other ingredient costs so it equals 60u
+    Oil:
+      amount: 10
+    Fat:
+      amount: 5
+    Lye:
+      amount: 10
+    TableSalt:
+      amount: 5
+    Uranium:
+      amount: 10
+    SpaceLube:
+      amount: 10
+    SpaceDrugs:
+      amount: 3
+    THC:
+      amount: 3
+    Omnizine:
+      amount: 3
+    Amatoxin:
+      amount: 2

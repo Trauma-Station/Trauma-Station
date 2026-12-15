@@ -1,0 +1,59 @@
+﻿- type: reaction
+  id: CreateSoapBanana
+  impact: Low
+  quantized: true
+  minTemp: 373
+  reactants:
+    SpaceLube:
+      amount: 15
+    JuiceBanana:
+      amount: 15
+    Lye:
+      amount: 15
+    Oil:
+      amount: 10
+    TableSalt:
+      amount: 5
+  effects:
+  - !type:SpawnEntity
+    entity: SoapHomemadeBanana
+
+- type: reaction
+  id: CreateSoapGold
+  impact: Medium
+  quantized: true
+  minTemp: 373
+  reactants:
+    Gold:
+      amount: 20
+    Lye:
+      amount: 15
+    Fresium:
+      amount: 10
+    Oil:
+      amount: 10
+    TableSalt:
+      amount: 5
+  effects:
+  - !type:SpawnEntity
+    entity: SoapGold
+
+- type: reaction
+  id: CreateClusterSyndicateSoap
+  impact: Medium
+  quantized: true
+  minTemp: 373
+  reactants:
+    Stimulants:
+      amount: 20
+    Lye:
+      amount: 15
+    Oil:
+      amount: 10
+    Fluorosurfactant:
+      amount: 10
+    TableSalt:
+      amount: 5
+  effects:
+  - !type:SpawnEntity
+    entity: SlipocalypseClusterSoap
