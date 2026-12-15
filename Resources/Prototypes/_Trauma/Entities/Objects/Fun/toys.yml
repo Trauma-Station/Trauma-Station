@@ -16,7 +16,7 @@
     fillBaseName: pop-
     changeColor: false
   - type: Residue
-    residueColor: residue-orange
+    residueColor: residue-red
   - type: TriggerOnSlip
   - type: ExplodeOnTrigger
   - type: Explosive # Same as a snap pop
