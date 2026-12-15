@@ -3,7 +3,7 @@
 - type: entity
   parent: BaseSoap
   id: SoapPop
-  name: Pop Soap
+  name: Pop soap
   description: A delightful piece of soap that produces a harmless explosion when slipped on, Harmlessly Fun!
   components:
   - type: Sprite
@@ -21,9 +21,9 @@
   - type: ExplodeOnTrigger
   - type: Explosive # Same as a snap pop
     explosionType: Default
-    maxIntensity: 0.001
+    maxIntensity: 0.01
     intensitySlope: 1
-    totalIntensity: 0.8
+    totalIntensity: 0.01
     canCreateVacuum: false
     deleteAfterExplosion: false
     repeatable: true
