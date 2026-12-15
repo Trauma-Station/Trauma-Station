@@ -189,3 +189,19 @@
   - !type:BuyerJobCondition
     whitelist:
     - Clown
+
+- type: listing
+  id: UplinkSyndicatePopSoap
+  name: uplink-syndicate-popsoap-name
+  description: uplink-syndicate-popsoap-desc
+  productEntity: SyndicateSoapPop
+  cost:
+    Telecrystal: 10
+  categories:
+  - UplinkJob
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Clown
+    - Mime
+    - Janitor

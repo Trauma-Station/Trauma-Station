@@ -1,0 +1,31 @@
+﻿{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Made by Lord Zirconium for Trauma Station",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "pop-4"
+        },
+        {
+            "name": "pop-3"
+        },
+        {
+            "name": "pop-2"
+        },
+        {
+            "name": "pop-1"
+        },
+        {
+            "name": "pop-inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "pop-inhand-right",
+            "directions": 4
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+﻿- type: entity
+  parent: BaseSoap
+  id: SyndicateSoapPop
+  name: Pop Soap
+  description: A delightful piece of soap that produces a minor explosion when slipped on, Very Fun!
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Specific/Janitorial/soap.rsi
+    layers:
+    - state: pop-4
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerVisuals
+    maxFillLevels: 4
+    fillBaseName: pop-
+    changeColor: false
+  - type: TriggerOnSlip
+  - type: ExplodeOnTrigger
+  - type: Explosive # Bit higher then an explosive snap pop, Not too lethal
+    explosionType: Default
+    maxIntensity: 1.8
+    intensitySlope: 1
+    totalIntensity: 4.2
+    canCreateVacuum: false
+    deleteAfterExplosion: false
+    repeatable: true
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SoapReagent
+        Quantity: 30
+      - ReagentId: Genecide
+        Quantity: 30

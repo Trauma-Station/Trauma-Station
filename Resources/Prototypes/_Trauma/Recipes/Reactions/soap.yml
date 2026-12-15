@@ -61,3 +61,43 @@
   effects:
   - !type:SpawnEntity
     entity: SlipocalypseClusterSoap
+
+- type: reaction
+  id: CreatePopSoap
+  impact: Medium
+  quantized: true
+  minTemp: 373
+  reactants:
+    Lye:
+      amount: 15
+    Oil:
+      amount: 15
+    SpaceLube:
+      amount: 10
+    Genecide:
+      amount: 10
+    TableSalt:
+      amount: 5
+  effects:
+  - !type:SpawnEntity
+    entity: PopSoap
+
+- type: reaction
+  id: CreateSyndicatePopSoap
+  impact: Medium
+  quantized: true
+  minTemp: 373
+  reactants:
+    Lye:
+      amount: 15
+    Oil:
+      amount: 15
+    Vestine:
+      amount: 10
+    Genecide:
+      amount: 10
+    TableSalt:
+      amount: 5
+  effects:
+  - !type:SpawnEntity
+    entity: SyndicatePopSoap

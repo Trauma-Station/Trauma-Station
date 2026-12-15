@@ -1,0 +1,8 @@
+﻿- type: entityTable
+  id: AllMiscToysTable
+  table: !type:GroupSelector
+    children:
+    - !type:GroupSelector
+      weight: 5
+      children:
+      - id: SoapPop
