@@ -89,7 +89,7 @@
   minTemp: 373
   reactants:
     Lye:
-      amount: 15
+      amount: 20
     Oil:
       amount: 15
     Vestine:
