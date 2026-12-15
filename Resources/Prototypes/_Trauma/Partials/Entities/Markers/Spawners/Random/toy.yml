@@ -5,6 +5,6 @@
   table: !type:GroupSelector
     children:
     - !type:GroupSelector
-      weight: 1
+      weight: 2
       children:
       - id: SoapPop
