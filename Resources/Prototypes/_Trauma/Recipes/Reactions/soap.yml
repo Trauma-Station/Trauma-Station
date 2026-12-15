@@ -63,7 +63,7 @@
     entity: SlipocalypseClusterSoap
 
 - type: reaction
-  id: CreatePopSoap
+  id: CreateSoapPop
   impact: Medium
   quantized: true
   minTemp: 373
@@ -80,10 +80,10 @@
       amount: 5
   effects:
   - !type:SpawnEntity
-    entity: PopSoap
+    entity: SoapPop
 
 - type: reaction
-  id: CreateSyndicatePopSoap
+  id: CreateSyndicateSoapPop
   impact: Medium
   quantized: true
   minTemp: 373
@@ -100,4 +100,4 @@
       amount: 5
   effects:
   - !type:SpawnEntity
-    entity: SyndicatePopSoap
+    entity: SyndicateSoapPop
