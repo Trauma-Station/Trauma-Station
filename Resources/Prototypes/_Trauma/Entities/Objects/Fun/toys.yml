@@ -19,7 +19,7 @@
   - type: ExplodeOnTrigger
   - type: Explosive # Same as a snap pop
     explosionType: Default
-    maxIntensity: 0.01
+    maxIntensity: 0.001
     intensitySlope: 1
     totalIntensity: 0.8
     canCreateVacuum: false
