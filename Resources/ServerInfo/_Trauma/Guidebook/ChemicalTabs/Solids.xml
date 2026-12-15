@@ -140,9 +140,9 @@ Sutures can be created by microwaving the following ingredients for 10 seconds:
     <GuideEntityEmbed Entity="Soap" Caption="Soap"/>
   </Box>
 
-  There are a variety of types of soaps to make each having a mostly unique function and appearance, All soap recipes all share 1 same requirement, They must be heating to 373k
+  There are a variety of types of soaps to make each having a unique appearance and sometimes different effects, All soap recipes all share 1 same requirement, They must be heated to 373k.
 
-  Basic Soap can be created by combining the following ingredients at 373k
+  Basic Soap can be created by combining the following ingredients at 373k.
   - 30 Lye
   - 20 Oil
   - 10 Table Salt
@@ -151,7 +151,7 @@ Sutures can be created by microwaving the following ingredients for 10 seconds:
     <GuideEntityEmbed Entity="SoapNT" Caption="Nanotrasen Soap"/>
   </Box>
 
-  Nanotrasen Soap can be created by combining the following ingredients at 373k
+  Nanotrasen Soap can be created by combining the following ingredients at 373k.
   - 25 Lye
   - 20 Oil
   - 10 Table Salt
@@ -161,7 +161,7 @@ Sutures can be created by microwaving the following ingredients for 10 seconds:
     <GuideEntityEmbed Entity="SoapDeluxe" Caption="Deluxe Soap"/>
   </Box>
 
-  Deluxe Soap can be created by combining the following ingredients at 373k
+  Deluxe Soap can be created by combining the following ingredients at 373k.
   - 25 Lye
   - 20 Oil
   - 10 Table Salt
@@ -171,7 +171,7 @@ Sutures can be created by microwaving the following ingredients for 10 seconds:
     <GuideEntityEmbed Entity="SoapHomemade" Caption="Homemade Soap"/>
   </Box>
 
-  Homemade Soap can be created by combining the following ingredients at 373k
+  Homemade Soap can be created by combining the following ingredients at 373k.
   - 25 Lye
   - 15 Fat
   - 10 Table Salt
@@ -184,7 +184,7 @@ Sutures can be created by microwaving the following ingredients for 10 seconds:
     <GuideEntityEmbed Entity="SoapHomemadeBanana" Caption="Banana Soap"/>
   </Box>
 
-  Banana Soap can be created by combining the following ingredients at 373k
+  Banana Soap can be created by combining the following ingredients at 373k.
   - 15 Space Lube
   - 15 Banana Juice
   - 15 Lye
@@ -195,7 +195,7 @@ Sutures can be created by microwaving the following ingredients for 10 seconds:
     <GuideEntityEmbed Entity="SoapGold" Caption="Gold Soap"/>
   </Box>
 
-  Gold Soap can be created by combining the following ingredients at 373k
+  Gold Soap can be created by combining the following ingredients at 373k.
   - 20 Gold
   - 15 Lye
   - 10 Fresium
@@ -206,7 +206,7 @@ Sutures can be created by microwaving the following ingredients for 10 seconds:
     <GuideEntityEmbed Entity="SoapOmega" Caption="Omega Soap"/>
   </Box>
 
-  Omega Soap can be created by combining the following ingredients at 373k
+  Omega Soap can be created by combining the following ingredients at 373k.
   - 10 Oil
   - 10 Lye
   - 10 Space Lube
@@ -222,13 +222,13 @@ Sutures can be created by microwaving the following ingredients for 10 seconds:
     <GuideEntityEmbed Entity="SoapSyndie" Caption="Syndicate Soap"/>
   </Box>
 
-  Syndicate Soap can be created by combining the following ingredients at 373k
+  Syndicate Soap can be created by combining the following ingredients at 373k.
   - 25 Lye
   - 20 Oil
   - 10 Table Salt
   - 5 Hyperzine
 
-  Syndicate Slipocalypse Clustersoap can be created by combining the following ingredients at 373k
+  Syndicate Slipocalypse Clustersoap can be created by combining the following ingredients at 373k.
   - 20 Hyperzine
   - 15 Lye
   - 10 Oil
