@@ -196,7 +196,7 @@
   description: uplink-syndicate-soappop-desc
   productEntity: SyndicateSoapPop
   cost:
-    Telecrystal: 10
+    Telecrystal: 15
   categories:
   - UplinkJob
   conditions:
