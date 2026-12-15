@@ -191,9 +191,9 @@
     - Clown
 
 - type: listing
-  id: UplinkSyndicatePopSoap
-  name: uplink-syndicate-popsoap-name
-  description: uplink-syndicate-popsoap-desc
+  id: UplinkSyndicateSoapPop
+  name: uplink-syndicate-soappop-name
+  description: uplink-syndicate-soappop-desc
   productEntity: SyndicateSoapPop
   cost:
     Telecrystal: 10
