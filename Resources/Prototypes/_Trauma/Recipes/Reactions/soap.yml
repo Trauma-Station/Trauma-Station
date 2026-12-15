@@ -27,7 +27,7 @@
   minTemp: 373
   reactants:
     Gold:
-      amount: 20
+      amount: 15
     Lye:
       amount: 15
     Fresium:
@@ -35,6 +35,8 @@
     Oil:
       amount: 10
     TableSalt:
+      amount: 5
+    Whiskey:
       amount: 5
   effects:
   - !type:SpawnEntity

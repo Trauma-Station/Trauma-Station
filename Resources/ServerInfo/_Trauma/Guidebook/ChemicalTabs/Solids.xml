@@ -196,11 +196,12 @@ Sutures can be created by microwaving the following ingredients for 10 seconds:
   </Box>
 
   Gold Soap can be created by combining the following ingredients at 373k.
-  - 20 Gold
+  - 15 Gold
   - 15 Lye
   - 10 Fresium
   - 10 Oil
   - 5 Table Salt
+  - 5 Whiskey
 
   <Box>
     <GuideEntityEmbed Entity="SoapOmega" Caption="Omega Soap"/>
