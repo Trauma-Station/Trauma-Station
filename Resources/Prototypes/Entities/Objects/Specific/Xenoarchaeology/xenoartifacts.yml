@@ -42,6 +42,10 @@
         showEnts: False
         occludes: True
         ents: []
+  # <Trauma>
+  - type: Viewcone
+    baseConeAngle: 360
+  # </Trauma>
   # These components are needed for certain triggers to work.
   - type: RadiationReceiver
   - type: Reactive
