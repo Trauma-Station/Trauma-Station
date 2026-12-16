@@ -177,3 +177,4 @@
       OrganDubiousRepulsive: 0.1
       OrganDubiousFreeze: 0.1
       OrganDubiousTick: 0.1
+      OrganDubiousSlip: 0.1

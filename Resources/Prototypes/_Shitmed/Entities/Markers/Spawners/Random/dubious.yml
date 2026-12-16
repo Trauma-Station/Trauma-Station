@@ -20,6 +20,7 @@
       - id: OrganDubiousGrow
       - id: OrganDubiousShrink
       - id: OrganDubiousComms
+      - id: OrganDubiousSlip
 
     # Annoying/Disruptive Organs Group - 35% chance
     - !type:GroupSelector
