@@ -174,11 +174,11 @@
     - state: spider
   - type: RandomOrganEffects
     minActivationTime: 120
-    maxActivationTime: 300
+    maxActivationTime: 280
     effects:
-    - !type:SpawnEntity
-      entity: MobBabySpider
-      number: 3
+    - !type:SpawnFriendly
+      entity: MobGiantSpiderAngry
+      number: 2
 
 - type: entity
   parent: OrganDubiousBase

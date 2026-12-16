@@ -134,3 +134,26 @@
       effectProto: WhiteHoleStatusEffect
       type: Add
       time: 2
+
+- type: entity
+  parent: OrganDubiousBase
+  id: OrganDubiousSlip
+  suffix: Slip
+  components:
+  - type: Sprite
+    layers:
+    - state: emp
+  - type: OrganComponents
+    onAdd:
+    - type: StepTrigger
+      intersectRatio: 0.2
+      triggerGroups:
+        types:
+        - SlipEntity
+    - type: Slippery
+      staminaDamage: 0
+      slipData:
+        stunTime: 0
+        knockdownTime: 0.5
+        launchForwardsMultiplier: -3.5 # People slip in the opposite direction
+        superSlippery: true
