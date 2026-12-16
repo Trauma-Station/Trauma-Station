@@ -1,0 +1,63 @@
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseWall
+  id: WallLead
+  name: lead-lined reinforced wall
+  description: A reinforced wall with a thick lead plating, built to withstand over 5000 rads, something tells you that someone cheaped out though.
+  components:
+  - type: Sprite
+    sprite: _Trauma/Structures/Walls/lead.rsi
+  - type: Icon
+    sprite: _Trauma/Structures/Walls/lead.rsi
+    state: full
+  - type: Construction
+    graph: TraumaGirder
+    node: reinforcedGirder
+  - type: Damageable
+    damageModifierSet: StructuralMetallicStrong
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:ChangeConstructionNodeBehavior
+        node: girder
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: IconSmooth
+    key: walls
+    base: lead
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.LeadWallVisuals.DeconstructionStage:
+        LeadWallVisuals.Deconstruction:
+          -1: { visible: false }
+          0: { state: lead_construct-0, visible: true}
+          1: { state: lead_construct-1, visible: true}
+          2: { state: lead_construct-2, visible: true}
+          3: { state: lead_construct-3, visible: true}
+          4: { state: lead_construct-4, visible: true}
+          5: { state: lead_construct-5, visible: true}
+  - type: StaticPrice
+    price: 250
+  - type: RadiationBlocker
+    resistance: 3000
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+        density: 2000
