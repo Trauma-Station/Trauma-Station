@@ -4,8 +4,8 @@ meta:
   engineVersion: 297.0.0
   forkId: ""
   forkVersion: ""
-  time: 12/12/2026 23:38:48
-  entityCount: 27971
+  time: 12/13/2026 21:06:37
+  entityCount: 27972
 maps:
 - 1
 grids:
@@ -7387,7 +7387,7 @@ entities:
   - uid: 17588
     components:
     - type: MetaData
-      name: Transit tram
+      name: Tram
       desc: The Tram!
     - type: Transform
       parent: 1
@@ -10936,7 +10936,7 @@ entities:
         DoorBoltStatus: False
     - type: Door
       state: Opening
-      secondsUntilStateChange: -63134.992
+      secondsUntilStateChange: -63411.332
   - uid: 2316
     components:
     - type: Transform
@@ -11035,7 +11035,7 @@ entities:
         DoorBoltStatus: False
     - type: Door
       state: Opening
-      secondsUntilStateChange: -15822.768
+      secondsUntilStateChange: -16099.108
   - uid: 9239
     components:
     - type: Transform
@@ -11519,7 +11519,7 @@ entities:
       pos: 62.5,-40.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -63278.86
+      secondsUntilStateChange: -63555.2
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -66722,7 +66722,7 @@ entities:
       pos: -78.5,-6.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -589287.75
+      secondsUntilStateChange: -589564.06
 - proto: CurtainsPurpleOpen
   entities:
   - uid: 2426
@@ -123235,6 +123235,11 @@ entities:
     - type: Transform
       parent: 15
       pos: 19.5,-38.5
+  - uid: 24207
+    components:
+    - type: Transform
+      parent: 15
+      pos: 19.5,-39.5
 - proto: LockerPrisoner
   entities:
   - uid: 2310
@@ -124079,11 +124084,11 @@ entities:
     - type: Transform
       parent: 15
       pos: 35.5,-44.5
-  - uid: 24207
+  - uid: 25753
     components:
     - type: Transform
       parent: 15
-      pos: -9.5,-41.5
+      pos: -8.5,-42.5
 - proto: MaintenanceInsulsSpawner
   entities:
   - uid: 23411
@@ -126341,11 +126346,6 @@ entities:
     - type: Transform
       parent: 15
       pos: -74.5,-41.5
-  - uid: 12647
-    components:
-    - type: Transform
-      parent: 15
-      pos: -6.5,-31.5
   - uid: 12669
     components:
     - type: Transform
@@ -142340,12 +142340,6 @@ entities:
       parent: 15
       rot: 1.5707963267948966 rad
       pos: 10.5,-57.5
-  - uid: 7771
-    components:
-    - type: Transform
-      parent: 15
-      rot: -1.5707963267948966 rad
-      pos: 19.5,-39.5
   - uid: 11543
     components:
     - type: Transform
@@ -142896,6 +142890,11 @@ entities:
       pos: 7.5,-18.5
 - proto: SpawnPointParamedic
   entities:
+  - uid: 7771
+    components:
+    - type: Transform
+      parent: 15
+      pos: 18.5,-39.5
   - uid: 21628
     components:
     - type: Transform
@@ -168898,6 +168897,11 @@ entities:
     - type: Transform
       parent: 15
       pos: -40.5,-45.5
+  - uid: 12647
+    components:
+    - type: Transform
+      parent: 15
+      pos: -9.5,-41.5
   - uid: 20059
     components:
     - type: Transform
@@ -169248,6 +169252,14 @@ entities:
     - type: Transform
       parent: 15
       pos: -50.5,-40.5
+- proto: WindoorSecureExternalLocked
+  entities:
+  - uid: 27972
+    components:
+    - type: Transform
+      parent: 17588
+      rot: -1.5707963267948966 rad
+      pos: -39.5,-22.5
 - proto: WindoorSecureGeneticsLocked
   entities:
   - uid: 24781
@@ -169381,12 +169393,6 @@ entities:
       parent: 15
       rot: 3.141592653589793 rad
       pos: 80.5,-16.5
-  - uid: 25753
-    components:
-    - type: Transform
-      parent: 17588
-      rot: -1.5707963267948966 rad
-      pos: -39.5,-22.5
 - proto: Window
   entities:
   - uid: 394
