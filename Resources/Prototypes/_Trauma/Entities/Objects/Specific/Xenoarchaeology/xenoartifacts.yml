@@ -1,0 +1,7 @@
+- type: entity
+  id: BaseXenoArtifact
+  parent: BaseMob
+  abstract: true
+  components:
+    - type: Viewcone
+      baseConeAngle: 360
