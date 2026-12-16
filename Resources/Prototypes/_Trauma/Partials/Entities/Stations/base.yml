@@ -9,3 +9,26 @@
   - type: StationCargoBountyDatabase
     maxBounties: 8
   - type: StationXenobiologyBountyDatabase
+
+- type: entity
+  id: BaseStationShuttles
+  components:
+  - type: GridSpawn
+    groups:
+      vgroid: !type:DungeonSpawnGroup
+        minimumDistance: 1000
+        maximumDistance: 1200
+      ruins: !type:GridSpawnGroup
+        minCount: 6
+        maxCount: 10
+        minimumDistance: 100
+        maximumDistance: 200
+      wrecks: !type:DungeonSpawnGroup
+        minCount: 32
+        maxCount: 64
+        minimumDistance: 25
+        maximumDistance: 100
+        addComponents: !Clear
+        - type: IFF
+          color: "#88b0d1"
+
