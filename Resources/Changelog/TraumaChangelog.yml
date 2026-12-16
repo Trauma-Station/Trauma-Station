@@ -17223,3 +17223,10 @@ Entries:
   id: 1854
   time: '2026-12-13T22:23:27.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5498
+- author: LordZirconium
+  changes:
+  - type: Tweak
+    message: Using explosives to mine ore is now actually worth it.
+  id: 1855
+  time: '2026-12-15T21:53:29.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5487
