@@ -151,9 +151,7 @@
         types:
         - SlipEntity
     - type: Slippery
-      staminaDamage: 0
+      staminaDamage: 1
       slipData:
-        stunTime: 0
         knockdownTime: 0.5
         launchForwardsMultiplier: -3.5 # People slip in the opposite direction
-        superSlippery: true
