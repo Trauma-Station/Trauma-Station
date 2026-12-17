@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  id: BaseXenoArtifact
-  parent: BaseMob
   abstract: true
+  id: BaseXenoArtifact
   components:
-    - type: Viewcone
-      baseConeAngle: 360
+  - type: Viewcone
+    baseConeAngle: 360
