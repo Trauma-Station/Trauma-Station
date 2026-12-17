@@ -118,7 +118,7 @@ public sealed partial class KnowledgeSystem : SharedKnowledgeSystem
         foreach (var art in arts)
         {
             if (GetLevel(art) > 0) // doesn't add martial arts you can't use
-            list.Add((art, Prototype(art)!.ID, Name(art)));
+                list.Add((art, Prototype(art)!.ID, Name(art)));
         }
         list.Sort((a, b) => a.Item1.CompareTo(b.Item1));
         return list;
