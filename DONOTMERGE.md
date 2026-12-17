@@ -4623,3 +4623,5 @@
 - [] ./Resources/Prototypes/XenoArch/effects.yml:1340:      absolute: true # Trauma
 - [] ./Resources/Prototypes/XenoArch/triggers.yml:19:    # <Trauma> - nobody is doing ts ever
 - [] ./Resources/Prototypes/XenoArch/triggers.yml:26:    # </Trauma>
+
+grep --with-filename --line-number -ir trauma ./Resources/Prototypes/**.yml | grep -v _Trauma > DoNotMerge.md |  sed 's/^/- [] /' > DoNotMerge.md
