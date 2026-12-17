@@ -1,11 +1,9 @@
 using Content.Server.GameTicking.Rules.Components;
 using Content.Shared.Antag.Components;
 using Content.Shared.Preferences;
+using Content.Shared.Roles;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
-using System.Linq;
-using Content.Shared.Roles;
-using Content.Shared.Roles.Jobs;
 
 namespace Content.Server.Antag;
 
