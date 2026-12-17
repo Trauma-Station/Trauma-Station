@@ -167,6 +167,14 @@
   theory:
     WallsKnowledge: 0
   # </Trauma>
+
+# <Trauma>
+- type: construction
+  parent: Girder
+  id: LeadWall
+  targetNode: leadWall
+# </Trauma>
+
 # endregion Walls
 
 # region Grilles

@@ -12,8 +12,8 @@
     sprite: _Trauma/Structures/Walls/lead.rsi
     state: full
   - type: Construction
-    graph: TraumaGirder
-    node: reinforcedGirder
+    graph: Girder
+    node: leadWall
   - type: Damageable
     damageModifierSet: StructuralMetallicStrong
   - type: Injurable

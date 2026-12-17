@@ -243,6 +243,17 @@
     - node: reinforcedGirder
       entity: ReinforcedGirder
       edges:
+        - to: leadWall
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          conditions:
+            - !type:EntityAnchored { }
+          steps:
+            - material: Lead
+              amount: 2
+              doAfter: 1
+
         - to: reinforcedWall
           completed:
             - !type:SnapToGrid
@@ -347,6 +358,58 @@
                   data: 0
             - tool: Cutting
               doAfter: 1
+
+    - node: leadWall
+      entity: WallLead
+      edges:
+      - to: reinforcedGirder
+        completed:
+        - !type:SpawnPrototype
+          prototype: SheetLead1
+          amount: 2
+        steps:
+        - tool: Cutting
+          doAfter: 1
+          completed:
+          - !type:VisualizerDataInt
+            key: "enum.LeadWallVisuals.DeconstructionStage"
+            data: 5
+        - tool: Screwing
+          doAfter: 1
+        - tool: Welding
+          doAfter: 3
+          completed:
+          - !type:VisualizerDataInt
+            key: "enum.LeadWallVisuals.DeconstructionStage"
+            data: 4
+        - tool: Prying
+          doAfter: 1
+        - tool: Anchoring
+          doAfter: 1
+          completed:
+          - !type:VisualizerDataInt
+            key: "enum.LeadWallVisuals.DeconstructionStage"
+            data: 3
+        - tool: Welding
+          doAfter: 3
+          completed:
+          - !type:VisualizerDataInt
+            key: "enum.LeadWallVisuals.DeconstructionStage"
+            data: 2
+        - tool: Prying
+          doAfter: 1
+          completed:
+          - !type:VisualizerDataInt
+            key: "enum.LeadWallVisuals.DeconstructionStage"
+            data: 1
+        - tool: Screwing
+          doAfter: 1
+          completed:
+          - !type:VisualizerDataInt
+            key: "enum.LeadWallVisuals.DeconstructionStage"
+            data: 0
+        - tool: Cutting
+          doAfter: 1
 
     - node: shuttleWall
       entity: WallShuttle
