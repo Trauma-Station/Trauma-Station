@@ -4,16 +4,14 @@ using Content.Shared.Preferences;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using System.Linq;
+using Content.Shared.Roles;
+using Content.Shared.Roles.Jobs;
 
 namespace Content.Server.Antag;
 
 public sealed partial class ServerAntagSelectionSystem
 {
     [Dependency] private EntityQuery<AntagSelectionComponent> _query = default!;
-
-    [DataField] public List<string> PreferredDepartments = ["Security", "Command"];
-
-    [DataField] public float PreferredDepartmentAntagWeight = 1.25f;
 
     public override Entity<AntagSelectionComponent>? ForceGetGameRuleEnt([ForbidLiteral] EntProtoId id, [ForbidLiteral] CompName comp)
     {
@@ -35,17 +33,24 @@ public sealed partial class ServerAntagSelectionSystem
         if (!_pref.TryGetCachedPreferences(player.UserId, out var prefs))
             return 1f;
 
+        var highestWeight = 1f;
+
         foreach (var (jobId, priority) in prefs.SelectedCharacter.JobPriorities)
         {
             if (priority != JobPriority.High)
                 continue;
 
-            if (PreferredDepartments.Any(department => Jobs.JobIsInDepartment(jobId, department)))
+            if (!Jobs.TryGetAllDepartments(jobId, out var depts))
+                continue;
+
+            foreach (var department in depts)
             {
-                return PreferredDepartmentAntagWeight;
+                var departmentProto = ProtoMan.Index<DepartmentPrototype>(department);
+
+                highestWeight = Math.Max(highestWeight, departmentProto.AntagWeight);
             }
         }
 
-        return 1f;
+        return highestWeight;
     }
 }
