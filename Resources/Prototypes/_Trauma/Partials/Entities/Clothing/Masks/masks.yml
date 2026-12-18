@@ -145,6 +145,7 @@
 - type: entity
   id: ClothingMaskRat
   components:
+  - type: Mask
   - type: RatAccent
     relayAccent: true
   - type: Tag
@@ -155,8 +156,9 @@
 - type: entity
   id: ClothingMaskFox
   components:
+  - type: Mask
   - type: Tag
-    tags:
+    tags: &CursedAnimalMaskDefault #Rat mask has upstream components, so this one is anchor.
     - CursedAnimalMask
     - WhitelistChameleon
     - IPCMaskWearable
@@ -166,55 +168,45 @@
 - type: entity
   id: ClothingMaskBee
   components:
+  - type: Mask
   - type: Tag
-    tags:
-    - CursedAnimalMask
-    - WhitelistChameleon
-    - IPCMaskWearable
+    tags: *CursedAnimalMaskDefault
   - type: BeeAccent
     relayAccent: true
 
 - type: entity
   id: ClothingMaskBear
   components:
+  - type: Mask
   - type: Tag
-    tags:
-    - CursedAnimalMask
-    - WhitelistChameleon
-    - IPCMaskWearable
+    tags: *CursedAnimalMaskDefault
   - type: BearAccent
     relayAccent: true
 
 - type: entity
   id: ClothingMaskRaven
   components:
+  - type: Mask
   - type: Tag
-    tags:
-    - CursedAnimalMask
-    - WhitelistChameleon
-    - IPCMaskWearable
+    tags: *CursedAnimalMaskDefault
   - type: RavenAccent
     relayAccent: true
 
 - type: entity
   id: ClothingMaskJackal
   components:
+  - type: Mask
   - type: Tag
-    tags:
-    - CursedAnimalMask
-    - WhitelistChameleon
-    - IPCMaskWearable
+    tags: *CursedAnimalMaskDefault
   - type: JackalAccent
     relayAccent: true
 
 - type: entity
   id: ClothingMaskBat
   components:
+  - type: Mask
   - type: Tag
-    tags:
-    - CursedAnimalMask
-    - WhitelistChameleon
-    - IPCMaskWearable
+    tags: *CursedAnimalMaskDefault
   - type: BatAccent
     relayAccent: true
 
