@@ -4,7 +4,7 @@ meta:
   engineVersion: 297.0.0
   forkId: ""
   forkVersion: ""
-  time: 12/17/2026 07:24:09
+  time: 12/18/2026 04:45:01
   entityCount: 26171
 maps:
 - 1
@@ -360,11 +360,11 @@ entities:
           version: 7
         -3,3:
           ind: -3,3
-          tiles: AAAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAQgAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAAAAAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAQgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAABsAAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAEIAAAAAAAB9AAAAAAAAAAAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAbAAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAABCAAAAAAAAfQAAAAAAAAAAAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAQgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAABCAAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAAAAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAEIAAAAAAAB+AAAAAAAAQgAAAAAAAEIAAAAAAABCAAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAABCAAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAbAAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB9AAAAAAAAfQAAAAAAAA==
+          tiles: AAAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAQgAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAAAAAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAQgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAABsAAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAEIAAAAAAAB9AAAAAAAAAAAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAbAAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAABCAAAAAAAAfQAAAAAAAAAAAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAQgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAABCAAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH4AAAAAAABCAAAAAAAAAAAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAEIAAAAAAAB+AAAAAAAAQgAAAAAAAEIAAAAAAABCAAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAABCAAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAbAAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB9AAAAAAAAfQAAAAAAAA==
           version: 7
         -2,3:
           ind: -2,3
-          tiles: fgAAAAAAAH4AAAAAAAB+AAAAAAAAQgAAAAAAAEIAAAAAAAB+AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAABPAAAAAAAATwAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAQgAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAABsAAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAATwAAAAAAACgAAAAAAAAoAAAAAAAATwAAAAAAAE8AAAAAAAB9AAAAAAAAfQAAAAAAAEIAAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAbAAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAE8AAAAAAAB+AAAAAAAAfgAAAAAAAE8AAAAAAABPAAAAAAAAfQAAAAAAAH0AAAAAAABCAAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAABPAAAAAAAAKAAAAAAAACgAAAAAAABPAAAAAAAATwAAAAAAAH0AAAAAAAB9AAAAAAAAQgAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAAAAAAAAAAAAAAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAAAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAAAAAAAAAAAfQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAAAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AAAAAAAAAAAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB9AAAAAAAAAAAAAAAAAA==
+          tiles: QgAAAAAAAH4AAAAAAAB+AAAAAAAAQgAAAAAAAEIAAAAAAAB+AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAABPAAAAAAAATwAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAQgAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAABsAAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAATwAAAAAAACgAAAAAAAAoAAAAAAAATwAAAAAAAE8AAAAAAAB9AAAAAAAAfQAAAAAAAEIAAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAbAAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAE8AAAAAAAB+AAAAAAAAfgAAAAAAAE8AAAAAAABPAAAAAAAAfQAAAAAAAH0AAAAAAABCAAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAABPAAAAAAAAKAAAAAAAACgAAAAAAABPAAAAAAAATwAAAAAAAH0AAAAAAAB9AAAAAAAAQgAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAABCAAAAAAAAQgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAAAAAAAAAAAAAAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAAAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAAAAAAAAAAAfQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAAAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AAAAAAAAAAAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB9AAAAAAAAAAAAAAAAAA==
           version: 7
         0,2:
           ind: 0,2
@@ -4076,56 +4076,145 @@ entities:
           - 1,45
           - 7,40
         - node:
-            id: WarnEndE
+            id: StandClear
             color: '#FFFFFFFF'
           decals:
-          - -38,55
+          - -112,26
+          - -40,-1
+          - -22,26
+          - -17,47
+          - -17,49
         - node:
-            id: WarnEndW
+            id: BrickTileWhiteLineN
+            color: '#EFCC4196'
+          decals:
+          - -11,32
+          - -2,23
+          - -1,23
+          - 0,23
+          - 1,23
+          - 2,23
+        - node:
+            id: WarnFullGreyscale
             color: '#FFFFFFFF'
           decals:
-          - -40,55
+          - -32,30
+          - -32,31
+          - -24,30
+          - -24,31
+          - -22,27
+          - -22,33
+          - -14,28
+          - -12,33
+          - 5,16
+          - 18,18
+          - 23,6
         - node:
-            id: BrickTileSteelCornerSe
-            color: '#D381C996'
+            id: WarnCornerSmallSE
+            color: '#FFFFFFFF'
           decals:
-          - -52,-7
-          - -48,-9
-          - -45,-2
-          - -44,-11
-          - -42,-9
+          - -79,-2
+          - -29,-1
+          - -29,40
+          - -23,48
+          - -23,51
+          - -18,51
+          - -13,51
+          - -2,-78
+          - 4,27
+          - 4,29
+          - 6,29
         - node:
-            id: HalfTileOverlayGreyscale180
-            color: '#D381C996'
+            id: WarnCornerSmallSW
+            color: '#FFFFFFFF'
           decals:
-          - -42,-11
+          - -77,-2
+          - -30,36
+          - -27,40
+          - -26,47
+          - -25,-1
+          - -21,51
+          - -16,51
+          - -11,48
+          - -11,51
+          - 2,-78
+          - 6,29
+          - 8,27
+          - 8,29
+          - 40,-35
         - node:
-            id: QuarterTileOverlayGreyscale
-            color: '#D381C996'
+            id: WarnCornerSW
+            color: '#FFFFFFFF'
           decals:
-          - -40,-4
-          - -39,-4
-          - -39,-3
+          - -18,32
+          - -18,46
+          - -18,49
+          - -1,45
+          - 3,41
+          - 3,45
+          - 5,40
         - node:
-            id: ThreeQuarterTileOverlayGreyscale
-            color: '#D381C996'
+            id: WarnCornerNW
+            color: '#FFFFFFFF'
           decals:
-          - -43,-10
+          - -18,34
+          - -18,47
+          - -18,51
+          - -14,46
+          - -1,39
+          - 3,39
+          - 3,43
+          - 5,42
         - node:
-            id: ThreeQuarterTileOverlayGreyscale180
-            color: '#D381C996'
+            id: BrickTileWhiteCornerNe
+            color: '#EFD54196'
           decals:
-          - -41,-11
+          - -25,32
+          - -21,32
         - node:
-            id: ThreeQuarterTileOverlayGreyscale270
-            color: '#D381C996'
+            id: BrickTileWhiteCornerNw
+            color: '#EFCC4196'
           decals:
-          - -43,-11
+          - -13,32
         - node:
-            id: ThreeQuarterTileOverlayGreyscale90
-            color: '#D381C996'
+            id: BrickTileWhiteCornerNw
+            color: '#EFD54196'
           decals:
-          - -41,-10
+          - -31,32
+          - -23,32
+        - node:
+            id: BrickTileWhiteLineN
+            color: '#EFD54196'
+          decals:
+          - -30,32
+          - -29,32
+          - -28,32
+          - -27,32
+        - node:
+            id: Caution
+            color: '#FFFFFFFF'
+          decals:
+          - -27,-1
+          - -26,32
+        - node:
+            id: LoadingArea
+            color: '#FFFFFFFF'
+            angle: 1.5707963267948966 rad
+          decals:
+          - -19,50
+        - node:
+            id: WarnFull
+            color: '#FFFFFFFF'
+          decals:
+          - -28,39
+          - -22,50
+          - -21,47
+          - -20,47
+          - -17,45
+          - -17,48
+          - -14,47
+          - -13,47
+          - -12,50
         - node:
             id: DirtHeavyMonotile
             color: '#FFFFFFFF'
@@ -4143,69 +4232,6 @@ entities:
           - 2,14
           - 5,16
           - 8,14
-        - node:
-            id: StandClear
-            color: '#FFFFFFFF'
-          decals:
-          - -112,26
-          - -40,-1
-          - -22,26
-          - -17,47
-          - -17,49
-        - node:
-            id: BrickLineOverlayW
-            color: '#DE3A3A96'
-          decals:
-          - -52,-32
-          - -48,-34
-        - node:
-            id: BrickTileDarkCornerSe
-            color: '#FF5C5C88'
-          decals:
-          - -33,-7
-        - node:
-            id: BrickTileDarkCornerSw
-            color: '#FF5C5C88'
-          decals:
-          - -35,-7
-        - node:
-            id: BrickTileDarkEndN
-            color: '#FFFFFFFF'
-          decals:
-          - -34,-10
-          - 23,2
-        - node:
-            id: BrickTileDarkEndS
-            color: '#FFFFFFFF'
-          decals:
-          - -34,-12
-          - 21,0
-          - 23,-1
-          - 25,0
-        - node:
-            id: BrickTileDarkInnerSe
-            color: '#FF5C5C88'
-          decals:
-          - -33,-1
-        - node:
-            id: BrickTileDarkLineE
-            color: '#FF5C5C88'
-          decals:
-          - -33,-6
-          - -33,-5
-          - -33,-4
-          - -33,-3
-          - -33,-2
-        - node:
-            id: BrickTileDarkLineW
-            color: '#FF5C5C88'
-          decals:
-          - -35,-6
-          - -35,-5
-          - -35,-4
-          - -35,-3
-          - -35,-2
-          - -35,-1
         - node:
             id: BrickTileDarkLineW
             color: '#FFFFFFFF'
@@ -4263,29 +4289,6 @@ entities:
           - -31,-21
           - -28,-12
           - -25,-21
-        - node:
-            id: BrickTileSteelInnerSw
-            color: '#D381C996'
-          decals:
-          - -55,-3
-        - node:
-            id: BrickTileSteelLineE
-            color: '#D381C996'
-          decals:
-          - -52,-6
-          - -52,-5
-          - -52,-4
-          - -52,-3
-          - -52,-2
-          - -52,-1
-          - -48,-8
-          - -48,-7
-          - -48,-5
-          - -48,-4
-          - -48,-3
-          - -44,-10
-          - -42,-8
-          - -42,-7
         - node:
             id: BrickTileSteelLineE
             color: '#FF5C5CFF'
@@ -4405,11 +4408,6 @@ entities:
           - -41,-22
           - -31,-1
         - node:
-            id: BrickTileWhiteCornerSw
-            color: '#79150096'
-          decals:
-          - -47,-22
-        - node:
             id: BrickTileWhiteLineS
             color: '#79150096'
           decals:
@@ -4420,106 +4418,296 @@ entities:
           - -42,-22
           - -32,-1
         - node:
-            id: Donk
-            color: '#FED83DFF'
-            cleanable: True
-          decals:
-          - -62.43933,-13.441491
-        - node:
-            id: HalfTileOverlayGreyscale
-            color: '#DE3A3A96'
-          decals:
-          - -51,-29
-        - node:
-            id: HalfTileOverlayGreyscale270
-            color: '#DE3A3A96'
-          decals:
-          - -52,-34
-          - -52,-33
-          - -52,-31
-          - -52,-30
-        - node:
-            id: HalfTileOverlayGreyscale90
-            color: '#D4D4D428'
-          decals:
-          - -37,-1
-          - 17,-9
-        - node:
-            id: HalfTileOverlayGreyscale90
-            color: '#DE3A3A96'
-          decals:
-          - -50,-33
-          - -50,-32
-          - -50,-31
-          - -50,-30
-        - node:
-            id: LoadingAreaGreyscale
-            color: '#D381C996'
-            angle: 1.5707963267948966 rad
-          decals:
-          - -42,-5
-        - node:
-            id: QuarterTileOverlayGreyscale90
-            color: '#DE3A3A96'
-          decals:
-          - -37,-17
-          - -37,-16
-          - -37,-15
-          - -37,-14
-          - -37,-13
-          - -37,-12
-          - -37,-11
-          - -37,-10
-          - -37,-9
-          - -37,-8
-          - -37,-7
-          - -37,-6
-        - node:
-            id: Remains
+            id: BotRightGreyscale
             color: '#FFFFFFFF'
           decals:
-          - -63.989975,-10.123885
+          - -29,-1
+          - -29,0
+          - -29,1
         - node:
-            id: ThreeQuarterTileOverlayGreyscale
-            color: '#DE3A3A96'
+            id: QuarterTileOverlayGreyscale
+            color: '#334E6DC8'
           decals:
-          - -52,-29
-        - node:
-            id: ThreeQuarterTileOverlayGreyscale90
-            color: '#DE3A3A96'
-          decals:
-          - -50,-29
-        - node:
-            id: WarnCornerGreyscaleNW
-            color: '#D381C996'
-          decals:
-          - -58,-1
+          - -74,18
+          - -73,18
+          - -4,0
+          - -3,1
+          - -1,-21
+          - -1,-20
+          - -1,-19
+          - -1,-18
+          - -1,-17
+          - -1,-16
+          - -1,-15
+          - -1,-14
+          - -1,-13
+          - -1,-12
+          - -1,-11
+          - -1,-10
+          - -1,-8
+          - -1,-7
+          - -1,-6
+          - -1,-5
+          - -1,-4
+          - -1,-3
         - node:
             id: WarnLineGreyscaleE
-            color: '#D381C996'
+            color: '#FFFFFFFF'
           decals:
-          - -48,-6
-          - -45,-1
-          - -42,-6
+          - -71,17
+          - -25,30
+          - -25,31
+          - -20,7
+          - -20,8
+          - -20,9
+          - -15,28
+          - -14,-25
+          - -14,-24
+          - -14,-23
+          - -14,7
+          - -14,8
+          - -14,9
+          - -5,-56
+          - -5,-55
+          - -5,-54
+          - 3,-6
+          - 6,19
+          - 13,7
+          - 13,8
+          - 13,9
+          - 17,18
         - node:
-            id: WarnLineGreyscaleW
-            color: '#D381C996'
+            id: BrickTileSteelLineN
+            color: '#FFFFFFFF'
           decals:
-          - -46,-6
+          - -28,-4
+          - -27,-4
+          - -26,-4
+          - -25,-4
+          - -24,-4
+          - -1,-71
+          - 0,-71
+          - 1,-71
         - node:
-            id: end
-            color: '#79150096'
+            id: DirtLight
+            color: '#FFFFFFFF'
+            cleanable: True
+            angle: 3.141592653589793 rad
+          decals:
+          - -15,-40
+          - -13,-43
+          - -11,-43
+          - -10,-43
+          - -9,-43
+          - -7,-43
+          - -6,-42
+          - -1,-31
+          - 17,-13
+          - 17,-12
+          - 19,-13
+          - 20,-11
+        - node:
+            id: BrickTileSteelLineW
+            color: '#FFFFFFFF'
+          decals:
+          - -11,-13
+          - -11,-12
+          - 2,-70
+          - 2,-69
+          - 2,-68
+          - 2,-67
+          - 2,-66
+          - 2,-65
+          - 18,12
+        - node:
+            id: Grassb4
+            color: '#FFFFFFFF'
+          decals:
+          - -5.939301,-7.022194
+          - 5.144377,-65.90213
+        - node:
+            id: BrickTileWhiteCornerNw
+            color: '#FFFFFFFF'
+          decals:
+          - -4,-10
+          - 19,14
+          - 38,-28
+        - node:
+            id: BrickTileWhiteCornerSw
+            color: '#FFFFFFFF'
+          decals:
+          - -4,-11
+          - 19,11
+          - 38,-32
+        - node:
+            id: BrickTileWhiteLineS
+            color: '#FFFFFFFF'
+          decals:
+          - -4,-11
+          - -3,-11
+          - -3,-9
+          - 39,-32
+        - node:
+            id: BrickTileDarkInnerNw
+            color: '#FFFFFFFF'
+          decals:
+          - -110,9
+          - -31,-15
+          - 23,1
+        - node:
+            id: WoodTrimThinInnerSw
+            color: '#FFFFFFFF'
+          decals:
+          - -23,-27
+        - node:
+            id: Arrows
+            color: '#FFFFFFFF'
+            angle: 6.283185307179586 rad
+          decals:
+          - -14,-17
+        - node:
+            id: BrickTileSteelCornerNe
+            color: '#9FED5896'
+          decals:
+          - -3,-26
+        - node:
+            id: BrickTileSteelCornerNe
+            color: '#FFFFFFFF'
+          decals:
+          - -23,-4
+        - node:
+            id: BrickTileSteelCornerNw
+            color: '#9FED5896'
+          decals:
+          - -8,-27
+          - -5,-26
+        - node:
+            id: BrickTileSteelCornerNw
+            color: '#FFFFFFFF'
+          decals:
+          - -29,-4
+        - node:
+            id: BrickTileSteelCornerSe
+            color: '#FFFFFFFF'
+          decals:
+          - -23,-5
+        - node:
+            id: BrickTileSteelCornerSw
+            color: '#FFFFFFFF'
+          decals:
+          - -29,-5
+          - -11,-14
+          - -10,-15
+        - node:
+            id: BrickTileSteelInnerNe
+            color: '#FF5C5CFF'
+          decals:
+          - -31,-3
+          - -30,-14
+          - -25,-18
+          - -23,-18
+          - -19,-18
+        - node:
+            id: BrickTileSteelInnerNw
+            color: '#9FED5896'
+          decals:
+          - -5,-27
+        - node:
+            id: BrickTileSteelInnerNw
+            color: '#FF5C5CFF'
+          decals:
+          - -23,-18
+          - -21,-20
+          - -21,-18
+        - node:
+            id: BrickTileSteelInnerSe
+            color: '#FF5C5CFF'
+          decals:
+          - -32,-16
+          - -30,-6
+          - -25,-16
+          - -23,-18
+          - -23,-15
+          - -19,-18
+        - node:
+            id: BrickTileSteelInnerSw
+            color: '#FF5C5CFF'
+          decals:
+          - -32,-16
+          - -25,-16
+          - -23,-16
+          - -21,-20
+          - -21,-18
+        - node:
+            id: BrickTileSteelLineE
+            color: '#9FED5896'
+          decals:
+          - -3,-29
+          - -3,-28
+          - -3,-27
+        - node:
+            id: BrickTileSteelLineN
+            color: '#9FED5896'
+          decals:
+          - -7,-27
+          - -6,-27
+          - -4,-26
+        - node:
+            id: BrickTileSteelLineW
+            color: '#9FED5896'
+          decals:
+          - -8,-29
+          - -8,-28
+        - node:
+            id: Bushb2
+            color: '#FFFFFFFF'
+          decals:
+          - -6.033051,-6.006569
+        - node:
+            id: DirtHeavy
+            color: '#FFFFFFFF'
+            cleanable: True
+            angle: 6.283185307179586 rad
+          decals:
+          - -12,-16
+          - -12,-15
+        - node:
+            id: DirtHeavyMonotile
+            color: '#FFFFFFFF'
+            cleanable: True
+            angle: 6.283185307179586 rad
+          decals:
+          - -8,-21
+          - -8,-20
+          - -7,-21
+        - node:
+            id: VentSmall
+            color: '#FFFFFFFF'
+          decals:
+          - -3,-9
+        - node:
+            id: WarnLineGreyscaleS
+            color: '#334E6DC8'
+          decals:
+          - -4,-1
+          - 0,-1
+          - 4,-1
+        - node:
+            id: carp
+            color: '#FF5C5CFF'
             cleanable: True
           decals:
-          - -60,-9
+          - -19.31144,-4.646677
+          - -18.34269,-4.131052
+          - -18.045815,-4.865427
         - node:
             id: splatter
-            color: '#571212FF'
+            color: '#9B0000FF'
             cleanable: True
+            angle: 6.283185307179586 rad
           decals:
-          - -34.27667,-20.846699
-          - -34.104794,-21.471699
-          - -33.49542,-21.143574
+          - -17.023579,-9.04584
+          - -16.752745,-9.223046
         - node:
             id: ThreeQuarterTileOverlayGreyscale
             color: '#FFCB317F'
@@ -4546,13 +4734,6 @@ entities:
             color: '#FFFFFFFF'
           decals:
           - -8,31
-        - node:
-            id: BotRightGreyscale
-            color: '#FFFFFFFF'
-          decals:
-          - -29,-1
-          - -29,0
-          - -29,1
         - node:
             id: BrickTileDarkCornerNe
             color: '#FFFFFFFF'
@@ -4644,16 +4825,6 @@ entities:
             color: '#EFD84196'
           decals:
           - -21,30
-        - node:
-            id: BrickTileWhiteLineN
-            color: '#EFCC4196'
-          decals:
-          - -11,32
-          - -2,23
-          - -1,23
-          - 0,23
-          - 1,23
-          - 2,23
         - node:
             id: BrickTileWhiteLineN
             color: '#EFD84196'
@@ -4849,32 +5020,6 @@ entities:
           - 9,14
         - node:
             id: QuarterTileOverlayGreyscale
-            color: '#334E6DC8'
-          decals:
-          - -74,18
-          - -73,18
-          - -4,0
-          - -3,1
-          - -1,-21
-          - -1,-20
-          - -1,-19
-          - -1,-18
-          - -1,-17
-          - -1,-16
-          - -1,-15
-          - -1,-14
-          - -1,-13
-          - -1,-12
-          - -1,-11
-          - -1,-10
-          - -1,-8
-          - -1,-7
-          - -1,-6
-          - -1,-5
-          - -1,-4
-          - -1,-3
-        - node:
-            id: QuarterTileOverlayGreyscale
             color: '#EFCC4196'
           decals:
           - -4,11
@@ -4960,47 +5105,6 @@ entities:
           - 3,13
           - 6,12
         - node:
-            id: WarnFullGreyscale
-            color: '#FFFFFFFF'
-          decals:
-          - -32,30
-          - -32,31
-          - -24,30
-          - -24,31
-          - -22,27
-          - -22,33
-          - -14,28
-          - -12,33
-          - 5,16
-          - 18,18
-          - 23,6
-        - node:
-            id: WarnLineGreyscaleE
-            color: '#FFFFFFFF'
-          decals:
-          - -71,17
-          - -25,30
-          - -25,31
-          - -20,7
-          - -20,8
-          - -20,9
-          - -15,28
-          - -14,-25
-          - -14,-24
-          - -14,-23
-          - -14,7
-          - -14,8
-          - -14,9
-          - -5,-56
-          - -5,-55
-          - -5,-54
-          - 3,-6
-          - 6,19
-          - 13,7
-          - 13,8
-          - 13,9
-          - 17,18
-        - node:
             id: ThreeQuarterTileOverlayGreyscale270
             color: '#FFCB317F'
           decals:
@@ -5041,75 +5145,239 @@ entities:
           decals:
           - -9,20
         - node:
-            id: QuarterTileOverlayGreyscale
-            color: '#D4D4D437'
-          decals:
-          - -4,-69
-          - -4,-68
-          - -4,-67
-          - -4,-66
-          - -3,-74
-          - -3,-73
-          - -3,-72
-          - -3,-71
-          - -3,-70
-          - -3,-66
-          - -3,-65
-          - -3,-64
-          - -3,-63
-          - -3,-62
-          - -3,-61
-        - node:
-            id: QuarterTileOverlayGreyscale270
-            color: '#52B4E92E'
-          decals:
-          - -4,-69
-          - -4,-68
-          - -4,-67
-          - -4,-66
-          - -3,-74
-          - -3,-73
-          - -3,-72
-          - -3,-71
-          - -3,-70
-          - -3,-69
-          - -3,-65
-          - -3,-64
-          - -3,-63
-          - -3,-62
-          - -3,-61
-        - node:
-            id: BrickTileSteelInnerNe
+            id: WarnEndE
             color: '#FFFFFFFF'
           decals:
-          - -2,-71
+          - -38,55
+        - node:
+            id: WarnEndW
+            color: '#FFFFFFFF'
+          decals:
+          - -40,55
+        - node:
+            id: BrickTileSteelCornerSe
+            color: '#D381C996'
+          decals:
+          - -52,-7
+          - -48,-9
+          - -45,-2
+          - -44,-11
+          - -42,-9
+        - node:
+            id: HalfTileOverlayGreyscale180
+            color: '#D381C996'
+          decals:
+          - -42,-11
+        - node:
+            id: QuarterTileOverlayGreyscale
+            color: '#D381C996'
+          decals:
+          - -40,-4
+          - -39,-4
+          - -39,-3
+        - node:
+            id: ThreeQuarterTileOverlayGreyscale
+            color: '#D381C996'
+          decals:
+          - -43,-10
+        - node:
+            id: ThreeQuarterTileOverlayGreyscale180
+            color: '#D381C996'
+          decals:
+          - -41,-11
+        - node:
+            id: ThreeQuarterTileOverlayGreyscale270
+            color: '#D381C996'
+          decals:
+          - -43,-11
+        - node:
+            id: ThreeQuarterTileOverlayGreyscale90
+            color: '#D381C996'
+          decals:
+          - -41,-10
+        - node:
+            id: BrickLineOverlayW
+            color: '#DE3A3A96'
+          decals:
+          - -52,-32
+          - -48,-34
+        - node:
+            id: BrickTileDarkCornerSe
+            color: '#FF5C5C88'
+          decals:
+          - -33,-7
+        - node:
+            id: BrickTileDarkCornerSw
+            color: '#FF5C5C88'
+          decals:
+          - -35,-7
+        - node:
+            id: BrickTileDarkEndN
+            color: '#FFFFFFFF'
+          decals:
+          - -34,-10
+          - 23,2
+        - node:
+            id: BrickTileDarkEndS
+            color: '#FFFFFFFF'
+          decals:
+          - -34,-12
+          - 21,0
+          - 23,-1
+          - 25,0
+        - node:
+            id: BrickTileDarkInnerSe
+            color: '#FF5C5C88'
+          decals:
+          - -33,-1
+        - node:
+            id: BrickTileDarkLineE
+            color: '#FF5C5C88'
+          decals:
+          - -33,-6
+          - -33,-5
+          - -33,-4
+          - -33,-3
+          - -33,-2
+        - node:
+            id: BrickTileDarkLineW
+            color: '#FF5C5C88'
+          decals:
+          - -35,-6
+          - -35,-5
+          - -35,-4
+          - -35,-3
+          - -35,-2
+          - -35,-1
+        - node:
+            id: BrickTileSteelInnerSw
+            color: '#D381C996'
+          decals:
+          - -55,-3
         - node:
             id: BrickTileSteelLineE
-            color: '#FFFFFFFF'
+            color: '#D381C996'
           decals:
-          - -2,-70
-          - -2,-69
-          - -2,-68
-          - -2,-67
-          - -2,-66
-          - -2,-65
+          - -52,-6
+          - -52,-5
+          - -52,-4
+          - -52,-3
+          - -52,-2
+          - -52,-1
+          - -48,-8
+          - -48,-7
+          - -48,-5
+          - -48,-4
+          - -48,-3
+          - -44,-10
+          - -42,-8
+          - -42,-7
         - node:
-            id: BrickTileSteelLineN
-            color: '#FFFFFFFF'
+            id: BrickTileWhiteCornerSw
+            color: '#79150096'
           decals:
-          - -28,-4
-          - -27,-4
-          - -26,-4
-          - -25,-4
-          - -24,-4
-          - -1,-71
-          - 0,-71
-          - 1,-71
+          - -47,-22
         - node:
-            id: Bushb1
+            id: Donk
+            color: '#FED83DFF'
+            cleanable: True
+          decals:
+          - -62.43933,-13.441491
+        - node:
+            id: HalfTileOverlayGreyscale
+            color: '#DE3A3A96'
+          decals:
+          - -51,-29
+        - node:
+            id: HalfTileOverlayGreyscale270
+            color: '#DE3A3A96'
+          decals:
+          - -52,-34
+          - -52,-33
+          - -52,-31
+          - -52,-30
+        - node:
+            id: HalfTileOverlayGreyscale90
+            color: '#D4D4D428'
+          decals:
+          - -37,-1
+          - 17,-9
+        - node:
+            id: HalfTileOverlayGreyscale90
+            color: '#DE3A3A96'
+          decals:
+          - -50,-33
+          - -50,-32
+          - -50,-31
+          - -50,-30
+        - node:
+            id: LoadingAreaGreyscale
+            color: '#D381C996'
+            angle: 1.5707963267948966 rad
+          decals:
+          - -42,-5
+        - node:
+            id: QuarterTileOverlayGreyscale90
+            color: '#DE3A3A96'
+          decals:
+          - -37,-17
+          - -37,-16
+          - -37,-15
+          - -37,-14
+          - -37,-13
+          - -37,-12
+          - -37,-11
+          - -37,-10
+          - -37,-9
+          - -37,-8
+          - -37,-7
+          - -37,-6
+        - node:
+            id: Remains
             color: '#FFFFFFFF'
           decals:
-          - -5.0759892,-67.511505
+          - -63.989975,-10.123885
+        - node:
+            id: ThreeQuarterTileOverlayGreyscale
+            color: '#DE3A3A96'
+          decals:
+          - -52,-29
+        - node:
+            id: ThreeQuarterTileOverlayGreyscale90
+            color: '#DE3A3A96'
+          decals:
+          - -50,-29
+        - node:
+            id: WarnCornerGreyscaleNW
+            color: '#D381C996'
+          decals:
+          - -58,-1
+        - node:
+            id: WarnLineGreyscaleE
+            color: '#D381C996'
+          decals:
+          - -48,-6
+          - -45,-1
+          - -42,-6
+        - node:
+            id: WarnLineGreyscaleW
+            color: '#D381C996'
+          decals:
+          - -46,-6
+        - node:
+            id: end
+            color: '#79150096'
+            cleanable: True
+          decals:
+          - -60,-9
+        - node:
+            id: splatter
+            color: '#571212FF'
+            cleanable: True
+          decals:
+          - -34.27667,-20.846699
+          - -34.104794,-21.471699
+          - -33.49542,-21.143574
         - node:
             id: Bushj3
             color: '#FFFFFFFF'
@@ -5123,122 +5391,11 @@ entities:
           - -0.48526984,-68.87088
           - 0.23348016,-66.02713
         - node:
-            id: Flowersy2
-            color: '#FFFFFFFF'
-          decals:
-          - -0.76651984,-68.074005
-          - 12.076155,3.7926216
-          - 33.933983,-26.047617
-        - node:
-            id: Grassb2
-            color: '#FFFFFFFF'
-          decals:
-          - -5.121248,-69.02713
-          - 33.699608,-25.985117
-        - node:
-            id: Grassb5
-            color: '#FFFFFFFF'
-          decals:
-          - -5.105623,-65.949005
-          - 32.824608,-26.016367
-        - node:
-            id: QuarterTileOverlayGreyscale90
-            color: '#52B4E92E'
-          decals:
-          - -4,-66
-        - node:
             id: Rock01
             color: '#FFFFFFFF'
           decals:
           - -5.089998,-68.511505
           - 5.097502,-68.08963
-        - node:
-            id: WarnCornerSmallSE
-            color: '#FFFFFFFF'
-          decals:
-          - -79,-2
-          - -29,-1
-          - -29,40
-          - -23,48
-          - -23,51
-          - -18,51
-          - -13,51
-          - -2,-78
-          - 4,27
-          - 4,29
-          - 6,29
-        - node:
-            id: BrickTileSteelInnerSe
-            color: '#FFFFFFFF'
-          decals:
-          - -2,-64
-        - node:
-            id: Dirt
-            color: '#FFFFFFFF'
-            cleanable: True
-            angle: 3.141592653589793 rad
-          decals:
-          - -16,-43
-          - -16,-42
-          - -16,-41
-          - -15,-43
-          - -15,-40
-          - -14,-43
-          - -12,-42
-        - node:
-            id: DirtHeavy
-            color: '#FFFFFFFF'
-            cleanable: True
-            angle: 3.141592653589793 rad
-          decals:
-          - -16,-43
-          - -16,-42
-          - -16,-40
-          - -14,-44
-          - -14,-43
-        - node:
-            id: DirtLight
-            color: '#FFFFFFFF'
-            cleanable: True
-            angle: 3.141592653589793 rad
-          decals:
-          - -15,-40
-          - -13,-43
-          - -11,-43
-          - -10,-43
-          - -9,-43
-          - -7,-43
-          - -6,-42
-          - -1,-31
-          - 17,-13
-          - 17,-12
-          - 19,-13
-          - 20,-11
-        - node:
-            id: DirtMedium
-            color: '#FFFFFFFF'
-            cleanable: True
-            angle: 3.141592653589793 rad
-          decals:
-          - -16,-42
-          - -12,-43
-        - node:
-            id: QuarterTileOverlayGreyscale
-            color: '#52B4E944'
-          decals:
-          - -3,-59
-          - -3,-58
-          - -3,-57
-        - node:
-            id: QuarterTileOverlayGreyscale
-            color: '#FF994193'
-          decals:
-          - -16,-54
-          - -15,-54
-          - -14,-54
-          - -13,-54
-          - -12,-54
-          - -11,-54
         - node:
             id: QuarterTileOverlayGreyscale270
             color: '#D4D4D437'
@@ -5247,76 +5404,6 @@ entities:
           - -3,-58
           - -3,-57
           - 4,-69
-        - node:
-            id: Sirius
-            color: '#80C71FFF'
-            cleanable: True
-          decals:
-          - -9.970831,-51.964848
-        - node:
-            id: Waffle
-            color: '#835432FF'
-            cleanable: True
-          decals:
-          - -15.97007,-46.029713
-        - node:
-            id: WoodTrimThinCornerNe
-            color: '#FFFFFFFF'
-          decals:
-          - -12,-51
-        - node:
-            id: WoodTrimThinCornerNw
-            color: '#FFFFFFFF'
-          decals:
-          - -15,-51
-        - node:
-            id: electricdanger
-            color: '#79150096'
-            cleanable: True
-          decals:
-          - -10.991777,-32.08159
-        - node:
-            id: matt
-            color: '#D4D4D428'
-          decals:
-          - -30,-36
-        - node:
-            id: WarnCornerSmallSW
-            color: '#FFFFFFFF'
-          decals:
-          - -77,-2
-          - -30,36
-          - -27,40
-          - -26,47
-          - -25,-1
-          - -21,51
-          - -16,51
-          - -11,48
-          - -11,51
-          - 2,-78
-          - 6,29
-          - 8,27
-          - 8,29
-          - 40,-35
-        - node:
-            id: BrickTileSteelLineW
-            color: '#FFFFFFFF'
-          decals:
-          - -11,-13
-          - -11,-12
-          - 2,-70
-          - 2,-69
-          - 2,-68
-          - 2,-67
-          - 2,-66
-          - 2,-65
-          - 18,12
-        - node:
-            id: Grassb4
-            color: '#FFFFFFFF'
-          decals:
-          - -5.939301,-7.022194
-          - 5.144377,-65.90213
         - node:
             id: BrickTileSteelInnerNw
             color: '#FFFFFFFF'
@@ -5339,27 +5426,24 @@ entities:
           decals:
           - 4,-66
         - node:
-            id: BrickTileWhiteCornerNw
+            id: Flowersy2
             color: '#FFFFFFFF'
           decals:
-          - -4,-10
-          - 19,14
-          - 38,-28
+          - -0.76651984,-68.074005
+          - 12.076155,3.7926216
+          - 33.933983,-26.047617
         - node:
-            id: BrickTileWhiteCornerSw
+            id: Grassb2
             color: '#FFFFFFFF'
           decals:
-          - -4,-11
-          - 19,11
-          - 38,-32
+          - -5.121248,-69.02713
+          - 33.699608,-25.985117
         - node:
-            id: BrickTileWhiteLineS
+            id: Grassb5
             color: '#FFFFFFFF'
           decals:
-          - -4,-11
-          - -3,-11
-          - -3,-9
-          - 39,-32
+          - -5.105623,-65.949005
+          - 32.824608,-26.016367
         - node:
             id: Flowersbr1
             color: '#FFFFFFFF'
@@ -5943,13 +6027,6 @@ entities:
           decals:
           - -107,17
         - node:
-            id: BrickTileDarkInnerNw
-            color: '#FFFFFFFF'
-          decals:
-          - -110,9
-          - -31,-15
-          - 23,1
-        - node:
             id: BoxGreyscale
             color: '#FFFFFFFF'
           decals:
@@ -6125,232 +6202,155 @@ entities:
           decals:
           - -66.02228,7.9843655
         - node:
-            id: WarnCornerSW
-            color: '#FFFFFFFF'
+            id: QuarterTileOverlayGreyscale
+            color: '#D4D4D437'
           decals:
-          - -18,32
-          - -18,46
-          - -18,49
-          - -1,45
-          - 3,41
-          - 3,45
-          - 5,40
+          - -4,-69
+          - -4,-68
+          - -4,-67
+          - -4,-66
+          - -3,-74
+          - -3,-73
+          - -3,-72
+          - -3,-71
+          - -3,-70
+          - -3,-66
+          - -3,-65
+          - -3,-64
+          - -3,-63
+          - -3,-62
+          - -3,-61
         - node:
-            id: WarnCornerNW
-            color: '#FFFFFFFF'
+            id: QuarterTileOverlayGreyscale270
+            color: '#52B4E92E'
           decals:
-          - -18,34
-          - -18,47
-          - -18,51
-          - -14,46
-          - -1,39
-          - 3,39
-          - 3,43
-          - 5,42
-        - node:
-            id: BrickTileWhiteCornerNe
-            color: '#EFD54196'
-          decals:
-          - -25,32
-          - -21,32
-        - node:
-            id: BrickTileWhiteCornerNw
-            color: '#EFCC4196'
-          decals:
-          - -13,32
-        - node:
-            id: BrickTileWhiteCornerNw
-            color: '#EFD54196'
-          decals:
-          - -31,32
-          - -23,32
-        - node:
-            id: BrickTileWhiteLineN
-            color: '#EFD54196'
-          decals:
-          - -30,32
-          - -29,32
-          - -28,32
-          - -27,32
-        - node:
-            id: Caution
-            color: '#FFFFFFFF'
-          decals:
-          - -27,-1
-          - -26,32
-        - node:
-            id: LoadingArea
-            color: '#FFFFFFFF'
-            angle: 1.5707963267948966 rad
-          decals:
-          - -19,50
-        - node:
-            id: WarnFull
-            color: '#FFFFFFFF'
-          decals:
-          - -28,39
-          - -22,50
-          - -21,47
-          - -20,47
-          - -17,45
-          - -17,48
-          - -14,47
-          - -13,47
-          - -12,50
-        - node:
-            id: WoodTrimThinInnerSw
-            color: '#FFFFFFFF'
-          decals:
-          - -23,-27
-        - node:
-            id: Arrows
-            color: '#FFFFFFFF'
-            angle: 6.283185307179586 rad
-          decals:
-          - -14,-17
-        - node:
-            id: BrickTileSteelCornerNe
-            color: '#9FED5896'
-          decals:
-          - -3,-26
-        - node:
-            id: BrickTileSteelCornerNe
-            color: '#FFFFFFFF'
-          decals:
-          - -23,-4
-        - node:
-            id: BrickTileSteelCornerNw
-            color: '#9FED5896'
-          decals:
-          - -8,-27
-          - -5,-26
-        - node:
-            id: BrickTileSteelCornerNw
-            color: '#FFFFFFFF'
-          decals:
-          - -29,-4
-        - node:
-            id: BrickTileSteelCornerSe
-            color: '#FFFFFFFF'
-          decals:
-          - -23,-5
-        - node:
-            id: BrickTileSteelCornerSw
-            color: '#FFFFFFFF'
-          decals:
-          - -29,-5
-          - -11,-14
-          - -10,-15
-        - node:
-            id: BrickTileSteelInnerNe
-            color: '#FF5C5CFF'
-          decals:
-          - -31,-3
-          - -30,-14
-          - -25,-18
-          - -23,-18
-          - -19,-18
-        - node:
-            id: BrickTileSteelInnerNw
-            color: '#9FED5896'
-          decals:
-          - -5,-27
-        - node:
-            id: BrickTileSteelInnerNw
-            color: '#FF5C5CFF'
-          decals:
-          - -23,-18
-          - -21,-20
-          - -21,-18
+          - -4,-69
+          - -4,-68
+          - -4,-67
+          - -4,-66
+          - -3,-74
+          - -3,-73
+          - -3,-72
+          - -3,-71
+          - -3,-70
+          - -3,-69
+          - -3,-65
+          - -3,-64
+          - -3,-63
+          - -3,-62
+          - -3,-61
         - node:
             id: BrickTileSteelInnerSe
-            color: '#FF5C5CFF'
-          decals:
-          - -32,-16
-          - -30,-6
-          - -25,-16
-          - -23,-18
-          - -23,-15
-          - -19,-18
-        - node:
-            id: BrickTileSteelInnerSw
-            color: '#FF5C5CFF'
-          decals:
-          - -32,-16
-          - -25,-16
-          - -23,-16
-          - -21,-20
-          - -21,-18
-        - node:
-            id: BrickTileSteelLineE
-            color: '#9FED5896'
-          decals:
-          - -3,-29
-          - -3,-28
-          - -3,-27
-        - node:
-            id: BrickTileSteelLineN
-            color: '#9FED5896'
-          decals:
-          - -7,-27
-          - -6,-27
-          - -4,-26
-        - node:
-            id: BrickTileSteelLineW
-            color: '#9FED5896'
-          decals:
-          - -8,-29
-          - -8,-28
-        - node:
-            id: Bushb2
             color: '#FFFFFFFF'
           decals:
-          - -6.033051,-6.006569
+          - -2,-64
+        - node:
+            id: Dirt
+            color: '#FFFFFFFF'
+            cleanable: True
+            angle: 3.141592653589793 rad
+          decals:
+          - -16,-43
+          - -16,-42
+          - -16,-41
+          - -15,-43
+          - -15,-40
+          - -14,-43
+          - -12,-42
         - node:
             id: DirtHeavy
             color: '#FFFFFFFF'
             cleanable: True
-            angle: 6.283185307179586 rad
+            angle: 3.141592653589793 rad
           decals:
-          - -12,-16
-          - -12,-15
+          - -16,-43
+          - -16,-42
+          - -16,-40
+          - -14,-44
+          - -14,-43
         - node:
-            id: DirtHeavyMonotile
+            id: DirtMedium
             color: '#FFFFFFFF'
             cleanable: True
-            angle: 6.283185307179586 rad
+            angle: 3.141592653589793 rad
           decals:
-          - -8,-21
-          - -8,-20
-          - -7,-21
+          - -16,-42
+          - -12,-43
         - node:
-            id: VentSmall
+            id: QuarterTileOverlayGreyscale
+            color: '#52B4E944'
+          decals:
+          - -3,-59
+          - -3,-58
+          - -3,-57
+        - node:
+            id: QuarterTileOverlayGreyscale
+            color: '#FF994193'
+          decals:
+          - -16,-54
+          - -15,-54
+          - -14,-54
+          - -13,-54
+          - -12,-54
+          - -11,-54
+        - node:
+            id: Sirius
+            color: '#80C71FFF'
+            cleanable: True
+          decals:
+          - -9.970831,-51.964848
+        - node:
+            id: Waffle
+            color: '#835432FF'
+            cleanable: True
+          decals:
+          - -15.97007,-46.029713
+        - node:
+            id: WoodTrimThinCornerNe
             color: '#FFFFFFFF'
           decals:
-          - -3,-9
+          - -12,-51
         - node:
-            id: WarnLineGreyscaleS
-            color: '#334E6DC8'
+            id: WoodTrimThinCornerNw
+            color: '#FFFFFFFF'
           decals:
-          - -4,-1
-          - 0,-1
-          - 4,-1
+          - -15,-51
         - node:
-            id: carp
-            color: '#FF5C5CFF'
+            id: electricdanger
+            color: '#79150096'
             cleanable: True
           decals:
-          - -19.31144,-4.646677
-          - -18.34269,-4.131052
-          - -18.045815,-4.865427
+          - -10.991777,-32.08159
         - node:
-            id: splatter
-            color: '#9B0000FF'
-            cleanable: True
-            angle: 6.283185307179586 rad
+            id: matt
+            color: '#D4D4D428'
           decals:
-          - -17.023579,-9.04584
-          - -16.752745,-9.223046
+          - -30,-36
+        - node:
+            id: BrickTileSteelInnerNe
+            color: '#FFFFFFFF'
+          decals:
+          - -2,-71
+        - node:
+            id: BrickTileSteelLineE
+            color: '#FFFFFFFF'
+          decals:
+          - -2,-70
+          - -2,-69
+          - -2,-68
+          - -2,-67
+          - -2,-66
+          - -2,-65
+        - node:
+            id: Bushb1
+            color: '#FFFFFFFF'
+          decals:
+          - -5.0759892,-67.511505
+        - node:
+            id: QuarterTileOverlayGreyscale90
+            color: '#52B4E92E'
+          decals:
+          - -4,-66
         - node:
             id: WoodTrimThinInnerSe
             color: '#FFFFFFFF'
@@ -16644,16 +16644,28 @@ entities:
     - type: Transform
       parent: 2
       pos: -23.5,34.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Atmospherics
   - uid: 983
     components:
     - type: Transform
       parent: 2
       pos: -23.5,35.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Atmospherics
   - uid: 984
     components:
     - type: Transform
       parent: 2
       pos: -23.5,36.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Atmospherics
   - uid: 985
     components:
     - type: Transform
@@ -16719,14 +16731,96 @@ entities:
     - type: Transform
       parent: 2
       pos: -13.5,19.5
-- proto: BlastDoorAtmospherics
-  entities:
-  - uid: 23293
+  - uid: 3910
     components:
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
+      pos: -0.5,46.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Engineering
+  - uid: 3930
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 0.5,46.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Engineering
+  - uid: 15354
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 1.5,46.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Engineering
+  - uid: 18522
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
       pos: -31.5,48.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Atmospherics
+  - uid: 19897
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -32.5,53.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Engineering
+  - uid: 19912
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -31.5,53.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Engineering
+  - uid: 23293
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -30.5,53.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Engineering
+  - uid: 23346
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -6.5,30.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Engineering
+  - uid: 23347
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -5.5,30.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Engineering
 - proto: BlastDoorBridgeOpen
   entities:
   - uid: 1001
@@ -16824,76 +16918,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 4.5,3.5
-- proto: BlastDoorEngineering
-  entities:
-  - uid: 3910
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: -6.5,30.5
-    - type: ContainerFill
-      containers:
-        board:
-        - DoorElectronicsEngineering
-  - uid: 3930
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: -5.5,30.5
-    - type: ContainerFill
-      containers:
-        board:
-        - DoorElectronicsEngineering
-  - uid: 15354
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: 1.5,46.5
-    - type: ContainerFill
-      containers:
-        board:
-        - DoorElectronicsEngineering
-  - uid: 15361
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: 0.5,46.5
-    - type: ContainerFill
-      containers:
-        board:
-        - DoorElectronicsEngineering
-  - uid: 15362
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: -0.5,46.5
-    - type: ContainerFill
-      containers:
-        board:
-        - DoorElectronicsEngineering
-  - uid: 23346
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: -30.5,53.5
-  - uid: 23347
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: -31.5,53.5
-  - uid: 23348
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: -32.5,53.5
 - proto: BlastDoorOpen
   entities:
   - uid: 1020
@@ -103336,7 +103360,7 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: -1.2641385,32.51087
+      pos: -1.2735047,32.561287
   - uid: 15326
     components:
     - type: Transform
@@ -113226,7 +113250,7 @@ entities:
       pos: -32.5,48.5
     - type: DeviceLinkSource
       linkedPorts:
-        23293:
+        18522:
         - - Pressed
           - Toggle
   - uid: 23292
@@ -113236,7 +113260,7 @@ entities:
       pos: -32.5,48.5
     - type: DeviceLinkSource
       linkedPorts:
-        23293:
+        18522:
         - - Pressed
           - Toggle
   - uid: 26076
@@ -113246,7 +113270,7 @@ entities:
       pos: -32.5,42.5
     - type: DeviceLinkSource
       linkedPorts:
-        23293:
+        18522:
         - - Pressed
           - Toggle
 - proto: LockableButtonDetective
@@ -113269,17 +113293,56 @@ entities:
           - Toggle
 - proto: LockableButtonEngineering
   entities:
+  - uid: 15362
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -35.5,55.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        19897:
+        - - Pressed
+          - Toggle
+        19912:
+        - - Pressed
+          - Toggle
+        23293:
+        - - Pressed
+          - Toggle
   - uid: 23351
     components:
     - type: Transform
       parent: 2
       pos: -33.5,53.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        19897:
+        - - Pressed
+          - Toggle
+        19912:
+        - - Pressed
+          - Toggle
+        23293:
+        - - Pressed
+          - Toggle
   - uid: 23352
     components:
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -29.5,54.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        23293:
+        - - Pressed
+          - Toggle
+        19912:
+        - - Pressed
+          - Toggle
+        19897:
+        - - Pressed
+          - Toggle
   - uid: 26069
     components:
     - type: MetaData
@@ -113297,23 +113360,6 @@ entities:
         26072:
         - - Pressed
           - Trigger
-  - uid: 26070
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: -35.5,55.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        23348:
-        - - Pressed
-          - Toggle
-        23347:
-        - - Pressed
-          - Toggle
-        23346:
-        - - Pressed
-          - Toggle
 - proto: LockableButtonMedical
   entities:
   - uid: 17140
@@ -130157,7 +130203,7 @@ entities:
       pos: -1.5,-1.5
 - proto: SignalButtonDirectional
   entities:
-  - uid: 18522
+  - uid: 15361
     components:
     - type: Transform
       parent: 2
@@ -130167,10 +130213,10 @@ entities:
         15354:
         - - Pressed
           - Toggle
-        15361:
+        3930:
         - - Pressed
           - Toggle
-        15362:
+        3910:
         - - Pressed
           - Toggle
   - uid: 19891
@@ -130328,20 +130374,6 @@ entities:
         - - Pressed
           - Toggle
         19804:
-        - - Pressed
-          - Toggle
-  - uid: 19897
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: -4.5,30.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        3930:
-        - - Pressed
-          - Toggle
-        3910:
         - - Pressed
           - Toggle
   - uid: 19898
@@ -130607,19 +130639,6 @@ entities:
         19815:
         - - Pressed
           - Toggle
-  - uid: 19912
-    components:
-    - type: Transform
-      parent: 2
-      pos: -4.5,30.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        3910:
-        - - Pressed
-          - Toggle
-        3930:
-        - - Pressed
-          - Toggle
   - uid: 19913
     components:
     - type: MetaData
@@ -130712,6 +130731,33 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         17083:
+        - - Pressed
+          - Toggle
+  - uid: 23348
+    components:
+    - type: Transform
+      parent: 2
+      pos: -4.5,30.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        23347:
+        - - Pressed
+          - Toggle
+        23346:
+        - - Pressed
+          - Toggle
+  - uid: 26070
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -4.5,30.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        23347:
+        - - Pressed
+          - Toggle
+        23346:
         - - Pressed
           - Toggle
 - proto: SignalScreen

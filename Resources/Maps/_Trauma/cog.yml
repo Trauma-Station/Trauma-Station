@@ -4,7 +4,7 @@ meta:
   engineVersion: 297.0.0
   forkId: ""
   forkVersion: ""
-  time: 12/17/2026 08:57:54
+  time: 12/18/2026 04:47:46
   entityCount: 32065
 maps:
 - 1
@@ -21793,6 +21793,26 @@ entities:
       pos: 27.479553,-35.368896
 - proto: BlastDoor
   entities:
+  - uid: 118
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 64.5,2.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Engineering
+  - uid: 1020
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 64.5,3.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Engineering
   - uid: 1446
     components:
     - type: Transform
@@ -21871,6 +21891,16 @@ entities:
     - type: Transform
       parent: 2
       pos: 64.5,-12.5
+  - uid: 1460
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 64.5,4.5
+    - type: AccessReader
+      accessListsOriginal: []
+      access:
+      - - Engineering
   - uid: 1464
     components:
     - type: Transform
@@ -21931,29 +21961,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 7.5,3.5
-- proto: BlastDoorEngineering
-  entities:
-  - uid: 118
-    components:
-    - type: Transform
-      parent: 2
-      pos: 64.5,4.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
-  - uid: 1020
-    components:
-    - type: Transform
-      parent: 2
-      pos: 64.5,3.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
-  - uid: 1460
-    components:
-    - type: Transform
-      parent: 2
-      pos: 64.5,2.5
-    - type: DeviceLinkSink
-      invokeCounter: 1
 - proto: BlastDoorOpen
   entities:
   - uid: 1476

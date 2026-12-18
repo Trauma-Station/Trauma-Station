@@ -10,21 +10,3 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsRobotics ]
-
-- type: entity
-  parent: BlastDoor
-  id: BlastDoorEngineering
-  suffix: Engi, Locked
-  components:
-  - type: ContainerFill
-    containers:
-      board: [ DoorElectronicsEngineering ]
-
-- type: entity
-  parent: BlastDoor
-  id: BlastDoorAtmospherics
-  suffix: Atmos, Locked
-  components:
-  - type: ContainerFill
-    containers:
-      board: [ DoorElectronicsAtmospherics ]
