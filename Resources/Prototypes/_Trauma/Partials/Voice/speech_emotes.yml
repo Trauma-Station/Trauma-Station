@@ -1,0 +1,9 @@
+- type: emote
+  id: Sigh
+  effectsOnEmote:
+  - !type:RaiseNetworkEvents
+    events:
+    - !type:AnimationVisualEmoteEvent
+      layer: Sigh
+      time: 1.5
+      key: emoteAnimSigh

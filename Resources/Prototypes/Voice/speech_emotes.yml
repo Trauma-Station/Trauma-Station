@@ -72,15 +72,15 @@
 
 - type: emote
   id: Sigh
-  # <Trauma>
-  effectsOnEmote:
-  - !type:RaiseNetworkEvents
-    events:
-    - !type:AnimationVisualEmoteEvent
-      layer: Sigh
-      time: 1.5
-      key: emoteAnimSigh
-  # </Trauma>
+  # # <Trauma>
+  # effectsOnEmote:
+  # - !type:RaiseNetworkEvents
+  #   events:
+  #   - !type:AnimationVisualEmoteEvent
+  #     layer: Sigh
+  #     time: 1.5
+  #     key: emoteAnimSigh
+  # # </Trauma>
   name: chat-emote-name-sigh
   category: Vocal
   icon: Interface/Emotes/sigh.png
