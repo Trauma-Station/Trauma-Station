@@ -7,3 +7,20 @@
       layer: Sigh
       time: 1.5
       key: emoteAnimSigh
+
+- type: emote
+  id: Crying
+  effectsOnEmote:
+  - !type:RaiseNetworkEvents
+    events:
+    - !type:AnimationVisualEmoteEvent
+      layer: Cry
+      time: 3.2
+      key: emoteAnimCry
+
+- type: emote
+  id: Flap
+  effectsOnEmote:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectWingsOpen
+    time: 1
