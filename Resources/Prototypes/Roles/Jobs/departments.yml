@@ -44,7 +44,6 @@
   description: department-Command-description
   color: "#334E6D"
   weight: 100 # Highest weight of all "regular" crew departments
-  antagWeight: 1.25 # Trauma
   primary: false
   roles:
   - Captain
@@ -105,7 +104,6 @@
   description: department-Security-description
   color: "#DE3A3A"
   weight: 20 # Raised priority compared to most other crew departments
-  antagWeight: 1.25 # Trauma
   roles:
   - HeadOfSecurity
   - SecurityCadet
