@@ -14,7 +14,6 @@
     - state: analyzer
       shader: unshaded
       visible: true
-      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
   - type: GeneticsScanner
   - type: HandheldGeneticsScanner
   - type: GeneticsPrintout
