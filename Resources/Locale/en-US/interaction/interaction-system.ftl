@@ -7,4 +7,6 @@
 
 shared-interaction-system-in-range-unobstructed-cannot-reach = You can't reach there!
 interaction-system-user-interaction-cannot-reach = You can't reach there!
-interaction-rate-limit-admin-announcement = Player { $player } breached interaction rate limits. # Trauma - reduced yap
+
+# Trauma - reduced yap
+interaction-rate-limit-admin-announcement = Player { $player } breached interaction rate limits.
