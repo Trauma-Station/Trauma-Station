@@ -41,3 +41,10 @@
   name: stack-drillhead
   icon: { sprite: /Textures/_Trauma/Objects/Tools/drillhead.rsi, state: icon }
   spawn: DrillHead
+
+- type: stack
+  parent: BaseSheetStack
+  id: Lead
+  name: stack-lead
+  icon: { sprite: /Textures/_Trauma/Objects/Materials/Sheets/metal.rsi, state: plastitanium }
+  spawn: SheetLead1
