@@ -21,7 +21,7 @@ public sealed partial class ShuttleComponent : Component
     /// Maximum velocity.
     /// </summary>
     [DataField]
-    public float BaseMaxLinearVelocity = 100f;
+    public float BaseMaxLinearVelocity = 60f;
 
     // Trauma - removed DataField how did wizden merge ts
     public const float MaxAngularVelocity = 4f;
