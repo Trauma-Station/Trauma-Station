@@ -7,3 +7,14 @@
   - TimerTrigger
   - SignalTrigger
   - VoiceTrigger
+
+- type: latheRecipePack
+  id: RoboticsFactoryMachinesStatic
+  recipes:
+  - RoboticArmFlatPack
+  - ConstructorFlatPack
+  - InteractorFlatPack
+  - DisposalUnitFlatPack
+  - ConveyorBeltAssemblyExosuitFabricator
+  - ScreenTimerElectronicsExosuitFabricator
+  - SignalTimerElectronicsExosuitFabricator

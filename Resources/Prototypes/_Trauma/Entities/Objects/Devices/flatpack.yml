@@ -2,6 +2,15 @@
 
 - type: entity
   parent: BaseFlatpack
+  id: MaterialSiloMasterFlatpack
+  name: master material silo flatpack
+  description: A flatpack used for constructing the silo of silos.
+  components:
+  - type: Flatpack
+    entity: MachineMasterMaterialSilo
+
+- type: entity
+  parent: BaseFlatpack
   id: RotaryPhoneFlatPack
   name: phone flatpack
   description: A flatpack used for constructing a Rotary Phone.
@@ -24,7 +33,51 @@
   parent: BaseFlatpack
   id: IncubatorFlatpack
   name: incubator flatpack
-  description: A flatpack used for constructing a Incubator
+  description: A flatpack used for constructing a Incubator.
   components:
   - type: Flatpack
     entity: RanchIncubator
+
+- type: entity
+  abstract: true
+  parent: BaseFlatpack
+  id: BaseRoboticsFactoryFlatpack
+  components:
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: BaseRoboticsFactoryFlatpack
+  id: RoboticArmFlatPack
+  name: robotic arm flatpack
+  description: A flatpack used for constructing a robotic arm.
+  components:
+  - type: Flatpack
+    entity: RoboticArm
+
+- type: entity
+  parent: BaseRoboticsFactoryFlatpack
+  id: ConstructorFlatPack
+  name: constructor flatpack
+  description: A flatpack used for constructing a constructor.
+  components:
+  - type: Flatpack
+    entity: Constructor
+
+- type: entity
+  parent: BaseRoboticsFactoryFlatpack
+  id: InteractorFlatPack
+  name: interactor flatpack
+  description: A flatpack used for constructing an interactor.
+  components:
+  - type: Flatpack
+    entity: Interactor
+
+- type: entity
+  parent: BaseRoboticsFactoryFlatpack
+  id: DisposalUnitFlatPack
+  name: disposal unit flatpack
+  description: A flatpack used for constructing a disposal unit.
+  components:
+  - type: Flatpack
+    entity: DisposalUnit

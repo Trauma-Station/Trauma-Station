@@ -505,3 +505,14 @@ Entries:
   id: 54
   time: '2026-12-07T09:43:39.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5437
+- author: Zirconium
+  changes:
+  - type: Add
+    message: Added more rad barrier projectors to amber.
+  - type: Remove
+    message: Removed Fland's second cargo holopad.
+  - type: Fix
+    message: Fixed Bagel wall stacks.
+  id: 55
+  time: '2026-12-11T03:21:56.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5481
