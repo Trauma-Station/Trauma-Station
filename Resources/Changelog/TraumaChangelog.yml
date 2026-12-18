@@ -17230,3 +17230,17 @@ Entries:
   id: 1855
   time: '2026-12-15T21:53:29.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5487
+- author: Mudsson
+  changes:
+  - type: Fix
+    message: Sentient artifacts can see behind them again
+  id: 1856
+  time: '2026-12-18T01:31:07.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5514
+- author: Hoodsie
+  changes:
+  - type: Tweak
+    message: Reduced tank spawn rate
+  id: 1857
+  time: '2026-12-18T08:21:16.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5499
