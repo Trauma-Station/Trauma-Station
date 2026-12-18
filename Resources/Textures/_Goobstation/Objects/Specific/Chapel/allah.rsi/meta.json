@@ -1,14 +1,22 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Sprited by armok",
+  "copyright": "Sprited by VictorJob",
   "size": {
     "x": 32,
     "y": 32
   },
   "states": [
     {
-      "name": "icon"
+      "name": "icon",
+      "delays": [
+        [
+          1.0,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
     },
     {
       "name": "inhand-left",

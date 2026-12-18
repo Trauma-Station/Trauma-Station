@@ -17,3 +17,25 @@
         Aerial: 0.4
   - type: StaticPrice
     price: 7
+
+- type: entity
+  id: ClothingMaskPlague
+  components:
+  - type: DiseaseProtection
+    # really good incoming but bad outgoing protection
+    incoming:
+      powerModifiers:
+        Aerial: -0.8
+      chanceMultipliers:
+        Aerial: 0.2
+    outgoing:
+      powerModifiers:
+        Aerial: -0.2
+      chanceMultipliers:
+        Aerial: 0.8
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - HeadTop
+    - HeadSide
+    - Snout

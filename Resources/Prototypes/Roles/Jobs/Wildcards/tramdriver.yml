@@ -1,5 +1,4 @@
 - type: job
-  setPreference: false # Trauma - dont have tram
   id: TramDriver
   name: job-name-tram-driver
   description: job-description-tram-driver

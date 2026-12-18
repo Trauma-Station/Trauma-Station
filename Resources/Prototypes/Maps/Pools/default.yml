@@ -10,7 +10,7 @@
   - MachineMaterialSilo # for main departments
   - MachineMasterMaterialSilo # for cargo to easily distribute mats to department silos
   maps:
-  - Atlas
+  #- Atlas # Saltern 2
   - Amber
   - Bagel
   - Box
@@ -23,6 +23,7 @@
   - Omega
   - Origin
   #- Saltern # DEATH TO SALTERN
+  - Tram
   - Packed
   #- Barratry
   - Kettle

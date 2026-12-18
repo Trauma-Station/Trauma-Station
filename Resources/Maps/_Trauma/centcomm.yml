@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.2
+  engineVersion: 297.0.0
   forkId: ""
   forkVersion: ""
-  time: 09/12/2026 04:22:27
-  entityCount: 6760
+  time: 12/08/2026 21:43:40
+  entityCount: 6718
 maps: []
 grids:
 - 1
@@ -2101,6 +2101,71 @@ entities:
           - -5,-32
           - -4,-32
         - node:
+            id: BrickTileDarkInnerNw
+            color: '#FFFFFFFF'
+          decals:
+          - -15,-10
+        - node:
+            id: BrickTileWhiteCornerNw
+            color: '#9FED5896'
+          decals:
+          - -6,-19
+          - -3,-16
+        - node:
+            id: BrickTileWhiteCornerSw
+            color: '#9FED5896'
+          decals:
+          - -6,-20
+        - node:
+            id: BrickTileWhiteInnerNw
+            color: '#9FED5896'
+          decals:
+          - -3,-19
+        - node:
+            id: BrickTileWhiteLineW
+            color: '#9FED5896'
+          decals:
+          - -3,-18
+          - -3,-17
+        - node:
+            id: Bushc1
+            color: '#FFFFFFFF'
+          decals:
+          - -11.564524,-16.986855
+        - node:
+            id: Bushh2
+            color: '#FFFFFFFF'
+          decals:
+          - -12.142649,-17.03373
+        - node:
+            id: Flowersy1
+            color: '#FFFFFFFF'
+          decals:
+          - -22.970066,-9.523111
+          - -22.954441,-8.257486
+        - node:
+            id: Grassa1
+            color: '#FFFFFFFF'
+          decals:
+          - -22.985691,-8.366861
+          - -22.970066,-9.491861
+        - node:
+            id: Grassb2
+            color: '#FFFFFFFF'
+          decals:
+          - -23.001316,-8.929361
+          - -22.985691,-10.085611
+        - node:
+            id: HalfTileOverlayGreyscale180
+            color: '#334E6DC8'
+          decals:
+          - -22,-2
+        - node:
+            id: WarnLineGreyscaleS
+            color: '#FFFFFFFF'
+          decals:
+          - -1,-20
+        - node:
             id: Bushb1
             color: '#FFFFFFFF'
           decals:
@@ -2287,71 +2352,6 @@ entities:
           decals:
           - -10,30
           - -7,16
-        - node:
-            id: BrickTileDarkInnerNw
-            color: '#FFFFFFFF'
-          decals:
-          - -15,-10
-        - node:
-            id: BrickTileWhiteCornerNw
-            color: '#9FED5896'
-          decals:
-          - -6,-19
-          - -3,-16
-        - node:
-            id: BrickTileWhiteCornerSw
-            color: '#9FED5896'
-          decals:
-          - -6,-20
-        - node:
-            id: BrickTileWhiteInnerNw
-            color: '#9FED5896'
-          decals:
-          - -3,-19
-        - node:
-            id: BrickTileWhiteLineW
-            color: '#9FED5896'
-          decals:
-          - -3,-18
-          - -3,-17
-        - node:
-            id: Bushc1
-            color: '#FFFFFFFF'
-          decals:
-          - -11.564524,-16.986855
-        - node:
-            id: Bushh2
-            color: '#FFFFFFFF'
-          decals:
-          - -12.142649,-17.03373
-        - node:
-            id: Flowersy1
-            color: '#FFFFFFFF'
-          decals:
-          - -22.970066,-9.523111
-          - -22.954441,-8.257486
-        - node:
-            id: Grassa1
-            color: '#FFFFFFFF'
-          decals:
-          - -22.985691,-8.366861
-          - -22.970066,-9.491861
-        - node:
-            id: Grassb2
-            color: '#FFFFFFFF'
-          decals:
-          - -23.001316,-8.929361
-          - -22.985691,-10.085611
-        - node:
-            id: HalfTileOverlayGreyscale180
-            color: '#334E6DC8'
-          decals:
-          - -22,-2
-        - node:
-            id: WarnLineGreyscaleS
-            color: '#FFFFFFFF'
-          decals:
-          - -1,-20
         - node:
             id: Flowersbr3
             color: '#FFFFFFFF'
@@ -16987,7 +16987,7 @@ entities:
     components:
     - type: Transform
       parent: 1
-      pos: 13.636442,-2.4988108
+      pos: 6.3186245,27.745226
 - proto: CentcomAgentSkirt
   entities:
   - uid: 2730
@@ -19159,7 +19159,7 @@ entities:
       pos: -11.5,-22.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -13956.971
+      secondsUntilStateChange: -14086.613
 - proto: CurtainsOrangeOpen
   entities:
   - uid: 3095
@@ -21106,129 +21106,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -19.463516,4.614471
-- proto: FoodBurgerSuper
-  entities:
-  - uid: 3429
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.4346508,-6.3289165
-- proto: FoodCakeApple
-  entities:
-  - uid: 3430
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.41726,-3.5792208
-- proto: FoodCakeBlueberry
-  entities:
-  - uid: 3431
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.464135,-5.079221
-- proto: FoodCakeLemoon
-  entities:
-  - uid: 3432
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.453836,-11.553989
-- proto: FoodCakePumpkin
-  entities:
-  - uid: 3433
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.500711,-13.100864
-- proto: FoodCakeSuppermatterSlice
-  entities:
-  - uid: 3434
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.3252758,-4.4226665
-  - uid: 3435
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.7159008,-5.1726665
-  - uid: 3436
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.3252758,-5.4382915
-  - uid: 3437
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.3565258,-4.9226665
-  - uid: 3438
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.7159008,-4.6570415
-- proto: FoodMeatChickenFried
-  entities:
-  - uid: 3439
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.531961,-9.288364
-  - uid: 3440
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.594461,-9.116489
-- proto: FoodPizzaArnold
-  entities:
-  - uid: 3441
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.4547286,-8.158588
-  - uid: 3442
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.4859786,-7.5335884
-- proto: FoodPlate
-  entities:
-  - uid: 3443
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.5328536,-13.017963
-  - uid: 3444
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.5172286,-4.854277
-  - uid: 3445
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.4078536,-3.2761521
-  - uid: 3446
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.4859786,-7.463652
-  - uid: 3447
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.4547286,-11.377759
-  - uid: 3448
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.563211,-9.038364
-  - uid: 3449
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.4078536,-8.073027
 - proto: FoodSaladColeslaw
   entities:
   - uid: 3450
@@ -29970,38 +29847,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 29.5,-20.5
-- proto: RandomFoodMeal
-  entities:
-  - uid: 4761
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,-6.5
-  - uid: 4762
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,-4.5
-  - uid: 4763
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,-6.5
-  - uid: 4764
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,-4.5
-  - uid: 4765
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,-5.5
-  - uid: 4766
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,-4.5
 - proto: ReagentGrinderIndustrial
   entities:
   - uid: 4767
@@ -33489,30 +33334,6 @@ entities:
       pos: 18.5,13.5
 - proto: TableCounterMetal
   entities:
-  - uid: 5333
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 1.5,-4.5
-  - uid: 5334
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 1.5,-5.5
-  - uid: 5335
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 1.5,-6.5
-  - uid: 5336
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 1.5,-3.5
   - uid: 5337
     components:
     - type: Transform
@@ -34055,23 +33876,11 @@ entities:
       pos: 6.5,24.5
 - proto: TableWood
   entities:
-  - uid: 5438
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -1.5,1.5
   - uid: 5439
     components:
     - type: Transform
       parent: 1
       pos: 3.5,-27.5
-  - uid: 5440
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -2.5,1.5
   - uid: 5441
     components:
     - type: Transform
@@ -34094,12 +33903,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 16.5,5.5
-  - uid: 5445
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -4.5,1.5
   - uid: 5446
     components:
     - type: Transform
@@ -34225,12 +34028,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -5.5,-11.5
-  - uid: 5468
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -3.5,1.5
   - uid: 5469
     components:
     - type: Transform
@@ -34295,18 +34092,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -5.5,-13.5
-  - uid: 5480
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -5.5,1.5
-  - uid: 5481
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -1.5,2.5
   - uid: 5482
     components:
     - type: Transform
@@ -40987,11 +40772,11 @@ entities:
       pos: -25.555511,12.593331
 - proto: WeaponTurretAllHostile
   entities:
-  - uid: 6693
+  - uid: 143
     components:
     - type: Transform
       parent: 1
-      pos: 11.5,-1.5
+      pos: -11.5,5.5
   - uid: 6694
     components:
     - type: Transform
