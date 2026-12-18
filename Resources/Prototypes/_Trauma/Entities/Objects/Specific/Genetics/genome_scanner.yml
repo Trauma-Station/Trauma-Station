@@ -7,9 +7,13 @@
   description: A combined DNA sampler and readout device that can show all sequences in a subject outside of the lab.
   components:
   - type: Sprite
-    sprite: Objects/Specific/Research/anomalyscanner.rsi
+    sprite: _Funkystation/Objects/Specific/Medical/geneticanalyzer.rsi
+    state: icon
     layers:
-    - state: icon # TODO: custom sprite
+    - state: icon
+    - state: analyzer
+      shader: unshaded
+      visible: true
   - type: GeneticsScanner
   - type: HandheldGeneticsScanner
   - type: GeneticsPrintout
@@ -27,6 +31,9 @@
   - type: GuideHelp
     guides:
     - Genetics
+  - type: Item
+    heldPrefix: analyzer
+    storedRotation: -90
 
 - type: entity
   parent: PaperArtifactAnalyzer
