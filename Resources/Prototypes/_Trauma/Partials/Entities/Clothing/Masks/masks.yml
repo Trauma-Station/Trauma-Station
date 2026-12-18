@@ -1,6 +1,258 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  id: ClothingMaskGas
+  components:
+  - type: Construction
+    graph: GasMaskHalf
+    node: start
+    deconstructionTarget: null
+  - type: DiseaseProtection
+    # higher protection for gas masks
+    incoming:
+      powerModifiers:
+        Aerial: -0.2
+      chanceMultipliers:
+        Aerial: 0.7
+    outgoing:
+      powerModifiers:
+        Aerial: -0.2
+      chanceMultipliers:
+        Aerial: 0.5
+
+- type: entity
+  id: ClothingMaskGasSyndicate
+  components:
+  - type: Tag # For survial boxes
+    tags:
+    - PetWearable
+    - WhitelistChameleon
+    - SyndicateBreathMask
+  - type: IngestionBlocker
+    blockSmokeIngestion: true
+  - type: ViewconeModifier
+    angleModifier: 1.0
+
+- type: entity
+  id: ClothingMaskGasAtmos
+  components:
+  - type: Tag
+    tags:
+    - HamsterWearable
+    - WhitelistChameleon
+    - GasMask
+    - Mask
+
+- type: entity
+  id: ClothingMaskGasExplorer
+  components:
+  - type: Tag
+    tags:
+    - HamsterWearable
+    - WhitelistChameleon
+    - GasMask
+    - Mask
+  - type: IngestionBlocker
+    blockSmokeIngestion: true
+  - type: ViewconeModifier
+    angleModifier: 0.90
+
+- type: entity
+  id: ClothingMaskBreathMedical
+  components:
+  - type: DiseaseProtection
+    # full protection if both people are wearing it
+    incoming:
+      powerModifiers:
+        Aerial: -0.4
+      chanceMultipliers:
+        Aerial: 0.5
+    outgoing:
+      powerModifiers:
+        Aerial: -0.6
+      chanceMultipliers:
+        Aerial: 0.5
+
+- type: entity
+  id: ClothingMaskBreathMedicalSecurity
+  components:
+  - type: IngestionBlocker
+    blockSmokeIngestion: true
+  - type: DiseaseProtection
+    incoming:
+      powerModifiers:
+        Aerial: -0.35
+      chanceMultipliers:
+        Aerial: 0.5
+    outgoing:
+      powerModifiers:
+        Aerial: -0.35
+      chanceMultipliers:
+        Aerial: 0.5
+
+- type: entity
+  id: ClothingMaskMuzzle
+  components:
+  - type: Tag
+    tags:
+    - Muzzle
+
+- type: entity
+  id: ClothingMaskGasSwat
+  components:
+  - type: StealTarget
+    stealGroup: SwatGasMask
+
+- type: entity
+  id: ClothingMaskGasMerc
+  components:
+  - type: IngestionBlocker
+    blockSmokeIngestion: true
+  - type: Tag
+    tags:
+    - HamsterWearable
+    - WhitelistChameleon
+    - GasMask
+    - Mask
+  - type: ViewconeModifier
+    angleModifier: 0.90
+
+- type: entity
+  id: ClothingMaskGasERT
+  components:
+  - type: IngestionBlocker
+    blockSmokeIngestion: true
+  - type: ViewconeModifier
+    angleModifier: 1.0
+
+- type: entity
+  id: ClothingMaskGasDeathSquad
+  components:
+  - type: DiseaseProtection
+    incoming:
+      powerModifiers:
+        Aerial: -1
+      chanceMultipliers:
+        Aerial: 0
+    outgoing:
+      powerModifiers:
+        Aerial: -1
+      chanceMultipliers:
+        Aerial: 0
+  - type: ViewconeModifier
+    angleModifier: 1.5
+
+- type: entity
+  id: ClothingMaskRat
+  components:
+  - type: RatAccent
+    relayAccent: true
+  - type: Tag
+    tags:
+    - CursedAnimalMask
+    - IPCMaskWearable
+
+- type: entity
+  id: ClothingMaskFox
+  components:
+  - type: Tag
+    tags:
+    - CursedAnimalMask
+    - WhitelistChameleon
+    - IPCMaskWearable
+  - type: FoxAccent
+    relayAccent: true
+
+- type: entity
+  id: ClothingMaskBee
+  components:
+  - type: Tag
+    tags:
+    - CursedAnimalMask
+    - WhitelistChameleon
+    - IPCMaskWearable
+  - type: BeeAccent
+    relayAccent: true
+
+- type: entity
+  id: ClothingMaskBear
+  components:
+  - type: Tag
+    tags:
+    - CursedAnimalMask
+    - WhitelistChameleon
+    - IPCMaskWearable
+  - type: BearAccent
+    relayAccent: true
+
+- type: entity
+  id: ClothingMaskRaven
+  components:
+  - type: Tag
+    tags:
+    - CursedAnimalMask
+    - WhitelistChameleon
+    - IPCMaskWearable
+  - type: RavenAccent
+    relayAccent: true
+
+- type: entity
+  id: ClothingMaskJackal
+  components:
+  - type: Tag
+    tags:
+    - CursedAnimalMask
+    - WhitelistChameleon
+    - IPCMaskWearable
+  - type: JackalAccent
+    relayAccent: true
+
+- type: entity
+  id: ClothingMaskBat
+  components:
+  - type: Tag
+    tags:
+    - CursedAnimalMask
+    - WhitelistChameleon
+    - IPCMaskWearable
+  - type: BatAccent
+    relayAccent: true
+
+- type: entity
+  id: ClothingMaskItalianMoustache
+  components:
+  - type: ReplacementAccent
+    accent: italian
+    relayAccent: true
+  - type: HandheldTranslator
+    spoken:
+    - SpaceItalian
+    understood:
+    - SpaceItalian
+    toggleOnInteract: false
+    setLanguageOnInteract: false
+    showInfoOnExamine: false
+
+- type: entity
+  id: ClothingMaskNinja
+  components:
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+    - IPCMaskWearable
+
+- type: entity
+  id: ClothingMaskWeldingGas
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 150
+      Glass: 50
+  - type: HideLayerClothing
+    slots:
+    - Snout
+
+- type: entity
   id: ClothingMaskSterile
   components:
   - type: DiseaseProtection
