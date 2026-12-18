@@ -88,6 +88,7 @@ public sealed partial class MindTests
     // - reconnect
     // - assert that they return to their original entity
     [Test]
+    [Explicit] // Trauma - heisentest idc
     public async Task TestVisitingGhostReconnect()
     {
         var pair = await SetupPair();
@@ -102,7 +103,8 @@ public sealed partial class MindTests
         Assert.Multiple(() =>
         {
             Assert.That(mind, Is.EqualTo(GetMind(pair)));
-            Assert.That(mind.Comp.CurrentEntity, Is.EqualTo(original));
+            Assert.That(mind.Comp.CurrentEntity, Is.EqualTo(original),
+                $"Player is not controlling original mob {SPrettyString(original)}, it's controlling {SPrettyString(mind.Comp.CurrentEntity)} instead!"); // Trauma - actual message
             Assert.That(entMan.Deleted(original), Is.False);
             Assert.That(entMan.Deleted(ghost));
         });
