@@ -4,7 +4,7 @@
   parent: BaseWall
   id: WallLead
   name: lead-lined reinforced wall
-  description: A reinforced wall with a thick lead plating, built to withstand over 5000 rads, something tells you that someone cheaped out though.
+  description: A reinforced wall with a thick lead plating. Built to withstand over 3000 rads. Something tells you that someone cheaped out though.
   components:
   - type: Sprite
     sprite: _Trauma/Structures/Walls/lead.rsi
@@ -38,7 +38,7 @@
   - type: GenericVisualizer
     visuals:
       enum.LeadWallVisuals.DeconstructionStage:
-        LeadWallVisuals.Deconstruction:
+        LeadWallVisuals.Base:
           -1: { visible: false }
           0: { state: lead_construct-0, visible: true}
           1: { state: lead_construct-1, visible: true}

@@ -14,7 +14,7 @@
   parent: [ SheetMetalBase, BaseEngineeringContraband ]
   id: SheetLead
   name: lead
-  description: An extremely radiation resistant alloy of phoron and lead, quite expensive as well, alive and healthy engineer's favorite.
+  description: An extremely radiation resistant alloy of phoron and lead, quite expensive as well. Alive and healthy engineer's favorite.
   suffix: Full
   components:
   - type: PhysicalComposition
