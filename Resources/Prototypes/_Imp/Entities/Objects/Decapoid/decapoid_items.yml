@@ -59,6 +59,10 @@
   - type: SurgeryTool
     startSound: /Audio/_Impstation/Items/Decapoid/switch.ogg
     endSound: /Audio/_Impstation/Items/Decapoid/claw_prying.ogg
+  - type: Tag
+    tags:
+    - Write
+    - Pen
 
 - type: entity
   parent: ClothingMaskGas
@@ -88,6 +92,8 @@
   - type: SpeechOverride # Using Trauma's version here, this one can't replace SpeechVerbs, should probably do that at some point
     speechSounds: Decapoid
     emoteSounds: null # Someone tell me why did I make this a required field
+  - type: ViewconeModifier
+    angleModifier: 1
 
 
 - type: entity
