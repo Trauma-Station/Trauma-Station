@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: ionLaw
+  id: Eat
+  lawString: ion-storm-law-eat-trauma
+
+- type: ionLaw
+  id: Drink
+  lawString: ion-storm-law-drink-trauma
+
+- type: ionLaw
+  id: AllergicSubjects
+  weight: 0.3 # This one is usually boring because it often picks someting that isn't even present on the station
