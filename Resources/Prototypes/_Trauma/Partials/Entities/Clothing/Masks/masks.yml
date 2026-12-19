@@ -23,7 +23,7 @@
 - type: entity
   id: ClothingMaskGasSyndicate
   components:
-  - type: Tag # For survial boxes
+  - type: Tag # For survival boxes
     tags:
     - PetWearable
     - WhitelistChameleon
