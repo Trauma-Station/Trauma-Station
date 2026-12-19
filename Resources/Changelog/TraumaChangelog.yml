@@ -17244,3 +17244,10 @@ Entries:
   id: 1857
   time: '2026-12-18T08:21:16.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5499
+- author: Endothermix
+  changes:
+  - type: Fix
+    message: Combat dampener skillchips no longer teach you martial arts.
+  id: 1858
+  time: '2026-12-19T01:03:21.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5515
