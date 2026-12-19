@@ -42,6 +42,11 @@ public abstract partial class SharedKnowledgeSystem
     [SubscribeLocalEvent]
     private void OnMartialArtAdded(Entity<MartialArtsKnowledgeComponent> ent, ref KnowledgeAddedEvent args)
     {
+        if (GetLevel(ent.Owner) == 0) // if you learn an art from a dampener you deselect the current one
+        {
+            ChangeMartialArts(args.Container, args.Holder, null);
+            return;
+        }
         // if you learn a martial art without one active, automatically select it
         if (args.Container.Comp.ActiveMartialArt != null)
             return;
