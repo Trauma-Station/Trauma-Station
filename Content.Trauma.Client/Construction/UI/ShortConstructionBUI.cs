@@ -11,15 +11,16 @@ namespace Content.Trauma.Client.Construction.UI;
 
 public sealed partial class ShortConstructionBUI : BoundUserInterface
 {
-    [Dependency] private IPlacementManager _placement = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     private readonly ConstructionSystem _construction;
+    private readonly PlacementSystem _placement;
 
     private SimpleRadialMenu? _menu;
 
     public ShortConstructionBUI(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
         _construction = EntMan.System<ConstructionSystem>();
+        _placement = EntMan.System<PlacementSystem>();
     }
 
     protected override void Open()
