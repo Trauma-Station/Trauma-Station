@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectGrow
+  name: grown
+  components:
+  - type: ShrunkStatusEffect
+    height: 1.5
+    width: 1.5
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectShrink
+  name: shrink
+  components:
+  - type: ShrunkStatusEffect
+
+# Damage Modifiers
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectDamageModShrunken
+  components:
+  - type: ChangeDamageModiferSetStatusEffect
+    damageModifierSet: ShrunkenByGland
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectDamageModGrown
+  components:
+  - type: ChangeDamageModiferSetStatusEffect
+    damageModifierSet: GrownByGland
