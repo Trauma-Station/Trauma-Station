@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  id: BaseChemistryVial
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 25
+  - type: ThrowableBlocked
+    behavior: Damage
+    damage:
+      types:
+        Blunt: 15
+
+- type: entity
+  id: ChemistryEmptyVial
+  components:
+  - type: StaticPrice
+    price: 25
+
+- type: entity
+  id: ChemistryEmptyVialSmall
+  components:
+  - type: StaticPrice
+    price: 12.5

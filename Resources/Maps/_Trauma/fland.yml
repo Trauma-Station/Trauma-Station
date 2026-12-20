@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 295.0.3
+  engineVersion: 297.0.0
   forkId: ""
   forkVersion: ""
-  time: 11/21/2026 08:40:28
-  entityCount: 38025
+  time: 12/11/2026 01:55:16
+  entityCount: 38024
 maps:
 - 1
 grids:
@@ -81284,11 +81284,6 @@ entities:
 - proto: CargoTelepad
   entities:
   - uid: 12550
-    components:
-    - type: Transform
-      parent: 2
-      pos: 10.5,-24.5
-  - uid: 12551
     components:
     - type: Transform
       parent: 2

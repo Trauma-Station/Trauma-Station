@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: loadout
+  id: SecWhistle
+  equipment:
+    neck: SecurityWhistle
+
+- type: loadout
+  id: Tramadol
+  storage:
+    back:
+    - PillCanisterTramadol
+
+# Plasmaman
+- type: loadout
+  id: TramDriverEnvirosuit
+  equipment:
+    jumpsuit: ClothingUniformEnvirosuitEnviroslacksTramDriver
+  effects:
+  - &SLE_Plasmaman !type:SpeciesLoadoutEffect
+    species:
+    - Plasmaman
+
+- type: loadout
+  id: TramDriverEnvirosuitAlt
+  equipment:
+    jumpsuit: ClothingUniformEnvirosuitEnviroslacksTramDriverAlt
+  effects:
+  - *SLE_Plasmaman
+
+- type: loadout
+  id: TramDriverEnvirohelm
+  equipment:
+    head: ClothingHeadEnvirohelmEnviroslacksTramDriver
+  effects:
+  - *SLE_Plasmaman
+
+- type: loadout
+  id: TramDriverEnvirohelmAlt
+  equipment:
+    head: ClothingHeadEnvirohelmEnviroslacksTramDriverAlt
+  effects:
+  - *SLE_Plasmaman

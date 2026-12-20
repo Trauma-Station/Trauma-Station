@@ -1,7 +1,7 @@
 spy-uplink-examine-message =
     You recognize this as your [bolditalic]spy uplink[/bolditalic]
-    {"["}color=lime][bolditalic]Right click[/bolditalic][/color] it and select "View Bounties" to view your bounty list.
-    {"["}color=orange][bolditalic]Click[/bolditalic][/color] the bounty target with it on to claim it.
+    Open PDA settings tab and click [color=lime][bolditalic]"Spy Uplink"[/bolditalic][/color] button to access the uplink.
+    You can claim the bounty targets by clicking them using your PDA.
 
 spy-uplink-open-verb = 🕵 View Bounties
 spy-uplink-steal-verb = 🕵 Scan Target
@@ -19,6 +19,9 @@ spy-uplink-select-reward = Select Reward
 spy-uplink-no-rewards = No rewards available!
 spy-uplink-steal-fail = Your uplink blinks red: {$target} is invalid for active non-claimed bounties or cannot be extracted from here.
 spy-uplink-new = 🕵 Make new spy uplink
+
+pda-bound-user-interface-show-spy-uplink-title = Spy Uplink
+pda-bound-user-interface-show-spy-uplink-description = Access Spy Uplink installed on your PDA
 
 spy-uplink-ammo-name = Ammunition
 spy-uplink-ammo-desc = Some ammo of your choice

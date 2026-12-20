@@ -10,8 +10,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     SetSize="512 512"
     Stylesheet="SpyUplink">
     <BoxContainer Orientation="Vertical">
-        <Label Name="RefreshTimeLabel" Access="Public" Margin="5 5 0 0" HorizontalAlignment="Left"/>
-        <controls:Separator StyleClasses="PanelLight" Margin="0 5 0 0"/>
+        <BoxContainer Name="RefreshContainer" Access="Public" Orientation="Vertical">
+            <Label Name="RefreshTimeLabel" Access="Public" Margin="5 5 0 0" HorizontalAlignment="Left"/>
+            <controls:Separator StyleClasses="PanelLight" Margin="0 5 0 0"/>
+        </BoxContainer>
         <TabContainer Name="SpyTabs" VerticalExpand="True">
             <!-- Bounties -->
             <PanelContainer StyleClasses="BackgroundPanelDark" VerticalExpand="True">

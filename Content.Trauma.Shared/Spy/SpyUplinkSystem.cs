@@ -17,6 +17,7 @@ using Content.Shared.Roles.Components;
 using Content.Shared.Roles.Jobs;
 using Content.Shared.Store;
 using Content.Shared.Verbs;
+using Content.Trauma.Common.Spy;
 using Content.Trauma.Shared.Roles;
 using Content.Trauma.Shared.Spy.Ui;
 using Content.Trauma.Shared.Wizard.FadingTimedDespawn;
@@ -52,7 +53,13 @@ public sealed partial class SpyUplinkSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnAfterAutoHandleState(Entity<SpyRuleComponent> ent, ref AfterAutoHandleStateEvent args)
+    private void OnUplinkHandleState(Entity<SpyUplinkComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        RefreshUi(ent.Owner);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnRuleHandleState(Entity<SpyRuleComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         RefreshUi();
     }
@@ -60,15 +67,21 @@ public sealed partial class SpyUplinkSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnStateAttempt(Entity<SpyUplinkComponent> ent, ref ComponentGetStateAttemptEvent args)
     {
-        args.Cancelled = !CanGetState(args.Player);
+        args.Cancelled = !CanGetState(ent.Comp, args.Player);
     }
 
-    private bool CanGetState(ICommonSession? player)
+    private bool CanGetState(SpyUplinkComponent uplink, ICommonSession? player)
     {
         if (player is null || !_mind.TryGetMind(player.UserId, out var mind))
             return true;
 
-        return TryGetSpyRoleMind(mind.Value) != null;
+        return uplink.AvailableRewards.Count > 0 || TryGetSpyRoleMind(mind.Value) != null;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnCanAccess(Entity<SpyUplinkComponent> ent, ref SpyUplinkAccessAttemptEvent args)
+    {
+        args.CanAccess = CanGetState(ent, args.Player);
     }
 
     [SubscribeLocalEvent]
@@ -99,7 +112,8 @@ public sealed partial class SpyUplinkSystem : EntitySystem
         _audio.PlayPredicted(ent.Comp.StealEndSound, ent, args.User);
 
         var reward = bounty.Reward;
-        role.Comp2.AvailableRewards.Add(reward);
+        ent.Comp.AvailableRewards.Add(reward);
+        Dirty(ent);
 
         RefreshUi(ent.Owner);
 
@@ -152,22 +166,17 @@ public sealed partial class SpyUplinkSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnGetVerb(Entity<SpyUplinkComponent> ent, ref GetVerbsEvent<Verb> args)
+    private void OnShowUplink(Entity<SpyUplinkComponent> ent, ref PdaShowSpyUplinkMessage args)
     {
-        if (!args.CanComplexInteract || !args.CanInteract || !args.CanAccess)
+        var user = args.Actor;
+
+        if (CompOrNull<ActorComponent>(user)?.PlayerSession is not { } session)
             return;
 
-        var user = args.User;
-
-        if (TryGetSpyRule(user) is not { } rule)
+        if (!CanGetState(ent.Comp, session))
             return;
 
-        args.Verbs.Add(new Verb
-        {
-            Priority = 20,
-            Act = () => OpenUi(user, ent, rule),
-            Text = Loc.GetString("spy-uplink-open-verb"),
-        });
+        OpenUi(user, ent);
     }
 
     [SubscribeLocalEvent]
@@ -228,12 +237,21 @@ public sealed partial class SpyUplinkSystem : EntitySystem
             if (ent.Owner == oldUplink)
                 return;
 
-            if (Exists(oldUplink))
-                RemCompDeferred<SpyUplinkComponent>(oldUplink);
+            if (Exists(oldUplink) && TryComp(oldUplink, out SpyUplinkComponent? oldUplinkComp))
+            {
+                if (oldUplinkComp.AvailableRewards.Count == 0)
+                    RemCompDeferred(oldUplink, oldUplinkComp);
+                else
+                {
+                    oldUplinkComp.OwnerMind = null;
+                    Dirty(oldUplink, oldUplinkComp);
+                }
+            }
         }
 
         var uplink = EnsureComp<SpyUplinkComponent>(ent);
         uplink.OwnerMind = mind;
+        uplink.Rule = role.Comp2.Rule;
         Dirty(ent, uplink);
 
         role.Comp2.OwnedUplink = ent;
@@ -243,10 +261,7 @@ public sealed partial class SpyUplinkSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnCollectReward(Entity<SpyUplinkComponent> ent, ref SpyRewardSelectedMessage args)
     {
-        if (!_mind.TryGetMind(args.Actor, out var mind, out _) ||
-            TryGetSpyRoleMind(mind) is not { } role ||
-            TryGetSpyRule(role.Comp2) is not { } rule ||
-            !role.Comp2.AvailableRewards.Contains(args.Id))
+        if (!ent.Comp.AvailableRewards.Contains(args.Id))
             return;
 
         ListingPrototype? listingProto = null;
@@ -260,7 +275,8 @@ public sealed partial class SpyUplinkSystem : EntitySystem
         else if (args.Id == args.Listing)
             listingProto = ProtoMan.Index(args.Listing);
 
-        role.Comp2.AvailableRewards.Remove(args.Id);
+        ent.Comp.AvailableRewards.Remove(args.Id);
+        Dirty(ent);
 
         if (listingProto is not { } proto)
             return;
@@ -269,6 +285,9 @@ public sealed partial class SpyUplinkSystem : EntitySystem
         _hands.PickupOrDrop(args.Actor, product);
 
         if (_net.IsClient)
+            return;
+
+        if (!_mind.TryGetMind(args.Actor, out var mind, out _) || ent.Comp.Rule is not { } rule)
             return;
 
         // Raise purchase event so that listing appears in roundend screen
@@ -351,11 +370,8 @@ public sealed partial class SpyUplinkSystem : EntitySystem
         Dirty(uplink, scanner);
     }
 
-    private void OpenUi(EntityUid user, EntityUid uplink, Entity<SpyRuleComponent?> rule)
+    private void OpenUi(EntityUid user, EntityUid uplink)
     {
-        if (!Resolve(rule, ref rule.Comp))
-            return;
-
         _ui.OpenUi(uplink, SpyUplinkUiKey.Key, user);
         RefreshUi(uplink);
     }

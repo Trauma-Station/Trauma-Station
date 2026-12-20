@@ -43,3 +43,20 @@
     layers:
     - state: box_security
     - state: writing
+
+- type: entity
+  parent: BoxSkillChipsBase
+  id: BoxSkillChipsCombatDampener
+  name: combat dampener skillchips box
+  description: A box with 5 combat dampener skillchips, 5 neural dampener skillchips and 2 magical dampener skillchips. For when your prisoners are too capable.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: SkillChipCombatDampener
+          amount: 5
+        - id: SkillChipTiderDampener
+          amount: 5
+        - id: SkillChipMagicalDampener
+          amount: 2

@@ -5,7 +5,7 @@
   mapName: 'Reach'
   mapPath: /Maps/_Trauma/reach.yml
   minPlayers: 0
-  maxPlayers: 10
+  maxPlayers: 5
   ignoredRequiredEntities:
   - MachineMasterMaterialSilo # 1 department silo can probably cover the whole ship be real
   - SpawnPointExtraAiCore # no AI core

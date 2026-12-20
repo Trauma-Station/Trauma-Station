@@ -1,6 +1,3 @@
-// <Trauma>
-using Content.Trauma.Common.JobListings;
-// </Trauma>
 using Content.Client.CartridgeLoader;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Containers.ItemSlots;
@@ -11,7 +8,7 @@ using Robust.Client.UserInterface;
 namespace Content.Client.PDA
 {
     [UsedImplicitly]
-    public sealed class PdaBoundUserInterface : CartridgeLoaderBoundUserInterface
+    public sealed partial class PdaBoundUserInterface : CartridgeLoaderBoundUserInterface // Trauma - made partial
     {
         private readonly PdaSystem _pdaSystem;
 
@@ -70,17 +67,12 @@ namespace Content.Client.PDA
                 SendMessage(new PdaShowUplinkMessage());
             };
 
-            // <Trauma> - job listings
-            _menu.ShowJobListingsButton.OnPressed += _ =>
-            {
-                SendPredictedMessage(new PdaShowJobListingsMessage());
-            };
-            // </Trauma>
-
             _menu.LockUplinkButton.OnPressed += _ =>
             {
                 SendMessage(new PdaLockUplinkMessage());
             };
+
+            SetupBui(); // Trauma
 
             _menu.OnProgramItemPressed += ActivateCartridge;
             _menu.OnInstallButtonPressed += InstallCartridge;

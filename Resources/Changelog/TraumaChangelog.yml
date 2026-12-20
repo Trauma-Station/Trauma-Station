@@ -17065,3 +17065,189 @@ Entries:
   id: 1834
   time: '2026-12-03T19:16:48.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5450
+- author: Wizard25671
+  changes:
+  - type: Remove
+    message: >-
+      Removed xeno queens/kings, heretic creatures and plague rats from spawning
+      from the maintenance monster pool
+  id: 1835
+  time: '2026-12-05T00:25:56.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5453
+- author: Wizard25671
+  changes:
+  - type: Fix
+    message: >-
+      Fixed Rejuvenate II, Gargantua's Rejuv and Coffin not healing blood
+      levels/stopping bleeding
+  id: 1836
+  time: '2026-12-05T15:01:39.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5459
+- author: Pi-tanium
+  changes:
+  - type: Tweak
+    message: Vial profit reduced to $6 per vial, or $180 per crate.
+  id: 1837
+  time: '2026-12-06T20:35:09.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5455
+- author: Aviu
+  changes:
+  - type: Add
+    message: Spy uplink is now accessed in pda settings tab instead of using verb.
+  - type: Add
+    message: >-
+      Non-spies can now see spy uplink's rewards tab if it has any uncollected
+      rewards. They can also collect said rewards.
+  - type: Fix
+    message: Fix spies missing syndicate faction.
+  - type: Remove
+    message: Removed spy steal teg bounty.
+  id: 1838
+  time: '2026-12-07T09:40:52.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5462
+- author: LordZirconium
+  changes:
+  - type: Tweak
+    message: Reduced Reach max pop to 5.
+  id: 1839
+  time: '2026-12-07T09:43:39.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5437
+- author: effigyofdarkness
+  changes:
+  - type: Add
+    message: Added a new lawset Silicon Principles, Ion storms can roll it.
+  id: 1840
+  time: '2026-12-07T09:55:56.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5461
+- author: VictorJob
+  changes:
+  - type: Tweak
+    message: Changed the sprites for the Lecter and the rifle magazine
+  id: 1841
+  time: '2026-12-07T16:14:15.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5463
+- author: Endothermix
+  changes:
+  - type: Add
+    message: >-
+      Warden's locker now contains combat, magic and neural dampener skillchips,
+      useful for containing martial artists.
+  id: 1842
+  time: '2026-12-07T16:16:07.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5442
+- author: hoodsie
+  changes:
+  - type: Tweak
+    message: Starving self is required to work at CC
+  id: 1843
+  time: '2026-12-09T03:13:22.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5473
+- author: assripper.
+  changes:
+  - type: Fix
+    message: fixed xenomorphs not getting their antag role
+  id: 1844
+  time: '2026-12-09T18:30:07.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5474
+- author: NoElkaTheGod
+  changes:
+  - type: Remove
+    message: Removed Random option from automatic map votes.
+  id: 1845
+  time: '2026-12-09T18:34:15.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5470
+- author: VictorJob
+  changes:
+  - type: Tweak
+    message: Changed the sprites for the Bible, Quran, and Necronomicon
+  id: 1846
+  time: '2026-12-09T18:37:23.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5464
+- author: LordZirconium
+  changes:
+  - type: Add
+    message: Added Tram station to the map pool.
+  - type: Tweak
+    message: Refined Tram station to meet Trauma's standards.
+  id: 1847
+  time: '2026-12-11T01:12:06.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5475
+- author: Pi-tanium
+  changes:
+  - type: Add
+    message: Master silos can now be ordered.
+  id: 1848
+  time: '2026-12-11T04:40:56.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5467
+- author: LordZirconium
+  changes:
+  - type: Tweak
+    message: Increased the cost of explosive cord for sec and engi.
+  id: 1849
+  time: '2026-12-11T21:30:37.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5482
+- author: LordZirconium
+  changes:
+  - type: Remove
+    message: Removed Atlas from the default map pool.
+  id: 1850
+  time: '2026-12-12T01:17:35.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5488
+- author: LordZirconium
+  changes:
+  - type: Add
+    message: Added factory related flatpacks to the exosuit fabricator
+  id: 1851
+  time: '2026-12-12T07:42:50.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5483
+- author: Zirconium
+  changes:
+  - type: Tweak
+    message: Fixed the initial issues of the Tram station.
+  id: 1852
+  time: '2026-12-13T01:16:08.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5492
+- author: q7i9vcws2
+  changes:
+  - type: Remove
+    message: Removed gutworms from vendor food
+  id: 1853
+  time: '2026-12-13T15:14:21.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5495
+- author: LordZirconium
+  changes:
+  - type: Tweak
+    message: Tram on Tram station can now be operated by anyone with externals access.
+  - type: Add
+    message: Added 1 more paramedic role+locker to Tram station.
+  id: 1854
+  time: '2026-12-13T22:23:27.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5498
+- author: LordZirconium
+  changes:
+  - type: Tweak
+    message: Using explosives to mine ore is now actually worth it.
+  id: 1855
+  time: '2026-12-15T21:53:29.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5487
+- author: Mudsson
+  changes:
+  - type: Fix
+    message: Sentient artifacts can see behind them again
+  id: 1856
+  time: '2026-12-18T01:31:07.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5514
+- author: Hoodsie
+  changes:
+  - type: Tweak
+    message: Reduced tank spawn rate
+  id: 1857
+  time: '2026-12-18T08:21:16.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5499
+- author: Endothermix
+  changes:
+  - type: Fix
+    message: Combat dampener skillchips no longer teach you martial arts.
+  id: 1858
+  time: '2026-12-19T01:03:21.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5515

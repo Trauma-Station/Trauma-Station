@@ -52,8 +52,6 @@
         - id: MobVoidHoundWraith
         - id: MobVoidSpikerWraith
         - id: MobSkeletonCommanderWraith
-        - id: MobPlagueRatMedium
-        - id: MobPlagueRatSmall
         - id: MobWailingHorse
         - id: MobCoconutCrab
         - id: MobRatma
@@ -66,17 +64,6 @@
         - id: CMMobXenoWarriorSentient
         - id: CMMobXenoCrusherSentient
         - id: CMMobXenoRavagerSentient
-        - id: CMMobXenoKingSentient
-        - id: CMMobXenoQueenSentient
-        - id: CMMobXenoRogueKingSentient
-      - !type:GroupSelector
-        prob: 0.2
-        children:
-        - id: MobGhoulStalker
-        - id: MobGhoulProphet
-        - id: MobGhoulFireShark
-        - id: MobGhoulMirrorMaid
-        - id: MobGhoulRustWalker
       - !type:GroupSelector
         prob: 0.6
         children:

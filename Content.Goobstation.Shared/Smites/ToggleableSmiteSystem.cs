@@ -19,6 +19,9 @@ public abstract partial class ToggleableSmiteSystem<T> : EntitySystem where T : 
 
     private void OnShutdown(Entity<T> ent, ref ComponentShutdown args)
     {
+        if (args.LifeStage >= EntityLifeStage.Terminating)
+            return;
+
         Set(ent.Owner);
     }
 

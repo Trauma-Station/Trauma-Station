@@ -23,6 +23,7 @@ using Content.Shared.Random.Helpers;
 using Content.Shared.Roles;
 using Content.Shared.Station.Systems;
 using Content.Shared.Store.Components;
+using Content.Trauma.Common.Spy;
 using Content.Trauma.Shared.Areas;
 using Content.Trauma.Shared.Roles;
 using Content.Trauma.Shared.Spy;
@@ -60,8 +61,6 @@ public sealed partial class SpyRuleSystem : GameRuleSystem<SpyRuleComponent>
     public override void Initialize()
     {
         base.Initialize();
-
-        SubscribeLocalEvent<PrependObjectivesSummaryTextEvent>(OnPrepend, before: [typeof(ManifestListingsSystem)]);
 
         _player.PlayerStatusChanged += StatusChanged;
     }
@@ -259,7 +258,7 @@ public sealed partial class SpyRuleSystem : GameRuleSystem<SpyRuleComponent>
         var briefing = Loc.GetString("spy-role-briefing-short");
 
         if (rule.Comp.GiveUplink)
-            briefing = RequestUplink(spy, mindId, briefing);
+            briefing = RequestUplink(spy, mindId, briefing, rule);
 
         if (_role.MindHasRole<SpyRoleComponent>(mindId, out var role))
         {
@@ -274,13 +273,14 @@ public sealed partial class SpyRuleSystem : GameRuleSystem<SpyRuleComponent>
         return true;
     }
 
-    private string RequestUplink(EntityUid spy, EntityUid mind, string briefing)
+    private string RequestUplink(EntityUid spy, EntityUid mind, string briefing, EntityUid rule)
     {
         if (_uplink.FindUplinkTarget(spy) is not { } pda)
             return briefing + "\n" + Loc.GetString("spy-role-no-uplink-short");
 
         var uplink = EnsureComp<SpyUplinkComponent>(pda);
         uplink.OwnerMind = mind;
+        uplink.Rule = rule;
         Dirty(pda, uplink);
 
         if (_spyUplink.TryGetSpyRoleMind(mind) is { } role)
@@ -314,6 +314,7 @@ public sealed partial class SpyRuleSystem : GameRuleSystem<SpyRuleComponent>
         return true;
     }
 
+    [SubscribeLocalEvent(before: [typeof(ManifestListingsSystem)])]
     private void OnPrepend(ref PrependObjectivesSummaryTextEvent args)
     {
         if (_spyUplink.TryGetSpyRoleMind(args.Mind) is not { } role)

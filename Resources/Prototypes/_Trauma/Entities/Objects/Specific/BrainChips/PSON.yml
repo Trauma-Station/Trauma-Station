@@ -1,18 +1,30 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  abstract: true
   parent: BaseSkillChipPSON
+  id: BaseSkillChipPSONRemovable
+  name: PSON-Chip Removable
+  components:
+  - type: OrganChip
+    canRemove: true
+    canSelfRemove: false
+
+- type: entity
+  parent: BaseSkillChipPSONRemovable
   id: SkillChipMagicalDampener
   name: PSON-Chip (Purge Magical Talent)
+  description: A sterilized microchip assembly that can directly interface with the brain. This one rewires the brain to remove taboo magical skill.
   components:
   - type: KnowledgeGrantOnWear
     skills:
       MagicalLiteracyKnowledge: -1000
 
 - type: entity
-  parent: BaseSkillChipPSON
+  parent: BaseSkillChipPSONRemovable
   id: SkillChipCombatDampener
   name: PSON-Chip (Purge Combat Talent)
+  description: A sterilized microchip assembly that can directly interface with the brain. This one rewires the brain to remove all combat and martial skills.
   components:
   - type: KnowledgeGrantOnWear
     skills:
@@ -31,6 +43,11 @@
       KnowledgeWeaponsNonLethal: -1000
       KnowledgeWeaponsPolearm: -1000
       MeleeKnowledge: -1000
+      MartialArtCQC: -1000
+      MartialArtCQCChef: -1000
+      MartialArtCapoeira: -1000
+      MartialArtNinjutsu: -1000 # have fun getting it in a ninja
+      MartialArtSleepingCarp: -1000
 
 - type: entity # TODO: add drooling marking when this gets used on you
   parent: SkillChipCombatDampener
@@ -38,13 +55,10 @@
   name: PSON-Chip (Purge Mind)
 
 - type: entity
-  parent: BaseSkillChipPSON
+  parent: BaseSkillChipPSONRemovable
   id: SkillChipTiderDampener
   name: PSON-Chip (Neural Dampener)
   components:
-  - type: OrganChip
-    canRemove: true
-    canSelfRemove: false # make a friend challenge
   - type: KnowledgeGrantOnWear
     skills:
       MeleeKnowledge: -15
