@@ -115,33 +115,33 @@
     - Kangaroo
     - TauCetiBasic
 
-# - type: entity
-#   id: MobBaseAncestor
-#   components:
-#   - type: BagAccess
-#   - type: VampireDrainable
-#   - type: BloodSplatterer
-#   - type: VentCrawler
-#     allowInventory: false
-#   - type: GroupRetaliation
-#     range: 8
-#   - type: Targeting
-#   - type: HumanoidProfile
-#     species: Monkey
-#   - type: Vocal
-#     emoteSounds: MonkeyMode
-#     wilhelmProbability: 0.001
-#   - type: DiseaseCarrier
-#   - type: UserInterface
-#     interfaces:
-#       enum.HumanoidMarkingModifierKey.Key:
-#         type: HumanoidMarkingModifierBoundUserInterface
-#       enum.StrippingUiKey.Key:
-#         type: StrippableBoundUserInterface
-#   # stupid monkey needs clever mutation to be literate
-#   - type: BlockReading
-#   - type: BlockWriting
-#   - type: XenoVacTarget # dead monkey cleaner 9000
+- type: entity
+  id: MobBaseAncestor
+  components:
+  - type: BagAccess
+  - type: VampireDrainable
+  - type: BloodSplatterer
+  - type: VentCrawler
+    allowInventory: false
+  - type: GroupRetaliation
+    range: 8
+  - type: Targeting
+  - type: HumanoidProfile
+    species: Monkey
+  - type: Vocal
+    emoteSounds: MonkeyMode
+    wilhelmProbability: 0.001
+  - type: DiseaseCarrier
+  - type: UserInterface
+    interfaces:
+      enum.HumanoidMarkingModifierKey.Key:
+        type: HumanoidMarkingModifierBoundUserInterface
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+  # stupid monkey needs clever mutation to be literate
+  - type: BlockReading
+  - type: BlockWriting
+  - type: XenoVacTarget # dead monkey cleaner 9000
 
 - type: entity
   id: MobMonkey
