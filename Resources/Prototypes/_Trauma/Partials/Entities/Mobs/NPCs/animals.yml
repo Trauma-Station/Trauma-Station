@@ -17,6 +17,7 @@
     understands:
     - Mouse
     - TauCetiBasic
+  - !Remove
 
 - type: entity
   id: MobBee
