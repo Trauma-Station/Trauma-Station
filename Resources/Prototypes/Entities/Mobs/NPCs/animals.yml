@@ -115,7 +115,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      10: Dead
+      5: Dead # Trauma - was 10
   - type: Stamina
     baseCritThreshold: 10
     animationThreshold: 1
