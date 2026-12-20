@@ -17,7 +17,6 @@
     understands:
     - Mouse
     - TauCetiBasic
-  - !Remove
 
 - type: entity
   id: MobBee
@@ -350,10 +349,9 @@
   - type: MeleeWeapon
     damage:
       types:
-        # <Trauma> - buffed to slowly break grilles
+        # buffed to slowly break grilles
         Slash: 3
         Piercing: 7
-        # </Trauma>
 
 - type: entity
   id: MobGiantSpiderAngry
