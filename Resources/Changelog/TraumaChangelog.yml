@@ -17251,3 +17251,12 @@ Entries:
   id: 1858
   time: '2026-12-19T01:03:21.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5515
+- author: q7i9vcws2
+  changes:
+  - type: Tweak
+    message: >-
+      Those with a command/sec role set to high priority get a higher chance to
+      be antag!
+  id: 1859
+  time: '2026-12-20T11:59:31.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5496
