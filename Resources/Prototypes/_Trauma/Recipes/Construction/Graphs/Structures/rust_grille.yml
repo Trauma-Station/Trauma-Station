@@ -1,0 +1,37 @@
+﻿- type: constructionGraph
+  id: RustGrille
+  start: start
+  graph:
+  - node: start
+
+  - node: rustGrille
+    entity: RustGrille
+    edges:
+    - to: start
+      completed:
+      - !type:AdminLog
+        message: "A grille was cut"
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 2
+      - !type:DeleteEntity
+      steps:
+      - tool: Cutting
+        doAfter: 0.25
+
+  - node: rustGrilleBroken
+    entity: RustGrilleBroken
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Cutting
+    - to: rustGrille
+      steps:
+      - material: MetalRod
+        amount: 1
+        doAfter: 0.5
