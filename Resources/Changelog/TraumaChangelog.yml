@@ -17279,3 +17279,10 @@ Entries:
   id: 1860
   time: '2026-12-20T22:16:19.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5519
+- author: LordZirconium
+  changes:
+  - type: Tweak
+    message: More wrecks and debris will spawn roundstart
+  id: 1861
+  time: '2026-12-21T04:09:00.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5510
