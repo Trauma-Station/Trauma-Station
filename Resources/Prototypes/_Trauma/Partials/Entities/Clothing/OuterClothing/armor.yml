@@ -1,6 +1,168 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  id: ClothingOuterArmorBase
+  components:
+  - type: ArmorDurability
+    maxHealth: 100
+    maxDamagePerHit: 100
+    wearModifiers:
+      Ballistic: 1
+      Piercing: 1
+      Slash: 0.5
+      Blunt: 0.75
+      Heat: 0.5
+  - type: Durability
+    damageProbability: 1
+    deleteOnDestroyed: false
+    durabilityThresholds:
+      0: Pristine
+      25: Worn
+      50: Damaged
+      75: Broken
+      100: Destroyed
+  - type: Armor
+    coverage:
+    - Torso
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+  - type: ExplosionResistance
+    damageCoefficient: 0.75
+
+- type: entity
+  id: ClothingOuterArmorBulletproof
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.1
+      OrganDamage: 0.1
+      BoneDamage: 0.1
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Piercing: 0.8
+        Ballistic: 0.3
+      flatReductions:
+        Ballistic: 3
+  - type: ExplosionResistance
+    damageCoefficient: 0.65
+
+- type: entity
+  id: ClothingOuterArmorReflective
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+  - type: Reflect
+    reflectProb: 0.8
+
+- type: entity
+  id: ClothingOuterArmorCaptainCarapace
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Piercing: 0.6
+        Ballistic: 0.3
+  - type: ExplosionResistance
+    damageCoefficient: 0.3
+
+- type: entity
+  id: ClothingOuterVestWeb
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    traumaDeductions:
+      Dismemberment: 0.3
+      OrganDamage: 0.3
+      BoneDamage: 0.3
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Piercing: 0.7
+        Ballistic: 0.3
+      flatReductions:
+        Ballistic: 3
+
+- type: entity
+  id: ClothingOuterVestWebElite
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Piercing: 0.7
+        Ballistic: 0.8
+  - type: ExplosionResistance
+    damageCoefficient: 0.3
+  - type: FireProtection
+    reduction: 1
+
+- type: entity
+  id: ClothingOuterVestWebMerc
+  components:
+  - type: ModifyDelayedKnockdown
+    delayDelta: 2.25
+    knockdownTimeDelta: -2.25
+  - type: StaminaResistance
+    damageCoefficient: 0.65
+  - type: Armor
+    coverage:
+    - Torso
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Ballistic: 0.5
+      flatReductions:
+        Ballistic: 3
+
+- type: entity
+  id: ClothingOuterArmorRaid
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    - Arm
+    - Hand
+    - Leg
+    - Foot
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Ballistic: 0.3
+      flatReductions:
+        Ballistic: 3
+
+- type: entity
   id: ClothingOuterArmorRiot
   components:
   - type: Armor
@@ -9,8 +171,134 @@
         Blunt: 0.35
         Slash: 0.35
         Piercing: 0.35
+    coverage:
+    - Torso
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+  - type: ExplosionResistance
+    damageCoefficient: 0.75
   - type: StaminaResistance
     damageCoefficient: 0.4
   - type: ClothingSpeedModifier
     walkModifier: 0.85
     sprintModifier: 0.85
+
+- type: entity
+  id: ClothingOuterArmorCult
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    - Tail
+    - Arm
+    - Leg
+    traumaDeductions:
+      Dismemberment: 0.33
+      OrganDamage: 0.33
+      BoneDamage: 0.33
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Ballistic: 0.5
+  - type: ExplosionResistance
+    damageCoefficient: 0.75
+
+- type: entity
+  id: ClothingOuterArmorHeavy
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    - Arm
+    - Hand
+    - Leg
+    - Foot
+    - Tail
+    traumaDeductions:
+      Dismemberment: 1
+      OrganDamage: 1
+      BoneDamage: 1
+      VeinsDamage: 1
+    modifiers:
+      coefficients:
+        Ballistic: 0.2
+      flatReductions:
+        Ballistic: 3
+  - type: ExplosionResistance
+    damageCoefficient: 0.4
+
+- type: entity
+  id: ClothingOuterArmorMagusblue
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Ballistic: 0.4
+      flatReductions:
+        Ballistic: 3
+  - type: ExplosionResistance
+    damageCoefficient: 0.4
+
+- type: entity
+  id: ClothingOuterArmorChangeling
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    - Arm
+    - Hand
+    - Leg
+    - Foot
+    - Tail
+    - Wings
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Ballistic: 0.5
+  - type: ExplosionResistance
+    damageCoefficient: 0.4
+
+- type: entity
+  id: ClothingOuterArmorBone
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: -1
+      OrganDamage: -1
+      BoneDamage: 1
+      VeinsDamage: -1
+  - type: ExplosionResistance
+    damageCoefficient: 0.35
+
+- type: entity
+  id: ClothingOuterArmorPodWars
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.27
+      OrganDamage: 0.27
+      BoneDamage: 0.27
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Piercing: 0.3
