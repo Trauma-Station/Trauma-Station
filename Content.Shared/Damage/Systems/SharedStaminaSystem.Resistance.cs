@@ -19,7 +19,7 @@ public partial class SharedStaminaSystem
 
     private void OnGetResistance(Entity<StaminaResistanceComponent> ent, ref BeforeStaminaDamageEvent args)
     {
-        // <Trauma> - resistance falls off with armor durability
+        // <Trauma> - Resistance falls off with armor durability
         var scaleEv = new ArmorProtectionScaleEvent();
         RaiseLocalEvent(ent, ref scaleEv);
         args.Value *= scaleEv.Apply(ent.Comp.DamageCoefficient);

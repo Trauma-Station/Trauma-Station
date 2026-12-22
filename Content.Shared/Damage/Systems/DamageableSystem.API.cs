@@ -207,7 +207,7 @@ public sealed partial class DamageableSystem
                 // <Trauma> - Armor durability
                 var modifiedEv = new AttackDamageModifiedEvent();
                 RaiseLocalEvent(ref modifiedEv);
-                // </Trauma> - Armor durability
+                // </Trauma>
             }
             // </Shitmed>
 
