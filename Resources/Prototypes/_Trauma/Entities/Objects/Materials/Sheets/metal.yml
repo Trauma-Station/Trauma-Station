@@ -9,3 +9,60 @@
     state: steel_2
   - type: Stack
     count: 15
+
+- type: entity
+  parent: [ SheetMetalBase, BaseEngineeringContraband ]
+  id: SheetLead
+  name: lead
+  description: An extremely radiation resistant alloy of phoron and lead, quite expensive as well. Alive and healthy engineer's favorite.
+  suffix: Full
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Lead: 100
+  - type: Stack
+    stackType: Lead
+    baseLayer: base
+    layerStates:
+    - plastitanium
+    - plastitanium_2
+    - plastitanium_3
+  - type: Sprite
+    state: plastitanium_3
+    layers:
+    - state: plastitanium_3
+      map: ["base"]
+  - type: Item
+    heldPrefix: lead
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Lead
+        Quantity: 15
+      - ReagentId: Plasma
+        Quantity: 5
+
+- type: entity
+  parent: SheetLead
+  id: SheetLead10
+  name: lead
+  suffix: 10
+  components:
+  - type: Sprite
+    state: plastitanium
+  - type: Stack
+    stackType: Lead
+    count: 10
+
+- type: entity
+  parent: SheetLead
+  id: SheetLead1
+  name: lead
+  suffix: Single
+  components:
+  - type: Sprite
+    state: plastitanium
+  - type: Stack
+    stackType: Lead
+    count: 1

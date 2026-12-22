@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Sprited by @asardonicsailor (discord)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "full"
+    },
+    {
+      "name": "lead_construct-0"
+    },
+    {
+      "name": "lead_construct-1"
+    },
+    {
+      "name": "lead_construct-2"
+    },
+    {
+      "name": "lead_construct-3"
+    },
+    {
+      "name": "lead_construct-4"
+    },
+    {
+      "name": "lead_construct-5"
+    },
+    {
+      "name": "lead0",
+      "directions": 4
+    },
+    {
+      "name": "lead1",
+      "directions": 4
+    },
+    {
+      "name": "lead2",
+      "directions": 4
+    },
+    {
+      "name": "lead3",
+      "directions": 4
+    },
+    {
+      "name": "lead4",
+      "directions": 4
+    },
+    {
+      "name": "lead5",
+      "directions": 4
+    },
+    {
+      "name": "lead6",
+      "directions": 4
+    },
+    {
+      "name": "lead7",
+      "directions": 4
+    }
+  ]
+}
