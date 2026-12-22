@@ -66,6 +66,9 @@
   - type: DelayedGhostRole
     job: Detective
     name: ghost-role-information-reinforcement-detective-name
+    rules: role-type-security-aligned-rules
+    mindRoles:
+    - MindRoleSecurityAligned
   - type: GhostCharacterSpawner
     components:
     - type: Loadout
@@ -84,6 +87,9 @@
   - type: DelayedGhostRole
     job: SecurityOfficer
     name: ghost-role-information-reinforcement-sec-name
+    rules: role-type-security-aligned-rules
+    mindRoles:
+    - MindRoleSecurityAligned
   - type: GhostCharacterSpawner
     components:
     - type: Loadout
@@ -185,6 +191,8 @@
   - type: DelayedGhostRole
     job: SecurityCadet
     name: ghost-role-information-reinforcement-cadet-name
+    mindRoles:
+    - MindRoleSecurityAligned
   - type: GhostCharacterSpawner
     components:
     - type: Loadout
