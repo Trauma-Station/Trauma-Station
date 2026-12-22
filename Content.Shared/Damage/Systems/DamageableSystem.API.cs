@@ -1,5 +1,5 @@
 // <Trauma>
-using Content.Medical.Common.Body;
+using Content.Trauma.Common.Armor;
 using Content.Medical.Common.Damage;
 using Content.Medical.Common.Targeting;
 // </Trauma>
@@ -204,6 +204,10 @@ public sealed partial class DamageableSystem
                 var ev = new DamageModifyEvent(ent, modified, origin);
                 RaiseLocalEvent(ent, ev);
                 modified = ev.Damage;
+                // <Trauma> - Armor durability
+                var modifiedEv = new AttackDamageModifiedEvent();
+                RaiseLocalEvent(ref modifiedEv);
+                // </Trauma> - Armor durability
             }
             // </Shitmed>
 
@@ -237,6 +241,11 @@ public sealed partial class DamageableSystem
                 interruptsDoAfters, targetPart, partMultiplier, ignoreBlockers, splitDamage, canMiss, increaseOnly) +
                 ApplyDamageToBodyParts(ent, vitalDamage, origin, ignoreResistances,
                 interruptsDoAfters, TargetBodyPart.Vital, partMultiplier, ignoreBlockers, splitDamage, canMiss, increaseOnly);
+
+            // <Trauma> - Armor durability
+            var modifiedEv = new AttackDamageModifiedEvent();
+            RaiseLocalEvent(ref modifiedEv);
+            // </Trauma>
 
             var ev = new DamageDealtEvent(damage, origin, interruptsDoAfters, ignoreBlockers, damage);
             RaiseLocalEvent(ent, ref ev);

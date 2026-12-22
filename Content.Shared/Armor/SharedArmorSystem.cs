@@ -67,6 +67,15 @@ public abstract partial class SharedArmorSystem : EntitySystem
 
         // apply penetration to base modifiers
         var modifierSet = DamageSpecifier.PenetrateArmor(component.Modifiers, args.Args.Damage.ArmorPenetration);
+        // <Trauma> - Armor durability
+        var durabilityEv = new ArmorDurabilityModifyEvent(args.Args.Damage, modifierSet, mult);
+        RaiseLocalEvent(uid, ref durabilityEv);
+        if (durabilityEv.Handled)
+        {
+            args.Args.Damage = durabilityEv.Damage;
+            return;
+        }
+        // </Trauma>
         if (mult >= 1f)
         {
             args.Args.Damage = DamageSpecifier.ApplyModifierSet(args.Args.Damage, modifierSet);
