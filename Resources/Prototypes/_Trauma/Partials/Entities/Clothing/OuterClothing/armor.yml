@@ -93,7 +93,7 @@
     damageCoefficient: 0.3
 
 - type: entity
-  parent: [ ClothingOuterArmorBase, TemperatureProtection, ClothingOuterStorageBase, BaseSyndicateContraband, AllowSuitStorageClothing ]
+  parent: [ ClothingOuterArmorBase, ClothingOuterStorageBase, BaseSyndicateContraband, AllowSuitStorageClothing ]
   id: ClothingOuterVestWeb
   components:
   - type: Armor
