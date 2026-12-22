@@ -3,6 +3,8 @@
 - type: entity
   id: Catwalk
   components:
+  - type: PlacementReplacement
+    key: catwalks
   - type: Construction
     graph: Catwalk
     node: catwalk

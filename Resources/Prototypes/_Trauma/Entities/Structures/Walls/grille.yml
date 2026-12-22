@@ -7,7 +7,7 @@
   description: A flimsy framework of rusted steel rods.
   components:
   - type: Sprite
-    layers: !Clear
+    layers:
     - state: rustfull
     - state: electrified
       sprite: Effects/electricity.rsi
@@ -46,7 +46,7 @@
   description: A flimsy framework of rusted steel rods.
   components:
   - type: Sprite
-    layers: !Clear
+    layers:
     - state: rustdiagonal0
     - state: electrified_diagonal
       sprite: Effects/electricity.rsi
@@ -81,7 +81,7 @@
   description: A flimsy framework of melted steel rods.
   components:
   - type: Sprite
-    layers: !Clear
+    layers:
     - state: meltedfull
     - state: electrified
       sprite: Effects/electricity.rsi
@@ -120,7 +120,7 @@
   description: A flimsy framework of melted steel rods.
   components:
   - type: Sprite
-    layers: !Clear
+    layers:
     - state: melteddiagonal0
     - state: electrified_diagonal
       sprite: Effects/electricity.rsi
