@@ -4,6 +4,10 @@
   - type: Construction
     graph: Catwalk
     node: catwalk
+  - type: RustableSurface
+    transformsInto: RustMetalCatwalk
+  - type: CosmicCorruptible
+    convertTo: MeltedMetalCatwalk
   - type: Destructible
     thresholds: !Clear
     - trigger:
