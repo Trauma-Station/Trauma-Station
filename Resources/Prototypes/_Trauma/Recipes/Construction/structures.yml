@@ -1,4 +1,6 @@
-﻿- type: construction
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: construction
   parent: Catwalk
   id: MetalCatwalk
   targetNode: metalCatwalk
