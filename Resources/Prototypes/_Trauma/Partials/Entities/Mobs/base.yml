@@ -1,0 +1,33 @@
+- type: entity
+  id: BaseControllable
+  components:
+  - type: Telescope
+  - type: LanguageSpeaker
+  - type: CollectiveMind
+  - type: SpecialAnimationViewer
+  - type: Penetratable
+    penetrateDamage: 15 # Kill million mices
+    damagePenalty: 0.05
+  - type: AnimatedEmotes
+  - type: Viewcone
+  - type: ViewconeOccludable # if it can move, you probably can't remember it forever?
+    useMemory: false # forgor
+  - type: ViewconeFootstepsEffect # if you can hear it move you will see steps effects on screen
+
+- type: entity
+  id: MobDamageable
+  components:
+  - type: HealthExaminable
+    examinableTypes:
+    - Ballistic
+
+- type: entity
+  id: MobCombat
+  components:
+  - type: ViewconeMeleeEffect
+
+- type: entity
+  id: MobNightVision
+  components:
+  - type: NightVision
+    action: ActionToggleNightVision
