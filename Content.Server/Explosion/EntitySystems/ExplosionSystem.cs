@@ -133,7 +133,7 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
 
     private void OnGetResistance(EntityUid uid, ExplosionResistanceComponent component, ref GetExplosionResistanceEvent args)
     {
-        // <Trauma> - resistance falls off with armor durability
+        // <Trauma> - Resistance falls off with armor durability
         var coefficient = component.DamageCoefficient;
         if (component.Modifiers.TryGetValue(args.ExplosionPrototype, out var modifier))
             coefficient *= modifier;
