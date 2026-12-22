@@ -181,7 +181,6 @@ public sealed partial class DamageableSystem
                 modified = DamageSpecifier.ApplyModifierSet(modified,
                     DamageSpecifier.PenetrateArmor(modifierSet, modified.ArmorPenetration)); // Goob edit
 
-            // <Shitmed>
             if (_part.GetPartType(ent) is {} target)
             {
                 if (_body.GetBody(ent) is {} body)
@@ -204,12 +203,9 @@ public sealed partial class DamageableSystem
                 var ev = new DamageModifyEvent(ent, modified, origin);
                 RaiseLocalEvent(ent, ev);
                 modified = ev.Damage;
-                // <Trauma> - Armor durability
                 var modifiedEv = new AttackDamageModifiedEvent();
                 RaiseLocalEvent(ref modifiedEv);
-                // </Trauma>
             }
-            // </Shitmed>
 
             if (increaseOnly)
             {

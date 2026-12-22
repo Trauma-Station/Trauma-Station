@@ -13,6 +13,10 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
 {
     [Dependency] private DurabilitySystem _durability = default!;
 
+    [Dependency] private EntityQuery<ArmorDurabilityComponent> _query;
+    [Dependency] private EntityQuery<ArmorComponent> _armorQuery;
+    [Dependency] private EntityQuery<DurabilityComponent> _durabilityQuery;
+
     /// <summary>
     /// Wear collected from the current attack, which can hit several body parts.
     /// </summary>
@@ -29,7 +33,7 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnModify(Entity<ArmorDurabilityComponent> ent, ref ArmorDurabilityModifyEvent args)
     {
-        if (!TryComp<ArmorComponent>(ent, out var armor))
+        if (!_armorQuery.TryComp(ent, out var armor))
             return;
 
         var scale = GetProtectionScale(ent) * args.Multiplier;
@@ -64,7 +68,7 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
 
     private float GetProtectionScale(Entity<ArmorDurabilityComponent> ent)
     {
-        if (!TryComp<DurabilityComponent>(ent, out var durability))
+        if (!_durabilityQuery.TryComp(ent, out var durability))
             return 1f;
 
         var health = Math.Clamp(1f - durability.Damage.Float() / ent.Comp.MaxHealth, 0f, 1f);
@@ -81,7 +85,7 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
     {
         foreach (var (uid, wear) in _pending)
         {
-            if (TryComp<ArmorDurabilityComponent>(uid, out var comp))
+            if (_query.TryComp(uid, out var comp))
                 _durability.DamageEntity(uid, Math.Min(wear, comp.MaxDamagePerHit));
         }
 
@@ -93,7 +97,7 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
     {
         foreach (var armor in ent.Comp.Covered)
         {
-            if (TryComp<ArmorDurabilityComponent>(armor, out var comp))
+            if (_query.TryComp(armor, out var comp))
                 AddWear((armor, comp), args.Damage);
         }
     }
