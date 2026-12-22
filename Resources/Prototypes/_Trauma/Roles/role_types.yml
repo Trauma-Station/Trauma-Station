@@ -9,5 +9,5 @@
 - type: roleType
   id: SecurityAligned
   name: role-type-security-aligned-name
-  color: '#590C07' #Might want a better color, this is secoff jumpsuit color & it blends in with ss14 interface
+  color: '#DE3A3A' #Might want a better color, this is secoff jumpsuit color & it blends in with ss14 interface
   symbol: "🛡"
