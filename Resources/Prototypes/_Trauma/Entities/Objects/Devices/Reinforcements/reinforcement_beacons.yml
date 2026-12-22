@@ -191,6 +191,7 @@
   - type: DelayedGhostRole
     job: SecurityCadet
     name: ghost-role-information-reinforcement-cadet-name
+    rules: role-type-security-aligned-rules
     mindRoles:
     - MindRoleSecurityAligned
   - type: GhostCharacterSpawner
