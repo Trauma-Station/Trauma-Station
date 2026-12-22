@@ -1,0 +1,121 @@
+﻿- type: constructionGraph
+  id: Catwalk
+  graph: !Clear
+  - node: start
+    edges:
+    - to: catwalk
+      completed:
+      - !type:SnapToGrid
+        southRotation: true
+      steps:
+      - material: MetalRod
+        amount: 1
+    - to: metalCatwalk
+      completed:
+      - !type:SnapToGrid
+        southRotation: true
+      steps:
+      - material: MetalRod
+        amount: 1
+
+  - node: catwalk
+    entity: Catwalk
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 1
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Cutting
+    - to: metalCatwalk
+      steps:
+      - tool: Screwing
+        doAfter: 0.25
+    - to: meltedMetalCatwalk
+      steps:
+      - tool: Welding
+        doAfter: 0.5
+
+  - node: metalCatwalk
+    entity: MetalCatwalk
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Cutting
+    - to: catwalk
+      steps:
+      - tool: Screwing
+        doAfter: 0.25
+    - to: meltedMetalCatwalk
+      steps:
+      - tool: Welding
+        doAfter: 0.5
+
+  - node: rustCatwalk
+    entity: RustCatwalk
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Cutting
+    - to: catwalk
+      steps:
+      - tool: Welding
+    - to: catwalk
+      steps:
+      - tool: Brushing
+        doAfter: 0.25
+    - to: rustMetalCatwalk
+      steps:
+      - tool: Screwing
+        doAfter: 0.25
+
+  - node: rustMetalCatwalk
+    entity: RustMetalCatwalk
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Cutting
+    - to: metalCatwalk
+      steps:
+      - tool: Welding
+    - to: metalCatwalk
+      steps:
+      - tool: Brushing
+        doAfter: 0.25
+    - to: rustCatwalk
+      steps:
+      - tool: Screwing
+        doAfter: 0.25
+
+  - node: meltedMetalCatwalk
+    entity: MeltedMetalCatwalk
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Cutting
+    - to: metalCatwalk
+      steps:
+      - tool: Welding
+        doAfter: 0.5

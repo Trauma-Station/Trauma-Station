@@ -1,0 +1,55 @@
+﻿- type: entity
+  parent: Catwalk
+  id: MetalCatwalk
+  name: full-metal catwalk
+  description: A catwalk for easier EVA maneuvering and cable placement. This one has no warning line, dangerous!
+  components:
+  - type: Sprite
+    sprite: _Trauma/Structures/metalcatwalk.rsi
+  - type: Icon
+    sprite: _Trauma/Structures/metalcatwalk.rsi
+  - type: Construction
+    graph: Catwalk
+    node: metalCatwalk
+
+- type: entity
+  parent: Catwalk
+  id: RustCatwalk
+  name: rusty catwalk
+  description: A catwalk for easier EVA maneuvering and cable placement. This one is corroded.
+  components:
+  - type: Sprite
+    sprite: _Trauma/Structures/rustcatwalk.rsi
+  - type: Icon
+    sprite: _Trauma/Structures/rustcatwalk.rsi
+  - type: Construction
+    graph: Catwalk
+    node: rustCatwalk
+
+- type: entity
+  parent: Catwalk
+  id: RustMetalCatwalk
+  name: rusty full-metal catwalk
+  description: A catwalk for easier EVA maneuvering and cable placement. This one is corroded and has no warning line, extremely dangerous!
+  components:
+  - type: Sprite
+    sprite: _Trauma/Structures/rustmetalcatwalk.rsi
+  - type: Icon
+    sprite: _Trauma/Structures/rustmetalcatwalk.rsi
+  - type: Construction
+    graph: Catwalk
+    node: rustMetalCatwalk
+
+- type: entity
+  parent: Catwalk
+  id: MeltedMetalCatwalk
+  name: melted full-metal catwalk
+  description: A catwalk for easier EVA maneuvering and cable placement. This one is melted and the warning line was burned off, very dangerous!
+  components:
+  - type: Sprite
+    sprite: _Trauma/Structures/meltedmetalcatwalk.rsi
+  - type: Icon
+    sprite: _Trauma/Structures/meltedmetalcatwalk.rsi
+  - type: Construction
+    graph: Catwalk
+    node: meltedMetalCatwalk

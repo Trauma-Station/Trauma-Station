@@ -1,0 +1,4 @@
+﻿- type: construction
+  parent: Catwalk
+  id: MetalCatwalk
+  targetNode: metalCatwalk
