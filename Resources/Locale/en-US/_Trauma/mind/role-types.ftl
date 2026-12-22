@@ -12,4 +12,4 @@ role-type-animal-name = Animal
 role-type-animal-color = #51dd26
 
 role-type-security-aligned-name = Security Aligned
-role-type-security-aligned-color = #590C07
+role-type-security-aligned-color = #DE3A3A
