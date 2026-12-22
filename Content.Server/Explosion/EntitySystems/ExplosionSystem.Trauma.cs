@@ -5,6 +5,7 @@ using Content.Shared.Body;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Explosion;
+using Content.Trauma.Common.Armor;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Explosion.EntitySystems;
@@ -51,7 +52,14 @@ public sealed partial class ExplosionSystem
                 : damage;
 
             partDamage *= multipliers[i];
+
+            var wearEv = new ArmorExplosionWearEvent(damage * multipliers[i]);
+            RaiseLocalEvent(part, ref wearEv);
+
             _damageableSystem.ChangeDamage(part.Owner, partDamage, ignoreResistances: true, ignoreGlobalModifiers: true);
         }
+
+        var modifiedEv = new AttackDamageModifiedEvent();
+        RaiseLocalEvent(ref modifiedEv);
     }
 }

@@ -12,14 +12,16 @@ public sealed partial class ArmorDurabilityComponent : Component
     /// <summary>
     /// Armor HP when undamaged.
     /// </summary>
-    [DataField(required: true)]
-    public float MaxHealth;
+    [DataField]
+    public float MaxHealth = 100f;
 
     /// <summary>
-    /// Most armor HP a single attack can remove.
+    /// Most armor HP a single attack can remove. Generally, this should be the max hp of the armor,
+    /// but for stuff like carriers with multiple plates, you'd want it to not be able to be one shot, for example:
+    /// if it has 4 plates, make the max hit 25% of the total hp.
     /// </summary>
-    [DataField(required: true)]
-    public float MaxDamagePerHit;
+    [DataField]
+    public float MaxDamagePerHit = float.MaxValue;
 
     /// <summary>
     /// Protection is full at or above this fraction of HP.

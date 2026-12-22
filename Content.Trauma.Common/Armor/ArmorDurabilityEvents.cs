@@ -17,3 +17,21 @@ public record struct ArmorDurabilityModifyEvent(
 /// </summary>
 [ByRefEvent]
 public record struct AttackDamageModifiedEvent;
+
+/// <summary>
+/// Raised on armor to get how much of its protection is left.
+/// </summary>
+[ByRefEvent]
+public record struct ArmorProtectionScaleEvent(float Scale = 1f)
+{
+    /// <summary>
+    /// Weakens a resistance coefficient.
+    /// </summary>
+    public readonly float Apply(float coefficient) => coefficient < 1f ? 1f - (1f - coefficient) * Scale : coefficient;
+}
+
+/// <summary>
+/// Raised on a body part hit by an explosion, to wear down the armor covering it.
+/// </summary>
+[ByRefEvent]
+public record struct ArmorExplosionWearEvent(DamageSpecifier Damage);

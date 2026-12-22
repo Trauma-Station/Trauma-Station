@@ -4,8 +4,6 @@
   id: ClothingOuterArmorBase
   components:
   - type: ArmorDurability
-    maxHealth: 100
-    maxDamagePerHit: 100
     wearModifiers:
       Ballistic: 1
       Piercing: 1
@@ -15,6 +13,12 @@
   - type: Durability
     damageProbability: 1
     deleteOnDestroyed: false
+    examineTexts:
+      Pristine: armor-durability-pristine
+      Worn: armor-durability-worn
+      Damaged: armor-durability-damaged
+      Broken: armor-durability-broken
+      Destroyed: armor-durability-destroyed
     durabilityThresholds:
       0: Pristine
       25: Worn

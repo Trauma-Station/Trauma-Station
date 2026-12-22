@@ -1,3 +1,6 @@
+// <Trauma>
+using Content.Trauma.Common.Armor;
+// </Trauma>
 using System.Linq;
 using System.Numerics;
 using Content.Server.Administration.Logs;
@@ -130,9 +133,15 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
 
     private void OnGetResistance(EntityUid uid, ExplosionResistanceComponent component, ref GetExplosionResistanceEvent args)
     {
-        args.DamageCoefficient *= component.DamageCoefficient;
+        // <Trauma> - resistance falls off with armor durability
+        var coefficient = component.DamageCoefficient;
         if (component.Modifiers.TryGetValue(args.ExplosionPrototype, out var modifier))
-            args.DamageCoefficient *= modifier;
+            coefficient *= modifier;
+
+        var scaleEv = new ArmorProtectionScaleEvent();
+        RaiseLocalEvent(uid, ref scaleEv);
+        args.DamageCoefficient *= scaleEv.Apply(coefficient);
+        // </Trauma>
     }
 
     /// <inheritdoc/>

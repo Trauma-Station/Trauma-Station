@@ -1,3 +1,4 @@
+using Content.Medical.Shared.Body;
 using Content.Shared.Armor;
 using Content.Shared.Damage;
 using Content.Trauma.Common.Armor;
@@ -26,11 +27,10 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnModify(Entity<ArmorDurabilityComponent> ent, ref ArmorDurabilityModifyEvent args)
     {
-        if (!TryComp<DurabilityComponent>(ent, out var durability) || !TryComp<ArmorComponent>(ent, out var armor))
+        if (!TryComp<ArmorComponent>(ent, out var armor))
             return;
 
-        var health = Math.Clamp(1f - durability.Damage.Float() / ent.Comp.MaxHealth, 0f, 1f);
-        var scale = Math.Min(1f, health / ent.Comp.FullProtectionThreshold) * args.Multiplier;
+        var scale = GetProtectionScale(ent) * args.Multiplier;
 
         var ignoresAp = (armor.Modifiers.IgnoreArmorPierceFlags & (int) PartialArmorPierceFlags.Positive) != 0;
         var penetration = ignoresAp ? 0f : args.Damage.FlatArmorPenetration;
@@ -48,18 +48,25 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
             modifiers.Coefficients[type] = 1f - (1f - coefficient) * strength;
         }
 
-        var wear = 0f;
-        foreach (var (type, value) in args.Damage.DamageDict)
-        {
-            if (value > 0)
-                wear += value.Float() * ent.Comp.WearModifiers.GetValueOrDefault(type);
-        }
-
-        if (wear > 0f)
-            _pending[ent] = _pending.GetValueOrDefault(ent) + wear;
+        AddWear(ent, args.Damage);
 
         args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, modifiers);
         args.Handled = true;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnGetScale(Entity<ArmorDurabilityComponent> ent, ref ArmorProtectionScaleEvent args)
+    {
+        args.Scale *= GetProtectionScale(ent);
+    }
+
+    private float GetProtectionScale(Entity<ArmorDurabilityComponent> ent)
+    {
+        if (!TryComp<DurabilityComponent>(ent, out var durability))
+            return 1f;
+
+        var health = Math.Clamp(1f - durability.Damage.Float() / ent.Comp.MaxHealth, 0f, 1f);
+        return Math.Min(1f, health / ent.Comp.FullProtectionThreshold);
     }
 
     [SubscribeLocalEvent]
@@ -77,5 +84,28 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
         }
 
         _pending.Clear();
+    }
+
+    [SubscribeLocalEvent]
+    private void OnExplosionWear(Entity<CoveredPartComponent> ent, ref ArmorExplosionWearEvent args)
+    {
+        foreach (var armor in ent.Comp.Covered)
+        {
+            if (TryComp<ArmorDurabilityComponent>(armor, out var comp))
+                AddWear((armor, comp), args.Damage);
+        }
+    }
+
+    private void AddWear(Entity<ArmorDurabilityComponent> ent, DamageSpecifier damage)
+    {
+        var wear = 0f;
+        foreach (var (type, value) in damage.DamageDict)
+        {
+            if (value > 0)
+                wear += value.Float() * ent.Comp.WearModifiers.GetValueOrDefault(type);
+        }
+
+        if (wear > 0f)
+            _pending[ent] = _pending.GetValueOrDefault(ent) + wear;
     }
 }
