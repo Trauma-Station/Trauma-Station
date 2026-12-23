@@ -4,24 +4,6 @@
   name: gas mask
   description: A face-covering mask that can be connected to an air supply.
   components:
-  # <Trauma>
-  - type: Construction
-    graph: GasMaskHalf
-    node: start
-    deconstructionTarget: null
-  - type: DiseaseProtection
-    # higher protection for gas masks
-    incoming:
-      powerModifiers:
-        Aerial: -0.2
-      chanceMultipliers:
-        Aerial: 0.7
-    outgoing:
-      powerModifiers:
-        Aerial: -0.2
-      chanceMultipliers:
-        Aerial: 0.5
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/gas.rsi
   - type: Clothing
@@ -102,17 +84,6 @@
   name: syndicate gas mask
   description: A close-fitting tactical mask that can be connected to an air supply.
   components:
-  # <Trauma>
-  - type: Tag # For survial boxes
-    tags:
-    - PetWearable
-    - WhitelistChameleon
-    - SyndicateBreathMask
-  - type: IngestionBlocker
-    blockSmokeIngestion: true
-  - type: ViewconeModifier
-    angleModifier: 1.0
-    # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/gassyndicate.rsi
   - type: Clothing
@@ -135,14 +106,6 @@
   name: atmospheric gas mask
   description: Improved gas mask utilized by atmospheric technicians. It's flameproof!
   components:
-  # <Trauma>
-  - type: Tag
-    tags:
-    - HamsterWearable
-    - WhitelistChameleon
-    - GasMask
-    - Mask
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/gasatmos.rsi
   - type: Clothing
@@ -189,18 +152,6 @@
   name: explorer gas mask
   description: A military-grade gas mask that can be connected to an air supply.
   components:
-  # <Trauma>
-  - type: Tag
-    tags:
-    - HamsterWearable
-    - WhitelistChameleon
-    - GasMask
-    - Mask
-  - type: IngestionBlocker
-    blockSmokeIngestion: true
-  - type: ViewconeModifier
-    angleModifier: 0.90
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/gasexplorer.rsi
   - type: Clothing
@@ -221,20 +172,6 @@
   name: medical mask
   description: A close-fitting sterile mask that can be connected to an air supply.
   components:
-  # <Trauma>
-  - type: DiseaseProtection
-    # full protection if both people are wearing it
-    incoming:
-      powerModifiers:
-        Aerial: -0.4
-      chanceMultipliers:
-        Aerial: 0.5
-    outgoing:
-      powerModifiers:
-        Aerial: -0.6
-      chanceMultipliers:
-        Aerial: 0.5
-  # </Trauma>
   - type: Item
     size: Tiny
   - type: Sprite
@@ -259,21 +196,6 @@
   name: military-style medical mask
   description: A medical mask with a small layer of protection against damage and viruses, similar to the one used in the medical units of the first corporate war.
   components:
-  # <Trauma>
-  - type: IngestionBlocker
-    blockSmokeIngestion: true
-  - type: DiseaseProtection
-    incoming:
-      powerModifiers:
-        Aerial: -0.35
-      chanceMultipliers:
-        Aerial: 0.5
-    outgoing:
-      powerModifiers:
-        Aerial: -0.35
-      chanceMultipliers:
-        Aerial: 0.5
-  # </Trauma>
   - type: Item
     size: Tiny
   - type: Sprite
@@ -487,11 +409,6 @@
   name: muzzle
   description: To stop that awful noise.
   components:
-  # <Trauma>
-  - type: Tag
-    tags:
-    - Muzzle
-  # </Trauma>
   - type: Item
     size: Tiny
   - type: Sprite
@@ -549,10 +466,6 @@
   name: swat gas mask
   description: A elite issue Security gas mask.
   components:
-  # <Trauma>
-  - type: StealTarget
-    stealGroup: SwatGasMask
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/swat.rsi
   - type: Clothing
@@ -583,18 +496,6 @@
   name: mercenary gas mask
   description: Slightly outdated, but reliable military-style gas mask.
   components:
-  # <Trauma>
-  - type: IngestionBlocker
-    blockSmokeIngestion: true
-  - type: Tag
-    tags:
-    - HamsterWearable
-    - WhitelistChameleon
-    - GasMask
-    - Mask
-  - type: ViewconeModifier
-    angleModifier: 0.90
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/merc.rsi
   - type: Clothing
@@ -615,12 +516,6 @@
   name: ert gas mask
   description: The gas mask of the elite squad of the ERT.
   components:
-  # <Trauma>
-  - type: IngestionBlocker
-    blockSmokeIngestion: true
-  - type: ViewconeModifier
-    angleModifier: 1.0
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/ert.rsi
   - type: Clothing
@@ -651,22 +546,6 @@
   name: death squad gas mask
   description: A unique gas mask for the NT's most elite squad.
   components:
-  # <Trauma>
-  - type: DiseaseProtection
-    # full immunity
-    incoming:
-      powerModifiers:
-        Aerial: -1
-      chanceMultipliers:
-        Aerial: 0
-    outgoing:
-      powerModifiers:
-        Aerial: -1
-      chanceMultipliers:
-        Aerial: 0
-  - type: ViewconeModifier
-    angleModifier: 1.5
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/squadron.rsi
   - type: Clothing
@@ -694,20 +573,12 @@
   name: rat mask
   description: A mask of a rat that looks like a rat. Perhaps they will take you for a fellow rat.
   components:
-  # <Trauma>
-  - type: RatAccent
-    relayAccent: true
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/rat.rsi
   - type: Clothing
     sprite: Clothing/Mask/rat.rsi
   - type: Tag
     tags:
-    # <Trauma>
-    - CursedAnimalMask
-    - IPCMaskWearable
-    # </Trauma>
     - HamsterWearable
     - WhitelistChameleon
   - type: HideLayerClothing
@@ -721,15 +592,6 @@
   name: fox mask
   description: What does the fox say?
   components:
-  # <Trauma>
-  - type: Tag
-    tags:
-    - CursedAnimalMask
-    - WhitelistChameleon
-    - IPCMaskWearable
-  - type: FoxAccent
-    relayAccent: true
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/fox.rsi
   - type: Clothing
@@ -745,15 +607,6 @@
   name: bee mask
   description: For the queen!
   components:
-  # <Trauma>
-  - type: Tag
-    tags:
-    - CursedAnimalMask
-    - WhitelistChameleon
-    - IPCMaskWearable
-  - type: BeeAccent
-    relayAccent: true
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/bee.rsi
   - type: Clothing
@@ -769,15 +622,6 @@
   name: bear mask
   description: I'm a cloudy, cloudy, cloudy, I'm not a bear at all.
   components:
-  # <Trauma>
-  - type: Tag
-    tags:
-    - CursedAnimalMask
-    - WhitelistChameleon
-    - IPCMaskWearable
-  - type: BearAccent
-    relayAccent: true
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/bear.rsi
   - type: Clothing
@@ -793,15 +637,6 @@
   name: raven mask
   description: Where I am, death... or glitter.
   components:
-  # <Trauma>
-  - type: Tag
-    tags:
-    - CursedAnimalMask
-    - WhitelistChameleon
-    - IPCMaskWearable
-  - type: RavenAccent
-    relayAccent: true
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/raven.rsi
   - type: Clothing
@@ -817,15 +652,6 @@
   name: jackal mask
   description: It is better not to turn your back to the owner of the mask, it may bite.
   components:
-  # <Trauma>
-  - type: Tag
-    tags:
-    - CursedAnimalMask
-    - WhitelistChameleon
-    - IPCMaskWearable
-  - type: JackalAccent
-    relayAccent: true
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/jackal.rsi
   - type: Clothing
@@ -841,15 +667,6 @@
   name: bat mask
   description: A bloodsucker by night, and a cute, blinded beast by day.
   components:
-  # <Trauma>
-  - type: Tag
-    tags:
-    - CursedAnimalMask
-    - WhitelistChameleon
-    - IPCMaskWearable
-  - type: BatAccent
-    relayAccent: true
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/bat.rsi
   - type: Clothing
@@ -954,19 +771,6 @@
   name: italian moustache
   description: Made from authentic Italian moustache hairs. Gives the wearer an irresistable urge to gesticulate wildly.
   components:
-  # <Trauma>
-  - type: ReplacementAccent
-    accent: italian
-    relayAccent: true
-  - type: HandheldTranslator
-    spoken:
-    - SpaceItalian
-    understood:
-    - SpaceItalian
-    toggleOnInteract: false
-    setLanguageOnInteract: false
-    showInfoOnExamine: false
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/italian_moustache.rsi
   - type: Clothing
@@ -980,12 +784,6 @@
   name: ninja mask
   description: A close-fitting nano-enhanced mask that acts both as an air filter and a post-modern fashion statement.
   components:
-  # <Trauma>
-  - type: Tag
-    tags:
-    - WhitelistChameleon
-    - IPCMaskWearable
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/ninja.rsi
   - type: Clothing
@@ -1002,15 +800,6 @@
   name: welding gas mask
   description: A gas mask with built in welding goggles and face shield. Looks like a skull, clearly designed by a nerd.
   components:
-  # <Trauma>
-  - type: PhysicalComposition
-    materialComposition:
-      Steel: 150
-      Glass: 50
-  - type: HideLayerClothing
-    slots:
-    - Snout
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/Mask/welding-gas.rsi
     state: icon

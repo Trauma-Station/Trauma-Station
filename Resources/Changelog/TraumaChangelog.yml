@@ -17244,3 +17244,58 @@ Entries:
   id: 1857
   time: '2026-12-18T08:21:16.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5499
+- author: Endothermix
+  changes:
+  - type: Fix
+    message: Combat dampener skillchips no longer teach you martial arts.
+  id: 1858
+  time: '2026-12-19T01:03:21.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5515
+- author: q7i9vcws2
+  changes:
+  - type: Tweak
+    message: >-
+      Those with a command/sec role set to high priority get a higher chance to
+      be antag!
+  id: 1859
+  time: '2026-12-20T11:59:31.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5496
+- author: LordZirconium
+  changes:
+  - type: Add
+    message: >-
+      Added lead-lined reinforced walls, capable of blocking at least 3000 rads
+      completely, can be found around your local reactors.
+  - type: Add
+    message: >-
+      Added lead, a new material that is lead, found in a crate at any CE's
+      office or in lead-lined walls.
+  - type: Add
+    message: >-
+      Added secure radiation containment crates, which block all radiation
+      inside their storage.
+  - type: Tweak
+    message: Made rad shutters and blast doors 1000x better at resisting radiation.
+  id: 1860
+  time: '2026-12-20T22:16:19.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5519
+- author: LordZirconium
+  changes:
+  - type: Tweak
+    message: More wrecks and debris will spawn roundstart
+  id: 1861
+  time: '2026-12-21T04:09:00.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5510
+- author: LordZirconium
+  changes:
+  - type: Add
+    message: >-
+      Added new catwalk variants: full-metal, rusty, rusty full-metal and melted
+      full-metal.
+  - type: Add
+    message: Added rusty and melted grille variants.
+  - type: Tweak
+    message: Changed grille, catwalk, railing and chain-link fence textures.
+  id: 1862
+  time: '2026-12-23T19:00:46.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5525

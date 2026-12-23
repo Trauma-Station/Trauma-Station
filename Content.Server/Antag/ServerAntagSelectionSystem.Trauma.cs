@@ -1,5 +1,8 @@
 using Content.Server.GameTicking.Rules.Components;
 using Content.Shared.Antag.Components;
+using Content.Shared.Preferences;
+using Content.Shared.Roles;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Antag;
@@ -21,5 +24,31 @@ public sealed partial class ServerAntagSelectionSystem
         antag.AssignmentHandled = true; // don't do normal selection.
         GameTicker.StartGameRule(rule.AsNullable());
         return (rule, antag);
+    }
+
+    protected override float GetWeight(ICommonSession player)
+    {
+        if (!_pref.TryGetCachedPreferences(player.UserId, out var prefs))
+            return 1f;
+
+        var highestWeight = 1f;
+
+        foreach (var (jobId, priority) in prefs.SelectedCharacter.JobPriorities)
+        {
+            if (priority != JobPriority.High)
+                continue;
+
+            if (!Jobs.TryGetAllDepartments(jobId, out var depts))
+                continue;
+
+            foreach (var department in depts)
+            {
+                var departmentProto = ProtoMan.Index<DepartmentPrototype>(department);
+
+                highestWeight = Math.Max(highestWeight, departmentProto.AntagWeight);
+            }
+        }
+
+        return highestWeight;
     }
 }
