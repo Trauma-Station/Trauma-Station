@@ -1,0 +1,91 @@
+- type: entity
+  parent: [ ClothingOuterBaseMedium, ClothingOuterStorageBase, AllowSuitStorageClothing ]
+  id: ClothingOuterPlateCarrier
+  name: plate carrier
+  description: A vest built to hold armor plates. Not much use without them.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Armor/bulletproof.rsi # placeholder
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Armor/bulletproof.rsi
+  - type: Armor
+    coverage:
+    - Torso
+    modifiers:
+      coefficients: {}
+  - type: ArmorPlateCarrier
+  - type: Storage
+    maxItemSize: Small
+    grid:
+    - 0,0,7,1
+    whitelist:
+      components:
+      - ArmorPlate
+
+- type: entity
+  parent: BaseItem
+  id: ArmorPlateCeramic
+  name: ceramic armor plate
+  description: A ceramic plate for a plate carrier.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/metal.rsi # placeholder
+    state: steel
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,1
+  - type: ArmorPlate
+    staminaTransfer: 0.5
+    speedPenalty: 0.03
+  - type: Armor
+    coverageHidden: true
+    modifiers:
+      coefficients:
+        Ballistic: 0.5
+        Piercing: 0.6
+      flatReductions:
+        Ballistic: 5
+  - type: ArmorDurability
+    falloffExponent: 2
+    maxHealth: 60
+    maxDamagePerHit: 20
+    wearModifiers:
+      Ballistic: 1
+      Piercing: 1
+  - type: Durability
+    damageProbability: 1
+    deleteOnDestroyed: false
+    examineTexts:
+      Pristine: armor-durability-pristine
+      Worn: armor-durability-worn
+      Damaged: armor-durability-damaged
+      Broken: armor-durability-broken
+      Destroyed: armor-durability-destroyed
+    durabilityThresholds:
+      0: Pristine
+      15: Worn
+      30: Damaged
+      45: Broken
+      60: Destroyed
+
+- type: entity
+  parent: ArmorPlateCeramic
+  id: ArmorPlateSteel
+  name: steel armor plate
+  description: A heavy steel plate. It lasts, but you'll feel every hit.
+  components:
+  - type: ArmorPlate
+    staminaTransfer: 0.25
+    damageTransfer: 0.2
+    speedPenalty: 0.05
+  - type: Armor
+    modifiers:
+      coefficients:
+        Ballistic: 0.6
+        Piercing: 0.6
+      flatReductions:
+        Ballistic: 4
+  - type: ArmorDurability
+    maxDamagePerHit: 10
+    falloffExponent: 1

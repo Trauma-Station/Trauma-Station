@@ -12,6 +12,7 @@ namespace Content.Trauma.Shared.Armor;
 public sealed partial class ArmorDurabilitySystem : EntitySystem
 {
     [Dependency] private DurabilitySystem _durability = default!;
+    [Dependency] private ArmorPlateSystem _plates = default!;
 
     [Dependency] private EntityQuery<ArmorDurabilityComponent> _query;
     [Dependency] private EntityQuery<ArmorComponent> _armorQuery;
@@ -72,7 +73,7 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
             return 1f;
 
         var health = Math.Clamp(1f - durability.Damage.Float() / ent.Comp.MaxHealth, 0f, 1f);
-        return Math.Min(1f, health / ent.Comp.FullProtectionThreshold);
+        return MathF.Pow(Math.Min(1f, health / ent.Comp.FullProtectionThreshold), ent.Comp.FalloffExponent);
     }
 
     [SubscribeLocalEvent]
@@ -97,8 +98,9 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
     {
         foreach (var armor in ent.Comp.Covered)
         {
-            if (_query.TryComp(armor, out var comp))
-                AddWear((armor, comp), args.Damage);
+            var target = _plates.TryGetActivePlate(armor, out var plate) ? plate.Owner : armor;
+            if (_query.TryComp(target, out var comp))
+                AddWear((target, comp), args.Damage);
         }
     }
 

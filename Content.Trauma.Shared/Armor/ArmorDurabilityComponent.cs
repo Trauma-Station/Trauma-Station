@@ -36,4 +36,10 @@ public sealed partial class ArmorDurabilityComponent : Component
     /// </summary>
     [DataField(required: true)]
     public Dictionary<ProtoId<DamageTypePrototype>, float> WearModifiers = new();
+
+    /// <summary>
+    /// Shape of the falloff below the threshold. 1 is linear, higher drops more sharply.
+    /// </summary>
+    [DataField]
+    public float FalloffExponent = 1f;
 }
