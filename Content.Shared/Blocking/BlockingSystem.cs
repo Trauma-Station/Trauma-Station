@@ -1,4 +1,5 @@
 // <Trauma>
+using Content.Trauma.Common.Blocking;
 using Content.Trauma.Common.Knowledge;
 // </Trauma>
 using System.Linq;
@@ -355,8 +356,11 @@ public sealed partial class BlockingSystem : EntitySystem
         var fractionEv = new GetBlockFractionEvent(args.User, entity, fraction);
         RaiseLocalEvent(args.User, ref fractionEv);
         fraction = Math.Clamp(fractionEv.Fraction, 0f, 1f);
+        // Show protection at the current condition
+        var modifierEv = new GetShieldModifierEvent(GetBlockingModifier(entity), new DamageSpecifier(), new DamageSpecifier());
+        RaiseLocalEvent(entity, ref modifierEv);
+        var modifier = modifierEv.Modifiers;
         // </Trauma>
-        var modifier = GetBlockingModifier(entity);
 
         var msg = new FormattedMessage();
         msg.AddMarkupOrThrow(Loc.GetString("blocking-fraction-trauma", ("value", MathF.Round(fraction * 100, 1)))); // Trauma - use custom examine

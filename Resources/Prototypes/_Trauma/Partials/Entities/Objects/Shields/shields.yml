@@ -43,15 +43,76 @@
     passiveBlockModifier:
       flatReductions:
         Ballistic: 6
+  - type: ArmorDurability
+    maxHealth: 100
+    wearModifiers:
+      Ballistic: 1
+      Piercing: 1
+      Slash: 1
+      Blunt: 1
+      Heat: 1
+  - type: Durability
+    damageProbability: 1
+    durabilityThresholds:
+      0: Pristine
+      25: Worn
+      50: Damaged
+      75: Broken
+      100: Destroyed
 
 - type: entity
   abstract: true
   id: BaseRepairableShield
   components:
-  - type: Repairable
-    damage:
-      types:
-        Ballistic: -20
+  - !Remove type: Repairable
+  - type: ArmorDurability
+    maxHealth: 100
+    wearModifiers:
+      Ballistic: 1
+      Piercing: 1
+      Slash: 1
+      Blunt: 1
+      Heat: 1
+  - type: Durability
+    damageProbability: 1
+    repairTool: Welding
+    toolRepairAmount: 20, 20
+    fuelCost: 5
+    repairDoAfter: 3
+    examineTexts:
+      Pristine: armor-durability-pristine
+      Worn: armor-durability-worn
+      Damaged: armor-durability-damaged
+      Broken: armor-durability-broken
+      Destroyed: armor-durability-destroyed
+    durabilityThresholds:
+      0: Pristine
+      25: Worn
+      50: Damaged
+      75: Broken
+      100: Destroyed
+    onBreakEffects:
+    - !type:PlaySoundEffect
+      sound:
+        collection: MetalBreak
+    - !type:SpawnEntity
+      entity: SheetSteel1
+      number: 1
+      probability: 0.5
+    - !type:SpawnEntity
+      entity: SheetGlass1
+      number: 1
+      probability: 0.5
+
+- type: entity
+  id: BaseShieldDestructible
+  components:
+  - !Remove type: Destructible
+
+- type: entity
+  id: MakeshiftShield
+  components:
+  - !Remove type: Destructible
 
 - type: entity
   id: RiotShield

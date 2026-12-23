@@ -2,10 +2,14 @@
 
 using Content.Medical.Shared.Body;
 using Content.Shared.Armor;
+using Content.Shared.Blocking.Components;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Content.Trauma.Common.Armor;
+using Content.Trauma.Common.Blocking;
 using Content.Trauma.Shared.Durability;
 using Content.Trauma.Shared.Durability.Components;
+using Robust.Shared.Timing;
 
 namespace Content.Trauma.Shared.Armor;
 
@@ -13,7 +17,9 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
 {
     [Dependency] private DurabilitySystem _durability = default!;
     [Dependency] private ArmorPlateSystem _plates = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
+    [Dependency] private EntityQuery<BlockingComponent> _blockingQuery = default!;
     [Dependency] private EntityQuery<ArmorDurabilityComponent> _query;
     [Dependency] private EntityQuery<ArmorComponent> _armorQuery;
     [Dependency] private EntityQuery<DurabilityComponent> _durabilityQuery;
@@ -115,5 +121,44 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
 
         if (wear > 0f)
             _pending[ent] = _pending.GetValueOrDefault(ent) + wear;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnShieldModify(Entity<ArmorDurabilityComponent> ent, ref GetShieldModifierEvent args)
+    {
+        var scale = GetProtectionScale(ent);
+        var penetration = args.Damage.FlatArmorPenetration;
+
+        // make a new set, the original belongs to the shield
+        var modifiers = new DamageModifierSet();
+        foreach (var (type, flat) in args.Modifiers.FlatReductions)
+        {
+            modifiers.FlatReductions[type] = flat > 0f ? Math.Max(0f, flat - penetration) * scale : flat;
+        }
+
+        foreach (var (type, coefficient) in args.Modifiers.Coefficients)
+        {
+            modifiers.Coefficients[type] = coefficient < 1f ? 1f - (1f - coefficient) * scale : coefficient;
+        }
+
+        AddWear(ent, args.Split);
+        args.Modifiers = modifiers;
+        args.Handled = true;
+    }
+
+    /// <summary>
+    /// Direct damage to a shield wears it down too.
+    /// </summary>
+    [SubscribeLocalEvent]
+    private void OnShieldDamaged(Entity<ArmorDurabilityComponent> ent, ref DamageChangedEvent args)
+    {
+        if (_timing.ApplyingState
+            || !args.DamageIncreased
+            || args.DamageDelta is not { } delta
+            || !_blockingQuery.HasComp(ent))
+            return;
+
+        AddWear(ent, delta);
+        ApplyPendingWear();
     }
 }
