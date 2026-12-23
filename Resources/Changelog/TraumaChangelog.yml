@@ -17286,3 +17286,16 @@ Entries:
   id: 1861
   time: '2026-12-21T04:09:00.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5510
+- author: LordZirconium
+  changes:
+  - type: Add
+    message: >-
+      Added new catwalk variants: full-metal, rusty, rusty full-metal and melted
+      full-metal.
+  - type: Add
+    message: Added rusty and melted grille variants.
+  - type: Tweak
+    message: Changed grille, catwalk, railing and chain-link fence textures.
+  id: 1862
+  time: '2026-12-23T19:00:46.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5525
