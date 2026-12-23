@@ -6,7 +6,7 @@
   - type: PlacementReplacement
     key: catwalks
   - type: Construction
-    graph: Catwalk
+    graph: MetalCatwalk
     node: catwalk
   - type: RustableSurface
     transformsInto: RustMetalCatwalk

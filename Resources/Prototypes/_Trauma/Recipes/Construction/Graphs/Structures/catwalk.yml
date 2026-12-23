@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: constructionGraph
-  id: Catwalk
-  graph: !Clear
+  id: MetalCatwalk
+  start: start
+  graph:
   - node: start
     edges:
     - to: catwalk

@@ -2,4 +2,5 @@
 
 - type: construction
   id: Catwalk
+  graph: MetalCatwalk
   targetNode: catwalk

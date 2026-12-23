@@ -11,7 +11,7 @@
   - type: Icon
     sprite: _Trauma/Structures/metalcatwalk.rsi
   - type: Construction
-    graph: Catwalk
+    graph: MetalCatwalk
     node: metalCatwalk
 
 - type: entity
@@ -25,7 +25,7 @@
   - type: Icon
     sprite: _Trauma/Structures/rustcatwalk.rsi
   - type: Construction
-    graph: Catwalk
+    graph: MetalCatwalk
     node: rustCatwalk
 
 - type: entity
@@ -39,7 +39,7 @@
   - type: Icon
     sprite: _Trauma/Structures/rustmetalcatwalk.rsi
   - type: Construction
-    graph: Catwalk
+    graph: MetalCatwalk
     node: rustMetalCatwalk
 
 - type: entity
@@ -53,5 +53,5 @@
   - type: Icon
     sprite: _Trauma/Structures/meltedmetalcatwalk.rsi
   - type: Construction
-    graph: Catwalk
+    graph: MetalCatwalk
     node: meltedMetalCatwalk
