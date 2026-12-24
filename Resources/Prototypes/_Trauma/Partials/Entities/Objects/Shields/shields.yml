@@ -4,6 +4,9 @@
   abstract: true
   id: BaseShield
   components:
+  - type: ShieldRaise
+    speedModifier: 0.8
+    staminaPerSecond: 2.5
   - type: Deflection
     chance: 0.75
   - type: WeaponClass
@@ -119,6 +122,9 @@
 - type: entity
   id: RiotShield
   components:
+  - type: ShieldRaise
+    speedModifier: 0.7
+    staminaPerSecond: 4
   - type: ArmorDurability
     maxHealth: 150
     wearModifiers:
@@ -150,6 +156,8 @@
 - type: entity
   id: RiotLaserShield
   components:
+  - type: ShieldRaise
+    staminaPerSecond: 4
   - type: ArmorDurability
     wearModifiers:
       Ballistic: 1.3
@@ -176,6 +184,9 @@
 - type: entity
   id: RiotBulletShield
   components:
+  - type: ShieldRaise
+    speedModifier: 0.75
+    staminaPerSecond: 5
   - type: ArmorDurability
     maxHealth: 100
     wearModifiers:
@@ -205,6 +216,9 @@
 - type: entity
   id: WoodenBuckler
   components:
+  - type: ShieldRaise
+    speedModifier: 0.9
+    staminaPerSecond: 2
   - type: ArmorDurability
     maxHealth: 50
     wearModifiers:
@@ -234,6 +248,9 @@
 - type: entity
   id: CardShield
   components:
+  - type: ShieldRaise
+    speedModifier: 1
+    staminaPerSecond: 0.5
   - type: ArmorDurability
     maxHealth: 10
     wearModifiers:
@@ -274,6 +291,9 @@
 - type: entity
   id: MakeshiftShield
   components:
+  - type: ShieldRaise
+    speedModifier: 0.85
+    staminaPerSecond: 3.5
   - type: ArmorDurability
     maxHealth: 75
   - !Remove type: Destructible
@@ -302,6 +322,9 @@
 - type: entity
   id: WebShield
   components:
+  - type: ShieldRaise
+    speedModifier: 0.9
+    staminaPerSecond: 2
   - type: ArmorDurability
     maxHealth: 50
     wearModifiers:
@@ -330,6 +353,8 @@
 - type: entity
   id: ClockworkShield
   components:
+  - type: ShieldRaise
+    staminaPerSecond: 3
   - type: HeldSpeedModifier
     walkModifier: 0.9
     sprintModifier: 0.9
@@ -353,6 +378,9 @@
   id: MirrorShield
   categories: [ HideSpawnMenu ] # it isn't the real cult one
   components:
+  - type: ShieldRaise
+    speedModifier: 0.9
+    staminaPerSecond: 2
   - type: Parry
     parryExhaustionCost: 1.1
     reflectExhaustionCost: 0.05
