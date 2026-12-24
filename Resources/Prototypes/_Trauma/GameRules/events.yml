@@ -17,7 +17,7 @@
   id: BasicAntagEventsTrauma
   table: !type:AllSelector
     children:
-    - id: BloodWormSpawn
+    - id: BloodWormSpawn # Trauma - blood worm midround event
     #- id: CarpMigrationRule
     # TOOD: remove these if they fucking suck lmao
     - id: SingulothKnightsMidround

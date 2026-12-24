@@ -9,6 +9,8 @@ using Content.Shared.Tag;
 using Content.Shared.DoAfter;
 using Content.Shared.Actions;
 using Content.Shared.Projectiles;
+using Content.Shared.EntityTable;
+using Content.Shared.EntityTable.EntitySelectors;
 using Content.Trauma.Server.BloodWorm.Systems;
 using Content.Trauma.Shared.BloodWorm;
 using Content.Trauma.Shared.BloodWorm.Components;
@@ -24,6 +26,39 @@ namespace Content.IntegrationTests.Tests._Trauma.BloodWorm;
 public sealed class BloodWormTests : GameTest
 {
     private static readonly ProtoId<TagPrototype> DoorBumpOpener = "DoorBumpOpener";
+    private static readonly ProtoId<EntityTablePrototype> BasicAntagEvents = "BasicAntagEventsTrauma";
+
+    [Test]
+    public async Task BloodWormEventIsAddedToExistingEventPool()
+    {
+        var prototypes = Pair.Server.ResolveDependency<IPrototypeManager>();
+        await Server.WaitAssertion(() =>
+        {
+            var table = prototypes.Index(BasicAntagEvents);
+            Assert.That(table.Table, Is.TypeOf<AllSelector>());
+            var ids = ((AllSelector) table.Table).Children.OfType<EntSelector>().Select(selector => selector.Id.Id).ToArray();
+            Assert.That(ids.Count(id => id == "BloodWormSpawn"), Is.EqualTo(1));
+            Assert.That(ids, Does.Contain("SingulothKnightsMidround"));
+            Assert.That(ids, Does.Contain("MorphMidroundRule"));
+        });
+    }
+
+    [Test]
+    public async Task OnlyBloodWormSpeechBypassesSpeakerMastery()
+    {
+        var map = await Pair.CreateTestMap();
+        var entities = Pair.Server.ResolveDependency<IEntityManager>();
+        var languages = entities.System<LanguageSystem>();
+        await Server.WaitAssertion(() =>
+        {
+            var worm = entities.SpawnEntity("MobBloodWormHatchling", map.GridCoords);
+            var bloodWorm = languages.GetLanguagePrototype("BloodWorm")!;
+            var common = languages.GetLanguagePrototype("TauCetiBasic")!;
+            Assert.That(languages.ObfuscateSpeech("hello", bloodWorm, worm), Is.Not.EqualTo("hello"));
+            Assert.That(languages.ObfuscateSpeech("hello", common, worm), Is.EqualTo("hello"));
+            entities.DeleteEntity(worm);
+        });
+    }
 
     [Test]
     public async Task DeletingHostedWormDoesNotWakeDeletedNpc()
