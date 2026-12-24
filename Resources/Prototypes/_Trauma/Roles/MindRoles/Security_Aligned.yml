@@ -7,14 +7,3 @@
   components:
   - type: MindRole
     roleType: SecurityAligned
-
-- type: entity
-  parent: MindRoleSecurityAligned
-  id: MindRoleSecurityAlignedReinforcement
-  name: Security Aligned
-  components:
-  - type: RoleEffects
-    singleUse: true
-    added:
-    - !type:AddObjective
-      objective: SecurityAlignedObjective
