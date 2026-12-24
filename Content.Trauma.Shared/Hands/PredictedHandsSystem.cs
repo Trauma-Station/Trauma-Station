@@ -199,7 +199,7 @@ public sealed partial class PredictedHandsSystem : EntitySystem
 
         var ev = new NoDropCheckEvent();
         RaiseLocalEvent(entity.Owner, ref ev);
-        if (ev.Cancelled)
+        if (ev.Cancelled || HasComp<NoDropComponent>(entity))
         {
             args.Handled = true;
             return;
