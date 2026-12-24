@@ -23,3 +23,20 @@
       state: pickaxe
   - type: ClaimPointsCondition
     desc: objective-salvage-mine-desc
+
+- type: entity
+  parent: BaseObjective
+  id: SecurityAlignedObjective
+  name: Good Secoffs follow orders
+  description: Follow the orders of your Head of Security above all else, and enforce corporate law.
+  components:
+  - type: Objective
+    difficulty: 1
+    issuer: NanoTrasen
+    icon:
+      sprite: Objects/Weapons/Melee/stunbaton.rsi
+      state: stunbaton_nocell
+  - type: NotJobRequirement
+    jobs: [ SecurityOfficer, SecurityCadet, Detective, Warden ]
+    inverted: true
+  - type: SurviveCondition
