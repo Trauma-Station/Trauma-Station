@@ -1,4 +1,3 @@
-# Ported from Ganimed14 PR #400, commit 7c1c4b0a8c162927d8a53dfb93b0961616743e0b.
 blood-worm-target-no-blood = This target has no bloodstream.
 blood-worm-target-occupied = Another blood worm already occupies this host.
 blood-worm-target-is-worm = Blood worms cannot leech blood from each other.
@@ -39,6 +38,7 @@ objective-blood-worm-command-host-escape-description = At least {$count} blood w
 objective-blood-worm-reproduction-title = Reproduce the hive.
 objective-blood-worm-reproduction-description = Grow your brood to at least {$count} blood worms.
 language-BloodWorm-name = Blood Whisper
+chat-language-BloodWorm-name = Blood Whisper
 language-BloodWorm-description = The hissing language of blood worms, sounding like wet scraping and pulsing whispers.
 
 role-subtype-blood-worm = Blood Worm

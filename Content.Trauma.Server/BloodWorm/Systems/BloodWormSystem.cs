@@ -1,18 +1,20 @@
-// Ported from Ganimed14 PR #400, commit 7c1c4b0a8c162927d8a53dfb93b0961616743e0b (AGPL-3.0-or-later).
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 using Content.Trauma.Server.BloodWorm.Components;
 using Content.Trauma.Server.Language;
 using Content.Medical.Common.Damage;
 using Content.Medical.Common.Targeting;
 using Content.Shared.Traits.Assorted;
+using Content.Shared.Tag;
 using Content.Trauma.Common.Language;
 using Content.Trauma.Shared.Language.Events;
+using Content.Trauma.Shared.Knowledge.Systems;
 using Content.Shared.Body.Systems;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Mind;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.Systems;
 using Content.Server.Stunnable;
-using Content.Server.Weapons.Ranged.Systems;
 using Content.Trauma.Shared.BloodWorm;
 using Content.Trauma.Shared.BloodWorm.Components;
 using Content.Trauma.Common.Language.Components;
@@ -50,7 +52,6 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
 using System.Linq;
-using System.Numerics;
 using Robust.Shared.Timing;
 
 namespace Content.Trauma.Server.BloodWorm.Systems;
@@ -72,14 +73,17 @@ public sealed partial class BloodWormSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private StunSystem _stun = default!;
     [Dependency] private AlertsSystem _alerts = default!;
-    [Dependency] private GunSystem _gun = default!;
     [Dependency] private SharedRoleSystem _roles = default!;
     [Dependency] private LanguageSystem _language = default!;
+    [Dependency] private SharedKnowledgeSystem _knowledge = default!;
+    [Dependency] private TagSystem _tags = default!;
     [Dependency] private NpcFactionSystem _npcFaction = default!;
     [Dependency] private NPCSystem _npc = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     private readonly List<EntityUid> _pendingCocoonHatches = new();
     private static readonly ProtoId<NpcFactionPrototype> BloodWormFaction = "BloodWorm";
+    private static readonly ProtoId<TagPrototype> DoorBumpOpener = "DoorBumpOpener";
+    private static readonly EntProtoId BloodWormLanguageKnowledge = "LanguageBloodWorm";
     private static readonly ProtoId<DamageTypePrototype> BluntDamage = "Blunt";
     private static readonly ProtoId<DamageTypePrototype> AsphyxiationDamage = "Asphyxiation";
 
@@ -98,21 +102,12 @@ public sealed partial class BloodWormSystem : EntitySystem
         SubscribeLocalEvent<BloodWormHostComponent, DamageDealtEvent>(OnHostDamageDealt);
         SubscribeLocalEvent<BloodWormHostComponent, BleedModifierEvent>(OnHostBleedModifier);
 
-        SubscribeLocalEvent<BloodWormComponent, BloodWormLeechActionEvent>(OnLeechAction);
-        SubscribeLocalEvent<BloodWormComponent, BloodWormInvadeActionEvent>(OnInvadeAction);
         SubscribeLocalEvent<BloodWormComponent, BloodWormLeaveHostActionEvent>(OnLeaveActionFromWorm);
-        SubscribeLocalEvent<BloodWormComponent, BloodWormInjectActionEvent>(OnInjectActionFromWorm);
-        SubscribeLocalEvent<BloodWormComponent, BloodWormSpitActionEvent>(OnSpitActionFromWorm);
-        SubscribeLocalEvent<BloodWormComponent, BloodWormMatureActionEvent>(OnMatureAction);
-        SubscribeLocalEvent<BloodWormComponent, BloodWormReviveHostActionEvent>(OnReviveActionFromWorm);
 
-        SubscribeLocalEvent<BloodWormHostComponent, BloodWormLeaveHostActionEvent>(OnLeaveActionFromHost);
-        SubscribeLocalEvent<BloodWormHostComponent, BloodWormInjectActionEvent>(OnInjectActionFromHost);
-        SubscribeLocalEvent<BloodWormHostComponent, BloodWormSpitActionEvent>(OnSpitActionFromHost);
-        SubscribeLocalEvent<BloodWormHostComponent, BloodWormReviveHostActionEvent>(OnReviveActionFromHost);
 
         SubscribeLocalEvent<BloodWormComponent, BloodWormInvadeDoAfterEvent>(OnInvadeDoAfter);
         SubscribeLocalEvent<BloodWormComponent, BloodWormLeaveHostDoAfterEvent>(OnLeaveDoAfter);
+        SubscribeLocalEvent<BloodWormHostComponent, BloodWormLeaveHostDoAfterEvent>(OnHostLeaveDoAfter);
         SubscribeLocalEvent<BloodWormComponent, BloodWormLeechDoAfterEvent>(OnLeechDoAfter);
         SubscribeLocalEvent<BloodWormComponent, MeleeHitEvent>(OnWormMeleeHit);
 
@@ -193,6 +188,10 @@ public sealed partial class BloodWormSystem : EntitySystem
 
     private void OnMapInit(EntityUid uid, BloodWormComponent comp, MapInitEvent args)
     {
+        if (comp.Stage == BloodWormStage.Hatchling)
+            _tags.RemoveTag(uid, DoorBumpOpener);
+
+        UpdateHealthHud(comp, uid);
         comp.LastUpdate = _timing.CurTime;
         TryAddAction(uid, comp.LeechAction, ref comp.LeechActionEntity);
         TryAddAction(uid, comp.InvadeAction, ref comp.InvadeActionEntity);
@@ -314,101 +313,69 @@ public sealed partial class BloodWormSystem : EntitySystem
         args.HitEntities = args.HitEntities.Where(ent => ent != host).ToHashSet();
     }
 
-    private void OnLeechAction(EntityUid uid, BloodWormComponent comp, BloodWormLeechActionEvent args)
+    public bool CanStartLeech(EntityUid uid, EntityUid target)
     {
-        if (args.Handled)
-            return;
-
-        if (comp.LeechDoAfter != null)
-        {
-            _doAfter.Cancel(comp.LeechDoAfter);
-            comp.LeechDoAfter = null;
-            return;
-        }
+        if (!TryComp(uid, out BloodWormComponent? comp))
+            return false;
 
         if (comp.Host != null)
         {
             PopupToWorm(uid, comp, "blood-worm-cannot-while-hosted");
-            return;
+            return false;
         }
 
-        if (!TryComp(args.Target, out BloodstreamComponent? bloodstream))
+        if (!TryComp(target, out BloodstreamComponent? bloodstream))
         {
             _popup.PopupEntity(Loc.GetString("blood-worm-target-no-blood"), uid, uid);
-            return;
-        }
-
-        if (HasComp<BloodWormHostComponent>(args.Target))
-        {
-            _popup.PopupEntity(Loc.GetString("blood-worm-target-occupied"), uid, uid);
-            return;
-        }
-
-        if (HasComp<BloodWormComponent>(args.Target))
-        {
-            _popup.PopupEntity(Loc.GetString("blood-worm-target-is-worm"), uid, uid);
-            return;
-        }
-
-        if (!_solution.ResolveSolution(args.Target, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var bloodSolution))
-            return;
-
-        if ((float) bloodSolution.Volume <= 0f)
-        {
-            _popup.PopupEntity(Loc.GetString("blood-worm-target-empty"), uid, uid);
-            return;
-        }
-
-        StartLeechDoAfter(uid, args.Target, args.StartupDelay, args.DrainAmount, args.TickDelay, comp);
-        args.Handled = true;
-    }
-
-    private void OnInvadeAction(EntityUid uid, BloodWormComponent comp, BloodWormInvadeActionEvent args)
-    {
-        if (args.Handled)
-            return;
-
-        CancelLeech(comp);
-
-        if (comp.Host != null)
-            return;
-
-        var target = args.Target;
-
-        if (HasComp<SiliconComponent>(target))
-        {
-            _popup.PopupEntity(Loc.GetString("blood-worm-invade-no-silicon"), uid, uid);
-            return;
-        }
-
-        if (!HasComp<HumanoidProfileComponent>(target) || !TryComp(target, out BloodstreamComponent? bloodstream))
-        {
-            _popup.PopupEntity(Loc.GetString("blood-worm-invade-invalid"), uid, uid);
-            return;
-        }
-
-        if (!_mobState.IsDead(target))
-        {
-            _popup.PopupEntity(Loc.GetString("blood-worm-invade-only-dead"), uid, uid);
-            return;
+            return false;
         }
 
         if (HasComp<BloodWormHostComponent>(target))
         {
             _popup.PopupEntity(Loc.GetString("blood-worm-target-occupied"), uid, uid);
-            return;
+            return false;
         }
 
-        var doAfter = new DoAfterArgs(EntityManager, uid, args.Delay, new BloodWormInvadeDoAfterEvent(), uid, target: target)
+        if (HasComp<BloodWormComponent>(target))
         {
-            BreakOnMove = true,
-            BreakOnWeightlessMove = true,
-            BreakOnDamage = true,
-            AttemptFrequency = AttemptFrequency.StartAndEnd
-        };
+            _popup.PopupEntity(Loc.GetString("blood-worm-target-is-worm"), uid, uid);
+            return false;
+        }
 
-        _doAfter.TryStartDoAfter(doAfter);
-        args.Handled = true;
+        if (!_solution.ResolveSolution(target, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var bloodSolution))
+            return false;
+
+        if ((float) bloodSolution.Volume <= 0f)
+        {
+            _popup.PopupEntity(Loc.GetString("blood-worm-target-empty"), uid, uid);
+            return false;
+        }
+
+        return true;
+    }
+
+    public void SetLeechDoAfter(EntityUid uid, DoAfterId? id)
+    {
+        if (TryComp(uid, out BloodWormComponent? comp))
+            comp.LeechDoAfter = id;
+    }
+
+    public bool TryPrepareInvade(EntityUid uid, EntityUid target)
+    {
+        if (!TryComp(uid, out BloodWormComponent? comp))
+            return false;
+
+        CancelLeech(comp);
+
+        if (comp.Host != null)
+            return false;
+
+        if (HasComp<BloodWormHostComponent>(target))
+        {
+            _popup.PopupEntity(Loc.GetString("blood-worm-target-occupied"), uid, uid);
+            return false;
+        }
+        return true;
     }
 
     private void OnInvadeDoAfter(EntityUid uid, BloodWormComponent comp, BloodWormInvadeDoAfterEvent args)
@@ -443,20 +410,19 @@ public sealed partial class BloodWormSystem : EntitySystem
         args.Handled = true;
     }
 
-    private void OnLeaveActionFromHost(EntityUid uid, BloodWormHostComponent hostComp, BloodWormLeaveHostActionEvent args)
+    public bool CanLeaveHost(EntityUid host)
     {
-        if (args.Handled || !TryComp(hostComp.Worm, out BloodWormComponent? wormComp) || wormComp.Host is not { } host)
+        return TryComp<BloodWormHostComponent>(host, out var hostComp) &&
+               TryComp<BloodWormComponent>(hostComp.Worm, out var wormComp) && wormComp.Host == host;
+    }
+
+    public void TryLeaveHost(EntityUid host)
+    {
+        if (!TryComp<BloodWormHostComponent>(host, out var hostComp) ||
+            !TryComp<BloodWormComponent>(hostComp.Worm, out var wormComp) || wormComp.Host != host)
             return;
 
-        if (_mobState.IsDead(host))
-        {
-            LeaveHost(hostComp.Worm, wormComp, true);
-            args.Handled = true;
-            return;
-        }
-
-        StartLeaveDoAfter(hostComp.Worm, uid, host, args.Delay);
-        args.Handled = true;
+        LeaveHost(hostComp.Worm, wormComp, true);
     }
 
     private void StartLeaveDoAfter(EntityUid worm, EntityUid performer, EntityUid host, float delay)
@@ -482,142 +448,79 @@ public sealed partial class BloodWormSystem : EntitySystem
         LeaveHost(uid, comp, true);
     }
 
-    private void OnInjectActionFromWorm(EntityUid uid, BloodWormComponent comp, BloodWormInjectActionEvent args)
+    private void OnHostLeaveDoAfter(EntityUid uid, BloodWormHostComponent comp, BloodWormLeaveHostDoAfterEvent args)
     {
-        if (args.Handled || comp.Host is not { } host)
+        if (args.Handled || args.Cancelled)
             return;
 
-        CancelLeech(comp);
-        if (TryInject(uid, host, comp, args))
-            args.Handled = true;
+        args.Handled = true;
+        TryLeaveHost(uid);
     }
 
-    private void OnInjectActionFromHost(EntityUid uid, BloodWormHostComponent hostComp, BloodWormInjectActionEvent args)
+    public bool TryPrepareHealing(Entity<BloodWormResourceComponent> entity, float cost)
     {
-        if (args.Handled || !TryComp(hostComp.Worm, out BloodWormComponent? wormComp) || wormComp.Host is not { } host)
-            return;
+        if (!TryComp<BloodWormHostComponent>(entity, out var hostComp) ||
+            !TryComp<BloodWormComponent>(hostComp.Worm, out var wormComp) || wormComp.Host != entity.Owner)
+            return false;
 
-        if (TryInject(hostComp.Worm, host, wormComp, args))
-            args.Handled = true;
+        if (!TrySpendConsumedBlood((hostComp.Worm, wormComp), cost))
+        {
+            PopupToWorm(hostComp.Worm, wormComp, "blood-worm-out-of-blood");
+            return false;
+        }
+
+        entity.Comp.ConsumedBlood = wormComp.ConsumedBlood;
+        entity.Comp.BloodAmount = (int) MathF.Round(MathF.Max(wormComp.ConsumedBlood, 0f));
+        Dirty(entity);
+        return true;
     }
 
-    private bool TryInject(EntityUid worm, EntityUid host, BloodWormComponent comp, BloodWormInjectActionEvent args)
+    public bool TryPrepareSpit(Entity<BloodWormResourceComponent> entity, float cost)
     {
-        if (!TrySpendConsumedBlood((worm, comp), args.BloodCost))
+        var worm = entity.Owner;
+        if (TryComp<BloodWormHostComponent>(entity, out var hostComp))
+            worm = hostComp.Worm;
+
+        if (!TryComp<BloodWormComponent>(worm, out var comp))
+            return false;
+
+        if (worm == entity.Owner)
+            CancelLeech(comp);
+
+        if (!TrySpendBlood((worm, comp), cost))
         {
             PopupToWorm(worm, comp, "blood-worm-out-of-blood");
             return false;
         }
 
-        HealEntityTotalDamage(host, args.HealAmount);
-
-        if (args.BloodHealAmount > 0f && TryComp(host, out BloodstreamComponent? bloodstream))
-            _bloodstream.TryModifyBloodLevel((host, bloodstream), FixedPoint2.New(args.BloodHealAmount));
-
-        PopupToWorm(worm, comp, "blood-worm-inject-success");
+        entity.Comp.SpitBlood = comp.BloodResource;
+        Dirty(entity);
         return true;
     }
 
-    private void OnSpitActionFromWorm(EntityUid uid, BloodWormComponent comp, BloodWormSpitActionEvent args)
+    public bool TryPrepareMature(Entity<BloodWormResourceComponent> entity)
     {
-        if (args.Handled)
-            return;
-
-        CancelLeech(comp);
-        if (TrySpit(uid, comp, args))
-            args.Handled = true;
-    }
-
-    private void OnSpitActionFromHost(EntityUid uid, BloodWormHostComponent hostComp, BloodWormSpitActionEvent args)
-    {
-        if (args.Handled || !TryComp(hostComp.Worm, out BloodWormComponent? wormComp))
-            return;
-
-        if (TrySpit(hostComp.Worm, wormComp, args))
-            args.Handled = true;
-    }
-
-    private bool TrySpit(EntityUid worm, BloodWormComponent comp, BloodWormSpitActionEvent args)
-    {
-        if (!TrySpendBlood((worm, comp), args.BloodCost))
-        {
-            PopupToWorm(worm, comp, "blood-worm-out-of-blood");
+        if (!TryComp<BloodWormComponent>(entity, out var comp))
             return false;
-        }
-
-        var shooter = comp.Host ?? worm;
-        var projectile = Spawn(comp.SpitProjectile, Transform(shooter).Coordinates);
-        var direction = Transform(shooter).LocalRotation.ToWorldVec();
-        if (direction.LengthSquared() <= 0.0001f)
-            direction = new Vector2(1f, 0f);
-        else
-            direction = Vector2.Normalize(direction);
-
-        var targetPos = args.Target.ToMap(EntityManager, _transform).Position;
-        var shooterPos = Transform(shooter).Coordinates.ToMap(EntityManager, _transform).Position;
-        var toTarget = targetPos - shooterPos;
-        if (toTarget.LengthSquared() > 0.0001f)
-            direction = Vector2.Normalize(toTarget);
-
-        _gun.ShootProjectile(projectile, direction, Vector2.Zero, shooter, shooter, comp.SpitProjectileSpeed);
-        _audio.PlayPvs(comp.SpitSound, shooter);
-        return true;
-    }
-
-    private void OnMatureAction(EntityUid uid, BloodWormComponent comp, BloodWormMatureActionEvent args)
-    {
-        if (args.Handled)
-            return;
 
         CancelLeech(comp);
-
         if (comp.Host != null)
         {
-            _popup.PopupEntity(Loc.GetString("blood-worm-cannot-mature-in-host"), uid, uid);
-            return;
+            _popup.PopupEntity(Loc.GetString("blood-worm-cannot-mature-in-host"), entity, entity);
+            return false;
         }
 
-        if (!CanMature((uid, comp), notify: true))
-            return;
-
-        if (!TryGetCocoonPrototype(comp.Stage, out var cocoonProto))
-            return;
+        if (!CanMature((entity, comp), notify: true) || !TryGetCocoonPrototype(comp.Stage, out _))
+            return false;
 
         comp.ConsumedBlood = MathF.Max(0f, comp.ConsumedBlood - GetMatureCost(comp));
-        _audio.PlayPvs(comp.CocoonFormSound, uid);
-        TransformWorm(uid, comp, cocoonProto, grantBloodBonus: false);
-        args.Handled = true;
-    }
-
-    private void OnReviveActionFromWorm(EntityUid uid, BloodWormComponent comp, BloodWormReviveHostActionEvent args)
-    {
-        if (args.Handled || comp.Host is not { } host)
-            return;
-
-        CancelLeech(comp);
-        args.Handled = TryReviveHost(uid, host, comp);
-    }
-
-    private void OnReviveActionFromHost(EntityUid uid, BloodWormHostComponent hostComp, BloodWormReviveHostActionEvent args)
-    {
-        if (args.Handled || !TryComp(hostComp.Worm, out BloodWormComponent? wormComp))
-            return;
-
-        if (wormComp.Host is not { } host)
-            return;
-
-        args.Handled = TryReviveHost(hostComp.Worm, host, wormComp);
-    }
-
-    private bool TryReviveHost(EntityUid worm, EntityUid host, BloodWormComponent comp)
-    {
-        HealEntityTotalDamage(host, 150f);
-        if (_mobState.IsDead(host) && !HasComp<UnrevivableComponent>(host) &&
-            _mobThreshold.TryGetThresholdForState(host, MobState.Dead, out var threshold) &&
-            _mobThreshold.CheckVitalDamage(host) < threshold)
-            _mobState.ChangeMobState(host, MobState.Critical);
-        PopupToWorm(worm, comp, "blood-worm-revive-success");
         return true;
+    }
+
+    public void FinishMature(EntityUid uid)
+    {
+        if (TryComp<BloodWormComponent>(uid, out var comp) && TryGetCocoonPrototype(comp.Stage, out var cocoon))
+            TransformWorm(uid, comp, cocoon, grantBloodBonus: false);
     }
 
     public bool TryEnterHost(Entity<BloodWormComponent?> entity, EntityUid host)
@@ -654,6 +557,9 @@ public sealed partial class BloodWormSystem : EntitySystem
 
         _npcFaction.AddFaction((host, CompOrNull<NpcFactionMemberComponent>(host)), BloodWormFaction);
 
+        if (_knowledge.GetContainer(host) is { } brain && _knowledge.GetKnowledge(brain, BloodWormLanguageKnowledge) == null)
+            hostComp.GrantedLanguageKnowledge = _knowledge.EnsureKnowledge(brain, BloodWormLanguageKnowledge, 100, popup: false) != null;
+
         _language.UpdateEntityLanguages(host);
 
         if (_mind.TryGetMind(worm, out var wormMindId, out var wormMind))
@@ -668,6 +574,7 @@ public sealed partial class BloodWormSystem : EntitySystem
         _npc.SleepNPC(worm);
 
         comp.Host = host;
+        UpdateHealthHud(comp, worm);
 
         if (TryComp(host, out BloodstreamComponent? bloodstream) &&
             _solution.ResolveSolution(host, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var blood))
@@ -724,21 +631,28 @@ public sealed partial class BloodWormSystem : EntitySystem
                 wormMind.PreventGhosting = hostComp.WormMindPreventGhosting;
             }
 
-            if (hostComp.WormNpcWasAwake && !HasComp<ActorComponent>(worm))
+            if (hostComp.WormNpcWasAwake && !TerminatingOrDeleted(worm) && !HasComp<ActorComponent>(worm))
                 _npc.WakeNPC(worm);
 
             RemComp<BloodWormHostComponent>(host);
+            if (hostComp.GrantedLanguageKnowledge)
+                _knowledge.RemoveKnowledge(host, BloodWormLanguageKnowledge);
             _language.UpdateEntityLanguages(host);
         }
 
-        var container = _container.EnsureContainer<Container>(host, comp.HostContainerId);
-        _container.Remove(worm, container);
-        _transform.SetCoordinates(worm, Transform(host).Coordinates);
+        if (!TerminatingOrDeleted(worm))
+        {
+            var container = _container.EnsureContainer<Container>(host, comp.HostContainerId);
+            _container.Remove(worm, container);
+            _transform.SetCoordinates(worm, Transform(host).Coordinates);
+        }
 
         _audio.PlayPvs(comp.LeaveHostSound, host);
         _popup.PopupEntity(Loc.GetString("blood-worm-leave-host"), host, host);
         _mobState.ChangeMobState(host, MobState.Dead);
         comp.Host = null;
+        if (!TerminatingOrDeleted(worm))
+            UpdateHealthHud(comp, worm);
         RemCompDeferred<BloodWormInfectedComponent>(host);
         _alerts.ClearAlert(host, "BloodWormHealth");
         _alerts.ClearAlert(host, "BloodWormBlood");
@@ -757,6 +671,7 @@ public sealed partial class BloodWormSystem : EntitySystem
         newComp.SyntheticBloodConsumed = oldComp.SyntheticBloodConsumed;
         var bonus = grantBloodBonus ? 25f : 0f;
         newComp.BloodResource = MathF.Min(newComp.MaxBloodResource, oldComp.BloodResource + bonus);
+        UpdateHealthHud(newComp, newWorm);
 
         if (_mind.TryGetMind(oldWorm, out var oldMindId, out _))
             _mind.TransferTo(oldMindId, newWorm);
@@ -813,6 +728,7 @@ public sealed partial class BloodWormSystem : EntitySystem
         {
             newComp.ConsumedBlood = 0;
             newComp.SyntheticBloodConsumed = 0;
+            UpdateHealthHud(newComp, newWorm);
         }
     }
 
@@ -866,6 +782,7 @@ public sealed partial class BloodWormSystem : EntitySystem
         worm.Comp.SyntheticBloodConsumed += appliedSynth;
         worm.Comp.ConsumedBlood += normalAmount + appliedSynth;
         worm.Comp.BloodResource = MathF.Min(worm.Comp.MaxBloodResource, worm.Comp.BloodResource + amount * 0.2f);
+        UpdateHealthHud(worm.Comp, worm.Owner);
         AddLifetimeConsumedBlood(worm.Owner, worm.Comp, normalAmount + appliedSynth);
     }
 
@@ -943,6 +860,14 @@ public sealed partial class BloodWormSystem : EntitySystem
 
         var resource = EnsureComp<BloodWormResourceComponent>(target.Value);
         resource.BloodAmount = (int) MathF.Round(MathF.Max(comp.ConsumedBlood, 0f));
+        resource.SpitBlood = comp.BloodResource;
+        resource.ConsumedBlood = comp.ConsumedBlood;
+        resource.MatureCost = GetMatureCost(comp);
+        resource.CanMature = comp.Host == null && TryGetCocoonPrototype(comp.Stage, out _);
+        resource.MatureSound = comp.CocoonFormSound;
+        resource.SpitProjectile = comp.SpitProjectile;
+        resource.SpitProjectileSpeed = comp.SpitProjectileSpeed;
+        resource.SpitSound = comp.SpitSound;
         Dirty(target.Value, resource);
         _alerts.ShowAlert(target.Value, resource.BloodAlert);
 
@@ -953,32 +878,6 @@ public sealed partial class BloodWormSystem : EntitySystem
             var severity = (short) Math.Clamp((int) MathF.Floor(6 * (float) (damage / threshold.Value)), 0, 6);
             _alerts.ShowAlert(target.Value, "BloodWormHealth", severity);
         }
-    }
-
-    private void HealEntityTotalDamage(EntityUid uid, float healAmount)
-    {
-        if (healAmount <= 0f || !TryComp(uid, out DamageableComponent? damageable))
-            return;
-
-        var damage = _damageable.GetAllDamage((uid, damageable));
-        var total = damage.GetTotal().Float();
-        if (total <= 0f)
-            return;
-
-        var healed = MathF.Min(total, healAmount);
-        var ratio = healed / total;
-        var scaled = new DamageSpecifier();
-
-        foreach (var (type, amount) in damage.DamageDict)
-        {
-            if (amount <= 0)
-                continue;
-
-            scaled.DamageDict[type] = -amount * ratio;
-        }
-
-        _damageable.TryChangeDamage((uid, damageable), scaled, ignoreResistances: true, interruptsDoAfters: false,
-            targetPart: TargetBodyPart.All, splitDamage: SplitDamageBehavior.SplitEnsureAll);
     }
 
     private void PopupToWorm(EntityUid worm, BloodWormComponent comp, string key)

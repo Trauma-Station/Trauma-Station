@@ -1,8 +1,7 @@
-# Ported from Ganimed14 PR #400, commit 7c1c4b0a8c162927d8a53dfb93b0961616743e0b.
 - type: entity
   abstract: true
-  id: BaseBloodWorm
   parent: SimpleMobBase
+  id: BaseBloodWorm
   name: blood worm hatchling
   description: A freshly hatched blood worm that desperately seeks blood and a host.
   components:
@@ -48,6 +47,8 @@
     speechVerb: SmallMob
   - type: Emoting
   - type: LanguageSpeaker
+    speaks: [BloodWorm]
+    understands: [BloodWorm]
   - type: NightVision
   - type: CombatMode
   - type: MeleeWeapon
@@ -94,8 +95,8 @@
   - type: VentCrawler
 
 - type: entity
-  id: MobBloodWormCocoonJuvenile
   parent: BaseBloodWorm
+  id: MobBloodWormCocoonJuvenile
   name: blood worm cocoon
   description: A pulsing cocoon. Something inside is about to hatch.
   components:
@@ -124,8 +125,8 @@
       state: small
 
 - type: entity
-  id: MobBloodWormCocoonAdult
   parent: MobBloodWormCocoonJuvenile
+  id: MobBloodWormCocoonAdult
   name: blood worm cocoon
   description: A dense cocoon close to bursting.
   components:
@@ -142,8 +143,8 @@
       state: medium
 
 - type: entity
-  id: MobBloodWormCocoonReproduction
   parent: MobBloodWormCocoonJuvenile
+  id: MobBloodWormCocoonReproduction
   name: blood worm brood cocoon
   description: This cocoon writhes with multiple larvae.
   components:
@@ -162,8 +163,8 @@
       state: reproduce
 
 - type: entity
-  id: MobBloodWormJuvenile
   parent: BaseBloodWorm
+  id: MobBloodWormJuvenile
   name: blood worm juvenile
   description: A mid-sized blood worm with a ravenous appetite.
   components:
@@ -221,8 +222,8 @@
       path: /Audio/Items/crowbar.ogg
 
 - type: entity
-  id: MobBloodWormAdult
   parent: BaseBloodWorm
+  id: MobBloodWormAdult
   name: blood worm adult
   description: A massive blood worm evolved for predation, control, and propagation.
   components:

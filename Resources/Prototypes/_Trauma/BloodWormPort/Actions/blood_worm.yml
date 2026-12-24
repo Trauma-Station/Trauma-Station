@@ -1,4 +1,3 @@
-# Ported from Ganimed14 PR #400, commit 7c1c4b0a8c162927d8a53dfb93b0961616743e0b.
 - type: entity
   parent: BaseAction
   id: ActionBloodWormLeechHatchling
@@ -25,11 +24,11 @@
       tickDelay: 1
 
 - type: entity
+  parent: ActionBloodWormLeechHatchling
   id: ActionBloodWormLeechJuvenile
   name: Drain blood
   description: Bite a target and drain its blood until interrupted.
   categories: [ HideSpawnMenu ]
-  parent: ActionBloodWormLeechHatchling
   components:
   - type: EntityTargetAction
     event: !type:BloodWormLeechActionEvent
@@ -38,11 +37,11 @@
       tickDelay: 1
 
 - type: entity
+  parent: ActionBloodWormLeechHatchling
   id: ActionBloodWormLeechAdult
   name: Drain blood
   description: Bite a target and drain its blood until interrupted.
   categories: [ HideSpawnMenu ]
-  parent: ActionBloodWormLeechHatchling
   components:
   - type: EntityTargetAction
     event: !type:BloodWormLeechActionEvent
@@ -95,11 +94,11 @@
       bloodCost: 6
 
 - type: entity
+  parent: ActionBloodWormSpitJuvenile
   id: ActionBloodWormSpitAdult
   name: Spit blood
   description: Spit corrosive blood at a target, consuming blood reserves.
   categories: [ HideSpawnMenu ]
-  parent: ActionBloodWormSpitJuvenile
   components:
   - type: Action
     useDelay: 2
