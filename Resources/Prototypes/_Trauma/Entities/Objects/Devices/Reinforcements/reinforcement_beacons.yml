@@ -68,7 +68,7 @@
     name: ghost-role-information-reinforcement-detective-name
     rules: role-type-security-aligned-rules
     mindRoles:
-    - MindRoleSecurityAligned
+    - MindRoleSecurityAlignedReinforcement
   - type: GhostCharacterSpawner
     components:
     - type: Loadout
@@ -89,7 +89,7 @@
     name: ghost-role-information-reinforcement-sec-name
     rules: role-type-security-aligned-rules
     mindRoles:
-    - MindRoleSecurityAligned
+    - MindRoleSecurityAlignedReinforcement
   - type: GhostCharacterSpawner
     components:
     - type: Loadout
@@ -193,7 +193,7 @@
     name: ghost-role-information-reinforcement-cadet-name
     rules: role-type-security-aligned-rules
     mindRoles:
-    - MindRoleSecurityAligned
+    - MindRoleSecurityAlignedReinforcement
   - type: GhostCharacterSpawner
     components:
     - type: Loadout
