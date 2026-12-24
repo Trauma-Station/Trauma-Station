@@ -12,6 +12,8 @@ using Content.Shared.Storage;
 using Content.Trauma.Common.Armor;
 using Content.Trauma.Shared.Durability.Components;
 using Content.Trauma.Shared.Durability.Events;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 
 namespace Content.Trauma.Shared.Armor;
@@ -23,6 +25,7 @@ public sealed partial class ArmorPlateSystem : EntitySystem
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private DeflectionSystem _deflection = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     [Dependency] private EntityQuery<ArmorPlateComponent> _query;
     [Dependency] private EntityQuery<ArmorPlateCarrierComponent> _carrierQuery;
@@ -107,6 +110,7 @@ public sealed partial class ArmorPlateSystem : EntitySystem
 
         if (_net.IsServer)
         {
+            _audio.PlayPvs(new SoundCollectionSpecifier("MetalBreak"), wearer); // TODO: better sound
             var message = Loc.GetString("armor-plate-break", ("plate", Name(ent)));
             _popup.PopupEntity(message, wearer, wearer, PopupType.MediumCaution);
         }
@@ -145,8 +149,16 @@ public sealed partial class ArmorPlateSystem : EntitySystem
     private void OnExamined(Entity<ArmorPlateCarrierComponent> ent, ref ExaminedEvent args)
     {
         if (TryGetActivePlate(ent, out var plate))
+        {
             args.PushMarkup(Loc.GetString("armor-plate-carrier-active", ("plate", Name(plate))));
+
+            if (_durabilityQuery.TryComp(plate, out var durability)
+                && durability.ExamineTexts.TryGetValue(durability.DurabilityState, out var condition))
+                args.PushMarkup(Loc.GetString(condition));
+        }
         else
+        {
             args.PushMarkup(Loc.GetString("armor-plate-carrier-empty"));
+        }
     }
 }
