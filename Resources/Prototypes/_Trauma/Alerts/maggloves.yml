@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: alert
+  id: Maggloves
+  icons:
+  - sprite: _Trauma/Clothing/Hands/Gloves/Maggloves.rsi/
+    state: icon-on
+  name: alerts-maggloves-name
+  description: alerts-maggloves-desc
