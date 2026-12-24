@@ -22,6 +22,7 @@ public sealed partial class ArmorPlateSystem : EntitySystem
     [Dependency] private SharedStaminaSystem _stamina = default!;
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private DeflectionSystem _deflection = default!;
 
     [Dependency] private EntityQuery<ArmorPlateComponent> _query;
     [Dependency] private EntityQuery<ArmorPlateCarrierComponent> _carrierQuery;
@@ -73,11 +74,13 @@ public sealed partial class ArmorPlateSystem : EntitySystem
 
         var absorbed = (before - ev.Damage.GetTotal()).Float();
 
-        // the carrier's own modifiers apply to whatever got through the plate
+        // The carrier's own modifiers apply to whatever got through the plate
         args.Damage = DamageSpecifier.ApplyModifierSet(ev.Damage, args.Modifiers);
         args.Handled = true;
 
-        if (absorbed > 0f && plate.Comp.DamageTransfer > 0f)
+        // A deflected round deals no transferred damage
+        var deflected = ev.Damage.GetTotal() <= 0 && _deflection.RollDeflect(plate);
+        if (!deflected && absorbed > 0f && plate.Comp.DamageTransfer > 0f)
         {
             var type = plate.Comp.TransferType;
             args.Damage.DamageDict[type] = args.Damage.DamageDict.GetValueOrDefault(type)

@@ -19,17 +19,18 @@
   - type: Storage
     maxItemSize: Small
     grid:
-    - 0,0,7,1
+    - 0,0,3,1
     whitelist:
       components:
       - ArmorPlate
 
 - type: entity
+  abstract: true
   parent: BaseItem
-  id: ArmorPlateCeramic
-  name: ceramic armor plate
-  description: A ceramic plate for a plate carrier.
+  id: BaseArmorPlate
   components:
+  - type: Deflection
+    chance: 0.5
   - type: Sprite
     sprite: Objects/Materials/Sheets/metal.rsi # placeholder
     state: steel
@@ -38,20 +39,20 @@
     shape:
     - 0,0,1,1
   - type: ArmorPlate
-    staminaTransfer: 0.5
-    speedPenalty: 0.03
+    staminaTransfer: 0.35
+    speedPenalty: 0.02
   - type: Armor
     coverageHidden: true
     modifiers:
       coefficients:
         Ballistic: 0.5
-        Piercing: 0.6
+        Piercing: 0.5
       flatReductions:
-        Ballistic: 5
+        Ballistic: 15
   - type: ArmorDurability
     falloffExponent: 2
-    maxHealth: 60
-    maxDamagePerHit: 20
+    maxHealth: 100
+    maxDamagePerHit: 10
     wearModifiers:
       Ballistic: 1
       Piercing: 1
@@ -66,17 +67,61 @@
       Destroyed: armor-durability-destroyed
     durabilityThresholds:
       0: Pristine
+      25: Worn
+      50: Damaged
+      75: Broken
+      100: Destroyed
+
+- type: entity
+  parent: BaseArmorPlate
+  id: ArmorPlateCeramic
+  name: ceramic armor plate
+  description: A ceramic plate for a plate carrier.
+  components:
+  - type: Deflection
+    chance: 0.15
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/metal.rsi # placeholder
+    state: brass
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,1
+  - type: ArmorPlate
+    staminaTransfer: 0.5
+    speedPenalty: 0.03
+  - type: Armor
+    coverageHidden: true
+    modifiers:
+      coefficients:
+        Ballistic: 0.35
+        Piercing: 0.35
+      flatReductions:
+        Ballistic: 35
+  - type: ArmorDurability
+    falloffExponent: 2
+    maxHealth: 60
+    maxDamagePerHit: 30
+  - type: Durability
+    damageProbability: 1
+    durabilityThresholds:
+      0: Pristine
       15: Worn
       30: Damaged
       45: Broken
       60: Destroyed
 
 - type: entity
-  parent: ArmorPlateCeramic
+  parent: BaseArmorPlate
   id: ArmorPlateSteel
   name: steel armor plate
   description: A heavy steel plate. It lasts, but you'll feel every hit.
   components:
+  - type: Deflection
+    chance: 0.8
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/metal.rsi # placeholder
+    state: steel
   - type: ArmorPlate
     staminaTransfer: 0.25
     damageTransfer: 0.2
@@ -84,10 +129,21 @@
   - type: Armor
     modifiers:
       coefficients:
-        Ballistic: 0.6
-        Piercing: 0.6
+        Ballistic: 0.55
+        Piercing: 0.55
       flatReductions:
-        Ballistic: 4
+        Ballistic: 23
   - type: ArmorDurability
-    maxDamagePerHit: 10
+    maxDamagePerHit: 20
     falloffExponent: 1
+    maxHealth: 100
+    wearModifiers:
+      Ballistic: 0.8
+      Piercing: 0.8
+  - type: Durability
+    durabilityThresholds:
+      0: Pristine
+      25: Worn
+      50: Damaged
+      75: Broken
+      100: Destroyed

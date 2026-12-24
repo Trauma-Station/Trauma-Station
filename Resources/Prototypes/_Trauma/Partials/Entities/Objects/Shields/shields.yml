@@ -4,6 +4,8 @@
   abstract: true
   id: BaseShield
   components:
+  - type: Deflection
+    chance: 0.75
   - type: WeaponClass
     class: Shield
   - type: DisarmMalus
@@ -117,6 +119,12 @@
 - type: entity
   id: RiotShield
   components:
+  - type: ArmorDurability
+    maxHealth: 150
+    wearModifiers:
+      Ballistic: 1.3
+      Blunt: 1.5
+      Slash: 1.5
   - type: MeleeWeapon
     damage:
       types:
@@ -131,10 +139,21 @@
     passiveBlockModifier:
       flatReductions:
         Ballistic: 2
+  - type: Durability
+    durabilityThresholds:
+      0: Pristine
+      40: Worn
+      75: Damaged
+      125: Broken
+      150: Destroyed
 
 - type: entity
   id: RiotLaserShield
   components:
+  - type: ArmorDurability
+    wearModifiers:
+      Ballistic: 1.3
+      Heat: 0.4
   - type: Parry
     parryExhaustionCost: 1.1
     reflectExhaustionCost: 0.25
@@ -149,10 +168,18 @@
     passiveBlockModifier:
       flatReductions:
         Ballistic: 2
+        Blunt: 2
+        Slash: 3
+        Piercing: 2
+        Heat: 18
 
 - type: entity
   id: RiotBulletShield
   components:
+  - type: ArmorDurability
+    maxHealth: 100
+    wearModifiers:
+      Ballistic: 0.7
   - type: Sprite
     sprite: _Goobstation/Objects/Shields/riotbulletshield.rsi
     state: ballistic-icon
@@ -178,6 +205,11 @@
 - type: entity
   id: WoodenBuckler
   components:
+  - type: ArmorDurability
+    maxHealth: 50
+    wearModifiers:
+      Ballistic: 1.3
+      Heat: 2
   - type: Parry
     parryExhaustionCost: 0.5
   - type: HeldSpeedModifier
@@ -191,10 +223,21 @@
     damage: 5
   - type: FlashSoundSuppression
     protectionRange: 3
+  - type: Durability
+    durabilityThresholds:
+      0: Pristine
+      10: Worn
+      20: Damaged
+      35: Broken
+      50: Destroyed
 
 - type: entity
   id: CardShield
   components:
+  - type: ArmorDurability
+    maxHealth: 10
+    wearModifiers:
+      Heat: 4
   - type: StaminaResistance
     damageCoefficient: 0.95
     worn: true
@@ -220,10 +263,20 @@
   - type: Blocking
     passiveBlockFraction: 0.1
     activeBlockFraction: 0.2
+  - type: Durability
+    durabilityThresholds:
+      0: Pristine
+      2: Worn
+      5: Damaged
+      8: Broken
+      10: Destroyed
 
 - type: entity
   id: MakeshiftShield
   components:
+  - type: ArmorDurability
+    maxHealth: 75
+  - !Remove type: Destructible
   - type: Parry
     parryExhaustionCost: 0.5
   - type: PhysicalComposition
@@ -238,10 +291,22 @@
     tags:
      - MakeshiftShield
      - Trash
+  - type: Durability
+    durabilityThresholds:
+      0: Pristine
+      20: Worn
+      35: Damaged
+      50: Broken
+      75: Destroyed
 
 - type: entity
   id: WebShield
   components:
+  - type: ArmorDurability
+    maxHealth: 50
+    wearModifiers:
+      Blunt: 0.8
+      Heat: 4
   - type: Parry
     parryExhaustionCost: 1
     soundOnParry:
@@ -254,6 +319,13 @@
     protectionRange: 3
   - type: StaminaDamageOnHit
     damage: 5
+  - type: Durability
+    durabilityThresholds:
+      0: Pristine
+      10: Worn
+      20: Damaged
+      35: Broken
+      50: Destroyed
 
 - type: entity
   id: ClockworkShield
@@ -267,6 +339,15 @@
       types:
         Blunt: 10
   - type: ReflectiveSurface
+  - type: Durability
+    onBreakEffects:
+    - !type:PlaySoundEffect
+      sound:
+        collection: MetalBreak
+    - !type:SpawnEntity
+      entity: SheetBrass1
+      number: 1
+      probability: 0.5
 
 - type: entity
   id: MirrorShield
@@ -333,6 +414,11 @@
 - type: entity
   id: TelescopicShield
   components:
+  - type: ArmorDurability
+    wearModifiers:
+      Ballistic: 1.3
+      Blunt: 0.7
+      Slash: 0.7
   - type: MeleeWeapon
     attackRate: 1
     damage:
