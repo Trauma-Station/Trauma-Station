@@ -2,14 +2,13 @@
 
 using Content.Shared.Alert;
 using Content.Shared.Clothing.EntitySystems;
-using Content.Shared.Gravity;
 using Content.Shared.Inventory;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
 using Robust.Shared.Containers;
+using Content.Shared.Clothing;
 
 namespace Content.Trauma.Shared.Clothing;
-
 
 /// <summary>
 /// A system for enabling and disabling the effects of Maggloves.
@@ -47,12 +46,10 @@ public sealed partial class SharedMagglovesSystem : EntitySystem
     {
         if (state)
         {
-            EnsureComp<NoDropComponent>(user);
             _alerts.ShowAlert(user, ent.Comp.MagglovesAlert);
         }
         else
         {
-            RemComp<NoDropComponent>(user);
             _alerts.ClearAlert(user, ent.Comp.MagglovesAlert);
         }
     }

@@ -11,6 +11,9 @@
   - type: ToggleClothing
     action: ActionToggleMaggloves
     mustEquip: false
+  - type: ComponentToggler
+    components:
+    - type: NoDrop
   - type: ItemTogglePrefix
     prefixOn: on
   - type: ToggleClothingPrefix

@@ -192,13 +192,14 @@ public sealed partial class PredictedHandsSystem : EntitySystem
             compensateFriction: !HasComp<LandAtCursorComponent>(ev.ItemUid));
         return true;
     }
-
     private void OnDropHandItems(Entity<HandsComponent> entity, ref DropHandItemsEvent args)
     {
         if (args.Handled) // Goobstation
             return;
 
-        if (HasComp<NoDropComponent>(entity))
+        var ev = new NoDropCheckEvent();
+        RaiseLocalEvent(entity.Owner, ref ev);
+        if (ev.Cancelled)
         {
             args.Handled = true;
             return;
