@@ -1,16 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Alert;
-using Content.Shared.Atmos.Components;
 using Content.Shared.Clothing.EntitySystems;
-using Content.Shared.Clothing;
 using Content.Shared.Gravity;
 using Content.Shared.Inventory;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
 using Robust.Shared.Containers;
-using Content.Shared.Standing;
-using Content.Trauma.Shared.Hands;
 
 namespace Content.Trauma.Shared.Clothing;
 

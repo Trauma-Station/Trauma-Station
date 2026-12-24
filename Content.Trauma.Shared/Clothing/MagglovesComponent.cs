@@ -3,7 +3,6 @@
 using Content.Shared.Alert;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Content.Shared.Clothing;
 
 namespace Content.Trauma.Shared.Clothing;
 
