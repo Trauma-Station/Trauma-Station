@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: [ClothingHandsGlovesSyntheticBase, BaseSlicingRefinable, BaseToggleClothing]
+  parent: [ClothingHandsGlovesSyntheticBase, BaseToggleClothing]
   id: ClothingHandsGlovesMaggloves
   name: maggloves
-  description: Regular black gloves that do not keep you from frying.
+  description: Magnetic gloves, used to ensure things don't fall out of your hands by accident when you don't want them to.
   components:
   - type: Fiber
     fiberColor: fibers-ferromagnetic
