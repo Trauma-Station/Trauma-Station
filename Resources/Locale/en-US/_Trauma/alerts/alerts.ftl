@@ -12,3 +12,6 @@ alerts-blood-spells-desc = Click to create or remove blood spells.
 
 alerts-blood-cult-empowered-name = Empowered
 alerts-blood-cult-empowered-desc = Blood magic requires much less time to cast and you lose less blood from it.
+
+alerts-maggloves-name = Maggloves
+alerts-maggloves-desc = You are immune to dropping things from your hands.

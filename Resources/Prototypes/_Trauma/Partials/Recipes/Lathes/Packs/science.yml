@@ -26,6 +26,7 @@
   recipes:
   - !Remove ClothingShoesBootsSpeed # completely fucks combat balance
   - ClothingBackpackMessengerHolding
+  - ClothingHandsGlovesMaggloves
 
 - type: latheRecipePack
   id: ScienceWeapons
