@@ -1,0 +1,11 @@
+# Ported from Ganimed14 PR #400, commit 7c1c4b0a8c162927d8a53dfb93b0961616743e0b.
+- type: entity
+  id: BulletBloodWormSpit
+  name: blood worm spit
+  parent: BulletAcid
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Weapons/Guns/Projectiles/blood_worm_spit.rsi
+    layers:
+    - state: worm_spit

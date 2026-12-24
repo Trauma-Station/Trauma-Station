@@ -1,0 +1,20 @@
+# Ported from Ganimed14 PR #400, commit 7c1c4b0a8c162927d8a53dfb93b0961616743e0b.
+- type: entity
+  categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
+  id: SpawnPointGhostBloodWorm
+  components:
+  - type: GhostRole
+    name: ghost-role-information-blood-worm-name
+    description: ghost-role-information-blood-worm-description
+    rules: ghost-role-information-rules-team-antagonist
+    mindRoles:
+    - MindRoleBloodWorm
+    raffle:
+      settings: default
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: _Trauma/Mobs/Aliens/Blood_Worms/blood_worm_hatchling.rsi
+      state: base

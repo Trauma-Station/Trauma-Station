@@ -1,0 +1,189 @@
+# Ported from Ganimed14 PR #400, commit 7c1c4b0a8c162927d8a53dfb93b0961616743e0b.
+- type: entity
+  parent: BaseAction
+  id: ActionBloodWormLeechHatchling
+  name: Drain blood
+  description: Bite a target and drain its blood until interrupted.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Trauma/Interface/Actions/blood_worm.rsi
+    layers:
+    - state: leech_blood
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 0
+  - type: TargetAction
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - Body
+    canTargetSelf: false
+    event: !type:BloodWormLeechActionEvent
+      drainAmount: 28
+      startupDelay: 1
+      tickDelay: 1
+
+- type: entity
+  id: ActionBloodWormLeechJuvenile
+  name: Drain blood
+  description: Bite a target and drain its blood until interrupted.
+  categories: [ HideSpawnMenu ]
+  parent: ActionBloodWormLeechHatchling
+  components:
+  - type: EntityTargetAction
+    event: !type:BloodWormLeechActionEvent
+      drainAmount: 42
+      startupDelay: 1
+      tickDelay: 1
+
+- type: entity
+  id: ActionBloodWormLeechAdult
+  name: Drain blood
+  description: Bite a target and drain its blood until interrupted.
+  categories: [ HideSpawnMenu ]
+  parent: ActionBloodWormLeechHatchling
+  components:
+  - type: EntityTargetAction
+    event: !type:BloodWormLeechActionEvent
+      drainAmount: 56
+      startupDelay: 1
+      tickDelay: 1
+
+- type: entity
+  parent: BaseAction
+  id: ActionBloodWormInvade
+  name: Invade corpse
+  description: Enter a dead humanoid and take control of its body.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Trauma/Interface/Actions/blood_worm.rsi
+    layers:
+    - state: invade_corpse
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 3
+  - type: TargetAction
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - Body
+    canTargetSelf: false
+    event: !type:BloodWormInvadeActionEvent
+      delay: 5
+
+- type: entity
+  parent: BaseAction
+  id: ActionBloodWormSpitJuvenile
+  name: Spit blood
+  description: Spit corrosive blood at a target, consuming blood reserves.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Trauma/Interface/Actions/blood_worm.rsi
+    layers:
+    - state: spit_blood
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 3
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: WorldTargetAction
+    event: !type:BloodWormSpitActionEvent
+      bloodCost: 6
+
+- type: entity
+  id: ActionBloodWormSpitAdult
+  name: Spit blood
+  description: Spit corrosive blood at a target, consuming blood reserves.
+  categories: [ HideSpawnMenu ]
+  parent: ActionBloodWormSpitJuvenile
+  components:
+  - type: Action
+    useDelay: 2
+  - type: WorldTargetAction
+    event: !type:BloodWormSpitActionEvent
+      bloodCost: 7
+
+- type: entity
+  parent: BaseAction
+  id: ActionBloodWormMature
+  name: Mature
+  description: Form a cocoon and hatch after 30 seconds.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Trauma/Interface/Actions/blood_worm.rsi
+    layers:
+    - state: mature_juveline
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 1
+  - type: InstantAction
+    event: !type:BloodWormMatureActionEvent
+      delay: 30
+
+- type: entity
+  parent: BaseAction
+  id: ActionBloodWormLeaveHost
+  name: Leave host
+  description: Burst out of your host.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Trauma/Interface/Actions/blood_worm.rsi
+    layers:
+    - state: leave_host
+  - type: Action
+    itemIconStyle: BigAction
+    checkCanInteract: false
+    checkConsciousness: false
+    useDelay: 1
+  - type: InstantAction
+    event: !type:BloodWormLeaveHostActionEvent
+      delay: 3
+
+- type: entity
+  parent: BaseAction
+  id: ActionBloodWormInject
+  name: Heal host
+  description: Spend consumed blood to heal your host.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Trauma/Interface/Actions/blood_worm.rsi
+    layers:
+    - state: inject_blood
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 30
+    checkCanInteract: false
+    checkConsciousness: false
+  - type: InstantAction
+    event: !type:BloodWormInjectActionEvent
+      bloodCost: 65
+      healAmount: 65
+      bloodHealAmount: 0
+
+- type: entity
+  parent: BaseAction
+  id: ActionBloodWormReviveHost
+  name: Revive host
+  description: Restore your host's circulation and heal its injuries.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Trauma/Interface/Actions/blood_worm.rsi
+    layers:
+    - state: revive_host
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 300
+    checkCanInteract: false
+    checkConsciousness: false
+  - type: InstantAction
+    event: !type:BloodWormReviveHostActionEvent
+      bloodCost: 0
+      delay: 6
