@@ -3,7 +3,7 @@
 - type: alert
   id: Maggloves
   icons:
-  - sprite: _Trauma/Clothing/Hands/Gloves/Maggloves.rsi/
+  - sprite: _Trauma/Clothing/Hands/Gloves/Maggloves.rsi
     state: icon-on
   name: alerts-maggloves-name
   description: alerts-maggloves-desc
