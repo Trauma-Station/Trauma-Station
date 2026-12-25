@@ -10,7 +10,7 @@
     reoccurrenceDelay: 30
     minimumPlayers: 15
     duration: null
-  - type: VentSpawnRule
+  - type: MaintsSpawnRule
   - type: AntagSpawner
     prototype: MobBloodWormHatchling
   - type: AntagObjectives
