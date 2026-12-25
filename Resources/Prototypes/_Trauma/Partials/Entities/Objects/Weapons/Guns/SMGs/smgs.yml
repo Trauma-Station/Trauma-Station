@@ -21,6 +21,10 @@
     damage:
       types:
        Blunt: 10 # lower melee damage for SMGs as they are lighter
+  - type: Clothing
+    unequipDelay: 1.5
+    equipWhileMoving: true
+    breakOnDamage: false
 
 - type: entity
   id: WeaponSubMachineGunC20r
