@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: ActionPolymorphWizardRod
+  components:
+  - type: Magic
+    requiresClothes: true
+    requiresSpeech: true
+    school: Transmutation
+  - type: ActionUpgrade
+    effectedLevels:
+      2: ActionPolymorphWizardRodII
+      3: ActionPolymorphWizardRodIII
+      4: ActionPolymorphWizardRodIV
+      5: ActionPolymorphWizardRodV
+  - type: SpeakOnAction
+    sentence: action-speech-spell-rod-form
+  - type: Sprite
+    sprite: _Goobstation/Wizard/actions.rsi
+    layers:
+    - state: immrod
+
+- type: entity
+  id: ActionPolymorphJaunt
+  components:
+  - type: Magic
+    requiresClothes: true
+    school: Translocation
