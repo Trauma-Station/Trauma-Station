@@ -17299,3 +17299,10 @@ Entries:
   id: 1862
   time: '2026-12-23T19:00:46.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5525
+- author: LordZirconium
+  changes:
+  - type: Tweak
+    message: Le major Bagel station improvements.
+  id: 1863
+  time: '2026-12-25T07:31:41.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5529
