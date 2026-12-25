@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseSoap
+  id: SoapPop
+  name: pop soap
+  description: A delightful piece of soap that produces a harmless explosion when slipped on, Harmlessly Fun!
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Specific/Janitorial/soap.rsi
+    layers:
+    - state: pop-4
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerVisuals
+    maxFillLevels: 4
+    fillBaseName: pop-
+    changeColor: false
+  - type: Residue
+    residueColor: residue-red
+  - type: TriggerOnSlip
+  - type: ExplodeOnTrigger
+  - type: Explosive # Same as a snap pop
+    explosionType: Default
+    maxIntensity: 0.01
+    intensitySlope: 1
+    totalIntensity: 0.01
+    canCreateVacuum: false
+    deleteAfterExplosion: false
+    repeatable: true
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SoapReagent
+        Quantity: 55
+      - ReagentId: Genecide
+        Quantity: 5
