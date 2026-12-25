@@ -653,6 +653,10 @@ namespace Content.Server.Database
         public List<Ban> AdminServerBansLastEdited { get; set; } = null!;
         public List<RoleWhitelist> JobWhitelists { get; set; } = null!;
 
+        // <Trauma>
+        public List<Guid> ExemptAltUserIds { get; set; } = new();
+        // </Trauma>
+
         // RMC14
         public RMCLinkedAccount? LinkedAccount { get; set; }
         public RMCPatron? Patron { get; set; }
