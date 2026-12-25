@@ -24,6 +24,10 @@
     maxAmount: 180 # you probably don't want to drain your entire gun charging in battle
   - type: WeaponClass
     class: Laser
+  - type: Clothing
+    unequipDelay: 1.5
+    equipWhileMoving: false
+    breakOnDamage: true
 
 - type: entity
   abstract: true

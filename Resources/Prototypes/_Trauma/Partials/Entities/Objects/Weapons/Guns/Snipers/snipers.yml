@@ -4,6 +4,11 @@
   parent:
   - !Index:1 BasePistolWhip
   id: WeaponPistolFlintlock
+  components:
+  - type: Clothing
+    unequipDelay: 2
+    equipWhileMoving: false
+    breakOnDamage: true
 
 - type: entity
   id: WeaponSniperHristov
