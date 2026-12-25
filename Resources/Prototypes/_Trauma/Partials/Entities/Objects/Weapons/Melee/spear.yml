@@ -1,0 +1,20 @@
+- type: entity
+  id: Spear
+  components:
+  - type: MeleeWeaponWindup
+    heavyWindup: 0.35
+  - type: MeleeWeapon
+    lightAttackWideswing: true
+    heavyAnimationRotation: -135
+    heavyDamage:
+      types:
+        Blunt: 10
+        Slash: 5
+    heavyRange: 1.8
+    heavyAngle: 60
+    heavyHitSound:
+      path: /Audio/Weapons/smash.ogg
+  - type: IncreaseDamageOnWield
+    heavyDamage:
+      types:
+        Blunt: 10

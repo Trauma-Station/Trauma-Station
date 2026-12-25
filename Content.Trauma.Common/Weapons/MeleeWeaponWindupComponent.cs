@@ -34,7 +34,7 @@ public sealed partial class MeleeWeaponWindupComponent : Component
     /// Set when the user presses the attack button, so you have to aim in advance.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public Angle? WindupDirection;
+    public Vector2? WindupDirection;
 
     /// <summary>
     /// Whether we should do a light or a heavy attack at the end of the windup.
