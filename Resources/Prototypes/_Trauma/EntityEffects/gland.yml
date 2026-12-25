@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entityEffect
+  id: FreezeGland
+  effects:
+  - !type:AddComponents
+    components:
+    - type: IceCube
+      breakFreeDelay: 2
+      frozenTemperature: 200
+      unfrozenTemperature: 250

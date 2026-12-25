@@ -170,3 +170,11 @@
       OrganDubiousAA: 0.1
       OrganDubiousSpiderEggs: 0.1
       OrganDubiousSlimeEggs: 0.1
+      OrganDubiousGrow: 0.1
+      OrganDubiousShrink: 0.1
+      OrganDubiousComms: 0.1
+      OrganDubiousIronFoam: 0.1
+      OrganDubiousRepulsive: 0.1
+      OrganDubiousFreeze: 0.1
+      OrganDubiousTick: 0.1
+      OrganDubiousSlip: 0.1

@@ -7,4 +7,10 @@ public sealed partial class ShrunkStatusEffectComponent : Component
 {
     [DataField]
     public Vector2 OriginalSize;
+
+    [DataField]
+    public float Height = 0.5f;
+
+    [DataField]
+    public float Width = 0.5f;
 };
