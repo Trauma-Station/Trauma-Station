@@ -182,17 +182,16 @@ public sealed partial class ChemiCompilerComponent : Component
 
     /// <summary>
     /// How much heat <see cref="ChemFuck.Heat"/> can push into a reservoir per second, in joules.
-    /// Deliberately the same as a hotplate's <c>heatPerSecond</c> so automating your chemistry doesn't also
-    /// make it faster than doing it by hand. Cooling uses the same rate in reverse.
+    /// Better then heat per second of hotplate on purpose to encourage chem automation
     /// </summary>
     [DataField]
-    public float HeatPerSecond = 160f;
+    public float HeatPerSecond = 480f;
 
     /// <summary>
-    /// Shortest a heat instruction can take, so nudging a reservoir a fraction of a degree still costs a moment.
+    /// Shorter to encourage chem automation
     /// </summary>
     [DataField]
-    public TimeSpan MinHeatDelay = TimeSpan.FromSeconds(1);
+    public TimeSpan MinHeatDelay = TimeSpan.FromSeconds(0.1);
 
     /// <summary>
     /// How long a <see cref="ChemFuck.Speed.Slow"/> instruction takes.
