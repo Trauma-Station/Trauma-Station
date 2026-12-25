@@ -17,20 +17,6 @@
   id: StatusEffectClumsyCurse
 
 - type: entity
-  parent: MobStatusEffectBase
-  id: StatusEffectClumsyDecapoid
-  name: decapoid claws
-  components:
-  - type: ClumsyCatchStatusEffect
-    failDamage: {}
-    clumsySound: &SoundDecapoid
-      path: /Audio/_Impstation/Effects/Clumsy/crab_snap.ogg
-  - type: ClumsyGunStatusEffect
-    failDamage: {}
-    clumsySound: *SoundDecapoid
-    failedMessage: gun-clumsy-decapoid
-
-- type: entity
   parent: [ StatusEffectClumsyAll, MobStatusEffectBase ]
   id: StatusEffectClumsyScurret
   components:
