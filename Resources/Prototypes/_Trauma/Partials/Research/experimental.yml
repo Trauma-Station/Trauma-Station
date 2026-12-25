@@ -4,3 +4,8 @@
   id: AnomalyCoreHarnessing
   recipeUnlocks:
   - ClothingOuterArmorReactiveUnfinished
+
+- type: technology
+  id: MagnetsTech
+  recipeUnlocks:
+  - ClothingHandsGlovesMaggloves

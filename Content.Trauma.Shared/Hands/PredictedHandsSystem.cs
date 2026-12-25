@@ -24,6 +24,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Trauma.Common.Hands;
+using Content.Trauma.Shared.Clothing;
 
 namespace Content.Trauma.Shared.Hands;
 
@@ -191,11 +192,18 @@ public sealed partial class PredictedHandsSystem : EntitySystem
             compensateFriction: !HasComp<LandAtCursorComponent>(ev.ItemUid));
         return true;
     }
-
     private void OnDropHandItems(Entity<HandsComponent> entity, ref DropHandItemsEvent args)
     {
         if (args.Handled) // Goobstation
             return;
+
+        var ev = new NoDropCheckEvent();
+        RaiseLocalEvent(entity.Owner, ref ev);
+        if (ev.Cancelled || HasComp<NoDropComponent>(entity))
+        {
+            args.Handled = true;
+            return;
+        }
 
         // If the holder doesn't have a physics component, they ain't moving
         var holderVelocity = _physicsQuery.CompOrNull(entity)?.LinearVelocity ?? Vector2.Zero;
