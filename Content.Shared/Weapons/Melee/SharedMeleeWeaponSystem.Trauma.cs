@@ -4,13 +4,17 @@ using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Common.Weapons;
 using Content.Shared.Coordinates;
 using Content.Shared.Damage;
+using Content.Shared.Hands;
 using Content.Shared.Interaction.Components;
+using Content.Shared.Inventory.Events;
 using Content.Shared.Item;
+using Content.Shared.Mobs;
 using Content.Shared.Tag;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Whitelist;
 using Content.Trauma.Common.Knowledge.Systems;
+using Content.Trauma.Common.Weapons;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -43,6 +47,104 @@ public abstract partial class SharedMeleeWeaponSystem
 
         Subs.CVar(_cfg, GoobCVars.ShoveRange, x => _shoveRange = x, true);
         Subs.CVar(_cfg, GoobCVars.ShoveSpeed, x => _shoveSpeed = x, true);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        var query = EntityQueryEnumerator<MeleeWeaponComponent, MeleeWeaponWindupComponent>();
+        while (query.MoveNext(out var uid, out var melee, out var windup))
+        {
+            if (windup.WindupTimer is not { } timer ||
+                Timing.CurTime < timer)
+                continue;
+
+            if (windup.WindupDirection is not { } direction)
+                continue;
+
+            var userXform = Transform(windup.UserUid);
+
+            var targets = ArcRayCast(
+                TransformSystem.GetWorldPosition(userXform),
+                direction.ToWorldAngle(),
+                windup.WindupIsHeavy ? melee.HeavyAngle ?? melee.Angle : melee.Angle,
+                windup.WindupIsHeavy ? melee.HeavyRange ?? melee.Range : melee.Range,
+                userXform.MapID,
+                windup.UserUid);
+
+            AttemptHeavyAttack(windup.UserUid, uid, melee, targets, userXform.Coordinates.Offset(direction));
+        }
+    }
+
+    /// <summary>
+    /// Checks if an attack should be canceled according to windup behaviour, and starts a windup if required
+    /// </summary>
+    public bool TryApplyWindup(EntityUid weaponUid, HeavyAttackEvent ev, EntityUid user)
+    {
+        if (!TryComp<MeleeWeaponWindupComponent>(weaponUid, out var windupComp))
+            return false;
+
+        if (windupComp.WindupTimer is { } timer &&
+            Timing.CurTime < timer)
+            return true; // Already waiting for another windup, no attack
+
+        if ((ev.IsLeftClick ? windupComp.LightWindup : windupComp.HeavyWindup) <= TimeSpan.Zero)
+            return false; // Windup for this attack type is 0
+
+        if (windupComp.WindupTimer == null)
+        {
+            windupComp.WindupTimer = Timing.CurTime + (ev.IsLeftClick ? windupComp.LightWindup : windupComp.HeavyWindup);
+            windupComp.WindupIsHeavy = !ev.IsLeftClick;
+            windupComp.UserUid = user;
+
+            var userPos = TransformSystem.GetWorldPosition(Transform(user));
+            var targetPos = TransformSystem.ToMapCoordinates(GetCoordinates(ev.Coordinates)).Position;
+            windupComp.WindupDirection = targetPos - userPos;
+
+            Dirty(weaponUid, windupComp);
+
+            _audio.PlayPredicted(
+                windupComp.WindupIsHeavy ? windupComp.HeavyWindupSound : windupComp.LightWindupSound,
+                weaponUid,
+                user);
+            PredictedSpawnAtPosition(windupComp.WindupVfx, Transform(user).Coordinates);
+
+            return true; // Do not do the attack yet
+        }
+
+        // Windup completed, do the attack and reset the timer
+        windupComp.WindupTimer = null;
+        Dirty(weaponUid, windupComp);
+        return false;
+    }
+
+    [SubscribeLocalEvent]
+    private void CancelWindupOnHandDeselect(Entity<MeleeWeaponWindupComponent> ent, ref HandDeselectedEvent args)
+    {
+        ent.Comp.WindupTimer = null;
+    }
+
+    [SubscribeLocalEvent]
+    private void CancelWindupOnHandUnqeuip(Entity<MeleeWeaponWindupComponent> ent, ref GotUnequippedHandEvent args)
+    {
+        ent.Comp.WindupTimer = null;
+    }
+
+    // Most glove type weapons won't have windups but I'll still do it for futureproofin
+    [SubscribeLocalEvent]
+    private void CancelWindupOnUnqeuip(Entity<MeleeWeaponWindupComponent> ent, ref GotUnequippedEvent args)
+    {
+        ent.Comp.WindupTimer = null;
+    }
+
+    [SubscribeLocalEvent]
+    private void CancelWindupOnMobStateChange(Entity<MeleeWeaponWindupComponent> ent, ref MobStateChangedEvent args)
+    {
+        if (args.NewMobState == Mobs.MobState.Alive) // Thanks to legacy goidanaming, MobState is MobStateSystem
+            return;
+
+        // Can't attack when not alive
+        ent.Comp.WindupTimer = null;
     }
 
     public bool AttemptHeavyAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, HashSet<EntityUid> targets, EntityCoordinates coordinates)

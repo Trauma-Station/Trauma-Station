@@ -143,9 +143,8 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         if (altDown == BoundKeyState.Down)
         {
             // <Trauma>
-            if (weapon.AltClickAttack)
+            if (!weapon.CanHeavyAttack)
             {
-                ClientLightAttack(entity, mousePos, coordinates, weaponUid, weapon, false);
                 return;
             }
             // </Trauma>
@@ -226,11 +225,13 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 
         var userPos = TransformSystem.GetWorldPosition(userXform);
         var direction = targetMap.Position - userPos;
-        var distance = MathF.Min(component.Range, direction.Length());
+        // <Trauma>
+        var distance = MathF.Min(component.HeavyRange ?? component.Range, direction.Length());
 
         // This should really be improved. GetEntitiesInArc uses pos instead of bounding boxes.
         // Server will validate it with InRangeUnobstructed.
-        var entities = GetNetEntitySet(ArcRayCast(userPos, direction.ToWorldAngle(), component.Angle, distance, userXform.MapID, user));
+        var entities = GetNetEntitySet(ArcRayCast(userPos, direction.ToWorldAngle(), component.HeavyAngle ?? component.Angle, distance, userXform.MapID, user));
+        // </Trauma>
         entities = entities.Take(Math.Min(MaxTargets, entities.Count)).ToHashSet();
         RaisePredictiveEvent(new HeavyAttackEvent(GetNetEntity(meleeUid), entities, GetNetCoordinates(coordinates)));
     }
@@ -249,7 +250,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
     {
         var attackerPos = TransformSystem.GetMapCoordinates(attacker);
 
-        // Goob edit start
+        // <Trauma>
         if (mousePos.MapId != attackerPos.MapId)
             return;
 
@@ -261,9 +262,32 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         var ev = new GetLightAttackRangeEvent(target, attacker, meleeComponent.Range);
         RaiseLocalEvent(weaponUid, ref ev);
 
-        if ((attackerPos.Position - mousePos.Position).Length() > ev.Range)
+        if (meleeComponent.LightAttackWideswing)
+        {
+            if ((attackerPos.Position - mousePos.Position).Length() > ev.Range ||
+                target == null ||
+                !meleeComponent.CanPreciseAttack)
+            {
+                // Copypasted from heavy attack code so that I don't have to rewrite half of this file
+                var targetMap = TransformSystem.ToMapCoordinates(coordinates);
+                var userXform = Transform(attacker);
+                var userPos = TransformSystem.GetWorldPosition(userXform);
+                var direction = targetMap.Position - userPos;
+                var distance = MathF.Min(meleeComponent.Range, direction.Length());
+
+                var entities = GetNetEntitySet(ArcRayCast(userPos, direction.ToWorldAngle(), meleeComponent.Angle, distance, userXform.MapID, attacker));
+                entities = entities.Take(Math.Min(MaxTargets, entities.Count)).ToHashSet();
+                RaisePredictiveEvent(new HeavyAttackEvent(GetNetEntity(weaponUid), entities, GetNetCoordinates(coordinates), isLeftClick: true));
+
+                return;
+            }
+        }
+        else if ((attackerPos.Position - mousePos.Position).Length() > ev.Range ||
+            !meleeComponent.CanPreciseAttack)
+        {
             return;
-        // Goob edit end
+        }
+        // </Trauma>
 
         // Don't light-attack if interaction will be handling this instead
         if (Interaction.CombatModeCanHandInteract(attacker, target))

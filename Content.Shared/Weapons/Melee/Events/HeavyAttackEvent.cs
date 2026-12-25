@@ -9,6 +9,9 @@ namespace Content.Shared.Weapons.Melee.Events;
 [Serializable, NetSerializable]
 public sealed class HeavyAttackEvent : AttackEvent
 {
+    // <Trauma>
+    public readonly bool IsLeftClick;
+    // </Trauma>
     public readonly NetEntity Weapon;
 
     /// <summary>
@@ -16,8 +19,11 @@ public sealed class HeavyAttackEvent : AttackEvent
     /// </summary>
     public HashSet<NetEntity> Entities;
 
-    public HeavyAttackEvent(NetEntity weapon, HashSet<NetEntity> entities, NetCoordinates coordinates) : base(coordinates)
+    public HeavyAttackEvent(NetEntity weapon, HashSet<NetEntity> entities, NetCoordinates coordinates, bool isLeftClick = false) : base(coordinates) // Trauma - isLeftClick
     {
+        // <Trauma>
+        IsLeftClick = isLeftClick;
+        // </Trauma>
         Weapon = weapon;
         Entities = entities;
     }

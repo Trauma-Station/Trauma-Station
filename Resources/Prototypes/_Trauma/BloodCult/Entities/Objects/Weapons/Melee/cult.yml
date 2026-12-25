@@ -15,7 +15,6 @@
     damage:
       types:
         Slash: 20
-    heavyStaminaCost: 10
     angle: 90
     soundHit:
       path: /Audio/Weapons/bladeslice.ogg

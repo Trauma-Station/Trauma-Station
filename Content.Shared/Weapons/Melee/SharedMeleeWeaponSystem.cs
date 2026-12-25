@@ -251,8 +251,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             return;
 
         if (!TryGetWeapon(user, out var weaponUid, out var weaponComp)
-            || weaponUid != weapon
-            || !weaponComp.CanWideSwing) // Goobstation Change
+            || weaponUid != weapon)
             return;
 
         AttemptAttack(user, weaponUid, weaponComp, msg, args.SenderSession);
@@ -272,12 +271,14 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     /// <summary>
     /// Gets the total damage a weapon does, including modifiers like wielding and enablind/disabling
     /// </summary>
-    public DamageSpecifier GetDamage(EntityUid uid, EntityUid user, MeleeWeaponComponent? component = null)
+    public DamageSpecifier GetDamage(EntityUid uid, EntityUid user, MeleeWeaponComponent? component = null, bool tryHeavyDamage = false) // Trauma - tryHeavyDamage
     {
         if (!Resolve(uid, ref component, false))
             return new DamageSpecifier();
-
-        var ev = new GetMeleeDamageEvent(uid, new(component.Damage * Damageable.UniversalMeleeDamageModifier), new(), user, component.ResistanceBypass);
+        // <Trauma> - check if the weapon has a separate DamageSpecifier for heavy attacks
+        var baseDamage = tryHeavyDamage ? component.HeavyDamage ?? component.Damage : component.Damage;
+        var ev = new GetMeleeDamageEvent(uid, new(baseDamage * Damageable.UniversalMeleeDamageModifier), new(), user, component.ResistanceBypass, tryHeavyDamage);
+        // <Trauma>
         RaiseLocalEvent(uid, ref ev);
         // <Trauma> - raise an event on the user too for strength augments, knowledge, etc
         // only consider if the user is punching or holding a weapon
@@ -422,6 +423,12 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     /// <returns>True if attack successful</returns>
     public bool AttemptAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, AttackEvent attack, ICommonSession? session) // Trauma - made public
     {
+        // <Trauma>
+        if (attack is HeavyAttackEvent heavyAttack &&
+            TryApplyWindup(weaponUid, heavyAttack, user))
+            return false;
+        // </Trauma>
+
         var curTime = Timing.CurTime;
 
         if (weapon.NextAttack > curTime)
@@ -565,9 +572,19 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                     if (!DoHeavyAttack(user, heavy, weaponUid, weapon, session))
                         return false;
 
-                    animation = weapon.WideAnimation;
-                    spriteRotation = weapon.WideAnimationRotation;
-                    DoLungeAnimation(user, weaponUid, weapon.Angle, TransformSystem.ToMapCoordinates(GetCoordinates(attack.Coordinates)), weapon.Range, animation, spriteRotation, weapon.FlipAnimation); // Goobstation - Edit
+                    // <Trauma>
+                    // Choose appropriate animation parameters based on whether this is a light windeswing or a heavy attack
+                    animation = heavy.IsLeftClick ? weapon.LightWideswingAnimation : weapon.WideAnimation;
+                    spriteRotation = heavy.IsLeftClick ? weapon.LightAnimationRotation : weapon.WideAnimationRotation;
+                    DoLungeAnimation(user,
+                        weaponUid,
+                        heavy.IsLeftClick ? weapon.Angle : weapon.HeavyAngle ?? weapon.Angle, // This is cursed
+                        TransformSystem.ToMapCoordinates(GetCoordinates(attack.Coordinates)),
+                        heavy.IsLeftClick ? weapon.Range : weapon.HeavyRange ?? weapon.Range,
+                        animation,
+                        spriteRotation,
+                        weapon.FlipAnimation);
+                    // </Trauma>
                     break;
                 default:
                     throw new NotImplementedException();
@@ -732,9 +749,9 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         var userPos = TransformSystem.GetWorldPosition(userXform);
         var direction = targetMap.Position - userPos;
-        var distance = Math.Min(component.Range, direction.Length());
+        var distance = Math.Min(ev.IsLeftClick ? component.Range : component.HeavyRange ?? component.Range, direction.Length()); // Trauma - check for IsLeftClick and HeavyRange
 
-        var damage = GetDamage(meleeUid, user, component);
+        var damage = GetDamage(meleeUid, user, component, tryHeavyDamage: !ev.IsLeftClick); // Trauma - tryHeavyDamage
         var resistanceBypass = GetResistanceBypass(meleeUid, user, component);
         var entities = GetEntitySet(ev.Entities);
 
@@ -839,11 +856,6 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             var modifiedDamage = DamageSpecifier.ApplyModifierSets(damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList);
             // <Goob>
             modifiedDamage = DamageSpecifier.ApplyModifierSets(modifiedDamage, attackedEvent.ModifiersList);
-            foreach (var type in modifiedDamage.DamageDict.Keys)
-            {
-                if (!modifiedDamage.WoundSeverityMultipliers.TryAdd(type, component.HeavyAttackWoundMultiplier))
-                    modifiedDamage.WoundSeverityMultipliers[type] *= component.HeavyAttackWoundMultiplier;
-            }
             var comboEv = new ComboAttackPerformedEvent(user, entity, meleeUid, ComboAttackType.HarmLight);
             RaiseLocalEvent(user, ref comboEv);
             // </Goob>
@@ -884,7 +896,19 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (entities.Count != 0)
         {
             var target = entities.First();
-            _meleeSound.PlayHitSound(target, user, GetHighestDamageSound(appliedDamage, ProtoMan), hitEvent.HitSoundOverride, component);
+            // <Trauma> - check for heavy hit sound. Normal overrides still take priority.
+            SoundSpecifier? hitSoundOverride = null;
+            if (hitEvent.HitSoundOverride is { } eventSound)
+            {
+                hitSoundOverride = eventSound;
+            }
+            else if (!ev.IsLeftClick &&
+                component.HeavyHitSound is { } heavySound)
+            {
+                hitSoundOverride = heavySound;
+            }
+            _meleeSound.PlayHitSound(target, user, GetHighestDamageSound(appliedDamage, ProtoMan), hitSoundOverride, component);
+            // </Trauma>
         }
 
         if (targets.Count > 0)
@@ -898,17 +922,6 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             {
                 UndamagedAttack((meleeUid, component), targets.First(), user);
             }
-        }
-
-        // goob edit - stunmeta
-        if (TryComp<StaminaComponent>(user, out var stamina) && entities.Count != 0)
-        {
-            // <Trauma>
-            var staminaDamage = component.HeavyStaminaCost * entities.Count;
-            AdjustStaminaDamage(user, ref staminaDamage);
-            // </Trauma>
-            // make it not immediate to prevent annoying stamcrits
-            _stamina.TakeStaminaDamage(user, staminaDamage, stamina, visual: false, immediate: false);
         }
 
         return true;
