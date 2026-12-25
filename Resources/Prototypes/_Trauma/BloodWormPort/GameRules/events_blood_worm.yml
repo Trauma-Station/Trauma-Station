@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [ BaseGameRule, BaseAntagGhostRoleRule ]
+  id: BloodWormSpawn
+  components:
+  - type: StationEvent
+    weight: 7
+    earliestStart: 35
+    reoccurrenceDelay: 30
+    minimumPlayers: 15
+    duration: null
+  - type: MaintsSpawnRule
+  - type: AntagSpawner
+    prototype: MobBloodWormHatchling
+  - type: AntagObjectives
+    objectives:
+    - BloodWormGrowthObjective
+    - BloodWormTeamEscapeObjective
+    - BloodWormReproductionObjective
+    - BloodWormCommandHostEscapeObjective
+  - type: AntagSelection
+    agentName: blood-worm-round-end-agent-name
+    antags:
+    - !type:FixedAntagCount
+      proto: BloodWorm
+      count: 2
+  - type: DynamicRuleCost
+    cost: 100

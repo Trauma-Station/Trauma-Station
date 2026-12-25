@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: language
+  id: BloodWorm
+  speech:
+    color: "#c40000"
+  obfuscation: !type:SyllableObfuscation
+    minSyllables: 1
+    maxSyllables: 3
+    replacement:
+    - krr
+    - shrr
+    - glr
+    - ssr
+    - drr
+    - vrr
+
+- type: entity
+  parent: BaseLanguageKnowledge
+  id: LanguageBloodWorm
+  components:
+  - type: LanguageKnowledge
+    languageId: BloodWorm

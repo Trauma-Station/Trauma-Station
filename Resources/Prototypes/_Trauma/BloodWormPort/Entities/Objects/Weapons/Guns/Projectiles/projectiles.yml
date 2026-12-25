@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BulletAcid
+  id: BulletBloodWormSpit
+  name: blood worm spit
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Weapons/Guns/Projectiles/blood_worm_spit.rsi
+    layers:
+    - state: worm_spit

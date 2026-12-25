@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleBloodWorm
+  name: Blood Worm Role
+  components:
+  - type: MindRole
+    antagPrototype: BloodWorm
+    roleType: TeamAntagonist
+    exclusiveAntag: true
+    subtype: role-subtype-blood-worm
+  - type: BloodWormRole

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseAntagSpawner
+  id: SpawnPointGhostBloodWorm
+  categories: [ HideSpawnMenu, Spawner ]
+  components:
+  - type: GhostRole
+    name: ghost-role-information-blood-worm-name
+    description: ghost-role-information-blood-worm-description
+    rules: ghost-role-information-rules-team-antagonist
+    mindRoles:
+    - MindRoleBloodWorm
+    raffle:
+      settings: default
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: _Trauma/Mobs/Aliens/Blood_Worms/blood_worm_hatchling.rsi
+      state: base
