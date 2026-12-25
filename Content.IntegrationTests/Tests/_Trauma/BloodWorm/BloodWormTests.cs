@@ -83,11 +83,16 @@ public sealed class BloodWormTests : GameTest
         {
             var worm = SEntMan.SpawnEntity("MobBloodWormJuvenile", map.GridCoords);
             var blood = SEntMan.GetComponent<BloodWormComponent>(worm);
-            var before = blood.BloodResource;
+            blood.ConsumedBlood = 10f;
+            var before = blood.ConsumedBlood;
             var spit = new BloodWormSpitActionEvent { Target = map.GridCoords, BloodCost = 6f };
             SEntMan.EventBus.RaiseLocalEvent(worm, spit);
             Assert.That(spit.Handled, Is.True);
-            Assert.That(blood.BloodResource, Is.EqualTo(before - 6f));
+            Assert.That(blood.ConsumedBlood, Is.EqualTo(before - 6f));
+            var failedSpit = new BloodWormSpitActionEvent { Target = map.GridCoords, BloodCost = 6f };
+            SEntMan.EventBus.RaiseLocalEvent(worm, failedSpit);
+            Assert.That(failedSpit.Handled, Is.False);
+            Assert.That(blood.ConsumedBlood, Is.EqualTo(4f));
             var query = SEntMan.EntityQueryEnumerator<ProjectileComponent>();
             Assert.That(query.MoveNext(out _), Is.True);
         });
@@ -101,6 +106,7 @@ public sealed class BloodWormTests : GameTest
         await Server.WaitAssertion(() =>
         {
             worm = SEntMan.SpawnEntity("MobBloodWormJuvenile", map.GridCoords);
+            SEntMan.GetComponent<BloodWormComponent>(worm).ConsumedBlood = 10f;
             Server.PlayerMan.SetAttachedEntity(ServerSession!, worm);
         });
         await Pair.RunTicksSync(5);
@@ -109,12 +115,13 @@ public sealed class BloodWormTests : GameTest
         await Client.WaitAssertion(() =>
         {
             var resource = CEntMan.GetComponent<BloodWormResourceComponent>(clientWorm);
-            var before = resource.SpitBlood;
+            var before = resource.ConsumedBlood;
             var position = CEntMan.GetComponent<TransformComponent>(clientWorm).Coordinates;
             var spit = new BloodWormSpitActionEvent { Target = position, BloodCost = 6f };
             CEntMan.EventBus.RaiseLocalEvent(clientWorm, spit);
             Assert.That(spit.Handled, Is.True);
-            Assert.That(resource.SpitBlood, Is.EqualTo(before - 6f));
+            Assert.That(resource.ConsumedBlood, Is.EqualTo(before - 6f));
+            Assert.That(resource.BloodAmount, Is.EqualTo(4));
             var query = CEntMan.EntityQueryEnumerator<ProjectileComponent>();
             Assert.That(query.MoveNext(out _), Is.True);
         });

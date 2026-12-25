@@ -487,13 +487,14 @@ public sealed partial class BloodWormSystem : EntitySystem
         if (worm == entity.Owner)
             CancelLeech(comp);
 
-        if (!TrySpendBlood((worm, comp), cost))
+        if (!TrySpendConsumedBlood((worm, comp), cost))
         {
             PopupToWorm(worm, comp, "blood-worm-out-of-blood");
             return false;
         }
 
-        entity.Comp.SpitBlood = comp.BloodResource;
+        entity.Comp.ConsumedBlood = comp.ConsumedBlood;
+        entity.Comp.BloodAmount = (int) MathF.Round(MathF.Max(comp.ConsumedBlood, 0f));
         Dirty(entity);
         return true;
     }

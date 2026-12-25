@@ -7,6 +7,10 @@
   name: blood worm hatchling
   description: A freshly hatched blood worm that desperately seeks blood and a host.
   components:
+  - type: Satiation
+    remove: true
+  - type: SatiationSpeedModifier
+    remove: true
   - type: Sprite
     drawdepth: SmallMobs
     sprite: _Trauma/Mobs/Aliens/Blood_Worms/blood_worm_hatchling.rsi

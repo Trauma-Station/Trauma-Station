@@ -273,11 +273,6 @@ public abstract partial class SharedBloodWormPredictionSystem : EntitySystem
     }
     protected virtual bool TrySpendSpit(Entity<BloodWormResourceComponent> ent, float amount)
     {
-        if (ent.Comp.SpitBlood < amount)
-            return false;
-
-        ent.Comp.SpitBlood -= MathF.Max(0f, amount);
-        Dirty(ent);
-        return true;
+        return TrySpendHealing(ent, amount);
     }
 }
