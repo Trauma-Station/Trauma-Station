@@ -37,6 +37,8 @@
     materialComposition:
       Steel: 250
       Plastic: 125
+  - type: StaticPrice
+    price: 200
 
 - type: entity
   parent: BaseToggleAction
