@@ -30,6 +30,9 @@
     slots:
     - SuitStorage
     - Belt
+    unequipDelay: 1
+    equipWhileMoving: true
+    breakOnDamage: false
   - type: MagazineVisuals
     magState: mag
     steps: 5
