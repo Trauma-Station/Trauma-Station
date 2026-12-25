@@ -4,8 +4,8 @@ meta:
   engineVersion: 299.1.1
   forkId: ""
   forkVersion: ""
-  time: 12/25/2026 04:33:39
-  entityCount: 28525
+  time: 12/24/2026 23:42:41
+  entityCount: 28528
 maps:
 - 1
 grids:
@@ -117,7 +117,7 @@ entities:
       bodyStatus: InAir
       angularDamping: 0.05
     - type: AreaGrid
-      lastMapping: 106
+      lastMapping: 102
       chunks:
         1,-2:
           data: AQEBAQEBAwMDAwMDBAQEBAEBAQEBAQMDAwMDAwQEBAQBAQEBAQECAgICAgIEBAQEAQEBAQEBAgICAgICBAQEBAEBAQEBAQICAgICAgQEBAQBAQEBAQECAgICAgIEBAQEAQEBAQEBAgICAgICBAQEBAUFBgYGBgYGBgYGBgYGBgYFBQYGBgYGBgYGBgYGBgYGBQUGBgYGBgYGBgYGBgYGBgUFCAgICAgICAgICAcHBwcFBQgICAgICAgICAgHBwcHBQUICAgICAgICAgIBwcHBwUFCAgICAgICAgICAcHBwcFBQgICAgICAgICAgHBwcHBQUICAgICAgICAgIBwcHBw==
@@ -148,7 +148,7 @@ entities:
         3,-2:
           data: Hh4eHh4eAAAODg4ODg4OAB4eHh4eHgAADg4ODg4ODgAeHh4eHh4AAA4ODg4ODg4AHh4eHh4eAAAODg4ODg4OAB4eHh4eHgAADg4ODg4ODgAeHh4eHh4AAA4ODg4ODg4AHh4eHh4eAAAODg4ODg4OAB4eHh4eHg4ODg4ODg4ODgAZGRkZGQ4ODg4ODg4AAAAAGRkZGRkODg4ODg4OAAAAABkZGRkZDg4ODg4ODgAAAAAZGRkZGQ4ODg4ODg4AAAAAGxsbGRkODg4ODg4OAAAAABsbGwAADg5hYWEODgAAAAAbGxsAAA4OYWFhDg4AAAAAGxsbAAAODmFhYQ4OAAAAAA==
         3,-3:
-          data: Dg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODiEhISEODg4ODg4ODg4ODg4hISEhDg4ODg4ODg4ODg4OISEhIQ4ODg4ODg4ODg4ODiEhISEODg4ODg4ODg4ODg4hISEhDg4ODg4ODg4ODg4ODgAAAA4ODg4ODg4ODg4ODg4AAAAeHh4eHh4ODg4ODg4OAAAAHh4eHh4eAAAODg4ODgAAAA==
+          data: Dg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODiEhISEODg4ODg4ODg4ODg4hISEhDg4ODg4ODg4ODg4OISEhIQ4ODg4ODg4ODg4ODiEhISEODg4ODg4ODg4ODg4hISEhDg4ODg4ODg4ODg4ODgAAAA4ODg4ODg4ODg4ODg4AAAAeHh4eHh4AAA4ODg4OAAAAHh4eHh4eAAAODg4ODgAAAA==
         -2,-2:
           data: Dg4ODiYmJiYmJiYODg4ODg4ODg4mJiYmJiYmDg4ODg4lJQ4OJiYmJiYmJg4ODg4OJSUODiYmJiYmJiYODg4ODiUlDg4mJiYmJiYmDg4ODg4lJQ4OJiYmJiYmJg4ODg4OJSUODiYmJiYmJiYODg4ODgUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBVxdXV1dXVtbW1tbBgYGWFhcXV1dXV1bW1tbWwYGBlhYXF1dXV1dW1tbW1sGBgZYWFxdXV1dXVtbW1tbBgYGWFhcXV1dXV1bW1tbWwYGBlhYXF1dXV1dW1tbW1sGBgZYWA==
         -3,-2:
@@ -168,9 +168,9 @@ entities:
         4,-3:
           data: Dg4OAAAAAAAAAAAAAAAAAA4ODgAAAAAAAAAAAAAAAAAODg4AAAAAAAAAAAAAAAAADg4OAAAAAAAAAAAAAAAAAA4ODgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACEAAAAAAAAAAAAAAAAAAAAhISEAAAAAAAAAAAAAAAAAISEhAAAAAAAAAAAAAAAAACEhIQAAAAAAAAAAAAAAAAAhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
         3,-4:
-          data: Z2dnDg5oaGhoaGhoaGhoAAAADg4OaGhoaGhoaGhoaWkAAA4ODmlpaWlpaWlpaWlpAAAODg4OaWlpaWlpaWlpaQAADg4ODmlpaWlpaWlpaWkAAA4ODg5paWlpaWlpaWlpAAAODg5paWlpaWlpaWlpaQAADg4OaWlpaWlpaWlpaWkODg4ODmlpaWlpaWlpaWkODg4ODg5paWlpaWlpaWlpDg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg==
+          data: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhIQAAAAAAAAAAAAAAAAAAACEAAAAAAAAAAAAAAAAAAAAhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg4ODg4ODg4ODg4ODg4OAA4ODg4ODg4ODg4ODg4ODgAODg4ODg4ODg4ODg4ODg4ADg4ODg4ODg4ODg4ODg4ODg==
         2,-4:
-          data: AAAAAAAAAAAAAAAAAAAAZwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACEhIQAODg4ODg4ODg4AAAAhISEADg4ODg4ODg4OAAAAISEhAA4ODg4ODg4ODgAAACEhIQAODg4ODg4ODg4AACEhISEhDg4ODg4ODg4OAAAhISEhIQ4ODg4ODg4ODgAAISEhISEODg4ODg4ODg4ODiEhISEhDg4ODg4ODg4ODg4hISEhIQ4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4OY2NjY2NjY2NjDg4ODg4OAA==
+          data: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACEhIQAODg4ODg4ODg4AAAAhISEADg4ODg4ODg4OAAAAISEhAA4ODg4ODg4ODgAAACEhIQAODg4ODg4ODg4AACEhISEhDg4ODg4ODg4OAAAhISEhAA4ODg4ODg4ODgAAISEhIQAODg4ODg4ODg4ODiEhISEhDg4ODg4ODg4ODg4hISEhIQ4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4OY2NjY2NjY2NjDg4ODg4OAA==
         1,-4:
           data: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg4ODg4ODg4OAAAAAAAAAA4ODg4ODg4ODgAAAAAAAAAODg4ODg4ODg4AAAAAAAAADg4ODg4ODg4OAAAAAAAAAA4ODg4ODg4ODgAAAAAAAAAODg4ODg4ODg4AAAAADg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg==
         0,-3:
@@ -180,7 +180,7 @@ entities:
         -1,-3:
           data: Ly8vLy8vCAgICAoKCgoGBi8vLy8vLwgICAgICAgIBgYvLy8vLy8ICAgICAgICAYGLy8vLy8vCAgICAgICAgGBi8vLy8vLwgICAgICAgIBgYvLy8vLy8ODg4ODg4ODgYGLy8vLy8vDg4ODg4ODg4GBi8vLy8vLw4ODg4ODg4OBgYvLy8vLy8KCgoKCg4ODgYGLy8vLy8vCgoKCgoAAAAGBg4ODgAAAAoKCgoKAAAABgYODg4AAAAKCgoKCi4uLi4GDgoKCgoKCgAAAC4uLi4uBg4KCgoKCgoAAAAuLi4uLgYOCgoKCgoKAAAALi4uLi4GDgoKCgoKCg4ODi4uLi4uBg==
         -2,-3:
-          data: AAAAAAAAAAAAAAAAAAAALwAAAAAAAAAAAAAAAAAAAC8AAAAAAAAAAAAAAAAAAAAvAAAAAAAAAAAAAAAAAC8vLwAAAAAAAAAAAAAAAAAvLy8AAAAAAAAAAAAAAAAALy8vAAAAAAAAAAAAAAAAAAAALwAAAAAAAAAAAAAAAAAAAC8AAAAAAAAAAAAAAAAAAAAvDg4AAAAAAAAAAAAODg4OLw4ODg4OAAAAAAAADg4ODg4ODg4ODg0NDQ0NAA4ODg4ODg4ODg4NDQ0NDQAODg4ODg4ODg4ODQ0NDQ0ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODgAODg4ODg4ODg4ODg==
+          data: AAAAAAAAAAAAAAAAAAAALwAAAAAAAAAAAAAAAAAAAC8AAAAAAAAAAAAAAAAAAAAvAAAAAAAAAAAAAAAAAC8vLwAAAAAAAAAAAAAAAAAvLy8AAAAAAAAAAAAAAAAALy8vAAAAAAAAAAAAAAAAAAAALwAAAAAAAAAAAAAAAAAAAC8AAAAAAAAAAAAAAAAAAAAvDg4AAAAAAAAAAAAODg4OLw4ODg4OAAAAAAAADg4ODg4ODg4ODgANDQ0AAA4ODg4ODg4ODg4ADQ0NAAAODg4ODg4ODg4ODg0NDQ4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODgAODg4ODg4ODg4ODg==
         -3,-3:
           data: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGBgAAAAAAAAAAAAAAAAAABgYAAAAAAAAAAAAAAAAADgYGAAAADg4ODmFhYWFhDg4GBgAAAA4ODg5hYWFhYQ4OBgYGBgYODg4OYWFhYWEODgYGBgYGDg4ODmFhYWFhDg4GBgYGBg4ODg5hYWFhYQ4OBgYGBgYODg4ODg4ODg4ODg==
         -1,-4:
@@ -206,27 +206,27 @@ entities:
         -3,1:
           data: JycnJzk5OTk5Dg4OOTk5OScnJycODg4ODg4ODg4ODg4nJycnDg4ONjY2NjY2NjYONjY2NgYGBjY2NjY2NjY2DjY2NjYGBgY2NjY2NjY2Ng42NjY2BgYGNjY2NjY2NjYONjY2NgYGBjY2NjY2NjY2DjY2NjYGBgYGBgYGBgYGBgY2NjY2BgYGBgYGBgYGBgYGNjY2NgYGBgYGBgYGBgYGBjY2NjYODgYGBgYGBgYGBgYODg4ODg4AAAYGBgYGBgYGDg4ODg4OAAAAAAAAAAAAAAAAAAAAAABISEhISEhISEgAAAAAAAAASEhISEhISEhIZWVlZWVlAEhISEhISEhISA==
         -4,1:
-          data: Dg4ODg4ODicnJycnJycnJw4ODg4ODg4nJycnJycnJycODg4ODg4OJycnJycnJycnDg4ODg4ODjY2NjY2AAAANg4ODg4ODg42NjY2NgAAADYODg4ODg4ONjY2NjYAAAA2Dg4ODg4ODjY2NjY2AAAANg4ODg4ODg42NjY2NgAAADYODg4ODg4ONjY2NjYAAAA2Dg4ODg4ODjY2NjY2AAAANg4ODg4ODg42NjY2Ng4ODjYODg4ODg4ODg4ODg4ODg4ODQ4ODg4ODg4ODg4ODg4ODg0ODg4ODg4ODg4OAAAAAAANDg4ODg4ODg4ODgAAAAAADQ4ODg4ODg4ODg4AAAAAAA==
+          data: Dg4ODg4ODicnJycnJycnJw4ODg4ODg4nJycnJycnJycODg4ODg4OJycnJycnJycnDg4ODg4ODjY2NjY2AAAANg4ODg4ODg42NjY2NgAAADYODg4ODg4ONjY2NjYAAAA2Dg4ODg4ODjY2NjY2AAAANg4ODg4ODg42NjY2NgAAADYODg4ODg4ONjY2NjYAAAA2Dg4ODg4ODjY2NjY2AAAANg4ODg4ODg42NjY2Ng4ODjYODg4ODg4ODg4ODg4ODg4ODQ4ODg4ODg4ODg4ODg4ODg0ODg4ODg4ODg4OAAAAAAANDg4ODg4ODg4ODgAAAAAADg4ODg4ODg4ODg4AAAAAAA==
         -5,0:
-          data: DkdHR0dHR0dHR0dHR0dHRw5HR0dHR0dHR0dHR0dHR0cODg4OR0dHR0dHR0dHDg4ODg4ODkdHR0dHR0dHRw4ODg4ODg5HR0dHRw4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4AAAANDQ0NDQ4ODg4ODg4OAAAADQ0NDQ0ODg4ODg4ODgAAAA0NDQ0NDg4ODg4ODg4AAAAODg4ODg4ODg4ODg4OAAAAAAAODg4ODg4ODg4ODgAAAAAAAAAODg4ODg4ODg4AAAAAAAAADg4ODg4ODg4ONzc3Nzc3Nzc3NzcODg4ODg==
+          data: DkdHR0dHR0dHR0dHR0dHRw5HR0dHR0dHR0dHR0dHR0cODg4OR0dHR0dHR0dHDg4ODg4ODkdHR0dHR0dHRw4ODg4ODg5HR0dHRw4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4AAAANDQ0NDQ4ODg4ODg4OAAAADQ0NDQ0ODg4ODg4ODgAAAA0NDQ0NDg4ODg4ODg4AAAAODg4ODg4ODg4ODg4OAAAAAAAODg4ODg4ODg4ODgAAAAAAAAAODg4ODg4ODg4AAAAAAAAADg4ODg4ODg4OAAAAADc3Nzc3NzcODg4ODg==
         -5,1:
-          data: Nzc3Nzc3Nzc3Nzc3Dg4ODjc3Nzc3Nzc3Nzc3Nw4ODg43Nzc3Nzc3Nzc3NzcODg4ONzc3Nzc3Nzc3NzcODg4ODgAAAAAANzc3Nzc3Dg4ODg4AAAAAADc3Nzc3Nw4ODg4OAAAAAAAAAAAAAAAODg4ODgAAAAAAAAAAAAAADg4ODg4AAAAAAAAAAAAAAA4ODg4OAAAAAAAAAAAAAAAODg4ODgAAAAAAAAAAAAAAAAAODg4AAAAAAAAAAAAAAAAADg4OAAAAAAAAAAAAAAAAAA0NDQAAAAAAAAAAAAAAAAANDQ0AAAAAAAAAAAAAAAAADQ0NAAAAAAAAAAAAAAAAAA0NDQ==
+          data: NwAAAAA3Nzc3Nzc3Dg4ODjc3Nzc3Nzc3Nzc3Nw4ODg43Nzc3Nzc3Nzc3NzcODg4OAAAAAAA3Nzc3NzcODg4ODgAAAAAANzc3Nzc3Dg4ODg4AAAAAADc3Nzc3Nw4ODg4OAAAAAAAAAAAAAAAODg4ODgAAAAAAAAAAAAAADg4ODg4AAAAAAAAAAAAAAA4ODg4OAAAAAAAAAAAAAAAODg4ODgAAAAAAAAAAAAAAAAAODg4AAAAAAAAAAAAAAAAADg4OAAAAAAAAAAAAAAAAAA0NDQAAAAAAAAAAAAAAAAANDQ0AAAAAAAAAAAAAAAAADQ0NAAAAAAAAAAAAAAAAAAAODg==
         -8,0:
           data: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADc3AAAAAAAAAAAAAAAAAAA3NwAAAAAAAAAAADc3Nzc3NzcAAAAAAAAAAAA3AAAAAAAAAAAAAAAAAAAANwAAAAAAOAAAAAAAAAAAADcAAAA4ODgAAAAAAAAAAAA3AAA4ODg4AAAAAAAAAAAANwAAODg4OAAAAAAAAAAAADcAADg4ODgAAAAAAAAAAAA3AAA4ODg4AAAAADc3Nzc3NwAAODg4OAAAAAA3AAAAAAAAADg4ODgAAAAANwA3Nzc3Nzc4ODg4AAAAADcANzc3Nzc3Nzc3Nw==
         -7,0:
-          data: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA3NzcAAAAAAAAAAAAAAAAANzc3AAAAAAAAAAAAAAAAADc3Nzc3Nzc3AAAAAAAAAAA3AAAAAAAANwAAAAAAAAAAODgAAAAAADcAAAAAAAAAADg4ODgAAAA3AAAAAAAAAAA4ODg4OAAANwAAAAAAAAAAODg4ODgAADcAAAAAAAAAADg4ODg4AAA3AAAAAAAAAAA4ODg4OAAANwAAAAAAAAAAODg4ODgAADc3Nzc3NwAAADg4ODg4AAAAAAAAADcAAAA4ODg4ODc3Nzc3NwA3AAAANzc3Nzc3Nzc3NzcANzc3Nw==
+          data: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA3NzcAAAAAAAAAAAAAAAAANzc3AAAAAAAAAAAAAAAAADc3Nzc3Nzc3AAAAAAAAAAA3AAAAAAAANwAAAAAAAAAAODgAAAAAADcAAAAAAAAAADg4ODgAAAA3AAAAAAAAAAA4ODg4OAAANwAAAAAAAAAAODg4ODgAADcAAAAAAAAAADg4ODg4AAA3AAAAAAAAAAA4ODg4OAAANwAAAAAAAAAAODg4ODgAADc3Nzc3NwAAADg4ODg4AAAAAAAAADcAAAA4ODg4ODc3Nzc3NwA3AAAANzc3Nzc3Nzc3NzcANwAAAA==
         -7,1:
-          data: Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3NzcANzc3N2pqampqamo3Nzc3ADc3NzdqampqampqNwAAAAA3Nzc3ampqampqajcANzc3Nzc3N2pqampqamo3ADcAAAAAAABqampqampqNwA3AAAAAAAAampqampqajcANwAAAAAAAGpqampqamo3ADcAAAAAAABqampqampqNwA3AAAAAAAAampqampqajcANwAAAAAAAGpqampqamo3ADcAAAAAAABqampqampqNwA3AAAAAAAAampqampqNwAANwAAAAAAAA==
+          data: Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3NzcANzcAADc3Nzc3Nzc3Nzc3ADc3Nzc3Nzc3Nzc3NwAAAAA3Nzc3Nzc3Nzc3NzcANzc3Nzc3ADc3Nzc3Nzc3ADcAAAAAAAA3Nzc3Nzc3NwA3AAAAAAAANzc3Nzc3NzcANwAAAAAAADc3Nzc3Nzc3ADcAAAAAAAA3Nzc3Nzc3NwA3AAAAAAAANzc3Nzc3NzcANwAAAAAAADc3Nzc3Nzc3ADcAAAAAAAA3Nzc3Nzc3NwA3AAAAAAAANzc3Nzc3NwAANwAAAAAAAA==
         -7,2:
-          data: ampqNzc3AAAANwAAAAAAADc3NwAAAAAAADcAAAAAAAAAAAAAAAAAAAA3AAAAAAAANzc3Nzc3Nzc3NwAAAAAAADc3NwAAAAAAAAAAAAAAAAA3NzcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+          data: Nzc3Nzc3AAAANwAAAAAAADc3NwAAAAAAADcAAAAAAAAAAAAAAAAAAAA3AAAAAAAANzc3Nzc3Nzc3NwAAAAAAADc3NwAAAAAAAAAAAAAAAAA3NzcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
         -8,2:
-          data: AAAAAAAAADcAAAA3NzdqagAAAAAAAAA3AAAAAAAANzcAAAAAAAAANwAAAAAAAAAAAAAAAAAAADc3Nzc3Nzc3NwAAAAAAAAAAAAAAAAAANzcAAAAAAAAAAAAAAAAAADc3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+          data: AAAAAAAAADcAAAA3Nzc3NwAAAAAAAAA3AAAAAAAANzcAAAAAAAAANwAAAAAAAAAAAAAAAAAAADc3Nzc3Nzc3NwAAAAAAAAAAAAAAAAAANzcAAAAAAAAAAAAAAAAAADc3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
         -8,1:
-          data: AAAAADc3Nzc3Nzc3Nzc3NwAAAAA3Nzc3Nzc3Nzc3NzcAAAAANzc3Nzc3Nzc3Nzc3AAAAADcANzc3Nzc3Nzc3NwAAAAA3ADc3NzdqampqamoAAAAANwAAAAA3ampqampqAAAAADc3NzcAN2pqampqagAAAAAAAAA3ADdqampqamoAAAAAAAAANwA3ampqampqAAAAAAAAADcAN2pqampqagAAAAAAAAA3ADdqampqamoAAAAAAAAANwA3ampqampqAAAAAAAAADcAN2pqampqagAAAAAAAAA3ADdqampqamoAAAAAAAAANwA3ampqampqAAAAAAAAADcAADdqampqag==
+          data: AAAAADc3Nzc3Nzc3Nzc3NwAAAAA3Nzc3Nzc3Nzc3NzcAAAAANzc3Nzc3Nzc3Nzc3AAAAADcANzc3Nzc3Nzc3NwAAAAA3ADc3Nzc3Nzc3NzcAAAAANwAAAAA3Nzc3Nzc3AAAAADc3NzcANzc3Nzc3NwAAAAAAAAA3ADc3Nzc3NzcAAAAAAAAANwA3Nzc3Nzc3AAAAAAAAADcANzc3Nzc3NwAAAAAAAAA3ADc3Nzc3NzcAAAAAAAAANwA3Nzc3Nzc3AAAAAAAAADcANzc3Nzc3NwAAAAAAAAA3ADc3Nzc3NzcAAAAAAAAANwA3Nzc3Nzc3AAAAAAAAADcAADc3Nzc3Nw==
         -6,1:
-          data: Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3NzcAAAAAAAAAAAAAAAAAAAA3AAAAAAAAAAAAAAAAAAAANwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+          data: Nzc3Nzc3Nzc3NwAAAAAANzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3ADcAAAAAAAAAAAAAAAAAADcAAAAAAAAAAAAAAAAAAAA3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
         -6,0:
-          data: AAAAAAAAAAAAAAAADg4ODgAAAAAAAAAAAAAAAA4ODg4AAAAAAAAAAAAAAAAADg4OAAAAAAAAAAAAAAAAAA4ODgAAAAAAAAAAAAAAAAAODg4AAAAAAAAAAAAAAAAADg4OAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANzc3Nzc3Nzc3Nzc3Nzc3Nw==
+          data: AAAAAAAAAAAAAAAADg4ODgAAAAAAAAAAAAAAAA4ODg4AAAAAAAAAAAAAAAAADg4OAAAAAAAAAAAAAAAAAA4ODgAAAAAAAAAAAAAAAAAODg4AAAAAAAAAAAAAAAAADg4OAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADcAAAAAAAAAAAAAAAAAAA==
         -1,1:
           data: BgZkZGRkZGRkZGQ7Ozs7TQYGZGRkZGRkZGRkOzs7O00GBioqKioqKioqKjs7OztNBgYqKioqKioqKio7Ozs7TQYGKioqKioqKioqOzs7O00GBioqKioqKioqKjs7OztNBgYqKioqKioqKipLS0tLSwYGCgoKCgoqKioqS0tLS0sGBgoKCgoKKioqKktLS0tLBgYKCgoKCioqKipLS0tLS0lJCgoKCjs7Ozs7S0tLS0tJSUk7Ozs7Ozs7Ozs7Ozs7SUlJOzs7Ozs7Ozs7Ozs7O0lJSTs7Ozs7Ozs7Ozs7OztJSUk7OzsiIiIiIiIiIkxMSkpKOzs7IiIiIiIiIiJMTA==
         -2,2:
@@ -264,13 +264,9 @@ entities:
         -6,-1:
           data: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYWEAAAAAAAAAAAAAAAAAAGFhAAAAAAAAAAAAAAAADg5hYQAAAAAAAAAAAAAAAA4ODg4AAAAAAAAAAAAAAAAODg4OAAAAAAAAAAAAAAAADg4ODgAAAAAAAAAAAAAAAA4ODg4AAAAAAAAAAAAAAAAODg4OAAAAAAAAAAAAAAAADg4ODgAAAAAAAAAAAAAAAA4ODg4AAAAAAAAAAAAAAAAODg4OAAAAAAAAAAAAAAAADg4ODg==
         4,-4:
-          data: AAAAAAAAAAAAAAAAAAAAAGlpaWlpDQ0NDQ0AAAAAAABpaWlpaQ0NDQ0NAAAAAAAAaWlpaWkNDQ0NDQAAAAAAAGlpaWlpDQ0NDQ0AAAAAAABpaWlpaQ0NDQ0NAAAAAAAAaWlpaWkNDQ0NDQAAAAAAAGlpaWlpDQ0NDQ0AAAAAAAAOaWlpaQ0NDQ0NAAAAAAAADg4ODg4NDQ0NDQAAAAAAAA4ODg4ODQ0NDQ0AAAAAAAAODg4ODg0NDQ0NAAAAAAAADg4OAAAAAAAAAAAAAAAAAA4ODgAAAAAAAAAAAAAAAAAODg4AAAAAAAAAAAAAAAAADg4OAAAAAAAAAAAAAAAAAA==
+          data: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg4OAAAAAAAAAAAAAAAAAA==
         -3,3:
           data: AAAAAABISEgAAAAAAABmZgAAAAAATk5OTk5OTk4AAAAAAAAAAE5OTk5OTk5OAAAAAAAAAABOTk5OTk5OTgAAAAAAAAAATk5OTk5OTk4AAAAAAAAAAE5OTk5OTk5OAGZmAAAAAABOTk5OTk5OTgBmZgAAAAAATk5OTk5OTk4AZmYAAAAAAE5OTk5OTk5OAGZmAABOTk5OTk5OTk5OTjtmZgAATk5OTk5OTk5OTk47OzsAAE5OTk5OTk5OTk5OOzs7AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
-        3,-5:
-          data: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAODg5oaGhoaGhoaGhoAGdnZw4OaGhoaGhoaGhoaABnZ2cODmhoaGhoaGhoaGgAZ2dnDg5oaGhoaGhoaGhoAA==
-        2,-5:
-          data: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGcAAAAAAAAAAAAAAAAAAABnAAAAAAAAAAAAAAAAAAAAZw==
       areaMap:
         1: AreaCafeteria
         2: AreaColdRoom
@@ -374,10 +370,6 @@ entities:
         100: AreaVacantRoom
         101: AreaAtmosGasMiner
         102: AreaAtmosBurnChamber
-        103: AreaAirlock
-        104: AreaAbandonedBar
-        105: AreaAbandonedMed
-        106: AreaAiCore
     - type: BecomesStation
       id: Bagel
     - type: Broadphase
@@ -6777,6 +6769,11 @@ entities:
           volume: 2500
           moles:
             Oxygen: 6666.982
+        - temperature: 293.14975
+          volume: 2500
+          moles:
+            Oxygen: 21.824879
+            Nitrogen: 82.10312
         tiles:
           0,-4:
             0: 13107
@@ -7126,7 +7123,7 @@ entities:
             0: 13103
           -5,-10:
             0: 47904
-            1: 7
+            1: 6
           -5,-9:
             0: 40954
           -3,-12:
@@ -7298,7 +7295,8 @@ entities:
           -7,-5:
             0: 36859
           -7,-9:
-            0: 65165
+            0: 65160
+            1: 2
           -7,-8:
             0: 61152
           -7,-4:
@@ -7312,8 +7310,8 @@ entities:
           -6,-5:
             0: 44991
           -6,-9:
-            0: 65281
-            1: 4
+            0: 65280
+            1: 6
           -6,-4:
             0: 6003
           -9,-4:
@@ -7561,8 +7559,6 @@ entities:
             0: 62393
           11,-8:
             0: 47931
-          11,-13:
-            0: 36850
           12,-12:
             0: 56671
           12,-11:
@@ -7603,7 +7599,7 @@ entities:
             0: 13104
             1: 128
           12,-13:
-            0: 36305
+            0: 36304
           13,-12:
             0: 56655
           13,-11:
@@ -7635,19 +7631,20 @@ entities:
           15,-10:
             0: 3838
           15,-13:
-            0: 11185
+            0: 9008
+            1: 2184
           15,-9:
             1: 52428
           16,-12:
             0: 13107
             1: 34952
           16,-11:
-            1: 52472
+            1: 35064
           16,-10:
             0: 112
-            1: 51336
+            1: 34952
           16,-9:
-            1: 65535
+            1: 61688
           15,-8:
             1: 34952
             0: 13104
@@ -7672,16 +7669,14 @@ entities:
             0: 26222
           14,-4:
             0: 4369
-            1: 52428
+            1: 50252
           15,-7:
             0: 819
             1: 34952
           15,-6:
-            1: 56797
+            1: 39321
           15,-5:
-            1: 64989
-          15,-4:
-            1: 63743
+            1: 35225
           16,-8:
             1: 4369
           16,-7:
@@ -7689,7 +7684,9 @@ entities:
           16,-6:
             1: 4593
           16,-5:
-            1: 61713
+            1: 4369
+          15,-4:
+            1: 63631
           9,-4:
             0: 56784
           9,-3:
@@ -7734,43 +7731,32 @@ entities:
             0: 30591
           14,-3:
             0: 4113
-            1: 52428
+            1: 17476
           14,-2:
             0: 273
-            1: 52428
+            1: 17604
           15,-2:
-            1: 65528
-          15,-1:
-            1: 52428
-          15,0:
-            1: 52428
+            1: 35064
           16,-4:
-            1: 17
+            1: 1
           15,-3:
             1: 34952
-          4,-16:
-            1: 65399
-          4,-17:
-            1: 30583
-          4,-15:
-            1: 30591
           4,-14:
-            1: 22391
+            1: 61440
           3,-14:
-            1: 3276
+            1: 61440
             0: 48
           5,-16:
-            1: 65484
-          5,-15:
-            1: 17487
+            1: 52428
           5,-17:
             1: 17484
+          5,-15:
+            1: 17476
           5,-14:
             1: 1092
           6,-16:
             1: 62463
           6,-15:
-            1: 15
             0: 65280
           6,-14:
             0: 65535
@@ -7781,8 +7767,8 @@ entities:
           7,-16:
             1: 63743
           7,-15:
-            1: 15
             0: 65280
+            1: 12
           7,-14:
             0: 65535
           7,-13:
@@ -7792,7 +7778,7 @@ entities:
           8,-16:
             1: 61695
           8,-15:
-            1: 15
+            1: 1
             0: 65280
           8,-14:
             0: 65535
@@ -7803,7 +7789,6 @@ entities:
           9,-16:
             1: 61687
           9,-15:
-            1: 15
             0: 65280
           9,-14:
             0: 32767
@@ -7813,35 +7798,31 @@ entities:
             1: 61687
           10,-16:
             1: 65297
-          10,-15:
-            1: 34959
           10,-17:
             1: 4369
+          10,-15:
+            1: 1
           10,-14:
             1: 1542
           11,-16:
-            1: 65399
+            1: 63232
           11,-14:
-            0: 30578
-          11,-17:
-            1: 30591
-            0: 2048
+            0: 30706
+          11,-13:
+            0: 2994
           11,-15:
             0: 8738
             1: 34952
-          12,-16:
-            1: 4352
-            0: 34952
           12,-15:
-            1: 3
-            0: 34952
+            1: 28672
           12,-14:
-            0: 49144
+            0: 48
+            1: 204
           -20,-3:
             0: 65070
           -21,-3:
             0: 57472
-            1: 19
+            1: 3
           -20,-2:
             0: 65311
           -21,-2:
@@ -7856,7 +7837,7 @@ entities:
             0: 32768
             1: 136
           -20,-5:
-            1: 36852
+            1: 35060
           -19,-4:
             0: 64704
           -19,-3:
@@ -7879,7 +7860,7 @@ entities:
             0: 3823
           -18,-5:
             0: 32960
-            1: 819
+            1: 562
           -17,-4:
             0: 65399
           -17,-3:
@@ -7901,7 +7882,7 @@ entities:
           -16,-1:
             0: 64975
           -21,-5:
-            1: 32756
+            1: 29940
           -20,-8:
             1: 61166
           -20,-9:
@@ -7911,7 +7892,7 @@ entities:
           -20,-6:
             1: 61166
           -19,-5:
-            1: 4092
+            1: 244
           -19,-8:
             1: 61166
           -19,-9:
@@ -7920,98 +7901,53 @@ entities:
             1: 61166
           -19,-6:
             1: 61166
-          -18,-6:
-            1: 65518
           -18,-8:
-            1: 61166
+            1: 8738
           -18,-9:
-            1: 61182
+            1: 8752
           -18,-7:
-            1: 61166
+            1: 8738
+          -18,-6:
+            1: 8738
           -16,-5:
             0: 3581
-          12,-17:
-            0: 49024
-            1: 3
-          13,-16:
-            0: 45535
-          13,-15:
-            0: 55739
           13,-14:
-            0: 65309
-          13,-17:
-            0: 56784
-          14,-16:
-            0: 61695
-          14,-15:
-            0: 46079
+            1: 8959
           14,-14:
-            0: 65311
+            1: 247
           14,-13:
             0: 3536
-          14,-17:
-            0: 65520
-          15,-16:
-            0: 47155
-            1: 8
-          15,-15:
-            0: 14527
           15,-14:
-            0: 65419
-          15,-17:
-            0: 13104
-            1: 8
-          16,-16:
-            1: 15
-            0: 65280
-          16,-15:
-            0: 52735
+            1: 52479
+          15,-15:
+            1: 34944
           16,-14:
-            0: 16369
+            1: 1
           16,-13:
-            0: 817
-            1: 34952
-          -8,-12:
-            1: 34959
-          -8,-13:
-            1: 65280
-          -9,-12:
-            1: 319
-          -8,-11:
-            1: 63624
+            1: 36800
           -8,-10:
-            1: 207
             0: 53520
-          -9,-11:
-            1: 58128
-          -9,-10:
-            1: 127
-            0: 20480
-          -7,-12:
-            1: 13107
-          -7,-11:
-            1: 4369
-            0: 8738
+            1: 64
           -7,-10:
-            1: 17
-            0: 33314
+            1: 16
+            0: 32768
+          -7,-12:
+            1: 44578
           -7,-13:
-            1: 16128
+            1: 12032
           -6,-12:
-            1: 61166
-          -6,-13:
-            1: 61439
+            1: 61320
           -6,-11:
-            0: 8738
-            1: 52428
-          -6,-10:
-            0: 546
-            1: 8
+            1: 34956
+          -6,-13:
+            1: 36744
           -5,-12:
-            1: 6000
+            1: 5888
           -5,-11:
             0: 1
-            1: 30480
+            1: 26384
+          -6,-10:
+            1: 8
           -16,0:
             0: 21829
           -15,-4:
@@ -8057,27 +7993,26 @@ entities:
           -13,-9:
             0: 32624
           -22,-4:
-            1: 56797
+            1: 4369
           -22,-5:
-            1: 65525
+            1: 61684
           -22,-3:
-            1: 64991
+            1: 61727
           -22,-2:
-            1: 64989
+            1: 61713
           -22,-1:
-            1: 64989
+            1: 61713
           -22,0:
-            1: 64989
-          -21,-4:
-            1: 21845
+            1: 61713
           -21,0:
             0: 52366
-            1: 4352
+            1: 4096
+          -21,-4:
+            1: 17476
           -23,-6:
             1: 59528
           -23,-5:
-            1: 61038
-            0: 128
+            1: 60074
           -23,-8:
             1: 34952
           -23,-9:
@@ -8132,46 +8067,15 @@ entities:
             0: 28791
           -13,4:
             0: 119
-          -16,-12:
-            1: 65262
-          -16,-11:
-            1: 61167
-          -17,-11:
-            1: 14024
-          -16,-10:
-            1: 65518
-          -17,-10:
-            1: 65281
-          -16,-9:
-            1: 15
-          -17,-9:
-            1: 15
-          -16,-13:
-            1: 60928
-          -15,-12:
-            1: 14031
-          -15,-11:
-            1: 4097
-          -15,-10:
-            1: 65379
-          -15,-9:
-            1: 15
-          -15,-13:
-            1: 65280
-          -14,-12:
-            1: 1
-          -14,-10:
-            1: 65280
           -14,-9:
-            1: 1095
-          -14,-13:
-            1: 63232
+            1: 1094
+          -14,-10:
+            1: 34816
           -13,-10:
-            1: 30563
-            0: 4
+            1: 28672
           -12,-10:
-            0: 4373
-            1: 3272
+            0: 4369
+            1: 49152
           0,-16:
             0: 65535
           0,-17:
@@ -8194,18 +8098,6 @@ entities:
             0: 20479
           2,-14:
             0: 2039
-          -4,-16:
-            1: 4369
-          -4,-17:
-            1: 4369
-          -5,-16:
-            1: 43690
-            0: 16384
-          -4,-15:
-            1: 273
-          -5,-15:
-            1: 3002
-            0: 1024
           -4,-14:
             0: 53247
           -5,-14:
@@ -8220,47 +8112,20 @@ entities:
             0: 34952
           -1,-17:
             0: 61439
+          -8,-13:
+            1: 3840
           -9,-13:
-            1: 65280
-          -6,-15:
-            1: 28656
-            0: 4096
+            1: 3584
           -6,-14:
-            0: 4336
-            1: 24576
+            0: 240
           -5,-13:
             1: 1792
-          -5,-17:
-            1: 43690
-            0: 1024
-          -4,-21:
-            1: 61440
-          -4,-20:
-            0: 1
-            1: 8176
-          -5,-21:
-            1: 57344
-          -3,-21:
-            1: 61440
-          -3,-20:
-            0: 4
-            1: 4080
-          -2,-21:
-            1: 61440
-          -2,-20:
-            0: 4
-            1: 20464
-          -1,-21:
-            1: 4096
-            0: 24576
-          -1,-20:
-            1: 279
-            0: 52224
           0,-21:
-            0: 53248
+            0: 4096
           0,-20:
             0: 30481
-            1: 12
+          -1,-20:
+            0: 52224
           0,-19:
             0: 65335
           -1,-19:
@@ -8269,45 +8134,18 @@ entities:
             0: 65535
           -1,-18:
             0: 65278
-          1,-20:
-            1: 4081
           1,-18:
             0: 28784
           1,-17:
             0: 1911
-          1,-21:
-            1: 61440
-          2,-20:
-            1: 4080
-            0: 4
-          2,-21:
-            1: 61440
-          3,-20:
-            1: 4080
-            0: 4
-          3,-21:
-            1: 61440
-          4,-20:
-            1: 32752
-            0: 4
           -11,-10:
-            1: 511
+            1: 4096
             0: 49152
-          -11,-12:
-            1: 140
-          -11,-13:
-            1: 59392
-          -11,-11:
-            1: 51200
-          -10,-12:
-            1: 60191
-          -10,-11:
-            1: 446
           -10,-10:
-            1: 255
             0: 53248
-          -10,-13:
-            1: 65280
+          -9,-10:
+            0: 20480
+            1: 80
           -4,5:
             0: 15291
           -5,5:
@@ -8341,7 +8179,7 @@ entities:
           -1,5:
             0: 62463
           -1,6:
-            0: 62463
+            0: 64511
           -1,7:
             0: 53503
           -1,8:
@@ -8351,7 +8189,7 @@ entities:
           0,5:
             0: 28927
           0,6:
-            0: 28799
+            0: 29567
           0,7:
             0: 29047
           12,1:
@@ -8375,16 +8213,13 @@ entities:
           13,3:
             0: 61439
           14,1:
-            0: 7424
-            1: 49344
+            0: 4352
+            1: 64
           14,2:
             0: 20753
-            1: 204
+            1: 128
           14,3:
             0: 24351
-          15,1:
-            1: 2300
-            0: 1792
           0,8:
             0: 65399
           1,5:
@@ -8399,80 +8234,59 @@ entities:
             0: 63344
           2,5:
             0: 4215
-            1: 49152
+            1: 16384
           2,6:
             0: 4369
-            1: 52428
+            1: 17476
           2,7:
             0: 4369
-            1: 52428
+            1: 19524
           2,8:
-            0: 1
-            1: 13260
+            0: 30465
+            1: 12
           3,5:
             0: 34955
-            1: 768
+            1: 8960
           3,7:
-            1: 29696
+            1: 10018
             0: 8
-          3,8:
-            1: 30719
           3,6:
+            1: 8738
             0: 34952
+          3,8:
+            1: 29486
           4,5:
             0: 62395
           4,6:
             0: 15359
           4,7:
-            0: 4891
-          4,-21:
-            1: 61440
-          -5,-20:
-            1: 43682
-            0: 1028
-          -4,-19:
-            1: 4369
-          -5,-19:
-            1: 43690
-            0: 16384
-          -4,-18:
-            1: 4369
-          -5,-18:
-            1: 43690
-            0: 64
-          -2,-19:
-            1: 17476
+            0: 4379
+            1: 1024
           -2,-18:
             0: 49344
           -2,-17:
             0: 3276
           4,8:
-            1: 13107
-            0: 17476
+            1: 3
           5,5:
             0: 61695
           5,6:
             0: 8191
           5,7:
-            0: 17429
-            1: 34952
-          5,8:
-            0: 17476
-            1: 34952
+            0: 17
+            1: 3140
           6,5:
             0: 62685
           6,6:
             0: 4095
           6,7:
-            1: 8191
-          6,8:
-            1: 4369
+            1: 3908
           7,5:
             0: 63551
           7,6:
             0: 4095
           7,7:
-            1: 4095
+            1: 3908
           8,4:
             0: 20479
           8,5:
@@ -8480,7 +8294,7 @@ entities:
           8,6:
             0: 4095
           8,7:
-            1: 4095
+            1: 3908
           9,4:
             0: 35771
           9,5:
@@ -8489,7 +8303,7 @@ entities:
             0: 1023
             1: 32768
           9,7:
-            1: 36863
+            1: 3908
           9,3:
             0: 49080
           10,4:
@@ -8500,8 +8314,7 @@ entities:
             0: 2303
             1: 12288
           10,7:
-            1: 14199
-            0: 16384
+            1: 18244
           10,3:
             0: 48059
           11,4:
@@ -8518,30 +8331,31 @@ entities:
           12,6:
             0: 32767
           12,7:
-            0: 28784
+            0: 112
+            1: 28672
           17,-7:
             3: 1
             1: 4104
           17,-6:
             1: 4593
-          17,-5:
-            1: 61713
           17,-8:
             1: 17
           17,-9:
             1: 28945
+          17,-5:
+            1: 61713
           17,-4:
             1: 273
           18,-7:
-            1: 33507
-          18,-6:
-            1: 33016
+            1: 33315
           18,-5:
             1: 61576
           18,-8:
             1: 8738
           18,-9:
             1: 12424
+          18,-6:
+            1: 32904
           19,-7:
             1: 63740
           19,-6:
@@ -8560,78 +8374,32 @@ entities:
             1: 255
           19,-4:
             1: 65528
-          17,-12:
-            1: 4369
           17,-11:
-            1: 4369
+            1: 4096
           17,-10:
             1: 4593
-          17,-13:
-            1: 8191
           18,-10:
             1: 33008
           18,-12:
             1: 34944
           19,-12:
-            1: 65532
+            1: 65520
           18,-11:
             1: 34944
           19,-11:
             1: 65528
           19,-10:
             1: 63736
-          19,-13:
-            1: 53247
           20,-12:
-            1: 65521
+            1: 65520
           20,-11:
             1: 65520
           20,-10:
             1: 61488
           20,-9:
             1: 4351
-          17,-16:
-            1: 15
-            0: 56576
-          17,-15:
-            0: 56797
-          17,-14:
-            0: 3580
-          17,-17:
-            1: 8751
-          18,-16:
-            1: 195
-            0: 7424
-          18,-15:
-            0: 7443
-          18,-14:
-            0: 3347
-            1: 49152
-          18,-13:
-            1: 4095
-          18,-17:
-            1: 8751
-          19,-16:
-            1: 252
-            0: 3840
-          19,-15:
-            0: 3840
-          19,-14:
-            0: 3840
-            1: 61440
-          19,-17:
-            1: 52431
-          20,-16:
-            1: 563
-            0: 256
-          20,-15:
-            0: 256
-            1: 512
-          20,-14:
-            0: 256
-            1: 12800
-          20,-13:
-            1: 8179
+          17,-13:
+            1: 4401
           9,1:
             0: 65535
           9,2:
@@ -8646,22 +8414,18 @@ entities:
             0: 24575
           13,7:
             0: 21845
+          13,4:
+            1: 736
+          14,4:
+            1: 49392
           14,5:
-            0: 4381
-            1: 52416
+            0: 4369
+            1: 51336
           14,6:
             0: 273
-            1: 52428
+            1: 51336
           14,7:
-            1: 60415
-            0: 4096
-          14,4:
-            1: 52960
-          15,5:
-            0: 7
-            1: 53240
-          15,6:
-            1: 310
+            1: 6282
           -12,5:
             0: 28799
           -12,6:
@@ -8672,7 +8436,7 @@ entities:
             4: 816
             1: 3264
           -13,7:
-            1: 39408
+            1: 39312
           -12,8:
             5: 12
             6: 3072
@@ -8722,10 +8486,9 @@ entities:
           -16,7:
             0: 56829
           -17,6:
-            0: 54343
-            1: 256
+            0: 50247
           -17,7:
-            0: 56556
+            0: 52460
           -16,8:
             0: 19921
           -15,5:
@@ -8774,31 +8537,27 @@ entities:
             0: 65407
           -8,10:
             0: 255
-            1: 45056
-            4: 16384
+            1: 61440
           -9,10:
-            0: 767
-            1: 40960
-            4: 16384
+            0: 255
+            1: 57344
           -8,11:
-            4: 13104
+            4: 816
             1: 34952
           -9,11:
-            4: 34944
+            4: 2176
             1: 8738
+          -8,12:
+            1: 34959
           -7,9:
             0: 65039
-          -8,12:
-            4: 17480
-            1: 48048
           -7,10:
             0: 61166
           -7,11:
             0: 20206
           -7,12:
-            4: 1
-            0: 52428
-            1: 4368
+            1: 16385
+            0: 1228
           -6,9:
             0: 65518
           -6,10:
@@ -8828,9 +8587,9 @@ entities:
           -5,13:
             1: 65520
           -4,14:
-            1: 36863
+            1: 35064
           -5,14:
-            1: 36863
+            1: 35070
           -4,15:
             1: 15
           -5,15:
@@ -8838,9 +8597,9 @@ entities:
           -3,13:
             1: 48048
           -3,14:
-            1: 65535
+            1: 62463
           -3,15:
-            1: 207
+            1: 79
           -3,12:
             0: 8738
             1: 34944
@@ -8852,7 +8611,7 @@ entities:
           -2,13:
             1: 62259
           -2,14:
-            1: 65535
+            1: 65279
           -2,15:
             1: 255
           -2,11:
@@ -8900,18 +8659,15 @@ entities:
           -13,10:
             1: 63897
           -13,11:
-            1: 35037
-            4: 12544
-          -12,11:
-            1: 12800
-            4: 12
+            1: 35033
+            0: 12544
           -12,9:
             4: 3084
           -12,10:
             3: 12
             4: 3072
-          -12,12:
-            1: 61422
+          -12,11:
+            4: 12
           -11,9:
             4: 257
             1: 17476
@@ -8921,11 +8677,9 @@ entities:
             1: 17476
           -11,11:
             4: 1
-            1: 4
-            0: 19520
+            1: 17476
           -11,12:
-            0: 52292
-            1: 4369
+            1: 17487
           -10,9:
             0: 65535
           -10,10:
@@ -8934,13 +8688,10 @@ entities:
             0: 4095
           -10,12:
             1: 15
-            0: 65280
           -9,12:
-            4: 17473
-            1: 43682
-            0: 4096
+            1: 8751
           0,15:
-            1: 140
+            1: 204
           1,12:
             1: 63741
           1,13:
@@ -8961,112 +8712,92 @@ entities:
           2,15:
             1: 3
           2,11:
-            1: 4369
+            1: 65534
           3,12:
-            1: 28671
+            1: 28403
           3,14:
             1: 13111
           3,11:
-            1: 65535
+            1: 13038
           3,13:
             1: 61158
+          -12,12:
+            1: 15
           -13,12:
             1: 34952
             6: 48
             5: 12288
           -12,13:
-            1: 65278
+            1: 61455
           -13,13:
-            1: 63992
-          -12,14:
-            1: 13119
-            0: 2048
-          -13,14:
-            1: 34953
-          -12,15:
-            1: 4095
-          -13,15:
-            1: 2184
+            1: 61720
           -11,13:
-            1: 4369
-            0: 52428
+            1: 62543
+          -12,14:
+            1: 128
           -11,14:
-            1: 1
-            0: 8156
-          -11,15:
-            1: 4095
+            1: 3320
           -10,13:
-            0: 65535
+            1: 61455
           -10,14:
-            0: 4095
-          -10,15:
-            1: 4095
-          -9,14:
-            0: 3840
-            1: 2
-            4: 8
-          -9,15:
-            1: 51199
+            1: 61439
           -9,13:
-            1: 8746
-            4: 34820
+            1: 61999
+          -9,14:
+            1: 65535
+          -9,15:
+            1: 17476
           -9,16:
             1: 50372
           -8,13:
-            1: 34955
-            4: 13060
+            1: 63631
           -8,14:
-            4: 3
-            0: 3968
+            1: 24563
           -8,15:
-            1: 64767
-          -8,16:
-            1: 65532
+            1: 50244
           -7,13:
-            1: 4369
-            0: 50246
+            1: 64719
           -7,14:
-            0: 58484
+            1: 252
+            4: 57344
+            0: 1024
           -7,15:
             1: 61440
-            0: 1262
+            4: 238
+            0: 1024
           -7,16:
-            1: 65535
+            1: 65524
           -6,13:
             1: 65520
           -6,14:
-            1: 61183
+            1: 17655
           -6,15:
-            1: 65262
-          -6,16:
-            1: 65535
+            1: 29774
           -5,16:
             1: 30068
           1,9:
             0: 29943
           1,10:
-            0: 3822
+            0: 3790
+            7: 32
           2,9:
-            0: 9008
-            1: 32776
+            0: 9011
+            1: 34944
           2,10:
-            1: 238
+            0: 6
+            1: 61160
           3,9:
-            1: 65527
+            1: 65255
           3,10:
-            1: 65535
-          4,9:
-            1: 115
-            0: 4
+            1: 26367
           -17,8:
-            0: 40172
+            0: 36076
           -16,9:
             0: 7174
           -17,9:
-            0: 29224
+            0: 29226
           -16,10:
-            4: 119
-            0: 61448
+            0: 61567
           -16,11:
             0: 65535
           -17,10:
@@ -9084,9 +8815,8 @@ entities:
           -15,12:
             0: 65535
           -14,11:
-            0: 4369
+            0: 55569
             1: 8736
-            4: 51200
           -14,9:
             1: 57344
           -14,10:
@@ -9100,66 +8830,58 @@ entities:
             0: 30523
           -16,13:
             0: 63
-            1: 65280
           -17,13:
             0: 13235
-            1: 34816
-          -16,14:
-            1: 13183
-          -17,14:
-            1: 65480
-            0: 1
-          -16,15:
-            1: 3
-          -17,15:
-            1: 15
           -15,13:
-            0: 15
-            4: 16
-            1: 65280
-          -15,14:
-            1: 15
+            0: 31
           -14,13:
-            1: 65506
-          -14,14:
-            1: 15
+            1: 2
           -20,4:
-            1: 3855
-            0: 61680
-          -20,3:
-            0: 61440
-            1: 4095
+            0: 4095
+            1: 57344
           -21,4:
-            1: 2827
-            0: 46324
+            0: 4095
+            1: 61440
           -20,5:
-            1: 35071
+            0: 15
+            1: 34944
           -21,5:
-            1: 17663
+            0: 15
+            1: 17472
           -20,6:
             1: 61688
           -21,6:
             1: 62708
-          -19,5:
-            1: 65297
-            0: 14
-          -19,6:
-            1: 16124
-            0: 49152
+          -20,7:
+            1: 9
+            0: 240
+          -21,7:
+            0: 240
+            1: 4
+          -20,3:
+            1: 57344
+            0: 3919
           -19,4:
-            0: 3822
+            0: 4095
+            1: 4096
+          -19,5:
+            0: 61727
+          -19,6:
+            1: 63736
           -19,7:
-            1: 8192
-            0: 49152
+            0: 112
+            1: 43656
+          -19,8:
+            1: 43754
           -18,4:
             0: 48123
           -18,5:
-            0: 28427
+            0: 28683
+            1: 1536
           -18,6:
-            1: 3952
-            0: 61440
+            1: 57344
           -18,7:
-            0: 61440
+            1: 57344
           -18,3:
             0: 36721
           -17,5:
@@ -9167,21 +8889,19 @@ entities:
           -20,1:
             0: 3823
           -21,1:
-            0: 61452
-            1: 3857
-          -20,2:
-            0: 28800
-          -21,2:
-            0: 61440
+            0: 12
+            1: 62480
           -21,3:
-            1: 4095
-            0: 45056
+            0: 3087
+            1: 62272
           -19,1:
             0: 26224
+          -20,2:
+            0: 128
           -19,2:
             0: 53247
           -19,3:
-            0: 3936
+            0: 1793
           -18,1:
             0: 59262
           -18,2:
@@ -9211,20 +8931,9 @@ entities:
           10,-19:
             1: 4369
           10,-18:
-            1: 4593
-          11,-18:
-            1: 65520
-          12,-18:
-            1: 65520
-          4,-19:
-            1: 30583
-          4,-18:
-            1: 30583
+            1: 4369
           5,-20:
-            1: 17876
-            0: 2
-          5,-21:
-            1: 12288
+            1: 17600
           5,-19:
             1: 17484
           5,-18:
@@ -9247,8 +8956,6 @@ entities:
             1: 18244
           21,-9:
             1: 1095
-          21,-13:
-            1: 18288
           21,-10:
             1: 17412
           21,-4:
@@ -9261,11 +8968,8 @@ entities:
             1: 17479
           21,-7:
             1: 16384
-          5,9:
-            0: 4
-            1: 200
-          6,9:
-            1: 17
+          -8,16:
+            1: 65520
           -8,17:
             1: 65520
           -9,17:
@@ -9288,6 +8992,8 @@ entities:
             1: 65524
           -7,20:
             1: 24404
+          -6,16:
+            1: 65520
           -6,17:
             1: 65520
           -6,18:
@@ -9311,49 +9017,58 @@ entities:
           -6,21:
             1: 1
           -24,4:
-            0: 33715
-            1: 2056
+            0: 4095
+            1: 53248
           -24,3:
-            0: 36864
-            1: 4080
+            1: 53248
+            0: 15
           -25,4:
-            0: 57343
+            0: 8191
+            1: 49152
           -24,5:
-            0: 17
-            1: 3822
+            0: 243
+            1: 768
           -25,5:
-            0: 3583
-            1: 61440
+            0: 511
+            1: 63488
           -24,6:
             1: 61680
           -25,6:
             1: 61937
           -24,7:
-            1: 249
+            1: 9
+            0: 240
           -25,7:
-            1: 4593
+            0: 496
+            1: 4097
           -23,4:
-            1: 3855
-            0: 61680
+            0: 4095
+            1: 28672
           -23,5:
-            1: 4607
+            0: 240
+            1: 4353
           -23,6:
             1: 61937
           -23,7:
-            1: 49
+            1: 1
+            0: 240
           -23,3:
-            0: 61440
-            1: 4081
+            1: 28944
+            0: 15
           -22,4:
-            0: 57841
-            1: 3598
+            0: 4095
+            1: 28672
           -22,5:
-            1: 8959
+            0: 8766
           -22,6:
-            1: 62194
+            1: 49360
+            0: 12834
+          -22,7:
+            0: 241
+            1: 8
           -22,3:
-            0: 57344
-            1: 4090
+            1: 32288
+            0: 15
           -28,4:
             0: 65535
           -28,3:
@@ -9396,8 +9111,8 @@ entities:
             1: 21973
             0: 8738
           -26,7:
-            1: 23893
-            0: 8738
+            1: 20821
+            0: 11810
           -26,3:
             0: 12303
             1: 35056
@@ -9405,28 +9120,30 @@ entities:
             1: 50525
             0: 12834
           -25,3:
-            0: 53521
-            1: 3822
+            0: 4383
+            1: 60064
           -25,8:
             1: 4369
           -24,1:
-            1: 65520
+            1: 62704
           -25,1:
-            1: 61168
+            1: 43760
           -24,2:
-            1: 61440
+            1: 3840
           -25,2:
-            1: 65534
+            1: 47610
           -23,1:
-            1: 65528
+            1: 61944
           -23,2:
-            1: 61440
+            1: 7953
           -23,0:
             1: 32768
           -22,1:
-            1: 65534
+            1: 62960
           -22,2:
-            1: 61440
+            1: 12032
+          -21,2:
+            1: 18244
           -28,0:
             1: 35061
             0: 30464
@@ -9557,66 +9274,34 @@ entities:
           -25,9:
             1: 273
           -19,12:
-            0: 8718
-            1: 17408
+            0: 14
           -19,13:
-            0: 3586
-            1: 4
+            0: 3584
           -19,14:
-            0: 526
-            1: 60416
-          -19,15:
-            1: 14
+            0: 14
           -18,12:
             0: 65535
           -18,13:
             0: 65535
           -18,14:
             0: 15
-            1: 65280
-          -18,15:
-            1: 15
           -18,11:
             0: 65534
-          -19,8:
-            1: 8192
-            0: 49152
+          -17,14:
+            0: 1
           -19,9:
-            1: 61166
+            1: 44714
           -19,10:
-            1: 61166
+            1: 44714
           -19,11:
-            0: 3586
-            1: 4
-          -18,8:
-            0: 61440
-          -18,9:
-            1: 4383
-            0: 32768
+            1: 2
+            0: 3584
           -18,10:
             0: 61164
-          -18,-10:
-            1: 61128
-          20,-17:
-            1: 13107
-          13,-18:
-            1: 65520
-          14,-18:
-            1: 65520
-          15,-18:
-            1: 65520
-          16,-18:
-            1: 65520
-          16,-17:
-            1: 15
-          17,-18:
-            1: 65520
-          18,-18:
-            1: 65520
-          19,-18:
-            1: 65520
-          20,-18:
-            1: 13104
+          -18,8:
+            1: 57344
+          -18,9:
+            0: 32768
         chunkSize: 4
     - type: GridPathfinding
     - type: GridSplitNode
@@ -9877,7 +9562,7 @@ entities:
           version: 7
         -2,3:
           ind: -2,3
-          tiles: QgAAAAAAAH4AAAAAAAB+AAAAAAAAQgAAAAAAAEIAAAAAAAB+AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAABPAAAAAAAATwAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAQgAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAABsAAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAATwAAAAAAACgAAAAAAAAoAAAAAAAATwAAAAAAAE8AAAAAAAB9AAAAAAAAfQAAAAAAAEIAAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAbAAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAE8AAAAAAAB+AAAAAAAAfgAAAAAAAE8AAAAAAABPAAAAAAAAfQAAAAAAAH0AAAAAAABCAAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAABPAAAAAAAAKAAAAAAAACgAAAAAAABPAAAAAAAATwAAAAAAAH0AAAAAAAB9AAAAAAAAQgAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAABCAAAAAAAAQgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAABsAAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAbAAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAAAAAAAAAAAAAAAAAAAAfQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAAAAAAAAAAAAAAAAAAAAH0AAAAAAAAAAAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAAAB9AAAAAAAAAAAAAAAAAA==
+          tiles: QgAAAAAAAH4AAAAAAAB+AAAAAAAAQgAAAAAAAEIAAAAAAAB+AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAABPAAAAAAAATwAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAQgAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAABsAAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAATwAAAAAAACgAAAAAAAAoAAAAAAAATwAAAAAAAE8AAAAAAAB9AAAAAAAAfQAAAAAAAEIAAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAbAAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAE8AAAAAAAB+AAAAAAAAfgAAAAAAAE8AAAAAAABPAAAAAAAAfQAAAAAAAH0AAAAAAABCAAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAGwAAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAABPAAAAAAAAKAAAAAAAACgAAAAAAABPAAAAAAAATwAAAAAAAH0AAAAAAAB9AAAAAAAAQgAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAABCAAAAAAAAQgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAAAAAAAAAAAAAAAAAAAAfQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH0AAAAAAAB9AAAAAAAAfgAAAAAAAH4AAAAAAAB+AAAAAAAAfgAAAAAAAH4AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAAAAAAAAAAAAAAAAAAAAH0AAAAAAAAAAAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAfQAAAAAAAH0AAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAAAB9AAAAAAAAAAAAAAAAAA==
           version: 7
         0,2:
           ind: 0,2
@@ -12376,6 +12061,18 @@ entities:
         237:
         - - DoorStatus
           - DoorBolt
+  - uid: 239
+    components:
+    - type: Transform
+      parent: 2
+      pos: -25.5,58.5
+    - type: DeviceLinkSink
+      invokeCounter: 1
+    - type: DeviceLinkSource
+      linkedPorts:
+        240:
+        - - DoorStatus
+          - DoorBolt
   - uid: 240
     components:
     - type: Transform
@@ -12383,16 +12080,11 @@ entities:
       pos: -25.5,62.5
     - type: DeviceLinkSink
       invokeCounter: 1
-  - uid: 781
-    components:
-    - type: Transform
-      parent: 2
-      pos: -25.5,58.5
-  - uid: 785
-    components:
-    - type: Transform
-      parent: 2
-      pos: -24.5,55.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        239:
+        - - DoorStatus
+          - DoorBolt
   - uid: 1158
     components:
     - type: Transform
@@ -12422,6 +12114,11 @@ entities:
     - type: Transform
       parent: 2
       pos: -35.5,58.5
+  - uid: 25595
+    components:
+    - type: Transform
+      parent: 2
+      pos: -24.5,55.5
   - uid: 25610
     components:
     - type: Transform
@@ -15767,12 +15464,6 @@ entities:
       pos: -67.50353,-15.428832
 - proto: AtmosDeviceFanDirectional
   entities:
-  - uid: 239
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: -25.5,62.5
   - uid: 737
     components:
     - type: Transform
@@ -16059,6 +15750,51 @@ entities:
     - type: Transform
       parent: 2
       pos: -31.5,45.5
+  - uid: 781
+    components:
+    - type: Transform
+      parent: 2
+      pos: -25.5,61.5
+  - uid: 782
+    components:
+    - type: Transform
+      parent: 2
+      pos: -26.5,60.5
+  - uid: 783
+    components:
+    - type: Transform
+      parent: 2
+      pos: -26.5,61.5
+  - uid: 784
+    components:
+    - type: Transform
+      parent: 2
+      pos: -26.5,59.5
+  - uid: 785
+    components:
+    - type: Transform
+      parent: 2
+      pos: -25.5,60.5
+  - uid: 786
+    components:
+    - type: Transform
+      parent: 2
+      pos: -25.5,59.5
+  - uid: 787
+    components:
+    - type: Transform
+      parent: 2
+      pos: -24.5,59.5
+  - uid: 788
+    components:
+    - type: Transform
+      parent: 2
+      pos: -24.5,60.5
+  - uid: 789
+    components:
+    - type: Transform
+      parent: 2
+      pos: -24.5,61.5
   - uid: 1138
     components:
     - type: Transform
@@ -55332,41 +55068,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 9.5,40.5
-  - uid: 782
-    components:
-    - type: Transform
-      parent: 2
-      pos: -24.5,59.5
-  - uid: 783
-    components:
-    - type: Transform
-      parent: 2
-      pos: -25.5,58.5
-  - uid: 784
-    components:
-    - type: Transform
-      parent: 2
-      pos: -25.5,62.5
-  - uid: 786
-    components:
-    - type: Transform
-      parent: 2
-      pos: -24.5,61.5
-  - uid: 787
-    components:
-    - type: Transform
-      parent: 2
-      pos: -24.5,60.5
-  - uid: 788
-    components:
-    - type: Transform
-      parent: 2
-      pos: -26.5,60.5
-  - uid: 789
-    components:
-    - type: Transform
-      parent: 2
-      pos: -26.5,59.5
   - uid: 4112
     components:
     - type: Transform
@@ -59047,12 +58748,22 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: -26.5,61.5
+      pos: -24.5,60.5
+  - uid: 8809
+    components:
+    - type: Transform
+      parent: 2
+      pos: -24.5,61.5
   - uid: 8812
     components:
     - type: Transform
       parent: 2
       pos: -25.5,81.5
+  - uid: 8813
+    components:
+    - type: Transform
+      parent: 2
+      pos: -24.5,59.5
   - uid: 8815
     components:
     - type: Transform
@@ -80345,7 +80056,7 @@ entities:
       pos: -14.5,22.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -1263.4905
+      secondsUntilStateChange: -691.37067
     - type: Firelock
       emergencyCloseCooldown: 6150.3938516
   - uid: 11649
