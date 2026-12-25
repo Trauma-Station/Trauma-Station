@@ -14,6 +14,7 @@
   - type: ComponentToggler
     components:
     - type: NoDrop
+    - type: LubedImmune
   - type: ItemTogglePrefix
     prefixOn: on
   - type: ToggleClothingPrefix
