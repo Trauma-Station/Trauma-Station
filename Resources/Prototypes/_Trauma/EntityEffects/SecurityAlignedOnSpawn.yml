@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Gives security the SecurityAligned mind role on spawn, excepting HoS (Intentional.)
+- type: playerEffects
+  id: SecurityAligned
+  conditions:
+  - !type:JobCondition
+    jobs:
+    - SecurityOfficer
+    - SecurityCadet
+    - Warden
+    - Detective
+  effects:
+  - !type:AddMindRole
+    role: MindRoleSecurityAligned

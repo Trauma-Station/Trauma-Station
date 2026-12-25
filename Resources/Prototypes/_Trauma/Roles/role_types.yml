@@ -5,3 +5,9 @@
   name: role-type-animal-name
   color: "#51dd26"
   symbol: "☯"
+
+- type: roleType
+  id: SecurityAligned
+  name: role-type-security-aligned-name
+  color: '#DE3A3A'
+  symbol: "🛡"
