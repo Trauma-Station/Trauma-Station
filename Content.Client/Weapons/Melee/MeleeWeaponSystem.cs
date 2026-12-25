@@ -227,10 +227,6 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         var direction = targetMap.Position - userPos;
         // <Trauma>
         var distance = MathF.Min(component.HeavyRange ?? component.Range, direction.Length());
-        if (component.Windup is { } windup)
-        {
-            // TODO: windup
-        }
 
         // This should really be improved. GetEntitiesInArc uses pos instead of bounding boxes.
         // Server will validate it with InRangeUnobstructed.
@@ -269,7 +265,8 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         if (meleeComponent.LightAttackWideswing)
         {
             if ((attackerPos.Position - mousePos.Position).Length() > ev.Range ||
-                target == null)
+                target == null ||
+                !meleeComponent.CanPreciseAttack)
             {
                 // Copypasted from heavy attack code so that I don't have to rewrite half of this file
                 var targetMap = TransformSystem.ToMapCoordinates(coordinates);
@@ -285,7 +282,8 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
                 return;
             }
         }
-        else if ((attackerPos.Position - mousePos.Position).Length() > ev.Range)
+        else if ((attackerPos.Position - mousePos.Position).Length() > ev.Range ||
+            !meleeComponent.CanPreciseAttack)
         {
             return;
         }

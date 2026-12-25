@@ -423,6 +423,12 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     /// <returns>True if attack successful</returns>
     public bool AttemptAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, AttackEvent attack, ICommonSession? session) // Trauma - made public
     {
+        // <Trauma>
+        if (attack is HeavyAttackEvent heavyAttack &&
+            TryApplyWindup(weaponUid, heavyAttack, user))
+            return false;
+        // </Trauma>
+
         var curTime = Timing.CurTime;
 
         if (weapon.NextAttack > curTime)

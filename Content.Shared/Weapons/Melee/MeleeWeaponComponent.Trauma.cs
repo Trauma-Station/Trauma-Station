@@ -4,7 +4,6 @@ using Content.Shared.Damage;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.Weapons.Melee;
 
@@ -12,6 +11,7 @@ public sealed partial class MeleeWeaponComponent
 {
     /// <summary>
     /// If false, attacks by this weapon cannot be parried
+    /// TODO: kill this when we have damage-based parry threshold
     /// </summary>
     [DataField]
     public bool CanBeParried = true;
@@ -70,7 +70,15 @@ public sealed partial class MeleeWeaponComponent
     public bool CanHeavyAttack = true;
 
     /// <summary>
+    /// If false, the weapon's light attack will always be a wideswing, even if the user clicks a specific entity.
+    /// This is useful for weapons that have windup on a light attack, as windup is never applied to precise attacks.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool CanPreciseAttack = true;
+
+    /// <summary>
     /// If true, any light attack that misses the target will become a wideswing instead.
+    /// If <see cref="CanPreciseAttack"/> is false, enabling this will completely disable light attacks.
     /// </summary>
     [DataField]
     public bool LightAttackWideswing;
@@ -96,32 +104,12 @@ public sealed partial class MeleeWeaponComponent
     /// <summary>
     /// Range override for heavy attacks.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public float? HeavyRange;
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public Angle? HeavyAngle;
 
     [DataField]
     public SoundSpecifier? HeavyHitSound;
-
-    /// <summary>
-    /// The delay this weapon will have before making a heavy attack.
-    /// </summary>
-    [DataField]
-    public TimeSpan? Windup;
-
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField]
-    [AutoPausedField]
-    public TimeSpan? WindupTimer;
-
-    /// <summary>
-    /// After windup ends, an attack will be made in this direction.
-    /// Set when the user presses the attack button, so you have to aim in advance.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public Angle? WindupDirection;
-
-    [DataField]
-    public SoundSpecifier WindupSound = new SoundPathSpecifier("/Audio/Effects/thudswoosh.ogg");
 }
