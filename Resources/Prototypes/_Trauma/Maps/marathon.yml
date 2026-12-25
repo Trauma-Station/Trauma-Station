@@ -2,7 +2,7 @@
 
 - type: gameMap
   id: Marathon
-  mapName: 'Marathon Station'
+  mapName: 'Marathon'
   mapPath: /Maps/_Trauma/marathon.yml
   minPlayers: 35
   maxPlayers: 70
