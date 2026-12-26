@@ -1,3 +1,6 @@
+// <Trauma>
+using Content.Trauma.Common.Armor;
+// </Trauma>
 using Content.Shared.Armor;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Events;
@@ -16,7 +19,11 @@ public partial class SharedStaminaSystem
 
     private void OnGetResistance(Entity<StaminaResistanceComponent> ent, ref BeforeStaminaDamageEvent args)
     {
-        args.Value *= ent.Comp.DamageCoefficient;
+        // <Trauma> - Resistance falls off with armor durability
+        var scaleEv = new ArmorProtectionScaleEvent();
+        RaiseLocalEvent(ent, ref scaleEv);
+        args.Value *= scaleEv.Apply(ent.Comp.DamageCoefficient);
+        // </Trauma>
     }
 
     private void RelayedResistance(Entity<StaminaResistanceComponent> ent, ref InventoryRelayedEvent<BeforeStaminaDamageEvent> args)

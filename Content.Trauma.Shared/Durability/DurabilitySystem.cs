@@ -223,9 +223,16 @@ public sealed partial class DurabilitySystem : EntitySystem
     {
         using (args.PushGroup("durability"))
         {
-            args.PushMarkup(Loc.GetString("durability-examine-condition",
-                ("color", AssociatedColors[ent.Comp.DurabilityState].ToHex()),
-                ("state", ent.Comp.DurabilityState.ToString())));
+            if (ent.Comp.ExamineTexts.TryGetValue(ent.Comp.DurabilityState, out var text))
+            {
+                args.PushMarkup(Loc.GetString(text));
+            }
+            else
+            {
+                args.PushMarkup(Loc.GetString("durability-examine-condition",
+                    ("color", AssociatedColors[ent.Comp.DurabilityState].ToHex()),
+                    ("state", ent.Comp.DurabilityState.ToString())));
+            }
 
             // only show if it even has melee damage
             if (HasComp<MeleeWeaponComponent>(ent))

@@ -65,12 +65,18 @@ public sealed partial class BlockingSystem
 
         // This is how much damage the shield is attempting to block
         var split = args.OriginalDamage * blockFraction;
-        var damage = _damageable.ChangeDamage(item, split);
 
+        // <Trauma> - Flat AP and wear
+        var modifierEv = new GetShieldModifierEvent(
+            DamageSpecifier.PenetrateArmor(GetBlockingModifier((item, blocking)), args.Damage.ArmorPenetration),
+            args.Damage, split);
+        RaiseLocalEvent(item, ref modifierEv);
+
+        // Shields with durability wear down instead of taking damage
+        var damage = modifierEv.Handled ? split : _damageable.ChangeDamage(item, split);
+        // </Trauma>
         // Of the damage that went through, reduce by the appropriate blocking modifiers.
-        var modifier = GetBlockingModifier((item, blocking));
-        var blowthrough = DamageSpecifier.ApplyModifierSet(split,
-            DamageSpecifier.PenetrateArmor(modifier, args.Damage.ArmorPenetration)); // Trauma - apply AP first
+        var blowthrough = DamageSpecifier.ApplyModifierSet(split, modifierEv.Modifiers); // Trauma - added modifierEv.Modifiers
 
         args.Damage *= 1f - blockFraction;
         args.Damage += blowthrough;

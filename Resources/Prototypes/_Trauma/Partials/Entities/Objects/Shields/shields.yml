@@ -4,6 +4,11 @@
   abstract: true
   id: BaseShield
   components:
+  - type: ShieldRaise
+    speedModifier: 0.8
+    staminaPerSecond: 2.5
+  - type: Deflection
+    chance: 0.75
   - type: WeaponClass
     class: Shield
   - type: DisarmMalus
@@ -43,19 +48,89 @@
     passiveBlockModifier:
       flatReductions:
         Ballistic: 6
+  - type: ArmorDurability
+    maxHealth: 100
+    wearModifiers:
+      Ballistic: 1
+      Piercing: 1
+      Slash: 1
+      Blunt: 1
+      Heat: 1
+  - type: Durability
+    damageProbability: 1
+    durabilityThresholds:
+      0: Pristine
+      25: Worn
+      50: Damaged
+      75: Broken
+      100: Destroyed
 
 - type: entity
   abstract: true
   id: BaseRepairableShield
   components:
-  - type: Repairable
-    damage:
-      types:
-        Ballistic: -20
+  - !Remove type: Repairable
+  - type: ArmorDurability
+    maxHealth: 100
+    wearModifiers:
+      Ballistic: 1
+      Piercing: 1
+      Slash: 1
+      Blunt: 1
+      Heat: 1
+  - type: Durability
+    damageProbability: 1
+    repairTool: Welding
+    toolRepairAmount: 20, 20
+    fuelCost: 5
+    repairDoAfter: 3
+    examineTexts:
+      Pristine: armor-durability-pristine
+      Worn: armor-durability-worn
+      Damaged: armor-durability-damaged
+      Broken: armor-durability-broken
+      Destroyed: armor-durability-destroyed
+    durabilityThresholds:
+      0: Pristine
+      25: Worn
+      50: Damaged
+      75: Broken
+      100: Destroyed
+    onBreakEffects:
+    - !type:PlaySoundEffect
+      sound:
+        collection: MetalBreak
+    - !type:SpawnEntity
+      entity: SheetSteel1
+      number: 1
+      probability: 0.5
+    - !type:SpawnEntity
+      entity: SheetGlass1
+      number: 1
+      probability: 0.5
+
+- type: entity
+  id: BaseShieldDestructible
+  components:
+  - !Remove type: Destructible
+
+- type: entity
+  id: MakeshiftShield
+  components:
+  - !Remove type: Destructible
 
 - type: entity
   id: RiotShield
   components:
+  - type: ShieldRaise
+    speedModifier: 0.7
+    staminaPerSecond: 4
+  - type: ArmorDurability
+    maxHealth: 150
+    wearModifiers:
+      Ballistic: 1.3
+      Blunt: 1.5
+      Slash: 1.5
   - type: MeleeWeapon
     damage:
       types:
@@ -70,10 +145,23 @@
     passiveBlockModifier:
       flatReductions:
         Ballistic: 2
+  - type: Durability
+    durabilityThresholds:
+      0: Pristine
+      40: Worn
+      75: Damaged
+      125: Broken
+      150: Destroyed
 
 - type: entity
   id: RiotLaserShield
   components:
+  - type: ShieldRaise
+    staminaPerSecond: 4
+  - type: ArmorDurability
+    wearModifiers:
+      Ballistic: 1.3
+      Heat: 0.4
   - type: Parry
     parryExhaustionCost: 1.1
     reflectExhaustionCost: 0.25
@@ -88,10 +176,21 @@
     passiveBlockModifier:
       flatReductions:
         Ballistic: 2
+        Blunt: 2
+        Slash: 3
+        Piercing: 2
+        Heat: 18
 
 - type: entity
   id: RiotBulletShield
   components:
+  - type: ShieldRaise
+    speedModifier: 0.75
+    staminaPerSecond: 5
+  - type: ArmorDurability
+    maxHealth: 100
+    wearModifiers:
+      Ballistic: 0.7
   - type: Sprite
     sprite: _Goobstation/Objects/Shields/riotbulletshield.rsi
     state: ballistic-icon
@@ -117,6 +216,14 @@
 - type: entity
   id: WoodenBuckler
   components:
+  - type: ShieldRaise
+    speedModifier: 0.9
+    staminaPerSecond: 2
+  - type: ArmorDurability
+    maxHealth: 50
+    wearModifiers:
+      Ballistic: 1.3
+      Heat: 2
   - type: Parry
     parryExhaustionCost: 0.5
   - type: HeldSpeedModifier
@@ -130,10 +237,24 @@
     damage: 5
   - type: FlashSoundSuppression
     protectionRange: 3
+  - type: Durability
+    durabilityThresholds:
+      0: Pristine
+      10: Worn
+      20: Damaged
+      35: Broken
+      50: Destroyed
 
 - type: entity
   id: CardShield
   components:
+  - type: ShieldRaise
+    speedModifier: 1
+    staminaPerSecond: 0.5
+  - type: ArmorDurability
+    maxHealth: 10
+    wearModifiers:
+      Heat: 4
   - type: StaminaResistance
     damageCoefficient: 0.95
     worn: true
@@ -159,10 +280,23 @@
   - type: Blocking
     passiveBlockFraction: 0.1
     activeBlockFraction: 0.2
+  - type: Durability
+    durabilityThresholds:
+      0: Pristine
+      2: Worn
+      5: Damaged
+      8: Broken
+      10: Destroyed
 
 - type: entity
   id: MakeshiftShield
   components:
+  - type: ShieldRaise
+    speedModifier: 0.85
+    staminaPerSecond: 3.5
+  - type: ArmorDurability
+    maxHealth: 75
+  - !Remove type: Destructible
   - type: Parry
     parryExhaustionCost: 0.5
   - type: PhysicalComposition
@@ -177,10 +311,25 @@
     tags:
      - MakeshiftShield
      - Trash
+  - type: Durability
+    durabilityThresholds:
+      0: Pristine
+      20: Worn
+      35: Damaged
+      50: Broken
+      75: Destroyed
 
 - type: entity
   id: WebShield
   components:
+  - type: ShieldRaise
+    speedModifier: 0.9
+    staminaPerSecond: 2
+  - type: ArmorDurability
+    maxHealth: 50
+    wearModifiers:
+      Blunt: 0.8
+      Heat: 4
   - type: Parry
     parryExhaustionCost: 1
     soundOnParry:
@@ -193,10 +342,19 @@
     protectionRange: 3
   - type: StaminaDamageOnHit
     damage: 5
+  - type: Durability
+    durabilityThresholds:
+      0: Pristine
+      10: Worn
+      20: Damaged
+      35: Broken
+      50: Destroyed
 
 - type: entity
   id: ClockworkShield
   components:
+  - type: ShieldRaise
+    staminaPerSecond: 3
   - type: HeldSpeedModifier
     walkModifier: 0.9
     sprintModifier: 0.9
@@ -206,11 +364,23 @@
       types:
         Blunt: 10
   - type: ReflectiveSurface
+  - type: Durability
+    onBreakEffects:
+    - !type:PlaySoundEffect
+      sound:
+        collection: MetalBreak
+    - !type:SpawnEntity
+      entity: SheetBrass1
+      number: 1
+      probability: 0.5
 
 - type: entity
   id: MirrorShield
   categories: [ HideSpawnMenu ] # it isn't the real cult one
   components:
+  - type: ShieldRaise
+    speedModifier: 0.9
+    staminaPerSecond: 2
   - type: Parry
     parryExhaustionCost: 1.1
     reflectExhaustionCost: 0.05
@@ -272,6 +442,11 @@
 - type: entity
   id: TelescopicShield
   components:
+  - type: ArmorDurability
+    wearModifiers:
+      Ballistic: 1.3
+      Blunt: 0.7
+      Slash: 0.7
   - type: MeleeWeapon
     attackRate: 1
     damage:

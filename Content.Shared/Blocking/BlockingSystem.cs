@@ -1,4 +1,5 @@
 // <Trauma>
+using Content.Trauma.Common.Blocking;
 using Content.Trauma.Common.Knowledge;
 // </Trauma>
 using System.Linq;
@@ -176,44 +177,17 @@ public sealed partial class BlockingSystem : EntitySystem
             return false;
         }
 
-        //Don't allow someone to block if someone else is on the same tile
-        var playerTileRef = _turf.GetTileRef(xform.Coordinates);
-        if (playerTileRef != null)
-        {
-            var intersecting = _lookup.GetLocalEntitiesIntersecting(playerTileRef.Value, 0f);
-            foreach (var uid in intersecting)
-            {
-                if (uid != user && _mobQuery.HasComponent(uid) && _physicsQuery.TryComp(uid, out var physicsComp) && physicsComp.CanCollide) // Trauma - Fix non collidable entities such as pAIs or positronic brains preventing blocking.
-                {
-                    TooCloseError(user);
-                    return false;
-                }
-            }
-        }
-
-        //Don't allow someone to block if they're somehow not anchored.
-        _transformSystem.AnchorEntity(user, xform);
-        if (!xform.Anchored)
-        {
-            CantBlockError(user);
-            return false;
-        }
+        // Trauma - removed tile check, anchoring and blocking fixture
         _actionsSystem.SetToggled(entity.Comp.BlockingToggleActionEntity, true);
         _popupSystem.PopupEntity(msgUser, msgOther, user, user);
-
-        if (TryComp<PhysicsComponent>(user, out var physicsComponent))
-        {
-            _fixtureSystem.TryCreateFixture(user,
-                entity.Comp.Shape,
-                BlockingComponent.BlockFixtureId,
-                hard: true,
-                collisionLayer: (int)CollisionGroup.WallLayer,
-                body: physicsComponent);
-        }
 
         entity.Comp.IsRaised = true;
         DirtyField(entity, entity.Comp, nameof(BlockingComponent.IsRaised));
 
+        // <Trauma>
+        var raisedEv = new ShieldRaisedEvent(user, true);
+        RaiseLocalEvent(entity, ref raisedEv);
+        // </Trauma>
         return true;
     }
 
@@ -240,30 +214,23 @@ public sealed partial class BlockingSystem : EntitySystem
         if (!entity.Comp.IsRaised)
             return false;
 
-        var xform = Transform(user);
-
         var shieldName = Name(entity);
 
         var blockerName = Identity.Entity(user, EntityManager);
         var msgUser = Loc.GetString("action-popup-blocking-disabling-user", ("shield", shieldName));
         var msgOther = Loc.GetString("action-popup-blocking-disabling-other", ("blockerName", blockerName), ("shield", shieldName));
 
-        //If the component blocking toggle isn't null, grab the users SharedBlockingUserComponent and PhysicsComponent
-        //then toggle the action to false, unanchor the user, remove the hard fixture
-        //and set the users bodytype back to their original type
-        if (TryComp<BlockingUserComponent>(user, out var blockingUserComponent) && TryComp<PhysicsComponent>(user, out var physicsComponent))
-        {
-            if (xform.Anchored)
-                _transformSystem.Unanchor(user, xform, false);
-
-            _actionsSystem.SetToggled(entity.Comp.BlockingToggleActionEntity, false);
-            _fixtureSystem.DestroyFixture(user, BlockingComponent.BlockFixtureId, body: physicsComponent);
-            _physics.SetBodyType(user, blockingUserComponent.OriginalBodyType, body: physicsComponent);
-            _popupSystem.PopupEntity(msgUser, msgOther, user, user);
-        }
+        // Trauma - removed unanchoring and fixture removal
+        _actionsSystem.SetToggled(entity.Comp.BlockingToggleActionEntity, false);
+        _popupSystem.PopupEntity(msgUser, msgOther, user, user);
 
         entity.Comp.IsRaised = false;
         DirtyField(entity, entity.Comp, nameof(BlockingComponent.IsRaised));
+
+        // <Trauma>
+        var raisedEv = new ShieldRaisedEvent(user, false);
+        RaiseLocalEvent(entity, ref raisedEv);
+        // </Trauma>
         return true;
     }
 
@@ -355,8 +322,11 @@ public sealed partial class BlockingSystem : EntitySystem
         var fractionEv = new GetBlockFractionEvent(args.User, entity, fraction);
         RaiseLocalEvent(args.User, ref fractionEv);
         fraction = Math.Clamp(fractionEv.Fraction, 0f, 1f);
+        // Show protection at the current condition
+        var modifierEv = new GetShieldModifierEvent(GetBlockingModifier(entity), new DamageSpecifier(), new DamageSpecifier());
+        RaiseLocalEvent(entity, ref modifierEv);
+        var modifier = modifierEv.Modifiers;
         // </Trauma>
-        var modifier = GetBlockingModifier(entity);
 
         var msg = new FormattedMessage();
         msg.AddMarkupOrThrow(Loc.GetString("blocking-fraction-trauma", ("value", MathF.Round(fraction * 100, 1)))); // Trauma - use custom examine
