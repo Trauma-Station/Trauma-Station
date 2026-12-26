@@ -2,7 +2,7 @@
 
 - type: gameMap
   id: Meta
-  mapName: 'Meta Station'
+  mapName: 'Meta'
   mapPath: /Maps/_Trauma/meta.yml
   minPlayers: 30
   maxPlayers: 85

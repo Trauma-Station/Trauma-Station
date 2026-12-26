@@ -2,7 +2,7 @@
 
 - type: gameMap
   id: Bagel
-  mapName: 'Bagel Station'
+  mapName: 'Bagel'
   mapPath: /Maps/_Trauma/bagel.yml
   minPlayers: 20
   maxPlayers: 80

@@ -2,7 +2,7 @@
 
 - type: gameMap
   id: Tram
-  mapName: 'Tram Station'
+  mapName: 'Tram'
   mapPath: /Maps/_Trauma/tram.yml
   maxRandomOffset: 0
   minPlayers: 30 # We are NOT getting feedback if this is 40
