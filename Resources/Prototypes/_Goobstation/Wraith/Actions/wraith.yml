@@ -232,7 +232,7 @@
       - type: MovementSpeedModifier
       - type: HTN
         rootTask:
-          task: SimpleHostileCompound
+          task: AnimatedObjectCompound
       - type: CombatMode
       - type: MeleeWeapon
         animation: WeaponArcPunch
@@ -341,7 +341,7 @@
         thresholds:
         - trigger:
             !type:DamageTrigger
-            damage: 100
+            damage: 50
           behaviors:
           - !type:DoActsBehavior
             acts: ["Destruction"]
