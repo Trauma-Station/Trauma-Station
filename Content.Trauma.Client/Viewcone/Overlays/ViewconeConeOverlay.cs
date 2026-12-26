@@ -87,7 +87,7 @@ public sealed partial class ViewconeConeOverlay : Overlay
         _viewconeShader.SetParameter("ConeIgnoreRadius", _coneIgnoreRadius);
         _viewconeShader.SetParameter("ConeIgnoreFeather", _coneIgnoreFeather);
         _viewconeShader.SetParameter("GrainScale", GrainScale);
-        // Anchor the cone on the body, wherever the camera is
+        // Anchor the cone on the body so this isn't super OP
         var local = args.Viewport.WorldToLocal(_xform.GetWorldPosition(xform));
         var size = args.Viewport.Size;
         _viewconeShader.SetParameter("Offset", new Vector2(size.X * 0.5f - local.X, local.Y - size.Y * 0.5f));
