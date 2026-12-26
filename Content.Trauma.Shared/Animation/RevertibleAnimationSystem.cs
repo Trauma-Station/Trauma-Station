@@ -38,6 +38,7 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
 
     [Dependency] private EntityQuery<WraithPossessedComponent> _possessedQuery;
     [Dependency] private EntityQuery<DamageableComponent> _damageableQuery;
+    [Dependency] private EntityQuery<ActionComponent> _actionQuery;
 
     private readonly List<Entity<RevertibleAnimationComponent>> _finished = new();
 
@@ -54,6 +55,9 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
         var query = EntityQueryEnumerator<RevertibleAnimationComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
+            if (_actionQuery.HasComp(uid))
+                continue;
+
             var possessed = _possessedQuery.HasComp(uid);
             comp.Possessed |= possessed;
 
@@ -69,29 +73,32 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
             Revert(ent);
         }
 
-        UpdateLimits();
-
         _finished.Clear();
     }
 
-    private void UpdateLimits()
+    [SubscribeLocalEvent]
+    private void OnShutdown(Entity<RevertibleAnimationComponent> ent, ref ComponentShutdown args)
     {
-        var limits = EntityQueryEnumerator<AnimationLimitComponent, ActionComponent>();
+        if (_net.IsServer && ent.Comp.Caster is { } caster)
+            RefreshLimits(caster, ent);
+    }
+
+    private void RefreshLimits(EntityUid caster, EntityUid? ignored = null)
+    {
+        var count = 0;
+        var objects = AllEntityQuery<RevertibleAnimationComponent>();
+        while (objects.MoveNext(out var uid, out var comp))
+        {
+            if (uid != ignored && comp.Caster == caster)
+                count++;
+        }
+
+        var limits = AllEntityQuery<AnimationLimitComponent, ActionComponent>();
         while (limits.MoveNext(out var uid, out var limit, out var action))
         {
-            if (action.AttachedEntity is not { } performer)
-                continue;
-
-            var caster = GetCaster(performer);
-            var count = 0;
-            var objects = AllEntityQuery<RevertibleAnimationComponent>();
-            while (objects.MoveNext(out _, out var comp))
-            {
-                if (comp.Caster == caster)
-                    count++;
-            }
-
-            if (limit.Count == count)
+            if (action.AttachedEntity is not { } performer
+                || GetCaster(performer) != caster
+                || limit.Count == count)
                 continue;
 
             limit.Count = count;
@@ -107,7 +114,7 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
 
         args.Cancelled = true;
         var message = Loc.GetString("revertible-animation-limit", ("max", ent.Comp.Max));
-        _popup.PopupEntity(message, args.User, args.User);
+        _popup.PopupClient(message, args.User, args.User);
     }
 
     private EntityUid GetCaster(EntityUid performer)
@@ -116,23 +123,40 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnBeforeAnimated(ref BeforeObjectAnimatedEvent args)
     {
-        if (_net.IsClient || HasComp<RevertibleAnimationComponent>(args.Target))
+        if (_net.IsClient)
             return;
 
         var uid = args.Target;
-        var comp = AddComp<RevertibleAnimationComponent>(uid);
+        var first = !TryComp<RevertibleAnimationComponent>(uid, out var comp);
+        TryComp<RevertibleAnimationComponent>(args.Action, out var settings);
 
-        if (args.Performer is { } performer)
-            comp.Caster = GetCaster(performer);
+        if (first && settings == null)
+            return;
+
+        comp ??= AddComp<RevertibleAnimationComponent>(uid);
 
         foreach (var name in args.Components.Concat(Always))
         {
-            if (!Factory.TryGetRegistration(name, out var registration))
+            if (comp.Original.ContainsKey(name) || !Factory.TryGetRegistration(name, out var registration))
                 continue;
 
             comp.Original[name] = TryComp(uid, registration.Type, out var original)
                 ? Copy(name, original)
                 : null;
+        }
+
+        if (!first || settings == null)
+            return;
+
+        comp.RevertDamage = settings.RevertDamage;
+        comp.BanishReagent = settings.BanishReagent;
+        comp.BanishAmount = settings.BanishAmount;
+
+        if (args.Performer is { } performer)
+        {
+            var caster = GetCaster(performer);
+            comp.Caster = caster;
+            RefreshLimits(caster);
         }
 
         comp.StartingDamage = GetDamage(uid);
@@ -186,7 +210,7 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
             return;
 
         args.Handled = true;
-        Banish((target, comp));
+        Banish((target, comp), args.User);
     }
 
     [SubscribeLocalEvent]
@@ -198,18 +222,20 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
             Banish(ent);
     }
 
-    private void Banish(Entity<RevertibleAnimationComponent> ent)
+    private void Banish(Entity<RevertibleAnimationComponent> ent, EntityUid? user = null)
     {
         ent.Comp.Banished = true;
         var message = Loc.GetString("revertible-animation-banished", ("object", ent.Owner));
-        _popup.PopupEntity(message, ent, PopupType.Medium);
+        _popup.PopupPredicted(message, ent, user, PopupType.Medium);
     }
 
     private void Revert(Entity<RevertibleAnimationComponent> ent)
     {
         var (uid, comp) = ent;
 
-        if (TryComp<HandsComponent>(uid, out var hands) && comp.Original.GetValueOrDefault("Hands") == null)
+        if (comp.Original.TryGetValue("Hands", out var originalHands)
+            && originalHands == null
+            && TryComp<HandsComponent>(uid, out var hands))
         {
             foreach (var held in _hands.EnumerateHeld((uid, hands)).ToList())
                 _hands.TryDrop((uid, hands), held, checkActionBlocker: false);

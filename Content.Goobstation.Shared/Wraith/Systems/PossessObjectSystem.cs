@@ -53,7 +53,7 @@ public sealed partial class PossessObjectSystem : EntitySystem
         args.Handled = true;
 
         // Possessed objects turn back
-        var beforeEv = new BeforeObjectAnimatedEvent(target, args.ToAdd.Keys.Concat(args.ToRemove.Keys).ToList());
+        var beforeEv = new BeforeObjectAnimatedEvent(target, args.ToAdd.Keys.Concat(args.ToRemove.Keys).ToList(), args.Action.Owner);
         RaiseLocalEvent(ref beforeEv);
         EntityManager.RemoveComponents(target, args.ToRemove);
         EntityManager.AddComponents(target, args.ToAdd);

@@ -349,21 +349,14 @@ public abstract partial class SharedMagicSystem : EntitySystem
         ev.Handled = true;
 
         // <Trauma> - Animated objects can turn back
-        var animating = ev.ToAdd.ContainsKey("Animate");
-        if (animating)
-        {
-            var beforeEv = new BeforeObjectAnimatedEvent(ev.Target, ev.ToAdd.Keys.Concat(ev.ToRemove).ToList(), ev.Performer);
-            RaiseLocalEvent(ref beforeEv);
-        }
+        var beforeEv = new BeforeObjectAnimatedEvent(ev.Target, ev.ToAdd.Keys.Concat(ev.ToRemove).ToList(), ev.Action.Owner, ev.Performer);
+        RaiseLocalEvent(ref beforeEv);
         // </Trauma>
         RemoveComponents(ev.Target, ev.ToRemove);
         AddComponents(ev.Target, ev.ToAdd);
         // <Trauma>
-        if (animating)
-        {
-            var afterEv = new AfterObjectAnimatedEvent(ev.Target);
-            RaiseLocalEvent(ref afterEv);
-        }
+        var afterEv = new AfterObjectAnimatedEvent(ev.Target);
+        RaiseLocalEvent(ref afterEv);
         // </Trauma>
     }
     // End Change Component Spells
