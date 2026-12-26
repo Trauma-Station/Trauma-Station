@@ -352,7 +352,7 @@ public abstract partial class SharedMagicSystem : EntitySystem
         var animating = ev.ToAdd.ContainsKey("Animate");
         if (animating)
         {
-            var beforeEv = new BeforeObjectAnimatedEvent(ev.Target, ev.ToAdd.Keys.Concat(ev.ToRemove).ToList());
+            var beforeEv = new BeforeObjectAnimatedEvent(ev.Target, ev.ToAdd.Keys.Concat(ev.ToRemove).ToList(), ev.Performer);
             RaiseLocalEvent(ref beforeEv);
         }
         // </Trauma>

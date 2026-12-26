@@ -190,6 +190,8 @@
   name: Animate object
   description: Animate an inanimate object to attack nearby humans.
   components:
+  - type: AnimationLimit
+    max: 5
   - type: Action
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wraith/wraithlivingobject.ogg

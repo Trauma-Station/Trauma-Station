@@ -37,7 +37,7 @@
       - type: MovementSpeedModifier
       - type: HTN
         rootTask:
-          task: AnimatedObjectCompound
+          task: SimpleHostileCompound
       - type: CombatMode
       - type: MeleeWeapon
         animation: WeaponArcPunch

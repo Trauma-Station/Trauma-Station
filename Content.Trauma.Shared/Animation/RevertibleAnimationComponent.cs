@@ -49,6 +49,11 @@ public sealed partial class RevertibleAnimationComponent : Component
     /// </summary>
     public bool Banished;
 
+    /// <summary>
+    /// Thing that animated this.
+    /// </summary>
+    public EntityUid? Caster;
+
     public bool Anchored;
     public bool CanCollide;
     public bool FixedRotation;

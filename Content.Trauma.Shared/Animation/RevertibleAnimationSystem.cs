@@ -1,5 +1,7 @@
 using System.Linq;
 using Content.Goobstation.Shared.Wraith.Components;
+using Content.Shared.Actions.Components;
+using Content.Shared.Actions.Events;
 using Content.Shared.Bible.Components;
 using Content.Shared.Chemistry;
 using Content.Shared.Damage.Components;
@@ -7,6 +9,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
+using Content.Shared.Mind;
 using Content.Shared.Popups;
 using Content.Shared.Weapons.Melee;
 using Content.Trauma.Common.Animation;
@@ -29,6 +32,7 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
 
     [Dependency] private EntityQuery<WraithPossessedComponent> _possessedQuery;
     [Dependency] private EntityQuery<DamageableComponent> _damageableQuery;
@@ -63,8 +67,49 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
             Revert(ent);
         }
 
+        UpdateLimits();
+
         _finished.Clear();
     }
+
+    private void UpdateLimits()
+    {
+        var limits = EntityQueryEnumerator<AnimationLimitComponent, ActionComponent>();
+        while (limits.MoveNext(out var uid, out var limit, out var action))
+        {
+            if (action.AttachedEntity is not { } performer)
+                continue;
+
+            var caster = GetCaster(performer);
+            var count = 0;
+            var objects = AllEntityQuery<RevertibleAnimationComponent>();
+            while (objects.MoveNext(out _, out var comp))
+            {
+                if (comp.Caster == caster)
+                    count++;
+            }
+
+            if (limit.Count == count)
+                continue;
+
+            limit.Count = count;
+            Dirty(uid, limit);
+        }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnActionAttempt(Entity<AnimationLimitComponent> ent, ref ActionAttemptEvent args)
+    {
+        if (args.Cancelled || ent.Comp.Count < ent.Comp.Max)
+            return;
+
+        args.Cancelled = true;
+        var message = Loc.GetString("revertible-animation-limit", ("max", ent.Comp.Max));
+        _popup.PopupEntity(message, args.User, args.User);
+    }
+
+    private EntityUid GetCaster(EntityUid performer)
+        => _mind.TryGetMind(performer, out var mind, out _) ? mind : performer;
 
     [SubscribeLocalEvent]
     private void OnBeforeAnimated(ref BeforeObjectAnimatedEvent args)
@@ -74,6 +119,9 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
 
         var uid = args.Target;
         var comp = AddComp<RevertibleAnimationComponent>(uid);
+
+        if (args.Performer is { } performer)
+            comp.Caster = GetCaster(performer);
 
         foreach (var name in args.Components.Concat(Always))
         {
