@@ -18,6 +18,7 @@ public static class TraumaKeyFunctions
     // Mouse Wheel
     public static readonly BoundKeyFunction ZoomMod = "ZoomMod";
     public static readonly BoundKeyFunction RotateMod = "RotateMod";
+    public static readonly BoundKeyFunction LookUp = "LookUp";
     public static readonly BoundKeyFunction TargetingMod = "TargetingMod";
 
     // Targeting

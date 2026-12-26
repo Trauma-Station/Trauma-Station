@@ -27,6 +27,9 @@ binds:
   type: State
   key: O
 # </Trauma>
+- function: LookUp
+  type: State
+  key: Space
 - function: UIClick
   type: State
   key: MouseLeft

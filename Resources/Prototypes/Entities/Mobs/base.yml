@@ -4,19 +4,6 @@
   save: false
   id: BaseControllable
   components:
-  # <Trauma>
-  - type: LanguageSpeaker
-  - type: CollectiveMind
-  - type: SpecialAnimationViewer
-  - type: Penetratable
-    penetrateDamage: 15 # Kill million mices
-    damagePenalty: 0.05
-  - type: AnimatedEmotes
-  - type: Viewcone
-  - type: ViewconeOccludable # if it can move, you probably can't remember it forever?
-    useMemory: false # forgor
-  - type: ViewconeFootstepsEffect # if you can hear it move you will see steps effects on screen
-  # </Trauma>
   - type: Sprite
     noRot: true
     drawdepth: Mobs
@@ -108,7 +95,6 @@
     - Blunt
     - Slash
     - Piercing
-    - Ballistic # Trauma
     - Heat
     - Shock
     - Cold
@@ -185,9 +171,6 @@
   id: MobCombat
   abstract: true
   components:
-  # <Trauma>
-  - type: ViewconeMeleeEffect
-  # </Trauma>
   - type: CombatMode
   - type: MeleeWeapon
     hidden: true
@@ -307,7 +290,6 @@
   abstract: true
   components:
   - type: NightVision
-    action: ActionToggleNightVision # Trauma
     prioritized: false
     relayOverlay: false # In case default value ever changes
     lightingColor: '#FFFFFF33' # Basically makes it impossible for things to be "Pitch black" but can still be dark. # Trauma - was "#FFFFFF15"
