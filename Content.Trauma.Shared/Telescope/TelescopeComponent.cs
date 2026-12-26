@@ -22,4 +22,10 @@ public sealed partial class TelescopeComponent : Component
 
     [ViewVariables, AutoNetworkedField]
     public Vector2 Offset;
+
+    /// <summary>
+    /// Viewcone width multiplier when looking as far as possible.
+    /// </summary>
+    [DataField]
+    public float ViewAngleMultiplier = 0.5f;
 }

@@ -2,6 +2,7 @@
 
 using Content.Shared.Camera;
 using Content.Shared.Movement.Systems;
+using Content.Trauma.Shared.Viewcone;
 
 namespace Content.Trauma.Shared.Telescope;
 
@@ -9,19 +10,21 @@ public sealed partial class TelescopeSystem : EntitySystem
 {
     [Dependency] private SharedContentEyeSystem _contentEye = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeAllEvent<TelescopeOffsetEvent>(OnOffsetChanged);
-        SubscribeLocalEvent<TelescopeComponent, GetEyeOffsetEvent>(OnGetEyeOffset);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGetEyeOffset(Entity<TelescopeComponent> ent, ref GetEyeOffsetEvent args)
     {
         args.Offset += ent.Comp.Offset;
     }
 
+    [SubscribeLocalEvent]
+    private void OnModifyViewAngle(Entity<TelescopeComponent> ent, ref ModifyViewconeAngleEvent args)
+    {
+        var max = 0.8f / ent.Comp.Divisor;
+        var fraction = Math.Clamp(ent.Comp.Offset.Length() / max, 0f, 1f);
+        args.ModifyAngle(float.Lerp(1f, ent.Comp.ViewAngleMultiplier, fraction));
+    }
+
+    [SubscribeLocalEvent]
     private void OnOffsetChanged(TelescopeOffsetEvent msg, EntitySessionEventArgs args)
     {
         if (args.SenderSession.AttachedEntity is not { } uid

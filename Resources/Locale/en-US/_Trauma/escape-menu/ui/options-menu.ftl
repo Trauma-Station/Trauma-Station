@@ -17,8 +17,8 @@ ui-options-function-targeting-mod = Targeting cycle mod key (Mouse Wheel)
 ui-options-function-zoom-mod = Camera zoom mod key (Mouse Wheel)
 ui-options-function-rotate-mod = Rotate mod key (Mouse Wheel)
 
-ui-options-function-look-up = Look up
-ui-options-hold-look-up = Hold to look up
+ui-options-function-look-up = Look
+ui-options-hold-look-up = Hold to look
 
 ui-options-look-up-in-combat = Look towards the cursor in harm mode
 
