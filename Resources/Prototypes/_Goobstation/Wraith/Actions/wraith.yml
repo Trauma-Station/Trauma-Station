@@ -190,6 +190,10 @@
   name: Animate object
   description: Animate an inanimate object to attack nearby humans.
   components:
+  - type: RevertibleAnimation
+    revertDamage: 50
+  - type: AnimationLimit
+    max: 5
   - type: Action
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wraith/wraithlivingobject.ogg
@@ -232,7 +236,7 @@
       - type: MovementSpeedModifier
       - type: HTN
         rootTask:
-          task: SimpleHostileCompound
+          task: AnimatedObjectCompound
       - type: CombatMode
       - type: MeleeWeapon
         animation: WeaponArcPunch
@@ -254,17 +258,6 @@
         damageModifierSet: ManifestedSpirit
       - type: Injurable
         damageContainer: ManifestedSpirit
-      - type: Destructible
-        thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 100
-          behaviors:
-          - !type:DoActsBehavior
-            acts: ["Destruction"]
-          - !type:PlaySoundBehavior
-            sound:
-              collection: MetalBreak
       - type: Hands
       - type: CanEscapeInventory
       - type: MobCollision
@@ -280,6 +273,8 @@
   name: Possess object
   description: Possess and control an everyday object. Freakout level high.
   components:
+  - type: RevertibleAnimation
+    revertDamage: 50
   - type: ActionWraithPoints
     wpConsume: 450
   - type: Action
@@ -337,17 +332,6 @@
         damageModifierSet: ManifestedSpirit
       - type: Injurable
         damageContainer: ManifestedSpirit
-      - type: Destructible
-        thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 100
-          behaviors:
-          - !type:DoActsBehavior
-            acts: ["Destruction"]
-          - !type:PlaySoundBehavior
-            sound:
-              collection: MetalBreak
       - type: Hands
       - type: CanEscapeInventory
       - type: MobCollision

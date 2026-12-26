@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using Content.Goobstation.Shared.Wraith.Components;
 using Content.Goobstation.Shared.Wraith.Events;
 using Content.Shared.Mind;
 using Content.Shared.Popups;
+using Content.Trauma.Common.Animation;
 using Robust.Shared.Audio.Systems;
 
 namespace Content.Goobstation.Shared.Wraith.Systems;
@@ -50,7 +52,12 @@ public sealed partial class PossessObjectSystem : EntitySystem
 
         args.Handled = true;
 
+        // Possessed objects turn back
+        var beforeEv = new BeforeObjectAnimatedEvent(target, args.ToAdd.Keys.Concat(args.ToRemove.Keys).ToList(), args.Action.Owner);
+        RaiseLocalEvent(ref beforeEv);
         EntityManager.RemoveComponents(target, args.ToRemove);
         EntityManager.AddComponents(target, args.ToAdd);
+        var afterEv = new AfterObjectAnimatedEvent(target);
+        RaiseLocalEvent(ref afterEv);
     }
 }
