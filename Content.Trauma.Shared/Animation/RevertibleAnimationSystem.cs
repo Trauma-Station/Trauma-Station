@@ -1,0 +1,216 @@
+using System.Linq;
+using Content.Goobstation.Shared.Wraith.Components;
+using Content.Shared.Bible.Components;
+using Content.Shared.Chemistry;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Interaction;
+using Content.Shared.Popups;
+using Content.Shared.Weapons.Melee;
+using Content.Trauma.Common.Animation;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Systems;
+using Robust.Shared.Serialization.Manager;
+
+namespace Content.Trauma.Shared.Animation;
+
+/// <summary>
+/// Turns animated and possessed objects back into what they were.
+/// </summary>
+public sealed partial class RevertibleAnimationSystem : EntitySystem
+{
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private ISerializationManager _serialization = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+
+    [Dependency] private EntityQuery<WraithPossessedComponent> _possessedQuery;
+    [Dependency] private EntityQuery<DamageableComponent> _damageableQuery;
+
+    private readonly List<Entity<RevertibleAnimationComponent>> _finished = new();
+
+    // Changed by animating even though the action doesn't always list them
+    private static readonly string[] Always = { "Damageable", "Destructible", "MeleeWeapon", "Reactive" };
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        if (_net.IsClient)
+            return;
+
+        var query = EntityQueryEnumerator<RevertibleAnimationComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            var possessed = _possessedQuery.HasComp(uid);
+            comp.Possessed |= possessed;
+
+            var dead = comp.Banished || GetDamage(uid) - comp.StartingDamage >= comp.RevertDamage;
+            if (dead && possessed)
+                RemCompDeferred<WraithPossessedComponent>(uid); // Returns the mind, revert next tick
+            else if (dead || comp.Possessed && !possessed)
+                _finished.Add((uid, comp));
+        }
+
+        foreach (var ent in _finished)
+        {
+            Revert(ent);
+        }
+
+        _finished.Clear();
+    }
+
+    [SubscribeLocalEvent]
+    private void OnBeforeAnimated(ref BeforeObjectAnimatedEvent args)
+    {
+        if (_net.IsClient || HasComp<RevertibleAnimationComponent>(args.Target))
+            return;
+
+        var uid = args.Target;
+        var comp = AddComp<RevertibleAnimationComponent>(uid);
+
+        foreach (var name in args.Components.Concat(Always))
+        {
+            if (!Factory.TryGetRegistration(name, out var registration))
+                continue;
+
+            comp.Original[name] = TryComp(uid, registration.Type, out var original)
+                ? Copy(name, original)
+                : null;
+        }
+
+        comp.StartingDamage = GetDamage(uid);
+        comp.Anchored = Transform(uid).Anchored;
+
+        if (TryComp<PhysicsComponent>(uid, out var physics))
+        {
+            comp.CanCollide = physics.CanCollide;
+            comp.FixedRotation = physics.FixedRotation;
+            comp.BodyType = physics.BodyType;
+            comp.BodyStatus = physics.BodyStatus;
+        }
+
+        if (TryComp<FixturesComponent>(uid, out var fixtures))
+        {
+            foreach (var (id, fixture) in fixtures.Fixtures)
+                comp.Fixtures[id] = (fixture.CollisionMask, fixture.CollisionLayer, fixture.Hard);
+        }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnAfterAnimated(ref AfterObjectAnimatedEvent args)
+    {
+        if (_net.IsClient || !TryComp<RevertibleAnimationComponent>(args.Target, out var comp))
+            return;
+
+        // It turns back instead of breaking
+        if (Factory.TryGetRegistration("Destructible", out var destructible))
+            RemComp(args.Target, destructible.Type);
+
+        // Keep the damage the item already did
+        if (comp.Original.GetValueOrDefault("MeleeWeapon") is MeleeWeaponComponent original
+            && TryComp<MeleeWeaponComponent>(args.Target, out var melee))
+        {
+            melee.Damage = new(original.Damage);
+            Dirty(args.Target, melee);
+        }
+
+        if (Factory.TryGetRegistration("Reactive", out var reactive) && !HasComp(args.Target, reactive.Type))
+            AddComp(args.Target, (Component) Factory.GetComponent("Reactive"));
+    }
+
+    [SubscribeLocalEvent]
+    private void OnBibleUsed(Entity<BibleComponent> ent, ref BeforeRangedInteractEvent args)
+    {
+        if (args.Handled
+            || !args.CanReach
+            || args.Target is not { } target
+            || !HasComp<BibleUserComponent>(args.User)
+            || !TryComp<RevertibleAnimationComponent>(target, out var comp))
+            return;
+
+        args.Handled = true;
+        Banish((target, comp));
+    }
+
+    [SubscribeLocalEvent]
+    private void OnReaction(Entity<RevertibleAnimationComponent> ent, ref ReactionEntityEvent args)
+    {
+        if (args.Method == ReactionMethod.Touch
+            && args.Reagent.ID == ent.Comp.BanishReagent
+            && args.ReagentQuantity.Quantity >= ent.Comp.BanishAmount)
+            Banish(ent);
+    }
+
+    private void Banish(Entity<RevertibleAnimationComponent> ent)
+    {
+        ent.Comp.Banished = true;
+        var message = Loc.GetString("revertible-animation-banished", ("object", ent.Owner));
+        _popup.PopupEntity(message, ent, PopupType.Medium);
+    }
+
+    private void Revert(Entity<RevertibleAnimationComponent> ent)
+    {
+        var (uid, comp) = ent;
+
+        if (TryComp<HandsComponent>(uid, out var hands) && comp.Original.GetValueOrDefault("Hands") == null)
+        {
+            foreach (var held in _hands.EnumerateHeld((uid, hands)).ToList())
+                _hands.TryDrop((uid, hands), held, checkActionBlocker: false);
+        }
+
+        foreach (var (name, original) in comp.Original)
+        {
+            if (!Factory.TryGetRegistration(name, out var registration))
+                continue;
+
+            RemComp(uid, registration.Type);
+            if (original != null)
+                AddComp(uid, (Component) Copy(name, original));
+        }
+
+        if (TryComp<PhysicsComponent>(uid, out var physics) && TryComp<FixturesComponent>(uid, out var fixtures))
+        {
+            var xform = Transform(uid);
+            _physics.SetLinearVelocity(uid, Vector2.Zero, manager: fixtures, body: physics);
+            _physics.SetAngularVelocity(uid, 0f, manager: fixtures, body: physics);
+            foreach (var (id, data) in comp.Fixtures)
+            {
+                if (!fixtures.Fixtures.TryGetValue(id, out var fixture))
+                    continue;
+
+                _physics.SetCollisionMask(uid, id, fixture, data.Mask, fixtures, physics);
+                _physics.SetCollisionLayer(uid, id, fixture, data.Layer, fixtures, physics);
+                _physics.SetHard(uid, fixture, data.Hard, fixtures);
+            }
+
+            _physics.SetBodyType(uid, comp.BodyType, fixtures, physics, xform);
+            _physics.SetBodyStatus(uid, physics, comp.BodyStatus, true);
+            _physics.SetFixedRotation(uid, comp.FixedRotation, true, fixtures, physics);
+            _physics.SetCanCollide(uid, comp.CanCollide, true, false, fixtures, physics);
+
+            if (comp.Anchored)
+                _transform.AnchorEntity(uid, xform);
+        }
+
+        RemComp<RevertibleAnimationComponent>(uid);
+    }
+
+    private IComponent Copy(string name, IComponent source)
+    {
+        var copy = (object) Factory.GetComponent(name);
+        _serialization.CopyTo(source, ref copy);
+        return (IComponent) copy!;
+    }
+
+    private float GetDamage(EntityUid uid)
+        => _damageableQuery.TryComp(uid, out var damageable)
+            ? _damageable.GetTotalDamage((uid, damageable)).Float()
+            : 0f;
+}
