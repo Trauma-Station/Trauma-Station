@@ -73,6 +73,7 @@ public abstract partial class SharedMeleeWeaponSystem
                 windup.UserUid);
 
             AttemptHeavyAttack(windup.UserUid, uid, melee, targets, userXform.Coordinates.Offset(direction));
+            windup.UserUid = null; // Tests fail without this
         }
     }
 
