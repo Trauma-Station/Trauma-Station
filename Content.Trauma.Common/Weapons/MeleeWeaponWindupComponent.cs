@@ -10,7 +10,7 @@ namespace Content.Trauma.Common.Weapons;
 public sealed partial class MeleeWeaponWindupComponent : Component
 {
     [DataField, AutoNetworkedField]
-    public EntityUid UserUid;
+    public EntityUid? UserUid;
 
     /// <summary>
     /// The delay this weapon will have before making a light attack.

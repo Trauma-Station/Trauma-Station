@@ -56,13 +56,14 @@ public abstract partial class SharedMeleeWeaponSystem
         while (query.MoveNext(out var uid, out var melee, out var windup))
         {
             if (windup.WindupTimer is not { } timer ||
+                windup.UserUid is not { } user ||
                 Timing.CurTime < timer)
                 continue;
 
             if (windup.WindupDirection is not { } direction)
                 continue;
 
-            var userXform = Transform(windup.UserUid);
+            var userXform = Transform(user);
 
             var targets = ArcRayCast(
                 TransformSystem.GetWorldPosition(userXform),
@@ -70,9 +71,9 @@ public abstract partial class SharedMeleeWeaponSystem
                 windup.WindupIsHeavy ? melee.HeavyAngle ?? melee.Angle : melee.Angle,
                 windup.WindupIsHeavy ? melee.HeavyRange ?? melee.Range : melee.Range,
                 userXform.MapID,
-                windup.UserUid);
+                user);
 
-            AttemptHeavyAttack(windup.UserUid, uid, melee, targets, userXform.Coordinates.Offset(direction));
+            AttemptHeavyAttack(user, uid, melee, targets, userXform.Coordinates.Offset(direction));
             windup.UserUid = null; // Tests fail without this
         }
     }
