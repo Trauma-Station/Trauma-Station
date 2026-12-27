@@ -229,6 +229,7 @@
       - StationAlertLevelLock
     event: !type:ChangeComponentsSpellEvent
       toAdd:
+      - type: NoWieldNeeded
       - type: ReturnToNpc
       - type: NightVision
       - type: WraithMinion

@@ -20,6 +20,11 @@
   id: AnimatedObjectCompound
   branches:
   - tasks:
+    - !type:HTNPrimitiveTask
+      preconditions:
+      - !type:GunNeedsRackingPrecondition
+      operator: !type:RackGunOperator
+  - tasks:
     - !type:HTNCompoundTask
       task: InnateRangedCombatCompound
   - tasks:
