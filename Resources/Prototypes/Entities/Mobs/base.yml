@@ -187,6 +187,7 @@
   components:
   # <Trauma>
   - type: ViewconeMeleeEffect
+  - type: ReturnToNpc
   # </Trauma>
   - type: CombatMode
   - type: MeleeWeapon

@@ -229,6 +229,22 @@
       - StationAlertLevelLock
     event: !type:ChangeComponentsSpellEvent
       toAdd:
+      - type: ReturnToNpc
+      - type: NightVision
+      - type: WraithMinion
+      - type: CollectiveMind
+        defaultChannel: Wraithmind
+        channels:
+        - Wraithmind
+      - type: GhostRole
+        name: ghost-role-information-animated-object-name
+        description: ghost-role-information-animated-object-description
+        rules: ghost-role-information-animated-object-rules
+        mindRoles:
+        - MindRoleGhostRoleTeamAntagonist
+        raffle:
+          settings: short
+      - type: GhostTakeoverAvailable
       - type: Animate
       - type: MindContainer
       - type: InputMover
