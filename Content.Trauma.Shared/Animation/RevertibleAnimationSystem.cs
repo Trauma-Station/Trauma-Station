@@ -43,7 +43,7 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
     private readonly List<Entity<RevertibleAnimationComponent>> _finished = new();
 
     // Changed by animating even though the action doesn't always list them
-    private static readonly string[] Always = { "Damageable", "Destructible", "MeleeWeapon", "Reactive" };
+    private static readonly string[] Always = { "Damageable", "Destructible", "MeleeWeapon", "Reactive", "CollisionWake" };
 
     public override void Update(float frameTime)
     {
@@ -197,6 +197,13 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
 
         if (Factory.TryGetRegistration("Reactive", out var reactive) && !HasComp(args.Target, reactive.Type))
             AddComp(args.Target, (Component) Factory.GetComponent("Reactive"));
+
+        // Items stop colliding when they fall asleep, we want collision so spraying holy water works
+        if (Factory.TryGetRegistration("CollisionWake", out var wake))
+            RemComp(args.Target, wake.Type);
+
+        if (TryComp<PhysicsComponent>(args.Target, out var physics))
+            _physics.SetCanCollide(args.Target, true, body: physics);
     }
 
     [SubscribeLocalEvent]
