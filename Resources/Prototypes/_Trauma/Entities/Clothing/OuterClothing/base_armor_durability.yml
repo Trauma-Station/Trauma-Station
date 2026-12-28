@@ -1,4 +1,5 @@
-# Armor that wears down and can deflect hits
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: entity
   abstract: true
   id: BaseArmorDurability
