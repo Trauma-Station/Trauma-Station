@@ -277,7 +277,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 
                 var entities = GetNetEntitySet(ArcRayCast(userPos, direction.ToWorldAngle(), meleeComponent.Angle, distance, userXform.MapID, attacker));
                 entities = entities.Take(Math.Min(MaxTargets, entities.Count)).ToHashSet();
-                var heavyEv = new HeavyAttackEvent(GetNetEntity(weaponUid), entities, GetNetCoordinates(coordinates))
+                var heavyEv = new HeavyAttackEvent(GetNetEntity(weaponUid), entities, GetNetCoordinates(coordinates));
                 heavyEv.IsLeftClick = true;
                 RaisePredictiveEvent(heavyEv);
 
