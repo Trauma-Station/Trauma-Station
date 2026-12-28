@@ -61,7 +61,7 @@
     - Stun
     - Corporeal
   - type: Damageable
-    damageModifierSet: ManifestedSpirit
+    damageModifierSet: WraithElite
   - type: Injurable
     damageContainer: ManifestedSpirit
   - type: NoSlip
