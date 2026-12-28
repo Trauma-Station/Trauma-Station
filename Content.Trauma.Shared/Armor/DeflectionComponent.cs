@@ -26,6 +26,12 @@ public sealed partial class DeflectionComponent : Component
     public float ThrownDistance = 2f;
 
     /// <summary>
+    /// Multiplies the chance for a shield that is held but not raised.
+    /// </summary>
+    [DataField]
+    public float PassiveChanceModifier = 0.25f;
+
+    /// <summary>
     /// Projectiles need one of these damage types to be deflected.
     /// </summary>
     [DataField]

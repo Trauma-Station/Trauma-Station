@@ -9,6 +9,7 @@
     staminaPerSecond: 2.5
   - type: Deflection
     chance: 0.75
+    passiveChanceModifier: 0.1
   - type: WeaponClass
     class: Shield
   - type: DisarmMalus
@@ -111,11 +112,6 @@
 
 - type: entity
   id: BaseShieldDestructible
-  components:
-  - !Remove type: Destructible
-
-- type: entity
-  id: MakeshiftShield
   components:
   - !Remove type: Destructible
 

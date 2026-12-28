@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Shared.Blocking.Components;
 using Content.Shared.Damage;
 using Content.Shared.Projectiles;
 using Content.Shared.Random.Helpers;
@@ -27,6 +28,7 @@ public sealed partial class DeflectionSystem : EntitySystem
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private ThrownItemSystem _thrownItem = default!;
 
+    [Dependency] private EntityQuery<BlockingComponent> _blockingQuery;
     [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery;
     [Dependency] private EntityQuery<ThrownItemComponent> _thrownQuery;
 
@@ -98,8 +100,12 @@ public sealed partial class DeflectionSystem : EntitySystem
 
     private bool Roll(Entity<DeflectionComponent> deflector)
     {
+        var chance = deflector.Comp.Chance;
+        if (_blockingQuery.TryComp(deflector, out var blocking) && !blocking.IsRaised)
+            chance *= deflector.Comp.PassiveChanceModifier;
+
         var rand = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(deflector));
-        return rand.Prob(deflector.Comp.Chance);
+        return rand.Prob(chance);
     }
 
     [SubscribeLocalEvent]
