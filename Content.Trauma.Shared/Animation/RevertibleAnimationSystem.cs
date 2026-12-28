@@ -226,12 +226,18 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
     {
         ent.Comp.Banished = true;
         var message = Loc.GetString("revertible-animation-banished", ("object", ent.Owner));
-        _popup.PopupPredicted(message, ent, user, PopupType.Medium);
+        if (user == null)
+            _popup.PopupEntity(message, ent, PopupType.Medium); // Splashes have no user to predict for
+        else
+            _popup.PopupPredicted(message, ent, user, PopupType.Medium);
     }
 
     private void Revert(Entity<RevertibleAnimationComponent> ent)
     {
         var (uid, comp) = ent;
+
+        if (_mind.TryGetMind(uid, out var mindId, out var mind))
+            _mind.TransferTo(mindId, null, mind: mind);
 
         if (comp.Original.TryGetValue("Hands", out var originalHands)
             && originalHands == null
