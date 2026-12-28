@@ -39,6 +39,7 @@ public sealed partial class DeflectionSystem : EntitySystem
     private bool _inHit;
     private DamageSpecifier? _projectileDamage;
     private bool? _roll;
+    private bool _shieldDeflected;
 
     public override void Update(float frameTime)
     {
@@ -74,6 +75,7 @@ public sealed partial class DeflectionSystem : EntitySystem
     {
         _candidate = null;
         _roll = null;
+        _shieldDeflected = false;
         _inHit = true;
         _projectileDamage = projectileDamage;
     }
@@ -103,14 +105,27 @@ public sealed partial class DeflectionSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnArmorModify(Entity<DeflectionComponent> ent, ref ArmorDurabilityModifyEvent args)
     {
-        _candidate = ent;
+        if (!_shieldDeflected)
+            _candidate = ent;
     }
 
     [SubscribeLocalEvent]
     private void OnShieldModify(Entity<DeflectionComponent> ent, ref GetShieldModifierEvent args)
     {
         _candidate = ent;
+        _roll = null; // The shield gets its own roll
     }
+
+    [SubscribeLocalEvent]
+    private void OnShieldDeflect(Entity<DeflectionComponent> ent, ref ShieldDeflectAttemptEvent args)
+    {
+        if (DamageSpecifier.ApplyModifierSet(args.Damage, args.Modifiers).GetTotal() > 0)
+            return;
+
+        _shieldDeflected = RollDeflect(ent);
+        args.Deflected = _shieldDeflected;
+    }
+
 
     /// <summary>
     /// Bounces a projectile off the target if the hit was fully resisted and the roll succeeds.

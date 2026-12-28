@@ -13,3 +13,12 @@ public record struct GetShieldModifierEvent(
     DamageSpecifier Damage,
     DamageSpecifier Split,
     bool Handled = false);
+
+/// <summary>
+/// Raised on a shield to see if it deflects the whole hit.
+/// </summary>
+[ByRefEvent]
+public record struct ShieldDeflectAttemptEvent(
+    DamageSpecifier Damage,
+    DamageModifierSet Modifiers,
+    bool Deflected = false);

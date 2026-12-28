@@ -1,0 +1,29 @@
+# Armor that wears down and can deflect hits
+- type: entity
+  abstract: true
+  id: BaseArmorDurability
+  components:
+  - type: Deflection
+    chance: 0.45
+  - type: ArmorDurability
+    wearModifiers:
+      Ballistic: 1
+      Piercing: 1
+      Slash: 0.5
+      Blunt: 0.75
+      Heat: 0.5
+  - type: Durability
+    damageProbability: 1
+    deleteOnDestroyed: false
+    examineTexts:
+      Pristine: armor-durability-pristine
+      Worn: armor-durability-worn
+      Damaged: armor-durability-damaged
+      Broken: armor-durability-broken
+      Destroyed: armor-durability-destroyed
+    durabilityThresholds:
+      0: Pristine
+      25: Worn
+      50: Damaged
+      75: Broken
+      100: Destroyed
