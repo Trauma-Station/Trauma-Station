@@ -4,19 +4,6 @@
   save: false
   id: BaseControllable
   components:
-  # <Trauma>
-  - type: LanguageSpeaker
-  - type: CollectiveMind
-  - type: SpecialAnimationViewer
-  - type: Penetratable
-    penetrateDamage: 15 # Kill million mices
-    damagePenalty: 0.05
-  - type: AnimatedEmotes
-  - type: Viewcone
-  - type: ViewconeOccludable # if it can move, you probably can't remember it forever?
-    useMemory: false # forgor
-  - type: ViewconeFootstepsEffect # if you can hear it move you will see steps effects on screen
-  # </Trauma>
   - type: Sprite
     noRot: true
     drawdepth: Mobs
@@ -67,7 +54,6 @@
   - type: MobMover
   - type: MovementSpeedModifier
   - type: LagCompensation
-  - type: StunVisuals
 
 - type: entity
   save: false
@@ -108,11 +94,12 @@
     - Blunt
     - Slash
     - Piercing
-    - Ballistic # Trauma
     - Heat
     - Shock
     - Cold
     - Caustic
+    - Asphyxiation
+    - Radiation
   - type: DamageOnHighSpeedImpact
     damage:
       types:
@@ -185,10 +172,6 @@
   id: MobCombat
   abstract: true
   components:
-  # <Trauma>
-  - type: ViewconeMeleeEffect
-  - type: ReturnToNpc
-  # </Trauma>
   - type: CombatMode
   - type: MeleeWeapon
     hidden: true
@@ -214,7 +197,7 @@
         Cold : 0.1
     heatDamage: #per second, scales with temperature & other constants
       types:
-        Heat : 1.0 # Goob edit
+        Heat : 1.5
   - type: ThermalRegulator
     metabolismHeat: 800
     radiatedHeat: 100
@@ -247,7 +230,7 @@
         Cold: 1 #per second, scales with temperature & other constants
     heatDamage:
       types:
-        Heat: 1.0 # Goob edit #per second, scales with temperature & other constants
+        Heat: 1.5 #per second, scales with temperature & other constants
   - type: Barotrauma
     damage:
       types:
@@ -264,7 +247,7 @@
     canResistFire: true
     damage: #per second, scales with number of fire 'stacks'
       types:
-        Heat: 0.3 # Trauma, was 1.5 - 0.2x multiplier to compensate for limb damage
+        Heat: 1.5
   - type: FireVisuals
     sprite: Mobs/Effects/onfire.rsi
     normalState: Generic_mob_burning
@@ -308,7 +291,6 @@
   abstract: true
   components:
   - type: NightVision
-    action: ActionToggleNightVision # Trauma
     prioritized: false
     relayOverlay: false # In case default value ever changes
-    lightingColor: '#FFFFFF33' # Basically makes it impossible for things to be "Pitch black" but can still be dark. # Trauma - was "#FFFFFF15"
+    lightingColor: '#FFFFFF15' # Basically makes it impossible for things to be "Pitch black" but can still be dark.
