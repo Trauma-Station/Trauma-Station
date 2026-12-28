@@ -19,7 +19,7 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
     [Dependency] private ArmorPlateSystem _plates = default!;
     [Dependency] private IGameTiming _timing = default!;
 
-    [Dependency] private EntityQuery<BlockingComponent> _blockingQuery = default!;
+    [Dependency] private EntityQuery<BlockingComponent> _blockingQuery;
     [Dependency] private EntityQuery<ArmorDurabilityComponent> _query;
     [Dependency] private EntityQuery<ArmorComponent> _armorQuery;
     [Dependency] private EntityQuery<DurabilityComponent> _durabilityQuery;
@@ -29,11 +29,18 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
     /// </summary>
     private readonly Dictionary<EntityUid, float> _pending = new();
 
+    /// <summary>
+    /// How many multi-part attacks are currently being applied.
+    /// Example: Explosion
+    /// </summary>
+    private int _attackDepth;
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        // fallback for damage dealt straight to a body part
+        // Fallback in case an attack never finished
+        _attackDepth = 0;
         ApplyPendingWear();
     }
 
@@ -51,7 +58,7 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
         var modifiers = new DamageModifierSet();
         foreach (var (type, flat) in args.Modifiers.FlatReductions)
         {
-            // negative values are vulnerabilities, leave them alone
+            // Negative values are vulnerabilities, leave them alone
             modifiers.FlatReductions[type] = flat > 0f ? Math.Max(0f, flat - penetration) * scale : flat;
         }
 
@@ -88,8 +95,24 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
         ApplyPendingWear();
     }
 
+    [SubscribeLocalEvent]
+    private void OnAttackStarted(ref AttackDamageStartedEvent args)
+    {
+        _attackDepth++;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnAttackFinished(ref AttackDamageFinishedEvent args)
+    {
+        _attackDepth--;
+        ApplyPendingWear();
+    }
+
     private void ApplyPendingWear()
     {
+        if (_attackDepth > 0)
+            return;
+
         foreach (var (uid, wear) in _pending)
         {
             if (_query.TryComp(uid, out var comp))
@@ -129,7 +152,7 @@ public sealed partial class ArmorDurabilitySystem : EntitySystem
         var scale = GetProtectionScale(ent);
         var penetration = args.Damage.FlatArmorPenetration;
 
-        // make a new set, the original belongs to the shield
+        // Make a new set, the original belongs to the shield
         var modifiers = new DamageModifierSet();
         foreach (var (type, flat) in args.Modifiers.FlatReductions)
         {

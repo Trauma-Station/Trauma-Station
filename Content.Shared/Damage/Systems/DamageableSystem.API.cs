@@ -195,6 +195,10 @@ public sealed partial class DamageableSystem
                 var ev = new DamageModifyEvent(ent, modified, origin, target);
                 RaiseLocalEvent(ent, ev);
                 modified = ev.Damage;
+
+                // Flushes wear for a direct part hit, held back during a whole body attack
+                var partModifiedEv = new AttackDamageModifiedEvent();
+                RaiseLocalEvent(ref partModifiedEv);
             }
             // Skip applying modifiers to body, they will be applied when we reroute the damage to body parts
             else if (!isBody)
@@ -227,9 +231,12 @@ public sealed partial class DamageableSystem
                 return damageDone;
         }
 
-        // <Goob> - For entities with a body, route damage through body parts. no damage is added to the body's DamageableComponent
+        // <Trauma> - For entities with a body, route damage through body parts. no damage is added to the body's DamageableComponent
         if (isBody)
         {
+            var startedEv = new AttackDamageStartedEvent();
+            RaiseLocalEvent(ref startedEv);
+
             var vitalDamage = GetVitalDamage(damage);
             damage -= vitalDamage;
 
@@ -238,17 +245,15 @@ public sealed partial class DamageableSystem
                 ApplyDamageToBodyParts(ent, vitalDamage, origin, ignoreResistances,
                 interruptsDoAfters, TargetBodyPart.Vital, partMultiplier, ignoreBlockers, splitDamage, canMiss, increaseOnly);
 
-            // <Trauma> - Armor durability
-            var modifiedEv = new AttackDamageModifiedEvent();
-            RaiseLocalEvent(ref modifiedEv);
-            // </Trauma>
+            var finishedEv = new AttackDamageFinishedEvent();
+            RaiseLocalEvent(ref finishedEv);
 
             var ev = new DamageDealtEvent(damage, origin, interruptsDoAfters, ignoreBlockers, damage);
             RaiseLocalEvent(ent, ref ev);
 
             return ev.ModifiedDamage;
         }
-        // </Goob>
+        // </Trauma>
 
         if (!ignoreGlobalModifiers)
             damage = ApplyUniversalAllModifiers(damage);

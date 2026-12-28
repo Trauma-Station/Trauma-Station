@@ -21,11 +21,25 @@ public record struct ArmorDurabilityModifyEvent(
 public record struct AttackDamageModifiedEvent;
 
 /// <summary>
+/// Broadcast before one attack is applied to several body parts.
+/// </summary>
+[ByRefEvent]
+public record struct AttackDamageStartedEvent;
+
+/// <summary>
+/// Broadcast after that attack has been applied to every part.
+/// </summary>
+[ByRefEvent]
+public record struct AttackDamageFinishedEvent;
+
+/// <summary>
 /// Raised on armor to get how much of its protection is left.
 /// </summary>
 [ByRefEvent]
-public record struct ArmorProtectionScaleEvent(float Scale = 1f)
+public record struct ArmorProtectionScaleEvent()
 {
+    public float Scale = 1f;
+
     /// <summary>
     /// Weakens a resistance coefficient.
     /// </summary>
