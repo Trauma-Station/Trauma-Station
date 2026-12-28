@@ -3,7 +3,7 @@
 namespace Content.Trauma.Shared.NPC;
 
 /// <summary>
-/// Removes the player's mind and wakes the NPC when they leave this entity.
+/// Wakes the NPC when its player leaves. Ghosting also removes their mind, disconnecting keeps it.
 /// </summary>
 [RegisterComponent]
 public sealed partial class ReturnToNpcComponent : Component

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
@@ -33,6 +34,7 @@ public sealed partial class ReturnToNpcSystem : EntitySystem
         {
             if (TerminatingOrDeleted(ent)
                 || HasComp<ActorComponent>(ent)
+                || !HasComp<HTNComponent>(ent) // Leave crew and other non-NPCs alone
                 || !_mind.TryGetMind(ent.Owner, out var mindId, out var mind))
                 continue;
 
@@ -43,8 +45,9 @@ public sealed partial class ReturnToNpcSystem : EntitySystem
             if (disconnected ? !ent.Comp.OnDisconnect : !ent.Comp.OnGhost)
                 continue;
 
-            // The ghost they're visiting, or a new one if they have none
-            _mind.TransferTo(mindId, mind.VisitingEntity);
+            // Keep the mind on disconnect so rejoining puts them back in
+            if (!disconnected)
+                _mind.TransferTo(mindId, mind.VisitingEntity);
 
             if (!_mobState.IsIncapacitated(ent))
                 _npc.WakeNPC(ent);
