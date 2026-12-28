@@ -2,16 +2,15 @@
 
 using Content.Shared.Antag;
 using Content.Shared.GameTicking;
-using Content.Shared.GameTicking.Components;
 using Content.Shared.GameTicking.Rules;
-using Content.Shared.Mind;
+using Content.Server.Mind;
 using Content.Trauma.Shared.GameTicking.Rules;
 using Content.Trauma.Shared.Roles;
 using System.Linq;
 using Content.Trauma.Shared.HostileTakeover;
 using Content.Trauma.Shared.HostileTakeover.Gamerule;
 using Content.Server.Roles;
-using Content.Server.Mind;
+
 
 namespace Content.Trauma.Server.GameTicking.Rules;
 
@@ -25,23 +24,19 @@ public sealed partial class HostileTakeoverRuleSystem : GameRuleSystem<HostileTa
     [Dependency] private RoleSystem _role = default!;
 
 
-    protected override void AppendRoundEndText(Entity<HostileTakeoverRuleComponent> ent, ref RoundEndTextAppendEvent args)
+    protected override void AppendRoundEndText(Entity<HostileTakeoverRuleComponent> rule, ref RoundEndTextAppendEvent args)
     {
-        base.AppendRoundEndText(ent, ref args);
+        base.AppendRoundEndText(rule, ref args);
 
-        var sessionData = _antag.GetAntagIdentifiers(ent.Owner).ToList();
+        var sessionData = _antag.GetAntagIdentifiers(rule.Owner).ToList();
 
-        foreach (var (mindId, data, name) in sessionData)
+        args.AddLine("HOSTILE TAKEOVER RULE REACHED");
+
+        foreach (var (mind, data, name) in sessionData)
         {
             _role.MindHasRole<EgomaniacRoleComponent>(mind, out var role);
 
             args.AddLine(Loc.GetString("hostile-takeover-name", ("name", name), ("username", data.UserName)));
         }
     }
-    /*
-    [SubscribeLocalEvent]
-    private void OnAntagSelected(Entity<MorphRuleComponent> ent, ref AfterAntagEntitySelectedEvent args)
-    {
-        Comp<MorphComponent>(args.EntityUid).Rule = ent;
-    }*/
 }

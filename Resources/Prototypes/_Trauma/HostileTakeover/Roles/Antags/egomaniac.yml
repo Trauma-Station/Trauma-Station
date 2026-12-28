@@ -17,6 +17,8 @@
 - type: antagSpecifier
   abstract: true
   id: BaseEgo
+  #components:
+  #- type: EgomaniacRoleComponent
 
 - type: antagSpecifier
   parent: BaseEgo
