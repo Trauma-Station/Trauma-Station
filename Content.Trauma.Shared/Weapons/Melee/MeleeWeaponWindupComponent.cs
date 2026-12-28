@@ -8,7 +8,7 @@ namespace Content.Trauma.Shared.Weapons;
 /// Applies a set delay to melee weapon wideswings. Ignores precise attacks (it would be impossible to aim).
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-[AutoGenerateComponentState, AutoGenerateComponentPause]
+[AutoGenerateComponentState]
 public sealed partial class MeleeWeaponWindupComponent : Component
 {
     /// <summary>

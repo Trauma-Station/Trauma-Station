@@ -17,7 +17,7 @@ public abstract partial class MeleeWeaponWindupSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
-    private EntityQuery<MeleeWeaponActiveWindupComponent> _activeQuery;
+    [Dependency] private EntityQuery<MeleeWeaponActiveWindupComponent> _activeQuery = default!;
 
     public override void Update(float frameTime)
     {
