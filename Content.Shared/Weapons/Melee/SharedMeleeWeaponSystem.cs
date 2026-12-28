@@ -427,7 +427,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (attack is HeavyAttackEvent heavyAttack)
         {
             // Check if the attack should be canceled due to windup
-            var windupEv = new BeforeMeleeWindupEvent(heavyAttack.Coordinates, user, heavyAttack.IsLeftClick)
+            var windupEv = new BeforeMeleeWindupEvent(heavyAttack.Coordinates, user, heavyAttack.IsLeftClick);
             RaiseLocalEvent(weaponUid, ref windupEv);
 
             if (windupEv.Cancel)
