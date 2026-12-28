@@ -344,12 +344,6 @@
         Quantity: 0.01
   - type: Item
     heldPrefix: salt
-  - type: StatusEffectOnCollideGhost # Goobstation
-    whitelist:
-      tags:
-      - WeakToSalt
-    statusEffect: Corporeal
-    duration: 15
 
 - type: entity
   parent: SaltOre

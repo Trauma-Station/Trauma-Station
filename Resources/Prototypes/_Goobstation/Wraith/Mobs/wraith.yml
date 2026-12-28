@@ -94,7 +94,7 @@
     groups:
       Acidic: [ Touch ]
     reactions:
-    - reagents: [TableSalt]
+    - reagents: [BlessedSalt]
       methods: [Touch, Ingestion, Injection]
       effects:
       - !type:GenericStatusEffect

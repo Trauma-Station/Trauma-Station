@@ -45,6 +45,9 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
     // Changed by animating even though the action doesn't always list them
     private static readonly string[] Always = { "Damageable", "Destructible", "MeleeWeapon", "Reactive", "CollisionWake" };
 
+    // Added indirectly while alive. Only removed if the object didn't have them.
+    private static readonly string[] Indirect = { "ActiveInputMover", "Actions", "ActionsContainer", "ContainerContainer" };
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -143,6 +146,12 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
             comp.Original[name] = TryComp(uid, registration.Type, out var original)
                 ? Copy(name, original)
                 : null;
+        }
+
+        foreach (var name in Indirect)
+        {
+            if (Factory.TryGetRegistration(name, out var registration) && !HasComp(uid, registration.Type))
+                comp.Original.TryAdd(name, null);
         }
 
         if (!first || settings == null)

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.StatusEffect;
 using Content.Shared.Whitelist;
 using Robust.Shared.Physics.Events;
@@ -8,18 +10,16 @@ namespace Content.Goobstation.Shared.Wraith.Collisions;
 
 public abstract partial class SharedStatusEffectOnCollideGhostSystem : EntitySystem
 {
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
     [Dependency] private StatusEffectsSystem _statusEffectsSystem = default!;
     [Dependency] private EntityWhitelistSystem _entityWhitelist = default!;
-    /// <inheritdoc/>
-    public override void Initialize()
-    {
-        base.Initialize();
 
-        SubscribeLocalEvent<StatusEffectOnCollideGhostComponent, StartCollideEvent>(OnCollide);
-    }
-
+    [SubscribeLocalEvent]
     private void OnCollide(Entity<StatusEffectOnCollideGhostComponent> ent, ref StartCollideEvent args)
     {
+        if (ent.Comp.RequiredReagent is { } reagent && !HasReagent(ent.Owner, reagent))
+            return;
+
         if (ent.Comp.Whitelist is {} whitelist
             && !_entityWhitelist.IsValid(whitelist, args.OtherEntity))
             return;
@@ -36,5 +36,16 @@ public abstract partial class SharedStatusEffectOnCollideGhostSystem : EntitySys
 
         var ev = new StatusEffectOnCollideEvent(ent.Comp.Duration);
         RaiseLocalEvent(args.OtherEntity, ref ev);
+    }
+
+    private bool HasReagent(EntityUid uid, ProtoId<ReagentPrototype> reagent)
+    {
+        foreach (var (_, solution) in _solution.EnumerateSolutions(uid))
+        {
+            if (solution.Comp.Solution.ContainsPrototype(reagent))
+                return true;
+        }
+
+        return false;
     }
 }

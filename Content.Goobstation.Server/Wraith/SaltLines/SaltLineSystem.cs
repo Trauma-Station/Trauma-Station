@@ -19,23 +19,13 @@ public sealed partial class SaltLineSystem : EntitySystem
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
 
-    private static readonly ProtoId<ReagentPrototype> ReagentSalt = "TableSalt";
+    private static readonly ProtoId<ReagentPrototype> ReagentSalt = "BlessedSalt";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<SaltLineComponent, MapInitEvent>(OnMapInit);
-
-        SubscribeLocalEvent<SaltLineComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-        SubscribeLocalEvent<SaltLinePlacerComponent, AfterInteractEvent>(OnSaltLineAfterInteract);
-
-        SubscribeLocalEvent<ConsumeOnSaltLineComponent, AttemptSaltLineEvent>(OnAttemptSaltLine);
-    }
-
+    [SubscribeLocalEvent]
     private void OnMapInit(Entity<SaltLineComponent> ent, ref MapInitEvent args) =>
         UpdateAppearance(ent);
 
+    [SubscribeLocalEvent]
     private void OnAnchorChanged(Entity<SaltLineComponent> ent, ref AnchorStateChangedEvent args)
     {
         if (!args.Anchored)
@@ -45,6 +35,7 @@ public sealed partial class SaltLineSystem : EntitySystem
         UpdateNeighbors(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnSaltLineAfterInteract(Entity<SaltLinePlacerComponent> ent, ref AfterInteractEvent args)
     {
         // We can only place on tiles, so target must be null
@@ -77,6 +68,7 @@ public sealed partial class SaltLineSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnAttemptSaltLine(Entity<ConsumeOnSaltLineComponent> ent, ref AttemptSaltLineEvent args)
     {
         foreach (var (_, solution) in _solution.EnumerateSolutions(ent.Owner))

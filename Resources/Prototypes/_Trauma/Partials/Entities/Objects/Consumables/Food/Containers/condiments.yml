@@ -1,0 +1,14 @@
+- type: entity
+  id: FoodCondimentPacketSalt
+  components:
+  - type: StatusEffectOnCollideGhost
+    requiredReagent: BlessedSalt
+    whitelist:
+      tags:
+      - WeakToSalt
+    statusEffect: Corporeal
+    duration: 15
+  - type: SaltLinePlacer
+    saltLine: SaltLine
+  - type: ConsumeOnSaltLine
+    amount: 1

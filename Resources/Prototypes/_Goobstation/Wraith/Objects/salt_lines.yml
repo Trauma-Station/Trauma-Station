@@ -51,7 +51,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: TableSalt
+      - ReagentId: BlessedSalt
         Quantity: 1
   #- type: DamageOnCollide # takes damage when entities collide with it
   #  whitelist:
