@@ -457,7 +457,7 @@ public abstract partial class SharedWieldableSystem : EntitySystem
 
         if (!wield.Wielded)
             return;
-        args.Damage += args.TryHeavyDamage ? component.HeavyDamage : null ?? component.BonusDamage; // Trauma - check for heavy damage if needed
+        args.Damage += (args.TryHeavyDamage ? component.HeavyDamage : null) ?? component.BonusDamage; // Trauma - check for heavy damage if needed
     }
 
     // Goobstation

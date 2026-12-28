@@ -276,7 +276,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (!Resolve(uid, ref component, false))
             return new DamageSpecifier();
         // <Trauma> - check if the weapon has a separate DamageSpecifier for heavy attacks
-        var baseDamage = tryHeavyDamage ? component.HeavyDamage : null ?? component.Damage;
+        var baseDamage = (tryHeavyDamage ? component.HeavyDamage : null) ?? component.Damage;
         var ev = new GetMeleeDamageEvent(uid, new(baseDamage * Damageable.UniversalMeleeDamageModifier), new(), user, component.ResistanceBypass, tryHeavyDamage);
         // <Trauma>
         RaiseLocalEvent(uid, ref ev);
