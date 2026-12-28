@@ -226,7 +226,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         var userPos = TransformSystem.GetWorldPosition(userXform);
         var direction = targetMap.Position - userPos;
         // <Trauma>
-        var distance = MathF.Min(component.HeavyRange ?? component.Range, direction.Length());
+        var distance = MathF.Min(component.HeavyRange ?? component.Range, direction.Length()); // Check if HeavyRange is defined
 
         // This should really be improved. GetEntitiesInArc uses pos instead of bounding boxes.
         // Server will validate it with InRangeUnobstructed.
@@ -264,7 +264,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 
         if (meleeComponent.LightAttackWideswing)
         {
-            if ((attackerPos.Position - mousePos.Position).Length() > ev.Range ||
+            if ((attackerPos.Position - mousePos.Position).LengthSquared() > Math.Pow(ev.Range, 2) ||
                 target == null ||
                 !meleeComponent.CanPreciseAttack)
             {
@@ -277,12 +277,14 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 
                 var entities = GetNetEntitySet(ArcRayCast(userPos, direction.ToWorldAngle(), meleeComponent.Angle, distance, userXform.MapID, attacker));
                 entities = entities.Take(Math.Min(MaxTargets, entities.Count)).ToHashSet();
-                RaisePredictiveEvent(new HeavyAttackEvent(GetNetEntity(weaponUid), entities, GetNetCoordinates(coordinates), isLeftClick: true));
+                var heavyEv = new HeavyAttackEvent(GetNetEntity(weaponUid), entities, GetNetCoordinates(coordinates))
+                heavyEv.IsLeftClick = true;
+                RaisePredictiveEvent(heavyEv);
 
                 return;
             }
         }
-        else if ((attackerPos.Position - mousePos.Position).Length() > ev.Range ||
+        else if ((attackerPos.Position - mousePos.Position).LengthSquared() > Math.Pow(ev.Range, 2) ||
             !meleeComponent.CanPreciseAttack)
         {
             return;

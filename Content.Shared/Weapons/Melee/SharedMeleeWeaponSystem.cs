@@ -276,7 +276,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (!Resolve(uid, ref component, false))
             return new DamageSpecifier();
         // <Trauma> - check if the weapon has a separate DamageSpecifier for heavy attacks
-        var baseDamage = tryHeavyDamage ? component.HeavyDamage ?? component.Damage : component.Damage;
+        var baseDamage = tryHeavyDamage ? component.HeavyDamage : null ?? component.Damage;
         var ev = new GetMeleeDamageEvent(uid, new(baseDamage * Damageable.UniversalMeleeDamageModifier), new(), user, component.ResistanceBypass, tryHeavyDamage);
         // <Trauma>
         RaiseLocalEvent(uid, ref ev);
@@ -424,9 +424,15 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     public bool AttemptAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, AttackEvent attack, ICommonSession? session) // Trauma - made public
     {
         // <Trauma>
-        if (attack is HeavyAttackEvent heavyAttack &&
-            TryApplyWindup(weaponUid, heavyAttack, user))
-            return false;
+        if (attack is HeavyAttackEvent heavyAttack)
+        {
+            // Check if the attack should be canceled due to windup
+            var windupEv = new BeforeMeleeWindupEvent(heavyAttack.Coordinates, user, heavyAttack.IsLeftClick)
+            RaiseLocalEvent(weaponUid, ref windupEv);
+
+            if (windupEv.Cancel)
+                return false;
+        }
         // </Trauma>
 
         var curTime = Timing.CurTime;
