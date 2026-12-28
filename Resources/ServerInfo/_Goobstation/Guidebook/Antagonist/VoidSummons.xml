@@ -4,6 +4,8 @@
   Void summons are special minions summoned by the Wraith with skills that can put even robust crewmembers to shame. Fighting one alone is generally never recommended.
   While not entirely meant for being killing machines by themselves, together with the Wraith and their lesser minions, a void summon can easily become a major pain in the neck.
 
+  The Skeleton Commander, Tentacle Fiend and Void Hound are tough. They resist most damage and heal when left alone, but holy damage hurts them badly.
+
   # Skeleton Commander
   <Box>
     <GuideEntityEmbed Entity="MobSkeletonCommander" Caption=""/>
@@ -32,7 +34,7 @@
   </Box>
 
   Fast, ranged, and unpredictable. These fiends excel at controlling space and abducting targets to secure an easy kill for the Wraith.
-  Their meelee attacks, while extremely weak damage wise, quickly cause the target to be knocked out.
+  Their melee attacks, while extremely weak damage wise, quickly cause the target to be knocked out.
 
   ## Skills
 
