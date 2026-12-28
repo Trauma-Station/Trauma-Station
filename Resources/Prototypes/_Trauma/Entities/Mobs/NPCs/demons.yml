@@ -832,6 +832,7 @@
     altDisarm: false
     canWideSwing: true
   - type: Puller
+    needsHands: false
     stageChangeCooldown: 0.1
     softGrabSpeedModifier: 1
     hardGrabSpeedModifier: 1
