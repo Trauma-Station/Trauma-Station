@@ -18,18 +18,18 @@
     intervalHaltOnDamageTaken: 5s
     damage:
       types:
-        Blunt: -0.5
-        Slash: -0.5
-        Piercing: -0.5
-        Ballistic: -0.5
-        Heat: -0.5
-        Caustic: -0.5
-        Cold: -0.5
-        Shock: -0.5
-        Poison: -0.5
-        Radiation: -0.5
-        Cellular: -0.5
-        Bloodloss: -0.5
+        Blunt: -0.15
+        Slash: -0.15
+        Piercing: -0.15
+        Ballistic: -0.15
+        Heat: -0.15
+        Caustic: -0.15
+        Cold: -0.15
+        Shock: -0.15
+        Poison: -0.15
+        Radiation: -0.15
+        Cellular: -0.15
+        Bloodloss: -0.15
         Holy: -0.01
   - type: Emag
     emagType: All
