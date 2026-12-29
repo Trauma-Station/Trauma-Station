@@ -4,7 +4,8 @@ chat-radio-message-wrap = [color={$color}]{$channel} [bold]{$name}[/bold] {$verb
 chat-radio-message-wrap-bold = [color={$color}]{$channel} [bold]{$name}[/bold] {$verb}, { chat-manager-speech-double-quote-begin }[/color][color={$languageColor}][font="{$fontType}" size={$fontSize}][bold]{$message}[/bold][/font][/color][color={$color}]{ chat-manager-speech-double-quote-end }[/color]
 # Einstein Engines - Languages end
 
-examine-headset-default-channel = Use {$prefix} for the default channel ([color={$color}]{$channel}[/color]).
+examine-headset-default-channel = Use ; for the default channel ([color={$color}]{$channel}[/color]).
+#Trauma, ; was [color={$color}]{$channel}[/color]).
 
 chat-radio-common = Common
 chat-radio-centcom = CentComm

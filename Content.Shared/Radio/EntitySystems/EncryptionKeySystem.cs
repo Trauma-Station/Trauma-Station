@@ -220,7 +220,7 @@ public sealed partial class EncryptionKeySystem : EntitySystem
             proto = ProtoMan.Index<RadioChannelPrototype>(id);
 
             var key = id == SharedChatSystem.CommonChannel
-                ? SharedChatSystem.RadioCommonPrefix.ToString()
+                ? $"{SharedChatSystem.RadioChannelPrefix}{SharedChatSystem.DefaultChannelKey}" // Trauma - ":h" is Common now
                 : $"{SharedChatSystem.RadioChannelPrefix}{proto.KeyCode}";
 
             // <Trauma> - show whitelist info
