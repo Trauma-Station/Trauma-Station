@@ -4,7 +4,7 @@ using Content.Client.CombatMode;
 using Content.Client.Viewport;
 using Content.Trauma.Common.CCVar;
 using Content.Trauma.Common.Input;
-using Content.Trauma.Shared.Telescope;
+using Content.Trauma.Shared.Look;
 using Robust.Client.Input;
 using Robust.Client.Player;
 using Robust.Shared.Configuration;
@@ -12,9 +12,9 @@ using Robust.Shared.Input;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Timing;
 
-namespace Content.Trauma.Client.Telescope;
+namespace Content.Trauma.Client.Look;
 
-public sealed partial class TelescopeInputSystem : EntitySystem
+public sealed partial class LookInputSystem : EntitySystem
 {
     [Dependency] private InputSystem _inputSystem = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -25,11 +25,13 @@ public sealed partial class TelescopeInputSystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private CombatModeSystem _combat = default!;
 
-    private bool _lookUpInCombat;
+    [Dependency] private EntityQuery<LookComponent> _query;
+    [Dependency] private EntityQuery<EyeComponent> _eyeQuery;
 
     private const float Epsilon = 0.001f;
 
     private ScalingViewport? _viewport;
+    private bool _lookInCombat;
     private bool _hold;
     private bool _toggled;
     private Vector2 _current;
@@ -39,15 +41,15 @@ public sealed partial class TelescopeInputSystem : EntitySystem
     {
         base.Initialize();
 
-        Subs.CVar(_cfg, TraumaCVars.HoldLookUp, OnHoldChanged, true);
-        Subs.CVar(_cfg, TraumaCVars.LookUpInCombat, value => _lookUpInCombat = value, true);
+        Subs.CVar(_cfg, TraumaCVars.HoldLook, OnHoldChanged, true);
+        Subs.CVar(_cfg, TraumaCVars.LookInCombat, value => _lookInCombat = value, true);
     }
 
     private void OnHoldChanged(bool hold)
     {
         _hold = hold;
         _toggled = false;
-        _input.SetInputCommand(TraumaKeyFunctions.LookUp,
+        _input.SetInputCommand(TraumaKeyFunctions.Look,
             hold ? null : InputCmdHandler.FromDelegate(_ => _toggled = !_toggled));
     }
 
@@ -59,8 +61,8 @@ public sealed partial class TelescopeInputSystem : EntitySystem
             return;
 
         if (_player.LocalEntity is not { } uid
-            || !TryComp<TelescopeComponent>(uid, out var comp)
-            || !TryComp<EyeComponent>(uid, out var eye))
+            || !_query.TryComp(uid, out var comp)
+            || !_eyeQuery.TryComp(uid, out var eye))
         {
             _toggled = false;
             _current = _lastSent = Vector2.Zero;
@@ -70,21 +72,25 @@ public sealed partial class TelescopeInputSystem : EntitySystem
         var target = GetTargetOffset(comp, eye);
         var t = 1f - MathF.Pow(1f - comp.LerpAmount, frameTime * 60f);
         _current = Vector2.Lerp(_current, target, t);
-        if (Vector2.DistanceSquared(_current, target) < Epsilon * Epsilon)
+        if (IsCurrentClose(target))
             _current = target;
 
-        if (_current == _lastSent
-            || _current != target && Vector2.DistanceSquared(_current, _lastSent) < Epsilon * Epsilon)
+        if (_current == _lastSent || _current != target && IsCurrentClose(_lastSent))
             return;
 
         _lastSent = _current;
-        RaisePredictiveEvent(new TelescopeOffsetEvent { Offset = _current });
+        RaisePredictiveEvent(new LookOffsetEvent { Offset = _current });
     }
 
-    private Vector2 GetTargetOffset(TelescopeComponent comp, EyeComponent eye)
+    private bool IsCurrentClose(Vector2 other)
     {
-        var active = _lookUpInCombat && _combat.IsInCombatMode() || (_hold
-            ? _inputSystem.CmdStates.GetState(TraumaKeyFunctions.LookUp) == BoundKeyState.Down
+        return Vector2.DistanceSquared(_current, other) < Epsilon * Epsilon;
+    }
+
+    private Vector2 GetTargetOffset(LookComponent comp, EyeComponent eye)
+    {
+        var active = _lookInCombat && _combat.IsInCombatMode() || (_hold
+            ? _inputSystem.CmdStates.GetState(TraumaKeyFunctions.Look) == BoundKeyState.Down
             : _toggled);
 
         var mouse = _input.MouseScreenPosition;
@@ -107,8 +113,7 @@ public sealed partial class TelescopeInputSystem : EntitySystem
             return Vector2.Zero;
 
         diff *= (Math.Min(length, maxLength) - minLength) / length;
-        var divisor = maxLength * comp.Divisor;
-        var offset = new Vector2(diff.X / divisor, -diff.Y / divisor);
-        return new Angle(-eye.Rotation.Theta).RotateVec(offset);
+        var offset = diff / (maxLength * comp.Divisor);
+        return new Angle(-eye.Rotation.Theta).RotateVec(new Vector2(offset.X, -offset.Y));
     }
 }

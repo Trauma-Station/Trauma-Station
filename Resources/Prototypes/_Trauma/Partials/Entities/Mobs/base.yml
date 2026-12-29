@@ -3,7 +3,7 @@
 - type: entity
   id: BaseControllable
   components:
-  - type: Telescope
+  - type: Look
   - type: LanguageSpeaker
   - type: CollectiveMind
   - type: SpecialAnimationViewer

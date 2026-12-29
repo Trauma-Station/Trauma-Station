@@ -26,10 +26,10 @@ binds:
 - function: OpenMartialArtsMenu
   type: State
   key: O
-# </Trauma>
-- function: LookUp
+- function: Look
   type: State
   key: Space
+# </Trauma>
 - function: UIClick
   type: State
   key: MouseLeft

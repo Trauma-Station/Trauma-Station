@@ -13,7 +13,7 @@ public static class TraumaInputContexts
         common.AddFunction(TraumaKeyFunctions.NetBandwidth);
         common.AddFunction(TraumaKeyFunctions.ZoomMod);
         common.AddFunction(TraumaKeyFunctions.RotateMod);
-        common.AddFunction(TraumaKeyFunctions.LookUp);
+        common.AddFunction(TraumaKeyFunctions.Look);
 
         var human = contexts.GetContext("human");
         human.AddFunction(TraumaKeyFunctions.ResistGrab);
