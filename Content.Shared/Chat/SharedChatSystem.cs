@@ -161,6 +161,7 @@ public abstract partial class SharedChatSystem : EntitySystem
         out RadioChannelPrototype? channel,
         bool quiet = false)
     {
+        SwapRadioPrefixes(ref input); // Trauma
         output = input.Trim();
         channel = null;
 
