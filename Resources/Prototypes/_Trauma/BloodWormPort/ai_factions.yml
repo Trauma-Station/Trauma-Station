@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: npcFaction
+  id: BloodWorm
+  hostile:
+  - NanoTrasen
+  - Syndicate
+  - Xeno
+  - Zombie
+  - Revolutionary
+  - Dragon
+  - Wizard
+  - Xenoborg
+  - Heretic
+  - Mouse
+  - PetsNT
+  - Passive
+  - SimpleNeutral
+  - SimpleHostile
+  - AllHostile

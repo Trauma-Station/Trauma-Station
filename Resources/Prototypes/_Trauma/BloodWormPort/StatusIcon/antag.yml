@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: statusIcon
+  id: BloodWormInfectedFaction
+  priority: 11
+  icon:
+    sprite: /Textures/_Trauma/Interface/Misc/blood_worm_status.rsi
+    state: BloodWorm
+  visibleToOwner: false
