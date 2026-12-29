@@ -1,8 +1,14 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 using Content.Shared.Inventory.Events;
 using Content.Shared.Radio.Components;
 using Content.Trauma.Shared.Radio;
 
 namespace Content.Trauma.Server.Radio;
+
+/// <summary>
+/// Entity wearing radio with send privileges gets send privileges
+/// </summary>
 
 public sealed partial class CommonTransmitterSystem : EntitySystem
 {

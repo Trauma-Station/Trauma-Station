@@ -5,7 +5,6 @@
   components:
   - type: CommonTransmitter
 
-
 - type: entity
   id: ClothingHeadsetCentCom
   components:
