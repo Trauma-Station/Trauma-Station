@@ -26,7 +26,7 @@ public sealed partial class LookSystem : EntitySystem
         args.ModifyAngle(float.Lerp(1f, ent.Comp.ViewAngleMultiplier, fraction));
     }
 
-    [SubscribeLocalEvent]
+    [EventSubscription]
     private void OnOffsetChanged(LookOffsetEvent msg, EntitySessionEventArgs args)
     {
         if (args.SenderSession.AttachedEntity is not { } uid
@@ -38,7 +38,7 @@ public sealed partial class LookSystem : EntitySystem
         if (!float.IsFinite(offset.X) || !float.IsFinite(offset.Y))
             return;
 
-        // never trust the client further than the mouse can actually reach
+        // Never trust the client further than the mouse can actually reach
         if (offset.LengthSquared() > comp.MaxOffsetSquared)
             offset = Vector2.Normalize(offset) * comp.MaxOffset;
 
