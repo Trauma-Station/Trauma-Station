@@ -17315,3 +17315,10 @@ Entries:
   id: 1864
   time: '2026-12-27T22:53:34.0000000+00:00'
   url: https://github.com/Trauma-Station/Trauma-Station/pull/5524
+- author: NoElkaTheGod
+  changes:
+  - type: Tweak
+    message: Tweaked ion storm laws to be 39% more fun
+  id: 1865
+  time: '2026-12-29T10:09:32.0000000+00:00'
+  url: https://github.com/Trauma-Station/Trauma-Station/pull/5484
