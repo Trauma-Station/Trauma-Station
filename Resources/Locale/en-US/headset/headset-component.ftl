@@ -5,7 +5,7 @@ chat-radio-message-wrap-bold = [color={$color}]{$channel} [bold]{$name}[/bold] {
 # Einstein Engines - Languages end
 
 examine-headset-default-channel = Use ; for the default channel ([color={$color}]{$channel}[/color]).
-#Trauma, ; was [color={$color}]{$channel}[/color]).
+#Trauma, ; was {$prefix}
 
 chat-radio-common = Common
 chat-radio-centcom = CentComm
