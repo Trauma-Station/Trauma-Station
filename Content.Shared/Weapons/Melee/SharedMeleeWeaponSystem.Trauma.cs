@@ -82,11 +82,17 @@ public abstract partial class SharedMeleeWeaponSystem
         }
     }
 
-    private void AddExtraDamageExamine(MeleeWeaponComponent component, DamageSpecifier damageSpec, FormattedMessage message)
+    private void AddExtraDamageExamine(Entity<MeleeWeaponComponent> ent, DamageSpecifier damageSpec, FormattedMessage message, EntityUid user)
     {
-        var ap = component.ResistanceBypass ? 100 : (int) Math.Round(damageSpec.ArmorPenetration * 100);
-        var clickMult = (int) Math.Round((component.ClickPartDamageMultiplier * component.ClickDamageModifier.Float() - 1f) * 100);
-        var heavyMult = (int) Math.Round((component.HeavyPartDamageMultiplier - 1f) * 100);
+        if (ent.Comp.HeavyDamage is { } heavyDamage)
+        {
+            var heavySpec = GetDamage(ent.Owner, user, ent.Comp, tryHeavyDamage: true);
+            _damageExamine.AddDamageExamine(message, Damageable.ApplyUniversalAllModifiers(heavySpec), "heavy melee"); // Can't be fucked doing loc sorry
+        }
+
+        var ap = ent.Comp.ResistanceBypass ? 100 : (int) Math.Round(damageSpec.ArmorPenetration * 100);
+        var clickMult = (int) Math.Round((ent.Comp.ClickPartDamageMultiplier * ent.Comp.ClickDamageModifier.Float() - 1f) * 100);
+        var heavyMult = (int) Math.Round((ent.Comp.HeavyPartDamageMultiplier - 1f) * 100);
 
         ModifyMessage(message, "armor-penetration", ap);
         ModifyMessage(message, "click-damage-modifier", clickMult);

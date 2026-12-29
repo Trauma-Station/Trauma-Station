@@ -160,7 +160,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         _damageExamine.AddDamageExamine(args.Message, Damageable.ApplyUniversalAllModifiers(damageSpec), Loc.GetString("damage-melee"));
 
-        AddExtraDamageExamine(component, damageSpec, args.Message); // Trauma
+        AddExtraDamageExamine((uid, component), damageSpec, args.Message, args.User); // Trauma
     }
     private void OnMeleeSelected(EntityUid uid, MeleeWeaponComponent component, HandSelectedEvent args)
     {

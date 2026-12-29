@@ -17,12 +17,12 @@ public abstract partial class MeleeWeaponWindupSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
-    [Dependency] private EntityQuery<MeleeWeaponActiveWindupComponent> _activeQuery = default!;
+    [Dependency] private EntityQuery<ActiveMeleeWeaponWindupComponent> _activeQuery = default!;
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        var query = EntityQueryEnumerator<MeleeWeaponActiveWindupComponent, MeleeWeaponComponent>();
+        var query = EntityQueryEnumerator<ActiveMeleeWeaponWindupComponent, MeleeWeaponComponent>();
         while (query.MoveNext(out var uid, out var windup, out var melee))
         {
             if (_timing.CurTime < windup.WindupTimer)
@@ -39,7 +39,7 @@ public abstract partial class MeleeWeaponWindupSystem : EntitySystem
                 windup.UserUid);
 
             _melee.AttemptHeavyAttack(windup.UserUid, uid, melee, targets, userXform.Coordinates.Offset(windup.WindupDirection));
-            RemCompDeferred<MeleeWeaponActiveWindupComponent>(uid);
+            RemCompDeferred<ActiveMeleeWeaponWindupComponent>(uid);
         }
     }
 
@@ -61,7 +61,7 @@ public abstract partial class MeleeWeaponWindupSystem : EntitySystem
 
         args.Cancel = true;
 
-        EnsureComp<MeleeWeaponActiveWindupComponent>(ent, out activeComp);
+        EnsureComp<ActiveMeleeWeaponWindupComponent>(ent, out activeComp);
         activeComp.WindupTimer = _timing.CurTime + (args.IsLeftClick ? ent.Comp.LightWindup : ent.Comp.HeavyWindup);
         activeComp.WindupIsHeavy = !args.IsLeftClick;
         activeComp.UserUid = args.User;
@@ -78,32 +78,32 @@ public abstract partial class MeleeWeaponWindupSystem : EntitySystem
 
 
     [SubscribeLocalEvent]
-    private void CancelWindupOnHandDeselect(Entity<MeleeWeaponActiveWindupComponent> ent, ref HandDeselectedEvent args)
+    private void CancelWindupOnHandDeselect(Entity<ActiveMeleeWeaponWindupComponent> ent, ref HandDeselectedEvent args)
     {
         // Not using RemCompDeferred here to avoid potential shenanigans with dropping the weapon on the same tick when the windup happens
-        RemComp<MeleeWeaponActiveWindupComponent>(ent);
+        RemComp<ActiveMeleeWeaponWindupComponent>(ent);
     }
 
     [SubscribeLocalEvent]
-    private void CancelWindupOnHandUnqeuip(Entity<MeleeWeaponActiveWindupComponent> ent, ref GotUnequippedHandEvent args)
+    private void CancelWindupOnHandUnqeuip(Entity<ActiveMeleeWeaponWindupComponent> ent, ref GotUnequippedHandEvent args)
     {
-        RemComp<MeleeWeaponActiveWindupComponent>(ent);
+        RemComp<ActiveMeleeWeaponWindupComponent>(ent);
     }
 
     // Most glove type weapons won't have windups but I'll still do it for futureproofin
     [SubscribeLocalEvent]
-    private void CancelWindupOnUnqeuip(Entity<MeleeWeaponActiveWindupComponent> ent, ref GotUnequippedEvent args)
+    private void CancelWindupOnUnqeuip(Entity<ActiveMeleeWeaponWindupComponent> ent, ref GotUnequippedEvent args)
     {
-        RemComp<MeleeWeaponActiveWindupComponent>(ent);
+        RemComp<ActiveMeleeWeaponWindupComponent>(ent);
     }
 
     [SubscribeLocalEvent]
-    private void CancelWindupOnMobStateChange(Entity<MeleeWeaponActiveWindupComponent> ent, ref MobStateChangedEvent args)
+    private void CancelWindupOnMobStateChange(Entity<ActiveMeleeWeaponWindupComponent> ent, ref MobStateChangedEvent args)
     {
         if (args.NewMobState == MobState.Alive)
             return;
 
         // Can't attack when not alive
-        RemComp<MeleeWeaponActiveWindupComponent>(ent);
+        RemComp<ActiveMeleeWeaponWindupComponent>(ent);
     }
 }

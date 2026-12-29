@@ -9,7 +9,7 @@ namespace Content.Trauma.Shared.Weapons;
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 [AutoGenerateComponentState, AutoGenerateComponentPause]
-public sealed partial class MeleeWeaponActiveWindupComponent : Component
+public sealed partial class ActiveMeleeWeaponWindupComponent : Component
 {
     [DataField, AutoNetworkedField]
     public EntityUid UserUid;
