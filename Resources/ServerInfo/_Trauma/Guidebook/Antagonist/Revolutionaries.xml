@@ -11,17 +11,19 @@
   Revolutionaries are conversion antagonists composed of the Nanotrasen working class, they need to take control of the station by building giant war factories.
 
   ## The Most Important Thing of All!
-  As a head Revolutionary, you are a leader, not a frontliner, delegate tasks to your revolutionaries or they will not know what to do.
+  As a head Revolutionary, you are a leader, not a frontliner, delegate tasks to your revolutionaries, or they will not know what to do.
 
   ## Objectives
   You must kill, convert, or exile all of the [textlink="Command staff" link="Command"] on station in no particular order.
 
   Your objective is not to destroy the station, but [italic]take it over[/italic], so try to minimize damage where possible.
 
-  [bold]The revolution will fail[/bold] if all of the [bold][color=#5e9cff]Head Revolutionaries[/color][/bold] die, and all [color=red]Revolutionaries[/color] will de-convert if this happens.
+  [bold]The revolution will fail[/bold] if all of the [bold][color=#5e9cff]Head Revolutionaries[/color][/bold] die or are mindshielded, and all [color=red]Revolutionaries[/color] will de-convert if this happens.
+
+  Command staff who are cuffed, off the station or converted also count towards your victory. Once you win, Central Command sends an ERT and calls a shuttle that can't be recalled.
 
   ## Headrevs & Conversion
-  [bold][color=#5e9cff]Head Revolutionaries[/color][/bold] are chosen at the start of the shift and begin with a [color=cyan]mace[/color], [color=cyan]two propaganda pamphlets[/color], [color=cyan]handcuffs[/color] and some starting [color=cyan]components[/color].
+  [bold][color=#5e9cff]Head Revolutionaries[/color][/bold] are chosen at the start of the shift and begin with a [color=cyan]mace[/color], [color=cyan]two advanced propaganda pamphlets[/color], [color=cyan]handcuffs[/color], a [color=cyan]megaphone[/color], a sheet of paper and some starting [color=cyan]components[/color].
 
   <Box>
     <GuideEntityEmbed Entity="RevMace"/>
@@ -32,7 +34,8 @@
 
   You may have other headrevs working with you, use your unique radio implant to communicate on the [color=red]Head Revolutionary[/color] channel using [bold]:j[/bold].
 
-  You can convert crew members to your side by stunning them with the [color=#ff0000]mace[/color], cuffing them, and reading [color=#ff0000]propaganda[/color] to them (by clicking them with propaganda in hand.)Be sure to take off the targets headset, otherwise they could call for help!
+  You can convert crew members to your side by reading [color=#ff0000]propaganda[/color] to them (by clicking them with propaganda in hand). Advanced pamphlets convert almost instantly, printed ones take a moment and are interrupted if you take damage. Deaf or mindshielded people can't be converted.
+  Stunning them with the [color=#ff0000]mace[/color] and taking their headset first stops them from calling for help!
 
   Another hurdle in your way are [color=cyan]mindshield implanters[/color]. These will:
   - Prevent the implanted person from being converted into a [color=red]Revolutionary[/color]
@@ -83,7 +86,7 @@
   <Box>
     <GuideEntityEmbed Entity="PaperNanoTaskItem"/>
     <GuideEntityEmbed Entity="SheetPaper"/>
-    <GuideEntityEmbed Entity="RevPropaganda"/>
+    <GuideEntityEmbed Entity="RevPropagandaAdvanced"/>
   </Box>
 
   ### Tier 2 Rev Tech
@@ -101,7 +104,15 @@
     <GuideEntityEmbed Entity="RevBulletPress"/>
   </Box>
 
-  All of these buildings have unique requirements to make, such as a security encryption key for the telecommmunications workshop. Once you get these items you can use them to construct the said devices.
+  All of these buildings have unique requirements to make, such as a security encryption key for the telecommunications workshop. Once you get these items you can use them to construct the said devices.
+
+  There is also a hidden medifab for medical supplies (requires a medical HUD), and pistol and SMG turrets to defend your base.
+
+  <Box>
+    <GuideEntityEmbed Entity="RevMedFab"/>
+    <GuideEntityEmbed Entity="RevTurretPistol"/>
+    <GuideEntityEmbed Entity="RevTurretSMG"/>
+  </Box>
 
   These buildings give access to unique and powerfull items, here are a few examples:
 
@@ -114,7 +125,7 @@
 
   ### Tier 3 Rev Tech
 
-  Tier 3 Rev tech is the best technology revs can scrap together. They all provide access to the strongest items avalible to the revolutionaries.
+  Tier 3 Rev tech is the best technology revs can scrap together. They all provide access to the strongest items available to the revolutionaries.
 
   <Box>
     <GuideEntityEmbed Entity="RevTelesphere"/>
@@ -122,7 +133,7 @@
     <GuideEntityEmbed Entity="RevPlasmaFoundry"/>
   </Box>
 
-  However; to make any of these you need to kill a head of staff! They all require unique items that no one but the heads of staff have access to.
+  The telesphere only needs a revolutionary encryption key, which your telecomms workshop can make. The other two require items from heads of staff!
 
   <Box>
     <GuideEntityEmbed Entity="HandTeleporter"/>
@@ -130,7 +141,7 @@
     <GuideEntityEmbed Entity="BoxFolderQmClipboard"/>
   </Box>
 
-  Consider sending a strike team of revolutionaries to assassinate these heads of staff and retrieve the said items, any of them can be a gamechanger!
+  Consider sending a strike team of revolutionaries to assassinate these heads of staff and retrieve the said items, any of them can be a game-changer!
 
   Here are a few T3 rev tech items:
 

@@ -54,7 +54,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   Each member in your squad has been given an [color=cyan]uplink[/color] to purchase everything you will need for the mission, similar to [textlink="traitors." link="Traitors"]
 
   <Box>
-    <GuideEntityEmbed Entity="BaseUplinkRadio200TC" Caption="your uplink"/>
+    <GuideEntityEmbed Entity="BaseUplinkRadio225TC" Caption="your uplink"/> <!-- Trauma - was BaseUplinkRadio200TC -->
   </Box>
 
   You can purchase the same kinds of gear traitors can, but you have higher quality gear available to you and more telecrystals to spend.
@@ -73,10 +73,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <GuideEntityEmbed Entity="ClothingEyesGlassesOutlawGlasses" Caption="Pointless"/>
   </Box>
 
-  You'll also have to choose if you want to [color=red]declare war[/color] or not. Doing so grants your team [bold]200 extra telecrystals each[/bold].
+  You'll also have to choose if you want to [color=red]declare war[/color] or not. Doing so grants each operative [bold]at least 200 extra telecrystals[/bold], more with a bigger crew or a smaller team. <!-- Trauma - Was a flat 200 -->
   However, the crew will immediately know of your existence and will have plenty of time to prepare for your arrival.
 
-  The [bold]Commander[/bold] is the only person who can declare war. Make your choice quick, [italic]this is a limited-time offer![/italic]
+  <!-- <Trauma> - Any operative can declare, also added war timings -->
+  Any operative can use the declarator, but you need at least 2 operatives and only have 6 minutes. [italic]This is a limited-time offer![/italic]
+  Declaring war delays your shuttle's departure to 15 minutes, and the evacuation shuttle can't be called for 25 minutes.
+  <!-- </Trauma> -->
   <Box>
     <GuideEntityEmbed Entity="NukeOpsDeclarationOfWar"/>
   </Box>
@@ -124,13 +127,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   - The nuke is armed and delivered to Central Command on the evac shuttle.
 
   [bold][color=red]Syndicate Minor Victory[/color][/bold]
-  - At least one operative survives, and the crew escapes, leaving the disk behind.
+  - The crew escapes, leaving the disk behind. <!-- Trauma - Removed operative survival requirement -->
 
   [bold][color=#999999]Neutral Victory[/color][/bold]
   - The nuke detonates off the station.
 
   [bold][color=green]Crew Minor Victory[/color][/bold]
-  - The crew escapes on evac with the disk and some operatives die.
+  - The crew escapes on evac with the disk. <!-- Trauma - Removed operative death requirement -->
 
   [bold][color=green]Crew Major Victory![/color][/bold]
   - All operatives die.

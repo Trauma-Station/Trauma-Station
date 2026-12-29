@@ -21,7 +21,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   Whether you get bloody or stay out of trouble, your discipline has taught you that [italic]your objectives must be at least attempted[/italic]. For honor!
 
   ## Standard Equipment
-  You begin implanted with a [color=cyan]death acidifier[/color], so if you are captured or KIA all your precious equipment is kept out of enemy hands.
+  You begin implanted with a [color=cyan]micro bomb[/color], so if you are captured or KIA all your precious equipment is kept out of enemy hands. <!-- Trauma - was death acidifier -->
 
   Your bag is full of [bold]tools[/bold] and a [bold]survival box[/bold]. You also carry a [color=cyan]jetpack[/color] and a [color=cyan]pinpointer[/color] that will lead you to the station.
 
@@ -64,9 +64,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   <Box>
     <GuideEntityEmbed Entity="EnergyKatana"/>
+    <GuideEntityEmbed Entity="ClothingBeltSheathKatanaNinja"/> <!-- Trauma - Added sheath -->
   </Box>
 
-  [bold]You have sworn yourself to the sword and refuse to use firearms.[/bold] Luckily, you've got a pretty cool sword.
+  Your katana starts in a sheath on your belt. [bold]You have sworn yourself to the sword and refuse to use firearms.[/bold] Luckily, you've got a pretty cool sword. <!-- Trauma - added sheath -->
 
   Your [color=cyan]energy katana[/color] hurts plenty and can be [bold]recalled at will[/bold] at the cost of suit power. The farther away it is from you, the more energy required to recall it.
 

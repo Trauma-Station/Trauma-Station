@@ -7,3 +7,4 @@ steal-target-groups-cane-blade-librarian = librarian cane blade
 steal-target-groups-cane-blade-nanotrasen = nanotrasen cane blade
 steal-target-groups-security-katana = security katana
 steal-target-groups-teleport-armor = reactive teleport armor
+steal-target-groups-lawbringer = lawbringer
