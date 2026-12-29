@@ -5,7 +5,7 @@
   Your ultimate goal is to ascend and become all powerful, but to do that you must gain knowledge.
   In order to ascend, you must complete your objectives, research final ascension knowledge and perform ascension ritual on transmutation rune.
 
-  To start, you need to choose a path, currently there are six paths:
+  To start, you need to choose a path, currently there are seven paths:
   - The [textlink="Ashen Path" link="AshPath"]: Focuses on fire, damage over time, and early mobility. Great for new heretics.
   - The [textlink="Path of Void" link="VoidPath"]: Focuses on cold, silence, and stealth. Also great for new heretics.
   - The [textlink="Path of Flesh" link="FleshPath"]: Focuses on necromancy and summoning. Good for heretics that want friends.
@@ -19,7 +19,7 @@
   After choosing your path; it's time to gather your first influences, this can be done in three ways.
   - Sacrificing crew members your dark patrons hunger for.
   - Automatically getting one knowledge point every 20 minutes.
-  - Draining influences that spawn randomly after you complete a sacrifice.
+  - Draining influences, one appears for each new heretic and after each of your first three sacrifices.
 
 
   ## Reality Shifts
@@ -27,7 +27,7 @@
   <Box>
     <GuideEntityEmbed Entity="EldritchInfluence" Caption="Reality Shift"/>
   </Box>
-  Reality shifts are the easy way to gain power points. Anytime a Heretic completes a sacrifice, shifts will randomly spawn across the station.
+  Reality shifts are the easy way to gain power points. A shift appears for each new Heretic, and after each of a Heretic's first three sacrifices.
   Coming near a Reality Shift will temporarily grant Heretic the ability to see them through walls, making it easier to locate them.
   They are not visible to the naked eye of a crew member, however they [bold]will[/bold] become visible after harvesting, aside from suddenly changing colors.
   Shifts give 1 knowledge point when harvested normally, and can be harvested with either [color=green]Codex Cicatrix[/color] or [color=green]Codex Morbus[/color] to get a knowledge point in addition to a side point.
@@ -62,9 +62,9 @@
   - One target will be a member of Security.
   - Other targets will be completely random crewmembers.
 
-  Sacrificing a Head of Staff or member of security will reward you 3 knowledge points, sacrificing any other crewmember will reward 2. You cannot sacrifice regular non-target crewmembers.
+  Sacrificing a target will reward you 2 knowledge points, plus 1 side point if they are a Head of Staff, a member of Security or a heretic. You cannot sacrifice regular non-target crewmembers.
 
-  Other heretics are an exception. You can always sacrifice another heretic and get 3 knowledge points for doing so.
+  Other heretics are an exception. You can always sacrifice another heretic and get 2 knowledge points and 1 side point for doing so.
 
   Follow your [color=red]Living Heart[/color] to your target of choice and incapacitate them through any means necessary. If your target is incapacitated, they're ready to sacrifice.
   Drag them over a transmutation rune and invoke the [color=yellow]Sacrifice[/color] to sacrifice them.
@@ -103,7 +103,7 @@
 
   Upon selecting a path, the Heretic will receive a passive ability that can be upgraded a couple of times.
 
-  Crafting your robes upgrades your passive to Tier 2, which unlocks the Ritual of Knowledge. This ritual requires a set of random items; completing it grants 4 Knowledge Points and the final passive upgrade.
+  Crafting your robes upgrades your passive to Tier 2, which unlocks the Ritual of Knowledge. This ritual requires a set of random items; completing it grants 3 knowledge points, 1 side point and the final passive upgrade.
 
 
   ## Heretical Research
@@ -126,11 +126,11 @@
   This is the most important turning point for any Heretic. When you either craft your [bold]Path-Specific Robes[/bold] or acquire [bold]10 knowledge points[/bold] or researching [bold]Path-Specific Blade Upgrade[/bold] (whichever comes first), the following permanent changes occur:
 
   - You lose the ability to Blade Break (emergency teleport by activating blade in-hand).
-  - You gain a permanent visible aura that identifies you as a Heretic to everyone. This makes you valid to kill.
+  - After one minute, you gain a permanent visible aura that identifies you as a Heretic to everyone. This makes you valid to kill.
 
   If you choose [color=yellow]Feast of Owls[/color] (reject ascension for points) or pick the [color=purple]Lock Path[/color], you will not receive the aura.
 
-Once the aura appears, there is no hiding what you are. Plan accordingly.
+  Once the aura appears, there is no hiding what you are. Plan accordingly.
 
 
   ## Heretic Ascension
@@ -144,6 +144,8 @@ Once the aura appears, there is no hiding what you are. Plan accordingly.
   Most paths require bodies to be under certain condition, consult path specific guidebook page to learn more about it.
 
   Remember that [color=yellow]Feast of Owls[/color] ritual disables ascension entirely.
+
+  Ascending is announced to the whole station, and Central Command will send an ERT.
 
 
   ## The Chaplain

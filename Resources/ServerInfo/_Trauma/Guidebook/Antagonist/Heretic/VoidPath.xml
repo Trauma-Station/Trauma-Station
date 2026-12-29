@@ -59,7 +59,7 @@
 
     <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Waltz at the End of Time</Box></ColorBox>
     <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Three corpses in a cold atmosphere</Box></ColorBox>
-    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Summons a winter storm on the station. Everything around you gets frozen and cursed by void chill. All your spell cooldowns are halved. You get full pressure and temperature immunity as well as thermal and night vision. You waltz in air at quickened speed.</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Summons a winter storm on the station. Everything around you gets frozen and cursed by void chill. All your spell cooldowns are halved. You get full pressure and temperature immunity as well as night vision. You waltz in air at quickened speed.</Box></ColorBox>
   </Table>
 
 
@@ -86,7 +86,7 @@
   ## Tips
 
   - Your Mansus Grasp allows you to mute your targets, making it ideal for silent assassinations. The grasp also applies a mark that when triggered by the void blade will apply the maximum amount of stacks of void chill to your target, slowing them down to a crawl.
-  - Void Cloak side knowledge can be used to hide one of your blades and a Codex Cicatrix when the hood is down, while acting as a focus when it's up.
+  - Void Cloak side knowledge can be used to hide one of your blades and a Codex Cicatrix when the hood is up, while acting as a focus when it's down.
   - Void chill is a debuff applied by your spells, your grasp, your mark and your blade once you unlock the upgrade. Each stack slows your target movement speed by roughly 5% and makes them gradually colder, up to a maximum of 5 stacks.
   - At 5 stacks void chill will also prevent your target from heating up.
   - Void prison can put a target in stasis for 5 seconds. Ideal if you are fighting multiple opponents and need to isolate one target at a time.

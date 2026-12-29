@@ -5,7 +5,7 @@
   Difficulty: [color=orange]Medium[/color]
 
   The Path of Rust revolves around durability, corruption and brute forcing your way through obstacles.
-  Pick this path if you enjoy a standing your ground and letting the fight come to you.
+  Pick this path if you enjoy standing your ground and letting the fight come to you.
 
   ## Pros
 
@@ -73,7 +73,7 @@
     <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Effect</Box></ColorBox>
 
     <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">T1 Passive</Box></ColorBox>
-    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5"></Box>Standing on rust grants you regeneration, chem resistance, and stun resistance.</ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Standing on rust grants you regeneration, chem resistance, and stun resistance.</Box></ColorBox>
 
     <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Salvaged Remains</Box></ColorBox>
     <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Much greater resistances and tackle immunity when standing on rust.</Box></ColorBox>
