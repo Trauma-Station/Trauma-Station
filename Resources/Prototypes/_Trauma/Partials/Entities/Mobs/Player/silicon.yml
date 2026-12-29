@@ -3,6 +3,7 @@
 - type: entity
   id: AiHeld
   components:
+  - type: CommonTransmitter
   - type: CollectiveMind
     defaultChannel: Binary
     channels:
