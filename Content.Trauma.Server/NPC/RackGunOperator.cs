@@ -15,31 +15,35 @@ namespace Content.Trauma.Server.NPC;
 [UsedImplicitly]
 public sealed partial class RackGunOperator : HTNOperator
 {
-    [Dependency] private IEntityManager _entManager = default!;
+    [Dependency] private IEntityManager _ent = default!;
 
     private SharedGunSystem _gun = default!;
+
+    private EntityQuery<BallisticAmmoProviderComponent> _ballisticQuery;
+    private EntityQuery<ChamberMagazineAmmoProviderComponent> _chamberQuery;
 
     public override void Initialize(IEntitySystemManager sysManager)
     {
         base.Initialize(sysManager);
         _gun = sysManager.GetEntitySystem<SharedGunSystem>();
+        _ballisticQuery = _ent.GetEntityQuery<BallisticAmmoProviderComponent>();
+        _chamberQuery = _ent.GetEntityQuery<ChamberMagazineAmmoProviderComponent>();
     }
 
     public override HTNOperatorStatus Update(NPCBlackboard blackboard, float frameTime)
     {
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
-        if (_entManager.TryGetComponent<BallisticAmmoProviderComponent>(owner, out var ballistic))
+        if (_ballisticQuery.TryComp(owner, out var ballistic))
         {
             _gun.CycleBallistic((owner, ballistic));
             return HTNOperatorStatus.Finished;
         }
 
-        if (!_entManager.TryGetComponent<ChamberMagazineAmmoProviderComponent>(owner, out var chamber))
+        if (!_chamberQuery.TryComp(owner, out var chamber))
             return HTNOperatorStatus.Failed;
 
         if (chamber.BoltClosed == false)
             _gun.SetBoltClosed(owner, chamber, true);
-
         else
             _gun.UseChambered(owner, chamber);
 

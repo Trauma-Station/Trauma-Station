@@ -6,8 +6,10 @@ using Content.Shared.Actions.Components;
 using Content.Shared.Actions.Events;
 using Content.Shared.Bible.Components;
 using Content.Shared.Chemistry;
+using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Destructible;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
@@ -38,7 +40,6 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
 
     [Dependency] private EntityQuery<WraithPossessedComponent> _possessedQuery;
     [Dependency] private EntityQuery<DamageableComponent> _damageableQuery;
-    [Dependency] private EntityQuery<ActionComponent> _actionQuery;
 
     private readonly List<Entity<RevertibleAnimationComponent>> _finished = new();
 
@@ -58,9 +59,6 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
         var query = EntityQueryEnumerator<RevertibleAnimationComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
-            if (_actionQuery.HasComp(uid))
-                continue;
-
             var possessed = _possessedQuery.HasComp(uid);
             comp.Possessed |= possessed;
 
@@ -117,7 +115,7 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
 
         args.Cancelled = true;
         var message = Loc.GetString("revertible-animation-limit", ("max", ent.Comp.Max));
-        _popup.PopupClient(message, args.User, args.User);
+        _popup.PopupEntity(message, args.User, args.User);
     }
 
     private EntityUid GetCaster(EntityUid performer)
@@ -193,23 +191,20 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
             return;
 
         // It turns back instead of breaking
-        if (Factory.TryGetRegistration("Destructible", out var destructible))
-            RemComp(args.Target, destructible.Type);
+        RemComp<DestructibleComponent>(args.Target);
 
         // Keep the damage the item already did
         if (comp.Original.GetValueOrDefault("MeleeWeapon") is MeleeWeaponComponent original
             && TryComp<MeleeWeaponComponent>(args.Target, out var melee))
         {
             melee.Damage = new(original.Damage);
-            Dirty(args.Target, melee);
+            DirtyField(args.Target, melee, nameof(MeleeWeaponComponent.Damage));
         }
 
-        if (Factory.TryGetRegistration("Reactive", out var reactive) && !HasComp(args.Target, reactive.Type))
-            AddComp(args.Target, (Component) Factory.GetComponent("Reactive"));
+        EnsureComp<ReactiveComponent>(args.Target);
 
         // Items stop colliding when they fall asleep, we want collision so spraying holy water works
-        if (Factory.TryGetRegistration("CollisionWake", out var wake))
-            RemComp(args.Target, wake.Type);
+        RemComp<CollisionWakeComponent>(args.Target);
 
         if (TryComp<PhysicsComponent>(args.Target, out var physics))
             _physics.SetCanCollide(args.Target, true, body: physics);
@@ -226,7 +221,7 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
             return;
 
         args.Handled = true;
-        Banish((target, comp), args.User);
+        Banish((target, comp));
     }
 
     [SubscribeLocalEvent]
@@ -238,14 +233,11 @@ public sealed partial class RevertibleAnimationSystem : EntitySystem
             Banish(ent);
     }
 
-    private void Banish(Entity<RevertibleAnimationComponent> ent, EntityUid? user = null)
+    private void Banish(Entity<RevertibleAnimationComponent> ent)
     {
         ent.Comp.Banished = true;
         var message = Loc.GetString("revertible-animation-banished", ("object", ent.Owner));
-        if (user == null)
-            _popup.PopupEntity(message, ent, PopupType.Medium); // Splashes have no user to predict for
-        else
-            _popup.PopupPredicted(message, ent, user, PopupType.Medium);
+        _popup.PopupEntity(message, ent, PopupType.Medium);
     }
 
     private void Revert(Entity<RevertibleAnimationComponent> ent)
