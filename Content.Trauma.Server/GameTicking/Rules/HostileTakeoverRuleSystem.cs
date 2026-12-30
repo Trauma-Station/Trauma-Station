@@ -20,7 +20,7 @@ namespace Content.Trauma.Server.GameTicking.Rules;
 public sealed partial class HostileTakeoverRuleSystem : GameRuleSystem<HostileTakeoverRuleComponent>
 {
     [Dependency] private AntagSelectionSystem _antag = default!;
-    [Dependency] private MindSystem _mind = default!;
+    //[Dependency] private MindSystem _mind = default!;
     [Dependency] private RoleSystem _role = default!;
 
 
@@ -30,7 +30,7 @@ public sealed partial class HostileTakeoverRuleSystem : GameRuleSystem<HostileTa
 
         var sessionData = _antag.GetAntagIdentifiers(rule.Owner).ToList();
 
-        args.AddLine("HOSTILE TAKEOVER RULE REACHED");
+        args.AddLine("HOSTILE TAKEOVER RULE REACHED"); // if visible then rule is added.
 
         foreach (var (mind, data, name) in sessionData)
         {
