@@ -11,7 +11,7 @@
     [color=#999999][italic]-35 Weight[/italic][/color]
   </Box>
 
-  - Cuts all damage the contractee takes in half.
+  - Halves most damage the contractee takes.
   - Increases holy damage taken.
 
   ## Fear of Death
@@ -19,7 +19,7 @@
     [color=#999999][italic]-25 Weight[/italic][/color]
   </Box>
 
-  - Makes the contractee have no critical state. You stand, or you die.
+  - The contractee doesn't fall into critical until 200 damage, and dies right after.
 
   ## Death
   <Box>
@@ -34,7 +34,7 @@
     [color=#999999][italic]-25 Weight[/italic][/color]
   </Box>
 
-  - Makes the contractee invisible.
+  - Makes the contractee hard to see while they stay still.
 
   ## Brokeness
   <Box>
@@ -48,11 +48,11 @@
     [color=#999999][italic]-20 Weight[/italic][/color]
   </Box>
 
-  - Makes the contractee immune to fire, and immune to being lit on fire.
+  - Makes the contractee immune to heat and radiation damage.
 
   ## Chance
   <Box>
-    [color=#999999][italic]-15 Weight[/italic][/color]
+    [color=#999999][italic]-20 Weight[/italic][/color]
   </Box>
 
   - Grants the contractee a completely random clause. Want to try your luck?
@@ -162,7 +162,7 @@
     [color=#999999][italic]30 Weight[/italic][/color]
   </Box>
 
-  - Makes the contractee take double damage.
+  - Doubles most damage the contractee takes. Burns from heat are not doubled.
 
   ## Coherence
   <Box>

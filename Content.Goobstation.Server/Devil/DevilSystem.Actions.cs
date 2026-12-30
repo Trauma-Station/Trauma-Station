@@ -14,15 +14,7 @@ namespace Content.Goobstation.Server.Devil;
 
 public sealed partial class DevilSystem
 {
-    private void SubscribeAbilities()
-    {
-        SubscribeLocalEvent<DevilComponent, CreateContractEvent>(OnContractCreated);
-        SubscribeLocalEvent<DevilComponent, CreateRevivalContractEvent>(OnRevivalContractCreated);
-        SubscribeLocalEvent<DevilComponent, ShadowJauntEvent>(OnShadowJaunt);
-        SubscribeLocalEvent<DevilComponent, DevilGripEvent>(OnDevilGrip);
-        SubscribeLocalEvent<DevilComponent, DevilPossessionEvent>(OnPossess);
-    }
-
+    [SubscribeLocalEvent]
     private void OnContractCreated(Entity<DevilComponent> devil, ref CreateContractEvent args)
     {
         if (!TryUseAbility(args))
@@ -41,6 +33,7 @@ public sealed partial class DevilSystem
         DoContractFlavor(devil, Identity.Name(devil, EntityManager));
     }
 
+    [SubscribeLocalEvent]
     private void OnRevivalContractCreated(Entity<DevilComponent> devil, ref CreateRevivalContractEvent args)
     {
         if (!TryUseAbility(args))
@@ -58,6 +51,7 @@ public sealed partial class DevilSystem
         DoContractFlavor(devil, Identity.Name(devil, EntityManager));
     }
 
+    [SubscribeLocalEvent]
     private void OnShadowJaunt(Entity<DevilComponent> devil, ref ShadowJauntEvent args)
     {
         if (!TryUseAbility(args))
@@ -72,6 +66,7 @@ public sealed partial class DevilSystem
         _poly.PolymorphEntity(devil, devil.Comp.JauntEntityProto);
     }
 
+    [SubscribeLocalEvent]
     private void OnDevilGrip(Entity<DevilComponent> devil, ref DevilGripEvent args)
     {
         if (!TryUseAbility(args))
@@ -96,6 +91,7 @@ public sealed partial class DevilSystem
         devil.Comp.DevilGrip = args.Action.Owner;
     }
 
+    [SubscribeLocalEvent]
     private void OnPossess(Entity<DevilComponent> devil, ref DevilPossessionEvent args)
     {
         if (!TryComp<CondemnedComponent>(args.Target, out var condemned) || condemned.SoulOwnedNotDevil)
@@ -108,11 +104,10 @@ public sealed partial class DevilSystem
         if (!TryUseAbility(args))
             return;
 
-        if (devil.Comp.PowerLevel != DevilPowerLevel.None)
-            devil.Comp.PossessionDuration *= (int)devil.Comp.PowerLevel;
+        var duration = devil.Comp.PossessionDuration * Math.Max(1, (int) devil.Comp.PowerLevel);
 
         // Only mark as handled if possession succeeds to avoid wasting the cooldown.
-        if (!_possession.TryPossessTarget(args.Target, args.Performer, devil.Comp.PossessionDuration, true, polymorphPossessor: true))
+        if (!_possession.TryPossessTarget(args.Target, args.Performer, duration, true, polymorphPossessor: true))
             return;
 
         Spawn(devil.Comp.JauntAnimationProto, Transform(args.Target).Coordinates);
