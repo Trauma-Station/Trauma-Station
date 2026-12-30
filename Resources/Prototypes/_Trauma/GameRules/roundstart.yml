@@ -217,7 +217,26 @@
 
 - type: entity
   parent: BaseGameRule
-  id: HostileTakeover
+  id: BaseHostileTakeoverRule
+  components:
+  - type: AntagObjectives
+    objectives:
+    - EgomaniacRuleObjective
+    - EgomaniacKillCapObjective
+    - EgomaniacKillHOPObjective
+
+- type: entity
+  parent: BaseHostileTakeoverRule
+  id: HostileTakeoverRule
+  components:
+  - type: AntagSelection
+    antags:
+    - !type:FixedAntagCount
+      proto: Egomaniac
+
+- type: entity
+  parent: [ BaseRoundstartAntagRule, BaseHostileTakeoverRule ]
+  id: HostileTakeoverRoundstart
   components:
   - type: AntagSelection
     selectionTime: RuleStarted # as HOS needs to have their job
@@ -225,8 +244,3 @@
     antags:
     - !type:FixedAntagCount
       proto: Egomaniac
-  - type: AntagObjectives
-    objectives:
-    - EgomaniacRuleObjective
-    - EgomaniacKillCapObjective
-    - EgomaniacKillHOPObjective

@@ -10,7 +10,7 @@
   showInVote: false
   description: hostile-takeover-description
   rules:
-  - HostileTakeover
+  - HostileTakeoverRoundstart
   - BasicRoundstartVariation
   - BasicStationEventScheduler
   - BasicAntagEventScheduler

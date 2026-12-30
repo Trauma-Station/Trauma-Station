@@ -37,7 +37,7 @@
 - type: antagSmite
   id: Egomaniac
   antag: Egomaniac
-  rule: HostileTakeover
+  rule: HostileTakeoverRule
   ruleComp: HostileTakeoverRule
   icon:
     sprite: Objects/Weapons/Melee/stunbaton.rsi
