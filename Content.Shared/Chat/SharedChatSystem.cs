@@ -166,14 +166,17 @@ public abstract partial class SharedChatSystem : EntitySystem
 
         if (input.Length == 0)
             return false;
-
-        if (input.StartsWith(RadioCommonPrefix))
+        // <Trauma>
+        if (input.StartsWith(RadioCommonPrefix)) // Trauma - ";" is the default channel
         {
             output = SanitizeMessageCapital(input[1..].TrimStart());
-            channel = ProtoMan.Index<RadioChannelPrototype>(CommonChannel);
+            var ev = new GetDefaultRadioChannelEvent();
+            RaiseLocalEvent(source, ev);
+            if (ev.Channel != null)
+                ProtoMan.TryIndex(ev.Channel, out channel);
             return true;
         }
-
+        // </Trauma>
         if (!(input.StartsWith(RadioChannelPrefix) || input.StartsWith(RadioChannelAltPrefix)))
             return false;
 
@@ -189,13 +192,9 @@ public abstract partial class SharedChatSystem : EntitySystem
         channelKey = char.ToLower(channelKey);
         output = SanitizeMessageCapital(input[2..].TrimStart());
 
-        if (channelKey == DefaultChannelKey)
+        if (channelKey == DefaultChannelKey) // Trauma - ":h" is Common
         {
-            var ev = new GetDefaultRadioChannelEvent();
-            RaiseLocalEvent(source, ev);
-
-            if (ev.Channel != null)
-                ProtoMan.TryIndex(ev.Channel, out channel);
+            channel = ProtoMan.Index<RadioChannelPrototype>(CommonChannel);
             return true;
         }
 

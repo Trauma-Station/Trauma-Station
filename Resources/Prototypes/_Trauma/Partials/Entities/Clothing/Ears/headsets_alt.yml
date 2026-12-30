@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: ClothingHeadsetAltCentCom
+  components:
+  - type: CommonTransmitter
+
+- type: entity
+  id: ClothingHeadsetAltCommand
+  components:
+  - type: CommonTransmitter
