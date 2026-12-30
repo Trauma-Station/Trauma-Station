@@ -6,7 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
 <Document>
-# Wizard Spells
+  # Wizard Spells
   <Table Columns="6">
     <ColorBox>
       <Box>
@@ -55,7 +55,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        30/25/20/15/10
+        30/20/10/5/1
       </Box>
     </ColorBox>
     <ColorBox>
@@ -85,7 +85,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        30/25/20/15/10
+        30/20/10/5/1
       </Box>
     </ColorBox>
     <ColorBox>
@@ -115,7 +115,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        60/40/20
+        30/20/10
       </Box>
     </ColorBox>
     <ColorBox>
@@ -145,7 +145,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        20/13/6
+        20/10/5
       </Box>
     </ColorBox>
     <ColorBox>
@@ -175,7 +175,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        20/16/12/8/4
+        20/15/10/5/1
       </Box>
     </ColorBox>
     <ColorBox>
@@ -235,7 +235,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        40/33.75/27.5/21.25/15
+        40/30/20/10/5
       </Box>
     </ColorBox>
     <ColorBox>
@@ -265,7 +265,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        50/35/20
+        50/25/10
       </Box>
     </ColorBox>
     <ColorBox>
@@ -325,7 +325,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        15/12/9/6/3
+        15/11/7/3/1
       </Box>
     </ColorBox>
     <ColorBox>
@@ -445,7 +445,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        8/6.75/5.5/4.25/3
+        8/6/5/2/1
       </Box>
     </ColorBox>
     <ColorBox>
@@ -475,7 +475,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        8/6.75/5.5/4.25/3
+        8/6/4/2/0.5
       </Box>
     </ColorBox>
     <ColorBox>
@@ -595,7 +595,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        15/9/3
+        15/7.5/1
       </Box>
     </ColorBox>
     <ColorBox>
@@ -625,7 +625,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        60/50/40/30/20
+        60/40/30/20/10
       </Box>
     </ColorBox>
     <ColorBox>
@@ -865,7 +865,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        25/15/5
+        15/7/3
       </Box>
     </ColorBox>
     <ColorBox>
@@ -955,7 +955,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        3/2/1
+        3/1.5/0.5
       </Box>
     </ColorBox>
     <ColorBox>
@@ -985,7 +985,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        30/22/14
+        30/20/10
       </Box>
     </ColorBox>
     <ColorBox>
@@ -1075,7 +1075,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        10/8.75/7.5/6.25/5
+        30/20/15/7/4
       </Box>
     </ColorBox>
     <ColorBox>
@@ -1105,7 +1105,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        60/50/40/30/20
+        60/30/15/5/1
       </Box>
     </ColorBox>
     <ColorBox>
@@ -1135,7 +1135,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        60/40/20
+        180/40/20
       </Box>
     </ColorBox>
     <ColorBox>
@@ -1195,7 +1195,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        10/6/2
+        10/5/0.5
       </Box>
     </ColorBox>
     <ColorBox>
