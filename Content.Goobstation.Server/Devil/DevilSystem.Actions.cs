@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Server.Devil.Contract;
 using Content.Goobstation.Server.Devil.Contract.Revival;
 using Content.Goobstation.Server.Devil.Grip;
 using Content.Goobstation.Shared.Devil;
@@ -14,7 +13,15 @@ namespace Content.Goobstation.Server.Devil;
 
 public sealed partial class DevilSystem
 {
-    [SubscribeLocalEvent]
+    private void SubscribeAbilities()
+    {
+        SubscribeLocalEvent<DevilComponent, CreateContractEvent>(OnContractCreated);
+        SubscribeLocalEvent<DevilComponent, CreateRevivalContractEvent>(OnRevivalContractCreated);
+        SubscribeLocalEvent<DevilComponent, ShadowJauntEvent>(OnShadowJaunt);
+        SubscribeLocalEvent<DevilComponent, DevilGripEvent>(OnDevilGrip);
+        SubscribeLocalEvent<DevilComponent, DevilPossessionEvent>(OnPossess);
+    }
+
     private void OnContractCreated(Entity<DevilComponent> devil, ref CreateContractEvent args)
     {
         if (!TryUseAbility(args))
@@ -33,7 +40,7 @@ public sealed partial class DevilSystem
         DoContractFlavor(devil, Identity.Name(devil, EntityManager));
     }
 
-    [SubscribeLocalEvent]
+
     private void OnRevivalContractCreated(Entity<DevilComponent> devil, ref CreateRevivalContractEvent args)
     {
         if (!TryUseAbility(args))
@@ -51,7 +58,7 @@ public sealed partial class DevilSystem
         DoContractFlavor(devil, Identity.Name(devil, EntityManager));
     }
 
-    [SubscribeLocalEvent]
+
     private void OnShadowJaunt(Entity<DevilComponent> devil, ref ShadowJauntEvent args)
     {
         if (!TryUseAbility(args))
@@ -66,7 +73,7 @@ public sealed partial class DevilSystem
         _poly.PolymorphEntity(devil, devil.Comp.JauntEntityProto);
     }
 
-    [SubscribeLocalEvent]
+
     private void OnDevilGrip(Entity<DevilComponent> devil, ref DevilGripEvent args)
     {
         if (!TryUseAbility(args))
@@ -91,7 +98,7 @@ public sealed partial class DevilSystem
         devil.Comp.DevilGrip = args.Action.Owner;
     }
 
-    [SubscribeLocalEvent]
+
     private void OnPossess(Entity<DevilComponent> devil, ref DevilPossessionEvent args)
     {
         if (!TryComp<CondemnedComponent>(args.Target, out var condemned) || condemned.SoulOwnedNotDevil)
