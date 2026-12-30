@@ -9,7 +9,7 @@
   Shadowlings are light-sensitive xenoform alien creatures that come from space.
   Primarily [bold]defensive in nature[/bold], they possess the ability to [bold]enthrall[/bold] crew members, taking full control of their minds and loyalty.
 
-  Shadowlings starts off disguised as a normal crew member.
+  Shadowlings start off disguised as a normal crew member.
   After they awake, they must 'hatch' to unlock their powers.
 
   When hatched, shadowlings will resemble humans with black skin, small horns, red eyes, and claws.
@@ -41,6 +41,8 @@
   You may need to [bold]Veil[/bold] to disable all nearby lights, to make sure you are uninterrupted by light damage during this time.
   Conversions can be secured with makeshift handcuffs, but make sure to quickly take off their headset after they are restrained.
 
+  You can only enthrall people who are alive and conscious enough not to be in critical condition.
+
   If you succeed, this thrall is now essentially mind controlled to you, but they also gain the ability to see in the dark, and temporarily turn invisible.
   They are a normal crewmember, but can be identified as a thrall if they are not covering their eyes, so tell them to wear face or eyewear, and to start breaking lights to expand your territory.
 
@@ -65,9 +67,9 @@
   You will be immobile and vulnerable for 5 minutes during the process.
 
   If the egg is destroyed, you become an Abomination. That means:
-    - No powers
-    - Extremely slow movement
-    - Practically useless
+  - No powers
+  - Extremely slow movement
+  - Practically useless
 
   Protect your egg at all costs. Failure means humiliation.
 
@@ -100,14 +102,14 @@
   The [bold]anti-mind control device[/bold] can remove any mind control from any person, and apply further resistance to the Thrall
   that is to be deconverted.
 
-  It exists in Tier 2 research through the prolathe and it has the same materials as a Flash, but with Gold required.
+  It is unlocked by the Tier 2 [bold]Wave Particle Harnessing[/bold] research, and needs steel, glass, plastic and gold to print.
 
   Don't forget that it has only [bold]5 charges[/bold] per device.
 
-  Other than that, note that Lesser Shadowlings are not affected from it. Their mind is lost, and sadly unrecovable.
+  Other than that, note that Lesser Shadowlings are not affected by it. Their mind is lost, and sadly unrecoverable.
 
-  Additional Countemeasures:
-  - Mindshield implants offer temporary protection, though Shadowlings will gain abilities to bypass them.
+  Additional Countermeasures:
+  - Mindshield implants block both [bold]Enthrall[/bold] and [bold]Empowered Enthrall[/bold]. Only an ascended Shadowling's [bold]Hypnosis[/bold] gets past them.
 
   In case of a Shadowling starting an ascension, all available crew should arm themselves and rush to destroy the ascension egg before the process completes.
   Succeed, and you live. Fail... and witness a god!
@@ -115,7 +117,7 @@
   ## What Happens If a Shadowling Ascends...
 
   If a Shadowling ascends, there's still a chance to win by killing the Shadowling. However, it has a good amount
-  of health and very strong abilities, including an instant ranged enthrallment, instant ranged gibbing, and a charged lightning frenzy.
+  of health and very strong abilities, including [bold]Hypnosis[/bold] (instant ranged enthrallment), [bold]Annihilate[/bold] (instant ranged gibbing), [bold]Lightning Storm[/bold] (a charged lightning frenzy), [bold]Plane Shift[/bold] and [bold]Ascendant Broadcast[/bold].
 
   Once an ascension completes all Thralls will be turned into Nightmares.
 
@@ -147,8 +149,6 @@
   - As crew, you do not have to ash or gib a Shadowling. They lose all thralls at death.
 
   - [bold]This is a stealth antagonist[/bold], do not try to fight people as a Shadowling. Instead, play defensive and enthrall people.
-
-  - The emergency shuttle can be delayed with your [bold]Destroy Engines[/bold] ability.
 
   - All of your damage, internal and external, can be healed with [bold]Rapid Rehatch[/bold], but only when not critical.
 
