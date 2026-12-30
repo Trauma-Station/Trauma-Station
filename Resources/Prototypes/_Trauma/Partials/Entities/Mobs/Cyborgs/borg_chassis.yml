@@ -10,6 +10,8 @@
   components:
   - type: BorgSwitchableSubtype
     borgSubtype: generic_default
+  - type: DefaultRadioChannel
+    channel: Engineering
 
 - type: entity
   id: BorgChassisMining
@@ -52,6 +54,8 @@
       MeleeKnowledge: 60
       ShootingKnowledge: 60
       WeaponsKnowledge: 60
+  - type: DefaultRadioChannel
+    channel: Syndicate
 
 # Syndicate Medical borg
 - type: entity
@@ -71,6 +75,8 @@
   - type: SurgeryIgnoreClothing
   - type: SurgerySpeedModifier
     speedModifier: 1.5
+  - type: DefaultRadioChannel
+    channel: Syndicate
 
 # Syndicate Saboteur borg
 - type: entity
@@ -125,6 +131,8 @@
   - type: ShowHealthBars
     damageContainers:
     - SiliconRadiation # Make IPCs take radiation
+  - type: DefaultRadioChannel
+    channel: Syndicate
 
 # Derelict Generic borg
 - type: entity
@@ -137,6 +145,8 @@
       InfrastructureKnowledge: 20
       WallsKnowledge: 20 # containing anoms or whatever
       WindowsKnowledge: 20
+  - type: DefaultRadioChannel
+    channel: Engineering
 
 # Derelict Engineering borg
 - type: entity
@@ -158,6 +168,8 @@
       ElectronicsKnowledge: 50
       WallsKnowledge: 50
       WindowsKnowledge: 50
+  - type: DefaultRadioChannel
+    channel: Engineering
 
 # Derelict Salvage borg
 - type: entity
@@ -169,6 +181,8 @@
       KnowledgeWeaponsShortBlade: 30
       KnowledgeWeaponsMining: 50
       ShootingKnowledge: 20
+  - type: DefaultRadioChannel
+    channel: Supply
 
 # Derelict Janitor borg
 - type: entity
@@ -180,6 +194,8 @@
       FabricationKnowledge: 10
       InfrastructureKnowledge: 10
       WallsKnowledge: 10
+  - type: DefaultRadioChannel
+    channel: Service
 
 # Derelict Medical borg
 - type: entity
@@ -193,3 +209,5 @@
   - type: SurgeryIgnoreClothing
   - type: SurgerySpeedModifier
     speedModifier: 1.5
+  - type: DefaultRadioChannel
+    channel: Medical
