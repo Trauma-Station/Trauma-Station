@@ -33,7 +33,7 @@
   parent: BaseActionBloodCult
   id: ActionBloodCultSpells
   name: Prepare Spell
-  description: Choose a single-use spell you can use at any time. Free to use, but takes 2 seconds to prepare.
+  description: Choose a single-use spell you can use at any time. Free to use, but takes 10 seconds to prepare.
   components:
   - type: Sprite
     layers:

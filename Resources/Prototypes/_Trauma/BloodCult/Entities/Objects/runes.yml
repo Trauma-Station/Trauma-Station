@@ -234,4 +234,4 @@
           True: { state: "rending_animated" }
           False: { state: "rending"}
   - type: BloodCultExamine
-    text: "Tears apart dimensional barriers, calling forth the Geometer. Requires 9 invokers."
+    text: "Tears apart dimensional barriers, calling forth the Geometer. Requires 10 invokers."
