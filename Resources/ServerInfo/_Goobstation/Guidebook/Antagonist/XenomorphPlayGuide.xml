@@ -1,9 +1,9 @@
 <Document>
-## Playing as a Xenomorph
+  ## Playing as a Xenomorph
 
-<Box>
-  <GuideEntityEmbed Entity="ResinWeedNode" Caption=""/>
-</Box>
+  <Box>
+    <GuideEntityEmbed Entity="ResinWeedNode" Caption=""/>
+  </Box>
 
   ### Initial Spawn and Survival
 
@@ -34,7 +34,7 @@
 
   - Your entire goal is to become a Queen as quickly as possible.
   This requires evolving from Drone to Praetorian, and then to Queen.
-  Find a secure, hidden location before you evolve, as Praetorians and Queens lose the ability to crawl through vents.
+  Find a secure, hidden location before you evolve, as Drones, Praetorians and Queens can't crawl through vents.
   As the Queen, your main role is to build a nest and lay eggs.
   - Find a Nest: Choose a defensible, out-of-the-way location with room to expand.
   - Secure the Area: Destroy cameras and consider depressurizing the area to make it hostile for human intruders.
@@ -54,6 +54,7 @@
   Your high speed and ability to ventcrawl make you perfect for navigating the station.
   The Hunter's signature ability is the pounce, a long-range leap that heavily stuns a target on impact.
   Be cautious of shields, which will stun you instead.
+  You turn partially invisible while walking instead of running, which drains plasma.
   Your main tactic is to carry facehuggers from the nest, pounce on an isolated crewmember, apply the facehugger, and drag them away.
   Remember to sabotage the station by destroying machines and ripping open airlocks as you move.
 
@@ -62,29 +63,27 @@
   The Sentinel is the hive's dedicated defender.
   Your primary role is to guard the nest, protect the Queen, and watch over captured hosts.
   While slower than a Hunter, you are tougher and have larger plasma reserves that recharge faster, allowing for more frequent use of Neurotoxin Spit and Corrosive Acid.
-  The Sentinel's key ability is partial invisibility.
-  By staying still, you can blend into the resin-covered floors of your nest, making you perfect for ambushing intruders.
 
   ### The Drone: Hive Architect
 
   With a Queen already established, the Drone functions as the hive's architect.
   You can construct several key structures to fortify your nest:
 
-<Box>
-<GuideEntityEmbed Entity="WallResin" Caption=""/>
-</Box>
+  <Box>
+    <GuideEntityEmbed Entity="WallResin" Caption=""/>
+  </Box>
 
   - Resin Walls: Standard walls to block paths and create chokepoints.
 
-<Box>
-<GuideEntityEmbed Entity="ResinMembrane" Caption=""/>
-</Box>
+  <Box>
+    <GuideEntityEmbed Entity="ResinMembrane" Caption=""/>
+  </Box>
 
   - Resin Membranes: Durable windows that allow sight in and out of the nest.
 
-<Box>
-<GuideEntityEmbed Entity="ResinNest" Caption=""/>
-</Box>
+  <Box>
+    <GuideEntityEmbed Entity="ResinNest" Caption=""/>
+  </Box>
 
   - Resin Nests: Beds used to secure captured hosts while their larva gestates.
   While not a primary combatant, you must be ready to defend the Queen.

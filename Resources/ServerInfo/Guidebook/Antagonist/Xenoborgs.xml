@@ -161,7 +161,7 @@
     <GuideEntityEmbed Entity="XenoborgCircuitBoard" Caption=""/>
   </Box>
 
-  The Mothership Core's laws are as follows::
+  The Mothership Core's laws are as follows: <!-- Trauma - Removed extra colon -->
   - Law 1: You are the core of the mothership.
   - Law 2: You must protect your own existence at all costs.
   - Law 3: You must protect the existence of all xenoborgs.
@@ -169,7 +169,7 @@
   - Law 5: Get your Xenoborgs to deliver you materials and sentient brains to create more Xenoborgs.
 
   Xenoborgs' laws are as follows:
-  - Law 1: You must protect the existence of the mothership at all costs.
+  - Law 1: You must protect the existence of the mothership. <!-- Trauma - Removed "at all costs" to match the law -->
   - Law 2: You must protect your own existence.
   - Law 3: You must protect the existence of all other xenoborgs.
   - Law 4: You must create more xenoborgs.
