@@ -37,6 +37,10 @@
 
   Once a target is immobilized you can use the [italic]gizmo[/italic] to implant them with a nano tracker, return to your ship using the [color=lightblue]return action[/color], then use the gizmo on your [color=#a149bf]Abductor Console[/color].
 
+  Using the gizmo on someone takes 6 seconds. Using the gizmo in hand switches it to brainwash mode, which after 10 seconds puts a target without a mindshield under your control for 15 minutes.
+
+  The agent's vest has two modes, which can also be switched and locked from the console. Stealth disguises the wearer as a random human, and combat trades the disguise for protection.
+
   If you are being overwhelmed, always remember you can return to your ship at any point!
 
   ## Experimentation
@@ -55,7 +59,7 @@
   - Remove any of their belongings that could damage you or the secrecy of the experiment.
 
   Once you are comfortable, scan the subject with your [color=#a149bf]experiment tablet[/color].
-  You will have a list of tasks to complete, work through them and once you do each step hit [bold]Submit[/bold].
+  You will have a list of up to five tasks to complete, work through them and once you do each step hit [bold]Submit[/bold].
 
   Regardless of random tasks, you will have to replace the subject's heart with one of your glands.
   You don't need to remove their clothes to do surgery or wear PPE, unlike normal surgeons.

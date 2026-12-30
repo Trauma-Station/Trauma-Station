@@ -41,16 +41,16 @@
     <GuideEntityEmbed Entity="MobXenomorphSentinel" Caption=""/>
   </Box>
 
-  Defensive guards of the nest, [color=#5D3FD3]Sentinels[/color] are slower and beefier than Hunters, and can become partially invisible by staying still.
-  Their abilities recharge quicker than Hunters', and they usually stay near nests, keeping any captured humans from escaping and protecting the Drones.
+  Defensive guards of the nest, [color=#5D3FD3]Sentinels[/color] are slower and beefier than Hunters, and can spit both acid and neurotoxin.
+  They can store more plasma than Hunters, and they usually stay near nests, keeping any captured humans from escaping and protecting the Drones.
 
   <Box>
     <GuideEntityEmbed Entity="MobXenomorphDrone" Caption=""/>
   </Box>
 
   An important type of xenomorph, second only to the Queen, [color=#871F78]Drones[/color] are the builders of the xenomorphs.
-  They can construct resin walls to block pathways, resin nests to keep prey secured, and other such structures.
-  Drones are also the only adult xenomorph capable of further evolution, into a Praetorian.
+  They can construct resin walls and doors to block pathways, resin nests to keep prey secured, and can spit corrosive acid.
+  Drones are also the only adult xenomorph capable of further evolution, into a Praetorian. The Queen can also promote a Drone, Hunter or Sentinel into one.
 
   <Box>
     <GuideEntityEmbed Entity="MobXenomorphPraetorian" Caption=""/>
@@ -59,7 +59,7 @@
   [color=#871F78]Praetorians[/color] share many of the same abilities as Queens, without the ability to lay eggs.
   If none exist on the station, Praetorians can evolve into Queens themselves.
   Each xenomorph colony only has one Queen, and each is a massive engine of destruction, though their real power is in the ability to lay eggs. A nest with no Queen is crippled, and a colony with no Queens, Praetorians or Drones is effectively neutered.
-  Both Praetorians and Queens are also incredibly slow, and the only aliens who can't ventcrawl.
+  Both Praetorians and Queens are also incredibly slow. Only Larva, Facehuggers and Hunters can ventcrawl.
 
   <Box>
     <GuideEntityEmbed Entity="MobXenomorphQueen" Caption=""/>

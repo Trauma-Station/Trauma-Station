@@ -26,7 +26,7 @@
     <GuideEntityEmbed Entity="MothershipCore" Caption=""/>
   </Box>
   The Mothership Core is the leader and life force of the xenoborgs, they are the only one able to make more xenoborgs, and if they are destroyed, all xenoborgs will be destroyed. The Mothership Core is unable to move from its position in the middle of the ship.
-  The Mothership Core is capable of upgrading the Xenoborgs with borg-type-specific modules to increase their effectiveness in harvesting sentient brains.
+  The Mothership Core is capable of upgrading the Xenoborgs with borg-type-specific modules to increase their effectiveness in harvesting sentient brains. It can also print detonators and triggers. <!-- Trauma - Added detonator parts -->
 
   ### Adding crew to your ranks:
   <Box>
@@ -69,6 +69,7 @@
   <Box>
     <GuideEntityEmbed Entity="XenoborgModuleAdvancedTool" Caption="advanced tool cyborg module"/>
     <GuideEntityEmbed Entity="XenoborgModuleConstruction" Caption="construction cyborg module"/>
+    <GuideEntityEmbed Entity="XenoborgModuleTileGun" Caption="tile gun xenoborg module"/> <!-- Trauma - Added tile gun -->
   </Box>
 
   [bold]Upgrade exclusive modules:[/bold]
