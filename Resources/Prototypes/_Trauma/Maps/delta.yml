@@ -2,7 +2,7 @@
 
 - type: gameMap
   id: Delta
-  mapName: 'Delta Station'
+  mapName: 'Delta'
   mapPath: /Maps/_Trauma/delta.yml
   minPlayers: 55
   stations:

@@ -2,7 +2,7 @@
 
 - type: gameMap
   id: Box
-  mapName: 'Box Station'
+  mapName: 'Box'
   mapPath: /Maps/_Trauma/box.yml
   minPlayers: 30
   maxPlayers: 85
