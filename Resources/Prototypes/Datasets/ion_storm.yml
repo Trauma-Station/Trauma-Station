@@ -15,7 +15,6 @@
   - BRASS
   - BURNING
   - CHEESE-EATING
-  - CHRISTMAS-STEALING # Trauma - the grinch is always here, i feel jolly today
   - CLOWN-POWERED
   - CLOWN
   - COLORFUL
@@ -195,9 +194,6 @@
 - type: dataset
   id: IonStormAllergySeverities
   values:
-  # <Trauma>
-  - EXPLODELY
-  # </Trauma>
   - CONTAGIOUSLY
   - DEATHLY
   - EXTREMELY
@@ -209,55 +205,6 @@
 - type: dataset
   id: IonStormAreas
   values:
-  # <Trauma>
-  - AMERICA
-  - AN EVIL LAIR
-  - ANTE
-  - A FIRE
-  - A FORTRESS
-  - BORGINATOR 5000 DELUXE HD EDITION
-  - CARGONIA
-  - CHAPEL
-  - CHINA
-  - DORMS
-  - ENVY
-  - FRAUD
-  - GAS MINERS
-  - GERMANY
-  - GLUTTONY
-  - GREED
-  - GOD HIMSELF
-  - HERESY
-  - IRELAND
-  - JANITORAL
-  - LIMBO
-  - MEDICAL
-  - PRIDE
-  - PRIMUM MOBILE
-  - PARADISE
-  - ROMANIA
-  - RUSSIA
-  - SOVIET RUSSIA
-  - SLOTH
-  - SOMEWHERE WICKED THIS WAY
-  - THE BINGLE PIT
-  - THE CARGO DEPARTMENT
-  - THE GULAG
-  - THE HALLWAY
-  - THE SCIENCE DEPARTMENT
-  - THE SECURITY DEPARTMENT
-  - THE SHADOW FACTORY
-  - THE TOOL ROOM
-  - THE WIZARD'S DEN
-  - THE XENOBORG MOTHERSHIP
-  - THE EMPYREAN
-  - THE CITY OF DIS
-  - TREACHERY
-  - TIDELAND
-  - VIOLENCE
-  - WRATH
-  - YOUR MOMS HOUSE
-  # </Trauma>
   - ALPHA COMPLEX
   - A HAUNTED PIZZERIA # fnaf
   - A RESEARCH LABORATORY NEAR THE SOUTH POLE
@@ -270,7 +217,6 @@
   - CENTCOMM
   - CHEMICAL LAB
   - CLOWN PLANET
-  - TERRA # Trauma - proper name for the earth (our planet) is terra. i know im a nerd
   - ENGINEERING
   - HELL
   - IMPERIUM
@@ -332,12 +278,10 @@
   - DEATH
   - EXISTENCE
   - FINANCIAL SECURITY
-  - FIRE # Goobstation
   - FREEDOM
   - FRESHNESS
   - GOODNESS
   - GRAVITY
-  - GREED # Goobstation
   - HAPPINESS
   - HONOR
   - HUBRIS
@@ -395,7 +339,6 @@
   - CREW-MEMBERS
   - CYBORGS
   - DETECTIVES
-  - GENETICISTS # Trauma - Geneticists are real now
   - HEADS OF PERSONNEL
   - HEADS OF SECURITY
   - HEADS OF STAFF
@@ -532,7 +475,6 @@
   - BE ANNOYING
   - BE DISTRACTED
   - BE EFFICIENT
-  - BE A REAL SCRUNGLE, JUST A CUTE LIL' GUY # Trauma - joy and whimsy are important
   - BE HAPPY
   - BE POLITE
   - BE QUIET
@@ -1079,11 +1021,6 @@
 - type: dataset
   id: IonStormThreats
   values:
-  # <Trauma>
-  - RATMA
-  - SHADOW DEMONS
-  - THE SHADOW FACTORY
-  # </Trauma>
   - AHHHPERATIVES
   - ALIENS
   - ANARCHISTS AND BANDITS
@@ -1093,14 +1030,12 @@
   - BANDITS
   - BEARS
   - BEES
-  - BINGLES # Goobstation
   - BIRDS OF PREY
   - BOMBS
   - BOOGEYMEN
   - CAPITALISTS
   - CARP
   - CENTCOMM OFFICERS
-  - CHANGELINGS # Goobstation
   - CLOWNS
   - COMMUNISTS
   - CORGIS
@@ -1114,7 +1049,6 @@
   - GANGSTERS
   - GODS
   - GRIFFONS
-  - HERETICS # Goobstation
   - HORRORTERRORS
   - INSECTS
   - LIGHTS
