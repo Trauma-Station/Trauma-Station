@@ -22,6 +22,9 @@
     interfaces:
       enum.CamWarpUiKey.Key:
         type: AiCameraWarpBoundUserInterface
+  - type: DefaultRadioChannel
+    channel: Common
+  - type: CommonTransmitter
 
 - type: entity
   id: AiHeldIntellicard
@@ -59,6 +62,8 @@
       borg_module:
       - BorgModuleStickyGrenadeLauncher
       - BorgModuleOperative
+  - type: DefaultRadioChannel
+    channel: Syndicate
 
 - type: entity
   id: PlayerBorgSyndicateSaboteurBattery
@@ -71,6 +76,8 @@
       - BorgModuleSyndicateDoorControl
       - !Remove BorgModuleTool
       - BorgModuleAdvancedTool
+  - type: DefaultRadioChannel
+    channel: Syndicate
 
 - type: entity
   id: PlayerMedicalBorgDerelict
@@ -89,3 +96,5 @@
     containers:
       borg_module:
       - BorgModulePKA
+  - type: DefaultRadioChannel
+    channel: Supply

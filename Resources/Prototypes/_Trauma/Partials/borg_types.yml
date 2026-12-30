@@ -12,6 +12,8 @@
       InfrastructureKnowledge: 20
       WallsKnowledge: 20 # containing anoms or whatever
       WindowsKnowledge: 20
+  - type: DefaultRadioChannel
+    channel: Engineering
 
 # Engineering borg
 - type: borgType
@@ -37,6 +39,8 @@
       ElectronicsKnowledge: 50
       WallsKnowledge: 50
       WindowsKnowledge: 50
+  - type: DefaultRadioChannel
+    channel: Engineering
 
 # Salvage borg
 - type: borgType
@@ -56,6 +60,8 @@
       KnowledgeWeaponsShortBlade: 30
       KnowledgeWeaponsMining: 50
       ShootingKnowledge: 20
+  - type: DefaultRadioChannel
+    channel: Supply
 
 # Janitor borg
 - type: borgType
@@ -73,6 +79,8 @@
       FabricationKnowledge: 10
       InfrastructureKnowledge: 10
       WallsKnowledge: 10
+  - type: DefaultRadioChannel
+    channel: Service
 
 # Medical borg
 - type: borgType
@@ -94,6 +102,8 @@
   - type: SurgeryIgnoreClothing
   - type: SurgerySpeedModifier
     speedModifier: 1.5
+  - type: DefaultRadioChannel
+    channel: Medical
 
 # Service borg
 - type: borgType
@@ -109,3 +119,5 @@
     skills:
       FabricationKnowledge: 50
       BotsKnowledge: 50
+  - type: DefaultRadioChannel
+    channel: Service
