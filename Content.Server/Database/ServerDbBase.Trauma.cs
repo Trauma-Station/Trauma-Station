@@ -348,4 +348,53 @@ public abstract partial class ServerDbBase
     }
 
     #endregion
+
+    #region Alts
+    public async Task<bool> IsExemptAltAsync(NetUserId altId, NetUserId mainId, CancellationToken cancel = default)
+    {
+        await using var db = await GetDb(cancel);
+        return await db.DbContext.Player
+            .Where(p => p.UserId == mainId.UserId)
+            .Select(p => p.ExemptAltUserIds.Contains(altId.UserId))
+            .SingleOrDefaultAsync(cancel);
+    }
+
+    public async Task<bool> AddExemptAltAsync(NetUserId altId, NetUserId mainId, CancellationToken cancel = default)
+    {
+        await using var db = await GetDb(cancel);
+
+        var player = await db.DbContext.Player
+            .SingleOrDefaultAsync(p => p.UserId == mainId.UserId, cancel);
+        if (player == null || player.ExemptAltUserIds.Contains(altId.UserId))
+            return false;
+
+        player.ExemptAltUserIds.Add(altId.UserId);
+        await db.DbContext.SaveChangesAsync(cancel);
+        return true;
+    }
+
+    public async Task<bool> RemoveExemptAltAsync(NetUserId altId, NetUserId mainId, CancellationToken cancel = default)
+    {
+        await using var db = await GetDb(cancel);
+
+        var player = await db.DbContext.Player
+            .SingleOrDefaultAsync(p => p.UserId == mainId.UserId, cancel);
+        if (player == null || !player.ExemptAltUserIds.Remove(altId.UserId))
+            return false;
+
+        await db.DbContext.SaveChangesAsync(cancel);
+        return true;
+    }
+
+    public async Task<List<NetUserId>> GetExemptAltsAsync(NetUserId mainId, CancellationToken cancel = default)
+    {
+        await using var db = await GetDb(cancel);
+
+        var alts = await db.DbContext.Player
+            .Where(p => p.UserId == mainId.UserId)
+            .Select(p => p.ExemptAltUserIds)
+            .SingleOrDefaultAsync(cancel);
+        return alts?.Select(id => new NetUserId(id)).ToList() ?? [];
+    }
+    #endregion
 }
