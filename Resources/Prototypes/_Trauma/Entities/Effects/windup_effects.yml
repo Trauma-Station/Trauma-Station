@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  id: WindupEffectFlash
+  components:
+  - type: TimedDespawn
+    lifetime: 0.25
+  - type: Transform
+    noRot: true
+    anchored: false
+  - type: Sprite
+    netsync: false
+    drawdepth: Mobs
+    layers:
+    - sprite: _Trauma/Effects/windup_flash.rsi
+      state: vfx
+      shader: unshaded # aura
+  - type: Tag
+    tags:
+    - HideContextMenu

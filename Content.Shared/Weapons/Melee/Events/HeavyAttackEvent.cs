@@ -9,6 +9,9 @@ namespace Content.Shared.Weapons.Melee.Events;
 [Serializable, NetSerializable]
 public sealed class HeavyAttackEvent : AttackEvent
 {
+    // <Trauma>
+    public bool IsLeftClick;
+    // </Trauma>
     public readonly NetEntity Weapon;
 
     /// <summary>

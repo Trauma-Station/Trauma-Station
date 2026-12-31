@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Damage;
 using Content.Shared.Whitelist;
+using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Weapons.Melee;
@@ -9,15 +11,10 @@ public sealed partial class MeleeWeaponComponent
 {
     /// <summary>
     /// If false, attacks by this weapon cannot be parried
+    /// TODO: kill this when we have damage-based parry threshold
     /// </summary>
     [DataField]
     public bool CanBeParried = true;
-
-    /// <summary>
-    /// If true, alt attack will use click rather than wide swing
-    /// </summary>
-    [DataField]
-    public bool AltClickAttack;
 
     /// <summary>
     /// Whitelist for the entities that can be hit on click attacks
@@ -37,12 +34,6 @@ public sealed partial class MeleeWeaponComponent
     /// </summary>
     [DataField]
     public bool CanMiss = true;
-
-    /// <summary>
-    /// Applies stamina damage on each successful wideswing hit to the attacker.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public float HeavyStaminaCost = 10f;
 
     [DataField, AutoNetworkedField]
     public EntProtoId MissAnimation = "WeaponArcPunch";
@@ -72,9 +63,53 @@ public sealed partial class MeleeWeaponComponent
     [DataField, AutoNetworkedField]
     public float HeavyPartDamageMultiplier = 1f;
 
+    /// <summary>
+    /// If false, the weapon will not do anything on right click. This also disables disarm attacks!
+    /// </summary>
     [DataField, AutoNetworkedField]
-    public bool CanWideSwing = true;
+    public bool CanHeavyAttack = true;
+
+    /// <summary>
+    /// If false, the weapon's light attack will always be a wideswing, even if the user clicks a specific entity.
+    /// This is useful for weapons that have windup on a light attack, as windup is never applied to precise attacks.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool CanPreciseAttack = true;
+
+    /// <summary>
+    /// If true, any light attack that misses the target will become a wideswing instead.
+    /// If <see cref="CanPreciseAttack"/> is false, enabling this will completely disable light attacks.
+    /// </summary>
+    [DataField]
+    public bool LightAttackWideswing;
+
+    /// <summary>
+    /// Weapon animation for light attack wideswings.
+    /// </summary>
+    [DataField]
+    public EntProtoId LightWideswingAnimation = "WeaponArcSlash";
+
+    /// <summary>
+    /// Rotation of the animation for light attacks.
+    /// </summary>
+    [DataField]
+    public Angle LightAnimationRotation = Angle.Zero;
+
+    /// <summary>
+    /// Damage that is dealt by a heavy attack. If null, will use base damage instead.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public DamageSpecifier? HeavyDamage;
+
+    /// <summary>
+    /// Range override for heavy attacks.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float? HeavyRange;
 
     [DataField, AutoNetworkedField]
-    public float HeavyAttackWoundMultiplier = 0.5f;
+    public Angle? HeavyAngle;
+
+    [DataField]
+    public SoundSpecifier? HeavyHitSound;
 }
