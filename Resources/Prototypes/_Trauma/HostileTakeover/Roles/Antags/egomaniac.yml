@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: antag
+  id: Egomaniac
+  name: roles-antag-egomaniac-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-egomaniac-objective
+  guides: [ HostileTakeover ]
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 5h
+  - !type:RoleTimeRequirement
+    role: JobHeadOfSecurity
+    time: 2h
+
+- type: antagSpecifier
+  abstract: true
+  id: BaseEgo
+  #components:
+  #- type: EgomaniacRoleComponent
+
+- type: antagSpecifier
+  parent: BaseEgo
+  id: Egomaniac
+  prefRoles:
+  - Egomaniac
+  briefing:
+    text: egomaniac-role-greeting
+    color: Red
+    sound: "/Audio/Ambience/Antag/headrev_start.ogg" # uses this until get a better one
+  mindRoles:
+  - MindRoleEgomaniac
+  JobWhitelist:
+  - HeadOfSecurity
+
+- type: antagSmite
+  id: Egomaniac
+  antag: Egomaniac
+  rule: HostileTakeoverRule
+  ruleComp: HostileTakeoverRule
+  icon:
+    sprite: Objects/Weapons/Melee/stunbaton.rsi
+    state: stunbaton_off

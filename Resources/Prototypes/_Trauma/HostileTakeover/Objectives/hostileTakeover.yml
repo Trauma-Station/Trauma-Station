@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  parent: BaseObjective
+  id: BaseEgoObjective
+  components:
+  - type: Objective
+    difficulty: 1
+    unique: true
+    issuer: Self
+    icon:
+      sprite: Objects/Weapons/Guns/Pistols/mk58.rsi
+      state: base
+  - type: RoleRequirement
+    roles:
+    - EgomaniacRole
+
+- type: entity
+  parent: BaseEgoObjective
+  id: EgomaniacRuleObjective
+  name: Rule the station!
+  description: Ensure that your iron fist is the only one the station feels.
+  components:
+  - type: Objective
+    icon:
+      sprite: _Trauma/Objects/Weapons/Melee/powerfist.rsi
+      state: powerfist
+  - type: RoleplayObjective
+
+
+- type: entity
+  parent: BaseEgoObjective
+  id: EgomaniacKillCapObjective
+  name: Eliminate or discredit the Captain.
+  description: The ultimate authority must be yours.
+  components:
+  - type: RoleplayObjective
+
+- type: entity
+  parent: BaseEgoObjective
+  id: EgomaniacKillHOPObjective
+  name: Eliminate or discredit the Head of Personnel.
+  description: Paper pushers have no place in your station.
+  components:
+  - type: RoleplayObjective # BaseKillRandomObjective use that whitelisted to captain, check the definition

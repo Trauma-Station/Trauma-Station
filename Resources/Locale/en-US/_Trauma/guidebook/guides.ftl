@@ -27,6 +27,7 @@ guide-entry-shadow-demon = Shadow Demon
 guide-entry-slaughter-demon = Slaughter Demon
 guide-entry-progtot = Traitor Job Listings
 guide-entry-spies = Spies
+guide-entry-hostile-takeover = Hostile Takeover
 
 guide-entry-skills = Skills
 
