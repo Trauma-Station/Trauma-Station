@@ -19,3 +19,23 @@
   cost: 4500
   category: cargoproduct-category-name-engineering
   group: market
+
+- type: cargoProduct
+  id: CrateLead
+  icon:
+    sprite: _Trauma/Objects/Materials/Sheets/metal.rsi
+    state: plastitanium_3
+  product: CrateLead
+  cost: 3500
+  category: cargoproduct-category-name-engineering
+  group: market
+
+- type: cargoProduct
+  id: CrateRadiationSecure
+  icon:
+    sprite: _Trauma/Structures/Storage/Crates/radiation_secure.rsi
+    state: icon
+  product: CrateRadiationSecure
+  cost: 500
+  category: cargoproduct-category-name-engineering
+  group: market

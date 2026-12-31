@@ -53,3 +53,11 @@
   icon: { sprite: _Trauma/Objects/Tools/drillhead.rsi, state: icon }
   color: "#000000"
   price: 0
+
+- type: material
+  id: Lead
+  stackEntity: SheetLead1
+  name: materials-lead
+  icon: { sprite: _Trauma/Objects/Materials/Sheets/metal.rsi, state: plastitanium }
+  color: "#534966"
+  price: 1 # $100 for 1 unit

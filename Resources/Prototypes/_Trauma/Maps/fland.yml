@@ -2,7 +2,7 @@
 
 - type: gameMap
   id: Fland
-  mapName: 'Fland Installation'
+  mapName: 'Fland'
   mapPath: /Maps/_Trauma/fland.yml
   minPlayers: 40
   stations:

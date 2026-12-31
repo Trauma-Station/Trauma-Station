@@ -240,9 +240,6 @@
             - tool: Prying
               doAfter: 5
 
-    - node: reinforcedGirder
-      entity: ReinforcedGirder
-      edges:
         - to: reinforcedWall
           completed:
             - !type:SnapToGrid

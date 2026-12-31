@@ -27,3 +27,25 @@
         - id: SkillChipTool
           amount: 3
         - id: SkillChipBludgeon
+
+- type: entity
+  parent: CrateRadiationSecure
+  id: CrateUranium
+  name: uranium crate
+  description: A crate containing uranium.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SheetUranium
+
+- type: entity
+  parent: CrateEngineeringSecure
+  id: CrateLead
+  name: lead crate
+  description: A crate containing lead sheets.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SheetLead

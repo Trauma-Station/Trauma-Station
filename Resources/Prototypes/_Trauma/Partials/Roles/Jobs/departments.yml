@@ -32,6 +32,7 @@
 
 - type: department
   id: Command
+  antagWeight: 1.25
   roles:
   - NanotrasenRepresentative
   - CommandMaid
@@ -51,6 +52,7 @@
 
 - type: department
   id: Security
+  antagWeight: 1.25
   roles:
   - Brigmedic
   - SecurityClown
