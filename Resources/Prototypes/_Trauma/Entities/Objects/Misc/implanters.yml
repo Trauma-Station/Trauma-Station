@@ -76,3 +76,11 @@
         implantOnly:
           True: {state: broken}
           False: {state: implanter1}
+
+- type: entity
+  parent: BaseImplantOnlyImplanter
+  id: AutoCombustImplanter
+  name: auto combust implanter
+  components:
+  - type: Implanter
+    implant: AutoCombustImplant

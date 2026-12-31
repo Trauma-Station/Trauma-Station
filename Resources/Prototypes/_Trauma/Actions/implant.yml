@@ -15,3 +15,17 @@
     - state: radio
   - type: InstantAction
     event: !type:OpenJobListingsImplantEvent
+
+- type: entity
+  parent: BaseImplantAction
+  id: ActionActivateAutoCombustImplant
+  name: Self Combust
+  description: Sets you on fire
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 10
+    priority: -20
+  - type: Sprite
+    layers:
+    - texture: Interface/Alerts/Fire/fire.png
