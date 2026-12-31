@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: latheRecipe
+  abstract: true
+  parent: [BaseRedAlert]
+  id: BaseWeaponRecipeLong
+
+- type: latheRecipe
+  abstract: true
+  parent: [BaseRedAlert]
+  id: BaseWeaponRecipeSidearm

@@ -1,0 +1,100 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseBulletKinetic
+  id: PelletShotgunSlug
+  components:
+  - type: Projectile
+    damage:
+      types:
+        !Remove Piercing:
+        Ballistic: 40
+        Structural: 15
+
+- type: entity
+  parent: BaseBulletKinetic
+  id: PelletShotgun
+  components:
+  - type: Projectile
+    damage:
+      types:
+        !Remove Piercing:
+        Ballistic: 3
+        Structural: 6
+
+- type: entity
+  id: PelletShotgunSpread
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgun
+    count: 15
+    spread: 10
+
+- type: entity
+  parent: [BaseBulletKinetic]
+  id: PelletShotgunIncendiary
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Ballistic: 2
+        !Remove Piercing:
+        !Remove Heat:
+
+- type: entity
+  id: PelletShotgunIncendiarySpread
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgunIncendiary
+    count: 15
+    spread: 10
+
+- type: entity
+  id: PelletShotgunPracticeSpread
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgunPractice
+    count: 15
+    spread: 10
+
+- type: entity
+  parent: BaseBulletKinetic
+  id: PelletShotgunImprovised
+  components:
+  - type: Projectile
+    damage:
+      types:
+        !Remove Piercing:
+        Ballistic: 1.5
+        Slash: 1.5
+
+- type: entity
+  parent: [BaseBulletKinetic]
+  id: PelletShotgunUranium
+  components:
+  - type: Projectile
+    damage:
+      types:
+        !Remove Piercing:
+        !Remove Radiation:
+        Ballistic: 4
+      armorPenetration: 0.5
+
+- type: entity
+  id: PelletShotgunUraniumSpread
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgunUranium
+    count: 10
+    spread: 10
+
+- type: entity
+  parent: BaseBulletKinetic
+  id: PelletGrapeshot
+  components:
+  - type: Projectile
+    damage:
+      types:
+        !Remove Piercing:
+        Ballistic: 25
+        Structural: 5

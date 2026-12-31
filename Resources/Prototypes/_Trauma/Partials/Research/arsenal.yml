@@ -59,9 +59,7 @@
   - !Remove TimerTrigger
   - !Remove CableDetStack1
   - !Remove EmptyDetonator
-  - !Remove FlashPayload
   - !Remove ExplosivePayload # replaced by shrapnel
-  - !Remove ChemicalPayload
   - ShrapnelPayload
   technologyPrerequisites:
   - NonlethalAmmunition
