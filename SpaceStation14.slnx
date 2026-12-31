@@ -5,6 +5,34 @@
     <BuildType Name="Release" />
     <BuildType Name="Tools" />
   </Configurations>
+  <!-- <Trauma> -->
+  <Project Path="Content.Trauma.Server/Content.Trauma.Server.csproj" />
+  <Project Path="Content.Trauma.Shared/Content.Trauma.Shared.csproj" />
+  <Project Path="Content.Trauma.Client/Content.Trauma.Client.csproj" />
+  <Project Path="Content.Trauma.Common/Content.Trauma.Common.csproj" />
+  <Project Path="Content.Common/Content.Common.csproj" />
+  <Project Path="Content.Goobstation.Server/Content.Goobstation.Server.csproj" />
+  <Project Path="Content.Goobstation.Shared/Content.Goobstation.Shared.csproj" />
+  <Project Path="Content.Goobstation.Client/Content.Goobstation.Client.csproj" />
+  <Project Path="Content.Goobstation.Common/Content.Goobstation.Common.csproj" />
+  <Project Path="Content.Goobstation.UIKit/Content.Goobstation.UIKit.csproj" />
+  <Project Path="Content.Lavaland.Server/Content.Lavaland.Server.csproj" />
+  <Project Path="Content.Lavaland.Shared/Content.Lavaland.Shared.csproj" />
+  <Project Path="Content.Lavaland.Client/Content.Lavaland.Client.csproj" />
+  <Project Path="Content.Lavaland.Common/Content.Lavaland.Common.csproj" />
+  <Project Path="Content.Factory.Server/Content.Factory.Server.csproj" />
+  <Project Path="Content.Factory.Shared/Content.Factory.Shared.csproj" />
+  <Project Path="Content.Factory.Client/Content.Factory.Client.csproj" />
+  <Project Path="Content.Factory.Common/Content.Factory.Common.csproj" />
+  <Project Path="Content.Medical.Server/Content.Medical.Server.csproj" />
+  <Project Path="Content.Medical.Shared/Content.Medical.Shared.csproj" />
+  <Project Path="Content.Medical.Client/Content.Medical.Client.csproj" />
+  <Project Path="Content.Medical.Common/Content.Medical.Common.csproj" />
+  <Project Path="RobustToolbox/Robust.CompletionProviders/Robust.CompletionProviders.csproj">
+    <BuildType Solution="DebugOpt|*" Project="Debug" />
+    <BuildType Solution="Tools|*" Project="Debug" />
+  </Project>
+  <!-- </Trauma> -->
   <Folder Name="/Build Checker/">
     <Project Path="BuildChecker/BuildChecker.csproj">
       <Build Solution="Release|*" Project="false" />
@@ -37,30 +65,6 @@
   <Project Path="Content.Server/Content.Server.csproj" />
   <Project Path="Content.Shared.Database/Content.Shared.Database.csproj" />
   <Project Path="Content.Shared/Content.Shared.csproj" />
-  <!-- <Trauma> -->
-  <Project Path="Content.Trauma.Server/Content.Trauma.Server.csproj" />
-  <Project Path="Content.Trauma.Shared/Content.Trauma.Shared.csproj" />
-  <Project Path="Content.Trauma.Client/Content.Trauma.Client.csproj" />
-  <Project Path="Content.Trauma.Common/Content.Trauma.Common.csproj" />
-  <Project Path="Content.Common/Content.Common.csproj" />
-  <Project Path="Content.Goobstation.Server/Content.Goobstation.Server.csproj" />
-  <Project Path="Content.Goobstation.Shared/Content.Goobstation.Shared.csproj" />
-  <Project Path="Content.Goobstation.Client/Content.Goobstation.Client.csproj" />
-  <Project Path="Content.Goobstation.Common/Content.Goobstation.Common.csproj" />
-  <Project Path="Content.Goobstation.UIKit/Content.Goobstation.UIKit.csproj" />
-  <Project Path="Content.Lavaland.Server/Content.Lavaland.Server.csproj" />
-  <Project Path="Content.Lavaland.Shared/Content.Lavaland.Shared.csproj" />
-  <Project Path="Content.Lavaland.Client/Content.Lavaland.Client.csproj" />
-  <Project Path="Content.Lavaland.Common/Content.Lavaland.Common.csproj" />
-  <Project Path="Content.Factory.Server/Content.Factory.Server.csproj" />
-  <Project Path="Content.Factory.Shared/Content.Factory.Shared.csproj" />
-  <Project Path="Content.Factory.Client/Content.Factory.Client.csproj" />
-  <Project Path="Content.Factory.Common/Content.Factory.Common.csproj" />
-  <Project Path="Content.Medical.Server/Content.Medical.Server.csproj" />
-  <Project Path="Content.Medical.Shared/Content.Medical.Shared.csproj" />
-  <Project Path="Content.Medical.Client/Content.Medical.Client.csproj" />
-  <Project Path="Content.Medical.Common/Content.Medical.Common.csproj" />
-  <!-- </Trauma> -->
   <Project Path="Content.Tests/Content.Tests.csproj" />
   <Project Path="Content.Tools/Content.Tools.csproj" />
   <Project Path="Content.YAMLLinter/Content.YAMLLinter.csproj" />
