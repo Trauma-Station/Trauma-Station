@@ -17,11 +17,21 @@
 
   Under normal circumstances, [color=red][bold] a crew member making a deal with the Devil should be considered a crime [/bold][/color]
 
+  ## Devilish powers
+
+  - Summon Contract: creates a new infernal contract in your hand.
+  - Shadow Jaunt: melt into the shadows for a few seconds, slipping out of cuffs.
+  - Devils Grip: a touch that knocks down, drains stamina and scrambles speech. You shout an incantation when you use it.
+
+  A devil cannot enter combat mode. They revive themselves after death, take half damage from most sources but extra holy damage, and need no food or air.
+
   ## Contracts
 
   The bread and butter of a devil is their [color=darkred]contracts[/color]. When signing a contract, various effects can be applied onto an entity.
 
   Contracts are indestructible once signed, there's no going back once pen touches parchment.
+
+  The contractee signs first, then the Devil. Mindshielded people, silicons, changelings and those who already sold their soul cannot sign.
 
   The particular effect of a contract changes depending on which [bold] clauses [/bold] are written on it.
   Effects can be applied to the Contractor, the Devil, or the Contractee, the signer.
@@ -31,8 +41,8 @@
   A [bold]Clause[/bold] is a concept or thing that one of the parties is giving up, either to the other party or destroying it entirely.
 
   Example:
-    Contractee: Weakness
-    Contractee: Soul
+  Contractee: Weakness
+  Contractee: Soul Ownership
 
   In the above contract, the contractee is giving up their weakness and the rights to their soul.
   Giving up your weakness will grant you massive resistance to all damage types, but giving up your soul could have unforeseen consequences.
@@ -43,10 +53,10 @@
   Contracts with an uneven weight (below zero) cannot be signed.
 
   Each clause has its own weight value.
-  As a general rule of thumb, the better the clause is for the contractee the higher the weight will be.
+  Clauses that help the contractee have negative weight, and clauses that hurt them have positive weight.
 
-  This effectively means you have to balance good clauses with bad clauses.
-  [italic] It's important to note that there is no limit on how many bad clauses you can put on one contract, always read the fine-print! [/italic]
+  The total must be zero or higher, so good clauses have to be paid for with bad ones.
+  [italic] There is no limit on how many different bad clauses you can put on one contract, though repeats don't count. Always read the fine-print! [/italic]
 
   ## Selling your soul?
 
@@ -63,14 +73,14 @@
   ## No such thing as no second chances.
 
   A devil can increase their overall power level by collecting enough souls during the duration of their stay on station.
-  Upon reaching the first level, they unlock the ability to create revival contracts.
+  At 2 souls, they unlock the ability to create revival contracts. From then on, their eyes glow red unless covered.
 
   These contracts can be used on a corpse to offer that ghost a second chance at life.
   When accepting, they will lose their soul in-exchange for a second chance at life.
 
   ## Possession?
 
-  A devil unlocks the ability to possess targets at the second level.
+  A devil unlocks the ability to possess targets at 4 souls.
   Possession allows them to temporarily take over a targets body and do practically whatever they want.
 
   However, there are a few things they [italic] cannot [/italic] do:
@@ -107,12 +117,10 @@
 
   ## True or fake name?
 
-  When a devil arrives at a station they take the form of a random crew member.
-  Whether they are possessed, shape-shifted, or perhaps just a coincidental twin, they'll replace someone on station.
+  A devil is an ordinary crew member who has made a pact with hell, so the name everyone knows them by is their false name.
 
-  What's important is that devil's [bold]cannot replace command staff or security members. [/bold]
+  [bold]Command, security, cadets, interns, chaplains and mimes cannot be devils.[/bold]
 
-  In all manners but one, a devil will appear with their false name.
   The only way to view a devils true name is to read a contract they have signed, or ask them directly.
 
   ## Trickery goes both ways!

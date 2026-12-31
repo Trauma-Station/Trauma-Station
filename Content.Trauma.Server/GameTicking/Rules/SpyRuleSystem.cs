@@ -67,7 +67,7 @@ public sealed partial class SpyRuleSystem : GameRuleSystem<SpyRuleComponent>
 
     public override void Shutdown()
     {
-        base.Initialize();
+        base.Shutdown();
 
         _player.PlayerStatusChanged -= StatusChanged;
     }

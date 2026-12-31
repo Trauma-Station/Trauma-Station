@@ -272,7 +272,7 @@ public abstract partial class SharedShadowlingSystem : EntitySystem
 
         // Target needs to be alive
         if (!TryComp<MobStateComponent>(target, out var mobState)
-            || !_mob.IsCritical(target, mobState) && !_mob.IsCritical(target, mobState))
+            || _mob.IsAlive(target, mobState))
             return true;
 
         _popup.PopupEntity(Loc.GetString("shadowling-enthrall-dead"), uid, uid, PopupType.SmallCaution);

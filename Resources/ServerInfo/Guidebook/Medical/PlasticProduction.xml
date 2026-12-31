@@ -8,13 +8,15 @@
 
   ## Recipe
 
-  To produce [bold]10 Plastic Sheets[/bold], combine the following in a chemical mixer and heat to at least [bold]374 Kelvin[/bold]:
+  Plastic is made in two steps. First, combine the following and heat to at least [bold]374 Kelvin[/bold] to get 20 units of Ethylene:
 
   — 10 units of [bold]Oil[/bold]
 
   — 6 units of [bold]Ash[/bold]
 
   — 4 units of [bold]Sulfuric Acid[/bold]
+
+  Then add 30 units of Oxygen to the 20 units of Ethylene and heat to at least 453 Kelvin. This makes [bold]10 Plastic Sheets[/bold] and returns most of the oxygen. The reaction gives off a lot of heat.
 
   ## Components
 

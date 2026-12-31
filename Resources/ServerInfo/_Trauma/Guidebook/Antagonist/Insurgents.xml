@@ -6,9 +6,9 @@
     <GuideEntityEmbed Entity="ClothingNeckBombCollarBroken" Caption=""/>
   </Box>
 
-  Insurgents spawn in a small shuttle every round, their goal is just to be shitters and mess around.
+  Insurgents arrive in a small shuttle, and their goal is just to be shitters and mess around.
 
-  There are currently no real objectives, so you have the freedom to be creative! Make a shotgun factory in maints, take science hostage, smash up the bar, etc.
+  Your only real objective is to [color=green]escape to CentComm alive and unrestrained[/color]. Until then, you have the freedom to be creative! Make a shotgun factory in maints, take science hostage, smash up the bar, etc.
 
   # Bomb collar
 
@@ -16,8 +16,12 @@
     <GuideEntityEmbed Entity="ClothingNeckBombCollarBroken"/>
   </Box>
 
-  Insurgents are rebel D-class subjects who once had bomb collars. These collars are now disabled, but they cannot be removed.
+  Insurgents are rebel D-class subjects who once had bomb collars. These collars are now disabled, but they cannot be removed. The collar also gives its wearer a Russian accent.
   Seeing a [color=red]bomb collar[/color] is [italic]usually[/italic] definitive proof someone is an [color=red]insurgent[/color]!
+
+  # Your Equipment
+
+  You start with a grey jumpsuit, a gas mask, a welding helmet, budget insulated gloves, a filled utility belt, a satchel and a lantern. You also have some basic training in combat and first aid.
 
   # Special Rules
 

@@ -1,9 +1,9 @@
 <Document>
-## Playing as a Xenomorph
+  ## Playing as a Xenomorph
 
-<Box>
-  <GuideEntityEmbed Entity="ResinWeedNode" Caption=""/>
-</Box>
+  <Box>
+    <GuideEntityEmbed Entity="ResinWeedNode" Caption=""/>
+  </Box>
 
   ### Initial Spawn and Survival
 
@@ -17,24 +17,24 @@
 
   ### Resources and Abilities
 
-  Once you evolve, plasma becomes your primary resource.
+  Once you evolve, plasma becomes your primary resource, which you can also transfer to other xenomorphs.
   You generate it over time and can spend it to plant weeds.
   Weeds create resin floors that significantly boost your plasma regeneration, so begin planting them immediately to establish territory and accelerate your power.
-  Adult xenomorphs share several powerful abilities:
-  - Corrosive Acid: A spit that slowly melts walls, doors, and other structures.
+  All adults have thermal vision to see humans through walls, and can pry open airlocks.
+  Some castes also have these abilities:
+  - Corrosive Acid (Drone, Sentinel, Praetorian, Queen): Costs 100 plasma and slowly melts walls, doors, and other structures.
   Use it to break into secure areas and reshape the station.
-  - Neurotoxin Spit: A ranged attack that stuns your target.
-  Ready the ability, then click your target to fire.
-
-  - Innate Abilities: All adults have night vision, can see humans through walls, and can pry open airlocks.
+  - Neurotoxin Spit (Sentinel, Praetorian, Queen): A ranged attack that stuns your target, costing 20 plasma per shot.
+  Toggle the ability, then right click to fire.
+  - Tail Lash (Praetorian, Queen): A melee strike with your tail.
 
   ### The First Xeno: Becoming the Queen
 
   If you are the first and only xenomorph, [bold]it is absolutely essential that you evolve into a Drone.[/bold]
 
   - Your entire goal is to become a Queen as quickly as possible.
-  This requires evolving from Drone to Praetorian, and then to Queen.
-  Find a secure, hidden location before you evolve, as Praetorians and Queens lose the ability to crawl through vents.
+  This requires evolving from Drone to Praetorian, and then to Queen, each costing 500 plasma.
+  Find a secure, hidden location before you evolve, as Drones, Praetorians and Queens can't crawl through vents.
   As the Queen, your main role is to build a nest and lay eggs.
   - Find a Nest: Choose a defensible, out-of-the-way location with room to expand.
   - Secure the Area: Destroy cameras and consider depressurizing the area to make it hostile for human intruders.
@@ -45,7 +45,7 @@
   Monkeys are easy, defenseless targets.
   For human targets, a thrown facehugger can be an instant incapacitation, but be aware that Medbay can surgically remove the larva.
   Prioritize your own survival above all; if the Queen dies without a successor, the hive is finished.
-  In a direct fight, your tail swing is a powerful stun, but it has a long cooldown.
+  In a direct fight, use your tail lash, but it has a cooldown. You can also spend 500 plasma to promote another adult to Praetorian.
   You are slow and vulnerable to ranged attackers, but deadly in melee.
 
   ### The Hunter: Aggressive Offense
@@ -54,6 +54,7 @@
   Your high speed and ability to ventcrawl make you perfect for navigating the station.
   The Hunter's signature ability is the pounce, a long-range leap that heavily stuns a target on impact.
   Be cautious of shields, which will stun you instead.
+  You turn partially invisible while walking instead of running, which drains plasma.
   Your main tactic is to carry facehuggers from the nest, pounce on an isolated crewmember, apply the facehugger, and drag them away.
   Remember to sabotage the station by destroying machines and ripping open airlocks as you move.
 
@@ -61,30 +62,34 @@
 
   The Sentinel is the hive's dedicated defender.
   Your primary role is to guard the nest, protect the Queen, and watch over captured hosts.
-  While slower than a Hunter, you are tougher and have larger plasma reserves that recharge faster, allowing for more frequent use of Neurotoxin Spit and Corrosive Acid.
-  The Sentinel's key ability is partial invisibility.
-  By staying still, you can blend into the resin-covered floors of your nest, making you perfect for ambushing intruders.
+  While slower than a Hunter, you are tougher and have larger plasma reserves, allowing for more frequent use of Neurotoxin Spit and Corrosive Acid.
 
   ### The Drone: Hive Architect
 
   With a Queen already established, the Drone functions as the hive's architect.
   You can construct several key structures to fortify your nest:
 
-<Box>
-<GuideEntityEmbed Entity="WallResin" Caption=""/>
-</Box>
+  <Box>
+    <GuideEntityEmbed Entity="WallResin" Caption=""/>
+  </Box>
 
   - Resin Walls: Standard walls to block paths and create chokepoints.
 
-<Box>
-<GuideEntityEmbed Entity="ResinMembrane" Caption=""/>
-</Box>
+  <Box>
+    <GuideEntityEmbed Entity="ResinDoor" Caption=""/>
+  </Box>
+
+  - Resin Doors: Let you close off the nest without blocking your own way.
+
+  <Box>
+    <GuideEntityEmbed Entity="ResinMembrane" Caption=""/>
+  </Box>
 
   - Resin Membranes: Durable windows that allow sight in and out of the nest.
 
-<Box>
-<GuideEntityEmbed Entity="ResinNest" Caption=""/>
-</Box>
+  <Box>
+    <GuideEntityEmbed Entity="ResinNest" Caption=""/>
+  </Box>
 
   - Resin Nests: Beds used to secure captured hosts while their larva gestates.
   While not a primary combatant, you must be ready to defend the Queen.

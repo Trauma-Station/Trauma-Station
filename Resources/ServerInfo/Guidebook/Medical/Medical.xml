@@ -12,7 +12,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 This is the department where people go to when they're hurt, it's up to the folks working here to fix them.
 
 ## Personnel
-[color=#5b97bc]Medical[/color]'s staff is made up of Medical Interns, Medical Doctors, Paramedics and Chemists. [color=#5b97bc]Medical[/color] is run by the Chief Medical Officer.
+[color=#5b97bc]Medical[/color]'s staff is made up of Medical Interns, Medical Doctors, Paramedics, Chemists, Psychologists and Virologists. [color=#5b97bc]Medical[/color] is run by the Chief Medical Officer. <!-- Trauma - Added psychologists and virologists -->
 
   <Box>
     <GuideEntityEmbed Entity="ToyFigurineMedicalDoctor" Caption="Doctor"/>

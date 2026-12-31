@@ -48,3 +48,10 @@
   sprite:
     sprite: _Trauma/Clothing/Armor/reactive.rsi
     state: icon
+
+- type: stealTargetGroup
+  id: Lawbringer
+  name: steal-target-groups-lawbringer
+  sprite:
+    sprite: _Goobstation/Objects/Weapons/Guns/Battery/lawbringer.rsi
+    state: icon

@@ -1,6 +1,8 @@
 <Document>
   # Spells List
 
+  Preparing a spell takes 10 seconds and cuts your arm. While empowered it takes 4 seconds and hurts far less. You must be able to speak to cast.
+
   <Box>
     <GuideEntityEmbed Entity="ActionBloodCultBloodRites"/>
   </Box>
@@ -8,6 +10,11 @@
   Summons a grasp-like spell focus to your hand. It needs blood to cast spells, feed it from a living being's blood or a puddle on the ground.
 
   It can also be used to heal cultists, constructs and yourself. Healing yourself is 2x less effective.
+
+  Use it in hand to spend stored blood on advanced rites:
+  - [bold]Blood orb[/bold] (50u): transfers blood to another cultist.
+  - [bold]Blood spear[/bold] (300u): a throwable weapon of crystallized blood.
+  - [bold]Blood bolt barrage[/bold] (500u): point and fire.
 
 
   <Box>
@@ -58,5 +65,5 @@
     <GuideEntityEmbed Entity="ActionBloodCultSummonRitualDagger"/>
   </Box>
 
-  Gives you another ritual dagger incase you lost the one you spawned with.
+  Gives you another ritual dagger in case you lost the one you spawned with.
 </Document>

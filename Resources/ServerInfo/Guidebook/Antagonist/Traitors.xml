@@ -62,7 +62,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   When you find some friends, [bold]you can withdraw [color=red]telecrystals[/color] from your uplink to give to them.[/bold] They can put these in their own uplink to spend for themselves.
 
-  Some offers available on your uplink require more than 20 TC to purchase, so if you want them you'll have to share.
+  Some offers available on your uplink require more than 100 TC to purchase, so if you want them you'll have to share.  <!-- Trauma - 100 was 20 -->
 
   ## Assassination
   One of your objectives may be to [italic][color=cyan]kill or maroon a crewmember.[/color][/italic]
@@ -101,17 +101,20 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <GuideEntityEmbed Entity="ClothingOuterHardsuitRd" Caption=""/>
     <GuideEntityEmbed Entity="HandTeleporter" Caption=""/>
   </Box>
+  <!-- <Trauma>
   - Stealing the [color=#cb0000]Head of Security[/color]'s [bold]energy magnum[/bold].
   <Box>
     <GuideEntityEmbed Entity="WeaponEnergyMagnum" Caption=""/>
   </Box>
+  </Trauma> -->
   - Stealing the [color=#f39f27]Chief Engineer[/color]'s [bold]advanced magboots[/bold].
   <Box>
     <GuideEntityEmbed Entity="ClothingShoesBootsMagAdv" Caption=""/>
   </Box>
-  - Stealing the [color=#b18644]Quartermaster[/color]'s [bold]requisition digi-board[/bold].
+  - Stealing the [color=#b18644]Quartermaster[/color]'s [bold]requisition digi-board[/bold] or [bold]knuckle dusters[/bold]. <!-- Trauma - Added knuckle dusters -->
   <Box>
     <GuideEntityEmbed Entity="BoxFolderQmClipboard" Caption=""/>
+    <GuideEntityEmbed Entity="ClothingHandsKnuckleDustersQM" Caption=""/> <!-- Trauma -->
   </Box>
   - Butchering Ian, the [color=#9fed58]Head of Personnel[/color]'s dog, and obtaining the [bold]corgi meat[/bold].
   <Box>

@@ -25,7 +25,7 @@ public sealed partial class DevilContractSystem
     [SubscribeLocalEvent]
     private void OnLosePart(DevilContractLosePartEvent args)
     {
-        var parts = _part.GetBodyParts(args.Target, BodyPartType.Hand);
+        var parts = _part.GetBodyParts(args.Target, args.Part);
         if (parts.Count <= 0)
             return;
 

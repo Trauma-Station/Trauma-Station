@@ -47,7 +47,7 @@
     <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="disarm"/>
   </Box>
 
-  Can only be perfomed while standing. Only works on standing opponents, dealing Stamina damage and knocking them down.
+  Can only be performed while standing. Deals Stamina damage and knocks the opponent down.
   Knockdown duration is affected by their Stamina resistance.
 
   ### Armbar
@@ -58,7 +58,7 @@
     <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="grab"/>
   </Box>
 
-  Only works on downed opponents. Inflicts Stamina damage, disarms them, and locks them in an armbar until they manage to stand up.
+  Only works on downed opponents. Inflicts Stamina damage and locks them in an armbar until they manage to stand up.
   Armbar works similarly to a knockdown and choke grab, and its duration is affected by their Stamina resistance.
 
   ### Wheel Throw

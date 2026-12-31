@@ -11,10 +11,12 @@
   </Box>
 
   Morphs are interdimensional terrors from the netherworld, traveling to your station during mating season to eat organics and items to produce [color=#79b037]biomass[/color]
-  - Morphs gain biomass by eating food or other creatures such as mice, monkeys, and crew.
-  - Morphs can use biomass to divide, creating a copy of themselves
+  - Morphs gain biomass by eating creatures that are dead or in critical condition. Crew with a mind give 30, other humanoids such as monkeys give 20, and smaller creatures give less. Eating also heals you.
+  - Morphs can use 150 biomass to divide, creating a copy of themselves. This takes 5 seconds and can't be done while disguised.
   - Morphs can eat anything, allowing you to eat valuable gear and weapons if you get the chance
-  - Morphs can disguise as items or crew to trick prey into letting their guard down
+  - Morphs can disguise as items, objects or small animals to trick prey into letting their guard down
+  - You can't attack while disguised. Taking a hit, eating or dying reveals you, and anyone looking closely will notice something is off
+  - Morphs can crawl through vents and pry open doors, even powered ones
   - Morphs take 50% more [color=#e6a009]heat[/color] damage.
   - Morphs are completely immune to [color=green]radiation[/color] damage.
 </Document>

@@ -23,13 +23,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   - The criminal records themselves
 
-  - The filter button below the crew list can be used to show only wanted, detained, or paroled crew.
+  - The filter button below the crew list can be used to show only crew with a chosen status. <!-- Trauma - Any status can be filtered -->
   In the record section you can:
     - See security-related information about a crewmember like their name, fingerprints and DNA.
 
-    - Change the security status between [color=gray]None[/color], [color=yellow]Wanted[/color] and [color=red]Detained[/color]. When setting it to Wanted you will be asked to write a reason.
+    - Change the security status between [color=gray]None[/color], [color=yellow]Suspected[/color], [color=yellow]Wanted[/color], [color=red]Hostile[/color], Search, [color=red]Detained[/color], Paroled, Discharged, Demote, Brutalize and Perma. Suspected, Wanted, Hostile, Search, Demote and Brutalize ask you for a reason. <!-- Trauma - Added missing statuses -->
 
-    - If they are wanted, you can see the reason given below the status dropdown.
+    - If a reason was given, you can see it below the status dropdown. <!-- Trauma - Reasons are not only for wanted -->
 
     - Once someone has been arrested, update their status on the console so everyone knows they no longer need to be captured.
 

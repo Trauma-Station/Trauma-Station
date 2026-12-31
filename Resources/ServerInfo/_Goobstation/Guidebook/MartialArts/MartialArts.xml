@@ -8,17 +8,19 @@
   These abilities can range from new defensive measures such as deflecting projectiles to combo attacks
   that can quickly incapacitate an assailant or deal significant damage in comparison to standard punches.
 
-  How to acquire martial arts are just as variable as the forms that are available;
+  Ways to acquire martial arts are just as variable as the forms that are available;
   some martial arts are only available to certain antagonists, others are used by certain jobs.
 
-  One can only know one martial art. If you already know one, you will fail to learn
-  another one, and some characters, like Changelings, are unable to use Martial Arts at all.
+  You can know more than one martial art, but you can only use one at a time. Press [bold]O[/bold] to open the martial arts menu and choose
+  which one is active, or none. Some characters, like Changelings, are unable to use Martial Arts at all.
+
+  Martial arts have a skill level. Many combos get stronger, or only unlock, as your level increases.
 
   ## Intents
 
   As said before, most martial arts rely on performing a certain action combo on the opponent.
   There are essentially 4 types of "actions" in the game (most martial arts only use three), which will be referred to as intents.
-  Intents are a concept from Space Station 13, where instead of just one combat mod
+  Intents are a concept from Space Station 13, where instead of just one combat mode
   players would have 4 modes to choose the type of interaction from.
   Space Station 14 only has one mode, the combat one, but it utilizes other buttons to compensate for that.
   The intents themselves are available to use for everyone, but martial artists can perform combos using them. Intents are:
@@ -74,9 +76,9 @@
   Soft grab is easy to escape from and works similar to regular pulling for the most part.
 
   Hard grab is relatively hard to escape. Martial artists will instantly hard grab you if you're knocked down.
-  You can throw someone you're holding in a hard grab the same way throw a regular item, dealing some stamina damage.
+  You can throw someone you're holding in a hard grab the same way you throw a regular item, dealing some stamina damage.
 
-  Choke harm takes both your hands (you can still punch the opponent with your head), but mutes the opponent and is very hard to escape.
+  Choke grab takes both your hands (you can still punch the opponent with your head), but mutes the opponent and is very hard to escape.
   You can table-slam someone you're holding in a choke grab by performing a harm intent on a nearby table.
 
 </Document>

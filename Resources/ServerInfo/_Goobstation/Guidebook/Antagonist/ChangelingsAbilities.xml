@@ -10,12 +10,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   ## Absorb DNA
   <Box>
-    [color=#999999][italic]0 Chems[italic][/color]
+    [color=#999999][italic]25 Chems[italic][/color]
   </Box>
 
   - Allows you to slowly and noisily absorb a dead, crit, cuffed or hard-grabbed crewmate. This adds their DNA to your pool, gives you 2 evolution points, and refills your biomass.
   - If another changeling is absorbed, you instead get half of their total evolution points and half of their max chemicals.
-  - Target must be in a HARD grab to use this ability.
+  - A HARD grab works if the target isn't dead, crit or cuffed.
   - Can be used in lesser form.
   - Cannot be used while on fire.
 
@@ -61,13 +61,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   - Changeling instantly revives, all health is fully recovered.
   - Can be used while cuffed or in lesser form.
   - Can be used while on fire.
-  - Can only be used after a set duration. This scales with damage taken prior to stasis, up to 180 seconds.
+  - Can only be used after a set duration. This lasts 15 to 45 seconds depending on damage taken before stasis, or 60 seconds if the damage reached your death threshold.
 
   # Combat Abilities
 
   ## Dissonant Shriek
   <Box>
-    [color=#999999][italic] 2 Evolution Points / 30 Chems / 1 Absorbed Organic [italic][/color]
+    [color=#999999][italic] 2 Evolution Points / 45 Chems / 1 Absorbed Organic [italic][/color]
   </Box>
 
   - Changeling emits an EMP blast, disabling borgs, IPCs, suit coordinates, and other electronic equipment.
@@ -179,7 +179,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   ## False Armblade Sting
   <Box>
-    [color=#999999][italic] 4 Evolution Points / 50 Chems [italic][/color]
+    [color=#999999][italic] 4 Evolution Points / 30 Chems [italic][/color]
   </Box>
   - Changeling injects organic with some of its genome, forcing the organic to grow a temporary useless armblade.
   - Can be used while cuffed or in lesser form.
@@ -208,7 +208,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   ## Last Resort
   <Box>
-    [color=#999999][italic] 2 Evolution Points / 20 Chems [italic][/color]
+    [color=#999999][italic] 2 Evolution Points / 20 Chems / 2 Absorbed Organics [italic][/color]
   </Box>
   - Explodes the changelings current body and turns them into a headslug.
   - Headslugs are extremely fast, can ventcrawl, and can crawl under doors.
@@ -262,7 +262,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   ## Adrenaline Reserves
   <Box>
-    [color=#999999][italic] 4 Evolution Points / 25 Chems [italic][/color]
+    [color=#999999][italic] 4 Evolution Points / 30 Chems [italic][/color]
   </Box>
   - Changeling produces 5 units of Changeling Adrenaline.
   - Deals 6.75 poison damage to changeling upon immediate second use.

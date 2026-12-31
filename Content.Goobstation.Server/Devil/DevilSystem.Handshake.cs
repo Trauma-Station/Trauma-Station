@@ -28,7 +28,7 @@ public sealed partial class DevilSystem
         || HasComp<CondemnedComponent>(args.Target)
         || args.Target == args.User
         || _part.FindBodyPart(uid, BodyPartType.Hand) == null // cant shake if you have no hands
-        || _part.FindBodyPart(uid, BodyPartType.Hand) == null // or if they have none
+        || _part.FindBodyPart(args.Target, BodyPartType.Hand) == null // or if they have none
         || !_contract.IsUserValid(args.Target, out _))
             return;
 

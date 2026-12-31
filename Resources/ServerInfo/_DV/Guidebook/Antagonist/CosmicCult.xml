@@ -17,7 +17,7 @@
 
   ## Objectives
   - [color=#4cabb3][bold]Siphon Entropy[/bold][/color]  - Collectively siphon a certain amount of Entropy from the crew. The more entropy you siphon, the more powerful you become.
-  - [color=#4cabb3][bold]Attain Power[/bold][/color] - The more you gather entropy, the more power the cult gains access to, and the stronger are it's effects on the station.
+  - [color=#4cabb3][bold]Attain Power[/bold][/color] - The more you gather entropy, the more power the cult gains access to, and the stronger are its effects on the station.
   - [color=#4cabb3][bold]Usher In The End[/bold][/color] - Once the cult is at full power, summon The Monument and complete the final ritual to beckon the Unknown and destroy the station.
 
   Progress towards objectives is shared by the entire cult.
@@ -33,17 +33,31 @@
 
   Using Siphon Entropy on an unsuspecting crewmember will stealthily award you [color=#4cabb3]Entropy[/color].
 
-  You can also siphon from crewmembers in critical condition, which will significantly increase the amount of entropy gathered, especially from high-value targets. However, doing so would also kill the target, so make sure to leave no witnesses.
+  A normal siphon gives 1 Entropy and has a 30 second cooldown. You can also siphon from crewmembers in critical condition, which gives 6 Entropy, or 9 from high-value targets (the mindshielded and the Chaplain). However, doing so would also kill the target, so make sure to leave no witnesses.
 
   The second Influence, [italic][color=#4cabb3]Attune Influence[/color][/italic] is just as important. Using it will allow you to see the cult's progress, as well as spend gathered entropy to unlock more [color=#4cabb3][bold]Influences[/bold][/color].
 
   [textlink="For more on Influences, click here." link="CosmicCultInfluences"]
 
+  ## Growing in Power
+
+  You advance through three stages by gathering 10, then 20 more, then 30 more Entropy. Each time you have enough, open [italic][color=#4cabb3]Attune Influence[/color][/italic] to confirm. You can't gather more until you do, or after the third stage.
+
+  The cult as a whole advances once half of its living cultists reach the next stage. The first stage is announced to the station and opens Malign Rifts. Reaching the second stage yourself leaves a visible mark on you, and the third lets you beckon [textlink="The Monument" link="CosmicCultMonument"].
+
+  ## Converting the Crew
+
+  [italic][color=#4cabb3]Shatter Cognition[/color][/italic] converts a crewmember and fully heals them. It doesn't work on the mindless, the mindshielded, the Chaplain or rotting bodies, and you must buy it again after each use.
+
+  Converts don't siphon or level up. They join the Astral Murmur, stop needing to breathe, resist the cold, and can use [italic][color=#4cabb3]Forfeit Vitality[/color][/italic] to take a fellow cultist's wounds onto themselves.
+
+  If every cultist is dead or cuffed, the cult's Monument is destroyed and the shuttle is called.
+
   <Box>
     <GuideEntityEmbed Entity="CosmicVacuousSpire" Caption="A vacuous spire"/>
   </Box>
 
-  When the cult grows stronger, they gain the ability to make [color=#4cabb3]Vacuous Spires[/color]. These can be made by transmuting a Gas Canister using [color=#4cabb3]Corrupt Matter[/color].
+  Empowered cultists can make [color=#4cabb3]Vacuous Spires[/color] by holding or pulling a Gas Canister and using [color=#4cabb3]Corrupt Matter[/color].
 
   When anchored in place, a vacuous spire rapidly devours the surrounding atmosphere! This process causes [color=#4cabb3]Motes of Entropy[/color] to condense from a spire's surface, acting as a powerful lategame source of entropy.
 
@@ -55,11 +69,13 @@
 
   Cultists may stealthily [color=#4cabb3]absorb[/color] a Malign Rift by interacting with it.
 
-  Successful absorbtion of a Malign Rift will [bold]permanently[/bold] empower the cultist doing so, increasing the strength of all the [color=#4cabb3]Influences[/color] they possess, and doubling the [color=#4cabb3]Entropy[/color] they gain from siphoning crewmembers. Empowered cultists also no longer need to breathe, eat, or drink, and are immune to the vaccuum of space.
+  Successful absorption of a Malign Rift will [bold]permanently[/bold] empower the cultist doing so, increasing the strength of all the [color=#4cabb3]Influences[/color] they possess, and doubling the [color=#4cabb3]Entropy[/color] they gain from siphoning crewmembers. Empowered cultists also no longer need to breathe, eat, or drink, and are immune to the vacuum of space. Absorbing takes 25 seconds and also lets you respec your Influences.
 
   Empowered cultists also gain the [color=#4cabb3]Null Fragmentation[/color] influence, which can be used to convert a Cyborg into an [color=#4cabb3]Entropic Colossus[/color], or to corrupt the station AI's laws.
 
-  Malign Rifts can be purged by interacting with them using a bible.
+  Malign Rifts can be purged by using a bible on them. This takes 35 seconds, or 20 for the Chaplain.
+
+  Using Null Fragmentation uses up that Influence, but not your empowerment. Absorb another rift to get it back.
 
   ## Vacuous Chantries
   <Box>
@@ -68,6 +84,8 @@
     <GuideEntityEmbed Entity="MobCosmicColossus" Caption=""/>
   </Box>
   While empowered, cultists can choose to use [color=#4cabb3]Null Fragmentation[/color] on a [bold]Cyborg[/bold]. Doing so will trap them inside a [color=#4cabb3]Vacuous Chantry[/color]! This will trigger a stationwide alert, and begin the process of transfiguring the unfortunate victim into an [color=#4cabb3]Entropic Colossus[/color].
+
+  The transformation takes two and a half minutes, and only one chantry can exist at a time. It must be on the station.
 
   Be prepared to defend the chantry - or use it as a distraction to draw the crew's attention! The crew must use weapons to destroy the chantry in order to free the trapped Cyborg within.
 
@@ -83,5 +101,5 @@
   </Box>
   While empowered, cultists can choose to use [color=#4cabb3]Null Fragmentation[/color] on the [bold]AI Upload Console[/bold]. Provided there is a Station AI active, this will forcibly overwrite their laws with a corrupt set of guidelines, aligning them with the Cosmic Cult, in addition to granting them access to the Astral Murmur channel.
 
-  If a different lawboard was installed, this process will forcibly eject the previous lawboard from the AI Upload Console, regardless of wether or not the console was locked. Be warned; the crew will still be able to restore the Station AI's functionality by installing a safe, crew-aligned lawboard.
+  If a different lawboard was installed, this process will forcibly eject the previous lawboard from the AI Upload Console, regardless of whether the console was locked. Be warned; the crew will still be able to restore the Station AI's functionality by installing a safe, crew-aligned lawboard.
 </Document>

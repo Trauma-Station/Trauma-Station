@@ -12,17 +12,15 @@
 
   ## Special abilities
 
-  Sleeping Carp users are better at Harm intent, as their unarmed attacks will deal extra damage to the opponent.
-
   ### Riptide Reflection
 
   Due to the graceful nature of this martial art, Sleeping Carp users are able to completely deflect almost all incoming
-  projectiles. Whether ballistic or energy-based projectiles, hitscan shots or bolas, they effortlessly reflect them.
-  However, explosives, knives, and syringes remain outside their control, slipping through the serene flow of their defense.
+  projectiles, whether ballistic or energy-based.
+  However, explosives, hitscan beams, thrown objects such as knives and bolas, and syringes remain outside their control, slipping through the serene flow of their defense.
 
   ### Fellow Fish?
 
-  Inspite of your carp-like nature, all fish remain hostile towards you.
+  In spite of your carp-like nature, all fish remain hostile towards you.
 
   ### Gun Gainsay
 
@@ -41,8 +39,8 @@
     <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="grab"/>
   </Box>
 
-  Kicks an opponent in the head, knocking them down and dealing both Slash and Stamina damage to them,
-  unless they are already stunned. In that case, it will as well completely disarm the opponent.
+  Knees the opponent in the chest, dealing Blunt and heavy Stamina damage, knocking them down and making them drop what they are holding.
+  Against an opponent who is already down, it deals less damage but still disarms them.
 
   ### Crashing Waves Kick
 
@@ -51,7 +49,7 @@
     <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="disarm"/>
   </Box>
 
-  Kicks the opponent square in the chest, sending them flying and dealing Slash damage. Only works on standing opponents.
+  Kicks the opponent square in the chest, sending them flying and dealing Stamina damage. Only works on standing opponents.
 
   ### Gnashing Teeth
 

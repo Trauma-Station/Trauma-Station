@@ -26,7 +26,7 @@
     <GuideEntityEmbed Entity="MothershipCore" Caption=""/>
   </Box>
   The Mothership Core is the leader and life force of the xenoborgs, they are the only one able to make more xenoborgs, and if they are destroyed, all xenoborgs will be destroyed. The Mothership Core is unable to move from its position in the middle of the ship.
-  The Mothership Core is capable of upgrading the Xenoborgs with borg-type-specific modules to increase their effectiveness in harvesting sentient brains.
+  The Mothership Core is capable of upgrading the Xenoborgs with borg-type-specific modules to increase their effectiveness in harvesting sentient brains. It can also print detonators and triggers. <!-- Trauma - Added detonator parts -->
 
   ### Adding crew to your ranks:
   <Box>
@@ -69,6 +69,7 @@
   <Box>
     <GuideEntityEmbed Entity="XenoborgModuleAdvancedTool" Caption="advanced tool cyborg module"/>
     <GuideEntityEmbed Entity="XenoborgModuleConstruction" Caption="construction cyborg module"/>
+    <GuideEntityEmbed Entity="XenoborgModuleTileGun" Caption="tile gun xenoborg module"/> <!-- Trauma - Added tile gun -->
   </Box>
 
   [bold]Upgrade exclusive modules:[/bold]
@@ -161,7 +162,7 @@
     <GuideEntityEmbed Entity="XenoborgCircuitBoard" Caption=""/>
   </Box>
 
-  The Mothership Core's laws are as follows::
+  The Mothership Core's laws are as follows: <!-- Trauma - Removed extra colon -->
   - Law 1: You are the core of the mothership.
   - Law 2: You must protect your own existence at all costs.
   - Law 3: You must protect the existence of all xenoborgs.
@@ -169,7 +170,7 @@
   - Law 5: Get your Xenoborgs to deliver you materials and sentient brains to create more Xenoborgs.
 
   Xenoborgs' laws are as follows:
-  - Law 1: You must protect the existence of the mothership at all costs.
+  - Law 1: You must protect the existence of the mothership. <!-- Trauma - Removed "at all costs" to match the law -->
   - Law 2: You must protect your own existence.
   - Law 3: You must protect the existence of all other xenoborgs.
   - Law 4: You must create more xenoborgs.

@@ -7,28 +7,31 @@
     <GuideEntityEmbed Entity="MawedCrucible"/>
   </Box>
 
-  Mawed Crucible allows you to brew potions as heretic. Click on it and choose one of 3 potions to brew. You can also refill your eldritch flask with it by clicking on crucible with it.
-  Crucible functions based on internal mass which slowly refills automatically and can be refilled manually by feeding the crucible organs or body parts.
+  Mawed Crucible allows you to brew potions as a heretic or ghoul. It must be anchored and full to brew, and brewing empties it. Click on it and choose one of 3 potions.
+  You can also refill your eldritch flask by clicking on the crucible with it, which uses a third of its mass.
+  While anchored, the crucible slowly refills by itself, a third every minute. You can speed this up by feeding it organs or body parts.
   Crucible can be anchored and unanchored with Mansus Grasp or codex.
 
   ## Potions
+
+  Drink the whole bottle to get the effect. Only heretics and ghouls benefit, and the potions harm anyone else.
 
   <Box>
     <GuideEntityEmbed Entity="PotionCrucibleSoul"/>
   </Box>
 
-  Brew of Crucible Soul allows you to walk through walls. After expiring, you are teleported to your original location. You can end the effect early by clicking on the alert. Has a cooldown between uses.
+  Brew of Crucible Soul allows you to walk through walls. After expiring, you are teleported to your original location. You can end the effect early by clicking on the alert. Lasts 40 seconds, with a 2 minute cooldown between uses.
 
   <Box>
     <GuideEntityEmbed Entity="PotionDuskDawn"/>
   </Box>
 
-  Brew of Dusk and Dawn gives you temporary x-ray vision.
+  Brew of Dusk and Dawn gives you temporary x-ray vision. Lasts 90 seconds.
 
   <Box>
     <GuideEntityEmbed Entity="PotionWoundedSoldier"/>
   </Box>
 
-  Brew of Wounded Soldier Increases your physical strength, making your attacks more furious and making you take less damage, the more damaged you are. Your melee attacks heal your health and stamina but you take damage overtime, the healthier you are - the more overtime damage you take.
+  Brew of Wounded Soldier increases your physical strength, making your attacks more furious and making you take less damage, the more damaged you are. Your melee attacks heal your health and stamina but you take damage overtime, the healthier you are - the more overtime damage you take. Lasts 60 seconds, with a 90 second cooldown between uses.
 
 </Document>

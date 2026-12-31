@@ -23,9 +23,15 @@
 
   This target is shown in your objectives and is picked randomly when starting the cult.
 
-  In order to get strong enough to do this, and even invoke the rune, you will need at least 9 cult members.
+  In order to get strong enough to do this, and even invoke the rune, you will need at least 10 cult members.
 
-  Use the [color=#dc143c]Rune of Offering[/color] to convert or sacrifice crew, soulless ones will become a soul shard for use in constructs. Living converts will be healed a bit too incase you had to crit them.
+  Use the [color=#dc143c]Rune of Offering[/color] to convert or sacrifice crew, sacrificed players become a soul shard for use in constructs. Living converts are healed a bit too, in case you had to crit them.
+
+  Mindshielded people and the Chaplain can't be converted, only sacrificed. If your target leaves the station for too long, Nar'Sie picks a new one.
+
+  As the cult grows it gets harder to hide: eyes turn red at 5 cultists, and pentagrams appear at 8.
+
+  The cult fails if every cultist dies. If [color=#dc143c]Nar'Sie[/color] is summoned, the round ends and the cultists become harvesters.
 
   ## Leader
 
@@ -59,7 +65,7 @@
 
   ## Ritual Sites
 
-  Ritual Sites are a randomly picked of areas on the station where the veil of reality is weakest.
+  Ritual Sites are randomly picked areas on the station where the veil of reality is weakest.
 
   You can see all available ritual sites in your objectives.
 
@@ -67,11 +73,38 @@
 
   Once you draw these unique runes, that ritual site cannot be used for another rune. Choose wisely.
 
+  ## Forging an Army
+
+  Use [italic]Twisted Construction[/italic] on plasteel to make [color=#dc143c]runed metal[/color], then build cult structures with it. Each factory can produce one of its items every 4 minutes.
+
+  <Box>
+    <GuideEntityEmbed Entity="CultFactoryAltar"/>
+    <GuideEntityEmbed Entity="CultFactoryForge"/>
+    <GuideEntityEmbed Entity="CultFactoryArchives"/>
+    <GuideEntityEmbed Entity="CultPylon"/>
+  </Box>
+
+  - The [bold]altar[/bold] (3 runed metal) makes construct shells, eldritch whetstones and Nar'Sien bolas.
+  - The [bold]daemon forge[/bold] (3 runed metal) makes mirror shields, eldritch longswords, hardened armor and flagellant's robes.
+  - The [bold]archives[/bold] (3 runed metal) make cursed orbs, zealot's blindfolds and veil shifters. A cursed orb delays the evacuation shuttle by 3 minutes, up to 3 times per cult. A veil shifter teleports you forward, 3 times.
+  - The [bold]cult pylon[/bold] (4 runed metal) heals cultists and spreads cult flooring.
+
+  Cult equipment knocks down anyone outside the cult who tries to use it.
+
+  ## Constructs
+
+  <Box>
+    <GuideEntityEmbed Entity="SoulShard"/>
+    <GuideEntityEmbed Entity="ConstructShell"/>
+  </Box>
+
+  Put a soul shard with a soul into a construct shell, and it can become a [bold]juggernaut[/bold] (armored frontliner), [bold]artificer[/bold] (builder and maintainer) or [bold]wraith[/bold] (assassin). The Chaplain can purify a shard with a bible, turning it against the cult.
+
   ## Threats to the Cult
 
   Even with access to a large amount of different runes and blood magic, there are still several threats to the cult on the station.
 
   ### Security and the Chaplain
 
-  Even the best prepared cultists will have trouble defending themselves against the united power of security. Especially if the Chaplain helps them. The Chaplain is immune to cult magic thanks to their [bold]null rod[/bold], and is in possession of a [bold]bible[/bold]. Said bible is able to turn normal water into Holy Water, which will turn cultists back to normal people, if you force them to drink enough (the process of deconversion can be reversed by hitting the cultist using the [bold]ritual dagger[/bold]). Additionally, cult runes can be cleared by the Chaplain using bible or by spraying holy water on them.
+  Even the best prepared cultists will have trouble defending themselves against the united power of security. Especially if the Chaplain helps them. The Chaplain is immune to cult magic thanks to their [bold]null rod[/bold], and is in possession of a [bold]bible[/bold]. Said bible is able to turn normal water into Holy Water. Making a cultist drink at least 15u starts deconversion, which takes a minute and blocks their blood magic. Other cultists can delay it by hitting them with a [bold]ritual dagger[/bold]: each hit adds 4 seconds. Additionally, cult runes can be cleared by the Chaplain using bible or by spraying holy water on them.
 </Document>

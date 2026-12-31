@@ -11,9 +11,10 @@
 - type: weightedRandom
   id: TraitorObjectiveGroupSteal
   weights:
+    LawbringerStealObjective: 0.5
+    CMORapidSyringeGunStealObjective: 1
     CMOCrewMonitorStealObjective: !Remove
     EnergyMagnumStealObjective: !Remove
-    # TODO: add lawbringer steal obj ig
 
 - type: weightedRandom
   id: TraitorObjectiveGroupKill

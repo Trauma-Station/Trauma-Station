@@ -1,6 +1,14 @@
 <Document>
   # Runes List
 
+  ## Drawing Runes
+
+  Use your ritual dagger in hand to pick a rune, then click the blood ring with the dagger to carve it. Drawing costs some of your blood and only works on the station.
+
+  Most runes take 4 seconds to carve. Apocalypse and Dimensional Rending take 40 seconds and need a clear 3x3 area, and you can only have one of each.
+
+  Invokers must be next to the rune, conscious and able to speak.
+
   <Box>
     <GuideEntityEmbed Entity="CultRuneOffering"/>
   </Box>
@@ -16,9 +24,11 @@
     <GuideEntityEmbed Entity="CultRuneDimensionalRending"/>
   </Box>
 
-  Bring Nar'Sie into your realm over 45 seconds.
+  Bring Nar'Sie into your realm over 40 seconds. The one who started it must not move.
 
-  Requires 9 invokers and it must be drawn in a ritual site.
+  Requires 10 invokers, the sacrificed target, and it must be drawn in a ritual site.
+
+  Finishing the drawing announces its location to the whole station.
 
   This is it, prepare and make it count.
 
@@ -29,7 +39,7 @@
 
   A powerful single-use rune that will cause all manner of bad things to happen to the station.
 
-  It gets stronger when the cult is outnumbered by the crew.
+  Takes 20 seconds to invoke, then releases a huge EMP that lasts 3 minutes and triggers station events. You get an extra event if the cult and its constructs are less than 15% of the players.
 
   Requires 3 invokers and it must be drawn in a ritual site.
 
@@ -40,7 +50,7 @@
 
   Strengthens the efficacy of your blood magic, letting you prepare spells and draw runes faster.
 
-  It has a variety of smaller ability buffs too but doesn't last long.
+  Runes also hurt you half as much. It lasts 20 seconds, but doesn't run out while you stay next to cult flooring.
 
   Requires 1 invoker.
 
@@ -49,7 +59,7 @@
     <GuideEntityEmbed Entity="CultRuneTeleport"/>
   </Box>
 
-  Once give a name, lets you teleport to any other teleport rune of your choosing.
+  Once given a name, lets you teleport to any other teleport rune of your choosing.
 
   Can also be used with the teleportation spell.
 
@@ -84,7 +94,7 @@
     <GuideEntityEmbed Entity="CultRuneSummoning"/>
   </Box>
 
-  Summons another cultist to a teleport rune of your choice.
+  Summons a cultist of your choice to this rune.
 
   It will fail if the target is cuffed.
 
@@ -95,7 +105,7 @@
     <GuideEntityEmbed Entity="CultRuneBloodBoil"/>
   </Box>
 
-  A powerful base defence rune, nonbelievers within 15 tiles will be set alight and shoot blood projectiles at eachother.
+  A powerful base defence rune, nonbelievers within 15 tiles that can see it will be set alight and hit by blood projectiles.
 
   Completely harmless to the cult, assuming the fire doesn't spread to you.
 

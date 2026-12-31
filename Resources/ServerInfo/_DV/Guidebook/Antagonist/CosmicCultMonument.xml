@@ -4,18 +4,20 @@
     <GuideEntityEmbed Entity="MonumentCosmicCult" Caption=""/>
   </Box>
 
-  Should you attain enough power, you will be able to call forth The Monument. Use the respective action to mark a spot, upon which the majority of the cult must agree for The Monument to appear.
+  Once you reach the third stage, you can call forth The Monument. Use the respective action to mark a spot. At least half of the cult, all third stage, must then approve the mark by interacting with it. If the evacuation shuttle docks first, the Monument and its marks are removed.
 
   Once the Monument is placed, it can be used to [bold]Beckon [color=#4cabb3]the Unknown[/bold][/color]. Any cultist may do so by interacting with the Monument.
 
-  Be prepared to defend the Monument during the Beckoning, as just one waylaid action from a single disruptive soul will bring this ritual to a sudden, unceremonious halt.
+  Starting it takes 14 seconds. The shuttle is recalled and can't be called, the alert level changes, and the station is told where you are. The Beckoning takes 8 minutes, followed by a finale of about 2 more.
+
+  Be prepared to defend the Monument during the Beckoning, as just one waylaid action from a single disruptive soul will bring this ritual to a sudden, unceremonious halt. Anyone outside the cult can interact with the Monument for 14 seconds to destroy it. The cult can then place a new one.
 
   ## Fracturing
   <Box>
     <GuideEntityEmbed Entity="MobCosmicShatteredForm" Caption="Shattered Form"/>
   </Box>
 
-  As long as the monument is active, you can bring crewmembers (or even fellow cultists) in critical condition close to The monument to [color=#4cabb3]fracture[/color] their physical form and accelerate the Beckoning.
+  During the first 8 minutes, you can bring crewmembers (or even fellow cultists) in critical condition next to The Monument and interact with it to [color=#4cabb3]fracture[/color] their physical form. Each one speeds up the Beckoning by 30 seconds.
 
   Doing so binds their mind and body to The Monument. They will stop suffocating, and their mind will be ripped out of their body, able to wander around the station. A rare act of mercy before the End.
 
