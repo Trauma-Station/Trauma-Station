@@ -177,3 +177,22 @@
     Heat: 0.1
     Cold: 0.1
     Shock: 0.1
+
+# Abductor Gland
+- type: damageModifierSet
+  id: ShrunkenByGland
+  coefficients:
+    Blunt: 1.25
+    Slash: 1.25
+    Piercing: 1.25
+    Ballistic: 1.25
+    Heat: 1.25
+
+- type: damageModifierSet
+  id: GrownByGland
+  coefficients:
+    Blunt: 0.75
+    Slash: 0.75
+    Piercing: 0.75
+    Ballistic: 0.75
+    Heat: 0.75
