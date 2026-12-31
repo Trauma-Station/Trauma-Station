@@ -5,6 +5,34 @@
     <BuildType Name="Release" />
     <BuildType Name="Tools" />
   </Configurations>
+  <!-- <Trauma> -->
+  <Project Path="Content.Trauma.Server/Content.Trauma.Server.csproj" />
+  <Project Path="Content.Trauma.Shared/Content.Trauma.Shared.csproj" />
+  <Project Path="Content.Trauma.Client/Content.Trauma.Client.csproj" />
+  <Project Path="Content.Trauma.Common/Content.Trauma.Common.csproj" />
+  <Project Path="Content.Common/Content.Common.csproj" />
+  <Project Path="Content.Goobstation.Server/Content.Goobstation.Server.csproj" />
+  <Project Path="Content.Goobstation.Shared/Content.Goobstation.Shared.csproj" />
+  <Project Path="Content.Goobstation.Client/Content.Goobstation.Client.csproj" />
+  <Project Path="Content.Goobstation.Common/Content.Goobstation.Common.csproj" />
+  <Project Path="Content.Goobstation.UIKit/Content.Goobstation.UIKit.csproj" />
+  <Project Path="Content.Lavaland.Server/Content.Lavaland.Server.csproj" />
+  <Project Path="Content.Lavaland.Shared/Content.Lavaland.Shared.csproj" />
+  <Project Path="Content.Lavaland.Client/Content.Lavaland.Client.csproj" />
+  <Project Path="Content.Lavaland.Common/Content.Lavaland.Common.csproj" />
+  <Project Path="Content.Factory.Server/Content.Factory.Server.csproj" />
+  <Project Path="Content.Factory.Shared/Content.Factory.Shared.csproj" />
+  <Project Path="Content.Factory.Client/Content.Factory.Client.csproj" />
+  <Project Path="Content.Factory.Common/Content.Factory.Common.csproj" />
+  <Project Path="Content.Medical.Server/Content.Medical.Server.csproj" />
+  <Project Path="Content.Medical.Shared/Content.Medical.Shared.csproj" />
+  <Project Path="Content.Medical.Client/Content.Medical.Client.csproj" />
+  <Project Path="Content.Medical.Common/Content.Medical.Common.csproj" />
+  <Project Path="RobustToolbox/Robust.CompletionProviders/Robust.CompletionProviders.csproj">
+    <BuildType Solution="DebugOpt|*" Project="Debug" />
+    <BuildType Solution="Tools|*" Project="Debug" />
+  </Project>
+  <!-- </Trauma> -->
   <Folder Name="/Build Checker/">
     <Project Path="BuildChecker/BuildChecker.csproj">
       <Build Solution="Release|*" Project="false" />
@@ -37,39 +65,13 @@
   <Project Path="Content.Server/Content.Server.csproj" />
   <Project Path="Content.Shared.Database/Content.Shared.Database.csproj" />
   <Project Path="Content.Shared/Content.Shared.csproj" />
-  <!-- <Trauma> -->
-  <Project Path="Content.Trauma.Server/Content.Trauma.Server.csproj" />
-  <Project Path="Content.Trauma.Shared/Content.Trauma.Shared.csproj" />
-  <Project Path="Content.Trauma.Client/Content.Trauma.Client.csproj" />
-  <Project Path="Content.Trauma.Common/Content.Trauma.Common.csproj" />
-  <Project Path="Content.Common/Content.Common.csproj" />
-  <Project Path="Content.Goobstation.Server/Content.Goobstation.Server.csproj" />
-  <Project Path="Content.Goobstation.Shared/Content.Goobstation.Shared.csproj" />
-  <Project Path="Content.Goobstation.Client/Content.Goobstation.Client.csproj" />
-  <Project Path="Content.Goobstation.Common/Content.Goobstation.Common.csproj" />
-  <Project Path="Content.Goobstation.UIKit/Content.Goobstation.UIKit.csproj" />
-  <Project Path="Content.Lavaland.Server/Content.Lavaland.Server.csproj" />
-  <Project Path="Content.Lavaland.Shared/Content.Lavaland.Shared.csproj" />
-  <Project Path="Content.Lavaland.Client/Content.Lavaland.Client.csproj" />
-  <Project Path="Content.Lavaland.Common/Content.Lavaland.Common.csproj" />
-  <Project Path="Content.Factory.Server/Content.Factory.Server.csproj" />
-  <Project Path="Content.Factory.Shared/Content.Factory.Shared.csproj" />
-  <Project Path="Content.Factory.Client/Content.Factory.Client.csproj" />
-  <Project Path="Content.Factory.Common/Content.Factory.Common.csproj" />
-  <Project Path="Content.Medical.Server/Content.Medical.Server.csproj" />
-  <Project Path="Content.Medical.Shared/Content.Medical.Shared.csproj" />
-  <Project Path="Content.Medical.Client/Content.Medical.Client.csproj" />
-  <Project Path="Content.Medical.Common/Content.Medical.Common.csproj" />
-  <!-- </Trauma> -->
   <Project Path="Content.Tests/Content.Tests.csproj" />
   <Project Path="Content.Tools/Content.Tools.csproj" />
   <Project Path="Content.YAMLLinter/Content.YAMLLinter.csproj" />
   <Folder Name="/RobustToolbox/.github/workflows/">
-    <File Path="RobustToolbox/.github/workflows/benchmarks.yml" />
     <File Path="RobustToolbox/.github/workflows/build-all-configurations.yml" />
-    <File Path="RobustToolbox/.github/workflows/build-docfx.yml" />
     <File Path="RobustToolbox/.github/workflows/build-test.yml" />
-    <File Path="RobustToolbox/.github/workflows/codeql-analysis.yml" />
+    <File Path="RobustToolbox/.github/workflows/codeql.yml" />
     <File Path="RobustToolbox/.github/workflows/publish-client.yml" />
     <File Path="RobustToolbox/.github/workflows/test-content.yml" />
   </Folder>
@@ -84,8 +86,10 @@
     <File Path="RobustToolbox/Imports/WebView.props" />
   </Folder>
   <Folder Name="/RobustToolbox/MSBuild/">
+    <File Path="RobustToolbox/MSBuild/MacOSAppBundle.targets" />
     <File Path="RobustToolbox/MSBuild/Robust.Analyzers.targets" />
     <File Path="RobustToolbox/MSBuild/Robust.CompNetworkGenerator.targets" />
+    <File Path="RobustToolbox/MSBuild/Robust.EntitySystemSubscriptionsGenerator.targets" />
     <File Path="RobustToolbox/MSBuild/Robust.Configurations.props" />
     <File Path="RobustToolbox/MSBuild/Robust.DefineConstants.targets" />
     <File Path="RobustToolbox/MSBuild/Robust.Engine.props" />
@@ -96,6 +100,7 @@
     <File Path="RobustToolbox/MSBuild/Robust.Properties.targets" />
     <File Path="RobustToolbox/MSBuild/Robust.Trimming.targets" />
     <File Path="RobustToolbox/MSBuild/XamlIL.targets" />
+    <File Path="RobustToolbox/MSBuild/WebView.targets" />
   </Folder>
   <Folder Name="/RobustToolbox/Project Files/">
     <File Path="RobustToolbox/Directory.Build.props" />
@@ -124,6 +129,10 @@
       <BuildType Solution="Tools|*" Project="Release" />
     </Project>
     <Project Path="RobustToolbox/Robust.Shared.CompNetworkGenerator/Robust.Shared.CompNetworkGenerator.csproj">
+      <BuildType Solution="DebugOpt|*" Project="Debug" />
+      <BuildType Solution="Tools|*" Project="Release" />
+    </Project>
+    <Project Path="RobustToolbox/Robust.Shared.EntitySystemSubscriptionsGenerator/Robust.Shared.EntitySystemSubscriptionsGenerator.csproj">
       <BuildType Solution="DebugOpt|*" Project="Debug" />
       <BuildType Solution="Tools|*" Project="Release" />
     </Project>
@@ -167,7 +176,6 @@
     <Project Path="RobustToolbox/Robust.Server.IntegrationTests/Robust.Server.IntegrationTests.csproj" />
     <Project Path="RobustToolbox/Robust.Server.Testing/Robust.Server.Testing.csproj" />
     <Project Path="RobustToolbox/Robust.Server/Robust.Server.csproj" />
-    <Project Path="RobustToolbox/Robust.Shared.EntitySystemSubscriptionsGenerator/Robust.Shared.EntitySystemSubscriptionsGenerator.csproj" />
     <Project Path="RobustToolbox/Robust.Shared.IntegrationTests/Robust.Shared.IntegrationTests.csproj" />
     <Project Path="RobustToolbox/Robust.Shared.Maths.Testing/Robust.Shared.Maths.Testing.csproj" />
     <Project Path="RobustToolbox/Robust.Shared.Maths.Tests/Robust.Shared.Maths.Tests.csproj" />
