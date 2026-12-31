@@ -61,9 +61,15 @@ namespace Content.Server.GameTicking
                     var firstConnection = record != null &&
                                           Math.Abs((record.FirstSeenTime - record.LastSeenTime).TotalMinutes) < 1;
 
-                    _chatManager.SendAdminAnnouncement(firstConnection
+                    // <Trauma>
+                    var createdTimeDays = args.Session.Channel.UserData.CreatedTime is DateTime createdTime
+                        ? (int) Math.Round((DateTime.UtcNow - createdTime).TotalDays) : 0;
+
+                    _chatManager.SendAdminAnnouncement((firstConnection
                         ? Loc.GetString("player-first-join-message", ("name", args.Session.Name))
-                        : Loc.GetString("player-join-message", ("name", args.Session.Name)));
+                        : Loc.GetString("player-join-message", ("name", args.Session.Name)))
+                        + $" Account age: {createdTimeDays} days.");
+                    // </Trauma>
 
                     RaiseNetworkEvent(GetConnectionStatusMsg(), session.Channel);
 
