@@ -33,8 +33,8 @@ An important note: Most medication has an overdose level, which will cause harm 
 - Burn Damage: Dermaline or Ointment
 - Toxin (Poison): Dylovene
 - Toxin (Radiation) Hyronalin or Arithrazine
-- Airloss: Dexaline or Inaprovaline
-- Bloodloss: Dexaline (Examine the patient, if pale, they still need blood or iron.)
+- Airloss: Dexalin or Inaprovaline <!-- Trauma - Dexalin was misspelled -->
+- Bloodloss: Dexalin (Examine the patient, if pale, they still need blood or iron.) <!-- Trauma - Dexalin was misspelled -->
 - Bleeding: Tranexamic acid and Gauze (Bleeding can also be cauterized with burn damage.)
 
 Many stations are stocked with kits in storage, and all medics have some equipment in their starting belt.
@@ -58,7 +58,7 @@ Many stations are stocked with kits in storage, and all medics have some equipme
 ## Basic Treatment and Triage
 Examine your patient, and note down the important details: Are they alive? Bleeding? What type of damage?
 
-If alive, treat them as best as you can. Patients are in critical condition at 100 damage, and dead at 200. Keep this in mind when choosing how to treat them. Emergency Pens and Epinephrine are often used to keep patients stable.
+If alive, treat them as best as you can. Patients enter soft crit at 100 damage, critical condition at 150, and are dead at 200. Keep this in mind when choosing how to treat them. Emergency Pens and Epinephrine are often used to keep patients stable. <!-- Trauma - Added soft crit, crit was 100 -->
 
 If possible, buckle them to a medical bed, if you need time to treat them, strap them to a stasis bed instead. Just keep in mind that metabolism (and by extension, healing chemicals) are slowed to a crawl when on stasis, they'll need to be taken off of it for the medicine to be effective. (But Blood Packs, Ointment, and Brute packs all work as normal.)
 <Box>

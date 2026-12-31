@@ -72,7 +72,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
         var now = _timing.CurTime;
         foreach (var ent in EntityQueryEnumerator<BloodCultTargetComponent>())
         {
-            if (ent.Comp.NextExiled is not { } exiled || exiled > now)
+            if (ent.Comp.NextExiled is not { } exiled || exiled < now)
                 continue;
 
             var rule = ent.Comp.Rule;

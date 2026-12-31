@@ -9,37 +9,37 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <Document>
   # Part Manipulation
-  This is how you will turn Tajaran into humans, or vice versa if you're feeling particularly cruel.
+  This is how you will turn Vox into humans, or vice versa if you're feeling particularly cruel.
 
   ## Anatomy
   Normally a body has 11 main parts. Those being:
 
   <Box>
-<GuideEntityEmbed Entity="OrganHumanHead" Caption="head"/>
-</Box>
-<Box>
-<GuideEntityEmbed Entity="OrganHumanHandRight" Caption="right hand"/>
-<GuideEntityEmbed Entity="OrganHumanArmRight" Caption="right arm"/>
-<GuideEntityEmbed Entity="OrganHumanTorso" Caption="torso"/>
-<GuideEntityEmbed Entity="OrganHumanArmLeft" Caption="left arm"/>
-<GuideEntityEmbed Entity="OrganHumanHandLeft" Caption="left hand"/>
-</Box>
-<Box>
-<GuideEntityEmbed Entity="OrganHumanFootRight" Caption="right foot"/>
-<GuideEntityEmbed Entity="OrganHumanLegRight" Caption="right leg"/>
-<GuideEntityEmbed Entity="OrganHumanLegLeft" Caption="left leg"/>
-<GuideEntityEmbed Entity="OrganHumanFootLeft" Caption="left foot"/>
-</Box>
+    <GuideEntityEmbed Entity="OrganHumanHead" Caption="head"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="OrganHumanHandRight" Caption="right hand"/>
+    <GuideEntityEmbed Entity="OrganHumanArmRight" Caption="right arm"/>
+    <GuideEntityEmbed Entity="OrganHumanTorso" Caption="torso"/>
+    <GuideEntityEmbed Entity="OrganHumanArmLeft" Caption="left arm"/>
+    <GuideEntityEmbed Entity="OrganHumanHandLeft" Caption="left hand"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="OrganHumanFootRight" Caption="right foot"/>
+    <GuideEntityEmbed Entity="OrganHumanLegRight" Caption="right leg"/>
+    <GuideEntityEmbed Entity="OrganHumanLegLeft" Caption="left leg"/>
+    <GuideEntityEmbed Entity="OrganHumanFootLeft" Caption="left foot"/>
+  </Box>
 
-Certain species might have more or less parts, such as tails, wings, or extra limbs, but this is the rough outline of what you'll see.
-To detach a limb, you'll need to apply the Remove Part surgery on it, which will then remove it without harming the patient.
+  Certain species might have more or less parts, such as tails, wings, or extra limbs, but this is the rough outline of what you'll see.
+  To detach a limb, you'll need to apply the Remove Part surgery on it, which will then remove it without harming the patient.
 
-However if you want to reattach the limb, you'll need to apply the Attach Part surgery where you want it attached.
-Hands are attached to the arms, feet are attached to the legs. And everything else is attached to the torso.
+  However if you want to reattach the limb, you'll need to apply the Attach Part surgery where you want it attached.
+  Hands are attached to the arms, feet are attached to the legs. And everything else is attached to the torso.
 
-## I reattached my patient's limb, but it's not working?
+  ## I reattached my patient's limb, but it's not working?
 
-Your patient has taken enough damage to the point that their limb's nerves were badly damaged, and they need to be healed properly before it can work again.
-For this you can try the Tend Wounds surgeries, or letting them use topicals on their wounds.
+  Your patient has taken enough damage to the point that their limb's nerves were badly damaged, and they need to be healed properly before it can work again.
+  For this you can try the Tend Wounds surgeries, or letting them use topicals on their wounds.
 
 </Document>
