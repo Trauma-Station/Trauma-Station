@@ -52,8 +52,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   Onward for the types of wires.
 
   ## Wire Types
+  Pulsing a wire can only change the timer once per wire. <!-- Trauma -->
   [color=#a4885c]Activation Wire (LIVE)[/color]
-  - [color=yellow]Pulse the wire[/color]: Pulsing the wire will make the wire chirp and delay the bomb by 30 seconds.
+  - [color=yellow]Pulse the wire[/color]: Pulsing the wire will make the wire chirp and delay the bomb by 30 seconds, or begin the timer if it is not armed. <!-- Trauma - Added arming -->
   - [color=red]Cut the wire[/color]: Cutting the wire will defuse the bomb if active, otherwise, will begin the timer.
   - [color=green]Mend the wire[/color]: Nothing.
 

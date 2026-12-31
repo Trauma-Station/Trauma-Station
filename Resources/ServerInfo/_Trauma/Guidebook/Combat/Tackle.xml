@@ -17,7 +17,7 @@
     <GuideEntityEmbed Entity="ClothingHandsGlovesGripper"/>
   </Box>
 
-  Tackle can be performed once every 3 seconds with [color=yellow]Alt-Q[/color] key by default.
+  Tackle can be performed once every 3 seconds with [color=yellow]Alt-Q[/color] key by default. You cannot tackle someone who is already down.
 
   Be aware that you will knock yourself down and drop all held items when performing a tackle. Also avoid any obstacles such as walls, as they may cause an unhappy landing.
 
