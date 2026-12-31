@@ -144,7 +144,7 @@ public sealed partial class TackleModifier : IComparable<TackleModifier>
         other.UserKnockdownTimeMultiplier *= UserKnockdownTimeMultiplier;
         other.TargetStaminaDamageMultiplier *= TargetStaminaDamageMultiplier;
         other.TargetKnockdownTimeMultiplier *= TargetKnockdownTimeMultiplier;
-        other.AllowCollision |= AllowCollision;
+        other.AllowCollision &= AllowCollision;
     }
 
     public int CompareTo(TackleModifier? other)

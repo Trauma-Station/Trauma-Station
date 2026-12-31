@@ -294,7 +294,7 @@ public sealed partial class TackleSystem : EntitySystem
             if (s == source)
                 continue;
 
-            source.Modify(copy);
+            s.Modify(copy);
         }
 
         var modifier = CompOrNull<MovementSpeedModifierComponent>(ent)?.SprintSpeedModifier ?? 1f;

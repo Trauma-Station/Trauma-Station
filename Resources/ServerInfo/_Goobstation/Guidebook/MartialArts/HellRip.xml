@@ -44,7 +44,7 @@
     <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
   </Box>
 
-  Knocks an opponent down and deals heavy stamina damage. If you are downed you pull yourself up.
+  Knocks a standing opponent down and deals heavy stamina damage. If you are downed you pull yourself up.
 
   ### Drop Kick
 
@@ -53,6 +53,6 @@
     <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="disarm"/>
   </Box>
 
-  Launch a downed opponent. Great for painting. Cannot be done while on the ground.
+  Launch an opponent, dealing heavy stamina damage. Great for painting. Cannot be done while on the ground.
 
 </Document>

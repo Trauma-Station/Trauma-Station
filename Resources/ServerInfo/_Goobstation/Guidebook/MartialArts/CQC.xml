@@ -12,9 +12,12 @@
   opponents and overpower them with pressure technique and crushing blows. This art requires a thorough knowledge of intents.
 
   It is usually used by Syndicate antagonists, however Chefs also get access to it. In Chef's case, CQC obviously stands
-  for Close Quarters Cooking, and Chefs don't cook outside of kitchen, so they are unable to use CQC away from it.
+  for Close Quarters Cooking, so they can only use it in the kitchen, the freezer and the bar.
+  Chefs start as complete beginners and can only improve it by cooking.
 
   ## Combo attacks
+
+  How strong each combo is depends on your CQC skill level. The CQC Manual teaches it at a very high level.
 
   ### Slam
 
@@ -23,7 +26,7 @@
     <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
   </Box>
 
-  Slams the opponent, knocking them down while dealing Blunt damage. Only works on standing opponents.
+  Slams the opponent, knocking them down while dealing Stamina damage. From level 26 it also deals Blunt damage and keeps them down longer.
 
   ### Kick
 
@@ -32,7 +35,8 @@
     <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
   </Box>
 
-  Knocks the opponent away and deals both Blunt and Stamina damage. If opponent is out of stamina, puts them to sleep.
+  Knocks the opponent away and deals Blunt damage. From level 26 it deals Stamina damage instead, and kicking a downed opponent deals much more, adds head damage
+  and puts them to sleep if they are out of stamina. You need both legs to kick.
 
   ### Restrain
 
@@ -41,7 +45,7 @@
     <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="grab"/>
   </Box>
 
-  Locks the opponent into a restraining position, knocking them down while dealing Stamina damage.
+  Locks the opponent into a restraining position, dealing Stamina damage and making them stutter. From level 26 it also knocks them down.
 
   ### Pressure
 
@@ -50,7 +54,7 @@
     <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="grab"/>
   </Box>
 
-  Deals Stamina damage and steals whatever item the opponent is currently holding in their active hand.
+  Has a 50% chance to steal whatever item the opponent is holding in their active hand. From level 26 it always steals the item and also deals heavy Stamina damage.
 
   ### Consecutive
 
@@ -60,7 +64,7 @@
     <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
   </Box>
 
-  Deals a lot of Stamina damage and some Blunt damage to the opponent.
+  Deals Stamina damage and some Blunt damage, both higher from level 26. From level 60 it also knocks the opponent down, hits much harder and puts them to sleep if they are out of stamina.
 
   ### Leg Sweep
 
@@ -68,6 +72,6 @@
     <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
   </Box>
 
-  Can only be performed while prone. Knocks the opponent down and forces the user back on their feet, even if they are manually crawling.
+  Requires level 10. Can only be performed while prone, on a standing opponent. Knocks the opponent down (for longer from level 35) and forces the user back on their feet, even if they are manually crawling.
 
 </Document>
