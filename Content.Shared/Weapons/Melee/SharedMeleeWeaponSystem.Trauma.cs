@@ -87,7 +87,7 @@ public abstract partial class SharedMeleeWeaponSystem
         if (ent.Comp.HeavyDamage is { } heavyDamage)
         {
             var heavySpec = GetDamage(ent.Owner, user, ent.Comp, tryHeavyDamage: true);
-            _damageExamine.AddDamageExamine(message, Damageable.ApplyUniversalAllModifiers(heavySpec), "heavy melee"); // Can't be fucked doing loc sorry
+            _damageExamine.AddDamageExamine(message, Damageable.ApplyUniversalAllModifiers(heavySpec), "heavy melee");
         }
 
         var ap = ent.Comp.ResistanceBypass ? 100 : (int) Math.Round(damageSpec.ArmorPenetration * 100);

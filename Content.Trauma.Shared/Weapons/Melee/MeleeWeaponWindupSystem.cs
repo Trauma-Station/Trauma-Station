@@ -39,7 +39,7 @@ public abstract partial class MeleeWeaponWindupSystem : EntitySystem
                 windup.UserUid);
 
             _melee.AttemptHeavyAttack(windup.UserUid, uid, melee, targets, userXform.Coordinates.Offset(windup.WindupDirection));
-            RemCompDeferred<ActiveMeleeWeaponWindupComponent>(uid);
+            RemCompDeferred(uid, windup);
         }
     }
 
