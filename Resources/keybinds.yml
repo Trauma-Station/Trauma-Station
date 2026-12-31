@@ -26,6 +26,9 @@ binds:
 - function: OpenMartialArtsMenu
   type: State
   key: O
+- function: Look
+  type: State
+  key: Space
 # </Trauma>
 - function: UIClick
   type: State

@@ -190,8 +190,10 @@ namespace Content.Client.Options.UI.Tabs
             // <Trauma>
             AddToggleCvarCheckBox("ui-options-mouse-wheel-zoom", TraumaCVars.MouseWheelZoom);
             AddToggleCvarCheckBox("ui-options-mouse-wheel-rotate", TraumaCVars.MouseWheelRotate);
+            AddToggleCvarCheckBox("ui-options-hold-look", TraumaCVars.HoldLook);
             AddButton(TraumaKeyFunctions.ZoomMod);
             AddButton(TraumaKeyFunctions.RotateMod);
+            AddButton(TraumaKeyFunctions.Look);
             // </Trauma>
             AddButton(EngineKeyFunctions.CameraRotateLeft);
             AddButton(EngineKeyFunctions.CameraRotateRight);
