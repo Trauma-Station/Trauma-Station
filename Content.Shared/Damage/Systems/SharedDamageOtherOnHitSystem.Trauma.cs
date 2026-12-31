@@ -15,6 +15,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Systems;
+using Content.Trauma.Common.Armor;
 using Robust.Shared.Network;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
@@ -59,8 +60,12 @@ public abstract partial class SharedDamageOtherOnHitSystem
         if (attemptEv.Cancelled)
             return;
 
+        var startedEv = new ThrownHitStartedEvent();
+        RaiseLocalEvent(ref startedEv);
         var dmg = _damageable.ChangeDamage(args.Target, attemptEv.BaseDamage + attemptEv.BonusDamage, component.IgnoreResistances,
             origin: args.Component.Thrower, increaseOnly: component.IncreaseOnly);
+        var finishedEv = new ThrownHitFinishedEvent(uid, args.Target, args.Component.Thrower, dmg);
+        RaiseLocalEvent(ref finishedEv);
 
         // For stuff that cares about it being attacked.
         var attackedEvent = new AttackedEvent(args.Thrown, uid, args.Target.ToCoordinates());

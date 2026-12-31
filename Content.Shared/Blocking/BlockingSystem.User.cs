@@ -1,4 +1,5 @@
 // <Trauma>
+using Content.Shared.Inventory;
 using Content.Trauma.Common.Blocking;
 using Content.Trauma.Common.Knowledge;
 // </Trauma>
@@ -36,7 +37,7 @@ public sealed partial class BlockingSystem
         UserStopBlocking(entity);
     }
 
-    [SubscribeLocalEvent]
+    [SubscribeLocalEvent(before: [typeof(InventorySystem)])] // Trauma - Shield runs before worn armor
     private void OnUserDamageModified(Entity<BlockingUserComponent> entity, ref DamageModifyEvent args)
     {
         if (entity.Comp.BlockingItem is not { } item || !_blockQuery.TryComp(item, out var blocking))
@@ -65,15 +66,27 @@ public sealed partial class BlockingSystem
 
         // This is how much damage the shield is attempting to block
         var split = args.OriginalDamage * blockFraction;
-        var damage = _damageable.ChangeDamage(item, split);
 
+        // <Trauma> - Flat AP and wear
+        var modifierEv = new GetShieldModifierEvent(
+            DamageSpecifier.PenetrateArmor(GetBlockingModifier((item, blocking)), args.Damage.ArmorPenetration),
+            args.Damage, split);
+        RaiseLocalEvent(item, ref modifierEv);
+
+        // Shields with durability wear down instead of taking damage
+        var damage = modifierEv.Handled ? split : _damageable.ChangeDamage(item, split);
+        // </Trauma>
         // Of the damage that went through, reduce by the appropriate blocking modifiers.
-        var modifier = GetBlockingModifier((item, blocking));
-        var blowthrough = DamageSpecifier.ApplyModifierSet(split,
-            DamageSpecifier.PenetrateArmor(modifier, args.Damage.ArmorPenetration)); // Trauma - apply AP first
+        var blowthrough = DamageSpecifier.ApplyModifierSet(split, modifierEv.Modifiers); // Trauma - added modifierEv.Modifiers
 
-        args.Damage *= 1f - blockFraction;
-        args.Damage += blowthrough;
+        // <Trauma> - A deflecting shield stops the whole hit
+        var deflectEv = new ShieldDeflectAttemptEvent(args.OriginalDamage, modifierEv.Modifiers);
+        RaiseLocalEvent(item, ref deflectEv);
+
+        args.Damage *= deflectEv.Deflected ? 0f : 1f - blockFraction;
+        if (!deflectEv.Deflected)
+            args.Damage += blowthrough;
+        // </Trauma>
 
         if (blocking.IsRaised && damage.AnyPositive())
             _audio.PlayPredicted(blocking.BlockSound, entity, origin); // Trauma - PlayPvs -> PlayPredicted

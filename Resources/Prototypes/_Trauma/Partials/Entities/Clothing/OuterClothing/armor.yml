@@ -1,16 +1,481 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  parent:
+  - BaseArmorDurability
+  id: ClothingOuterArmorBase
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.65
+        Slash: 0.65
+        Piercing: 0.65
+        Ballistic: 0.65
+      flatReductions:
+        Ballistic: 13
+  - type: ExplosionResistance
+    damageCoefficient: 0.75
+  - type: ModifyDelayedKnockdown
+    delayDelta: 3
+    knockdownTimeDelta: -3
+  - type: StaminaResistance
+    damageCoefficient: 0.5
+
+- type: entity
+  id: ClothingOuterArmorBasic
+  components:
+  - type: Tag
+    tags:
+    - CorgiWearable
+
+- type: entity
+  id: ClothingOuterArmorBulletproof
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.1
+      OrganDamage: 0.1
+      BoneDamage: 0.1
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.8
+        Ballistic: 0.3
+        Heat: 0.8
+      flatReductions:
+        Ballistic: 3
+  - type: ExplosionResistance
+    damageCoefficient: 0.65
+  - type: StaminaResistance
+    damageCoefficient: 0.5
+
+- type: entity
+  id: ClothingOuterArmorReflective
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.8
+        Heat: 0.3
+  - type: Reflect
+    reflectProb: 0.8
+  - type: StaminaResistance
+    damageCoefficient: 0.5
+
+- type: entity
+  parent:
+  - BaseArmorDurability
+  id: ClothingOuterArmorCaptainCarapace
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.6
+        Ballistic: 0.3
+        Heat: 0.5
+  - type: ExplosionResistance
+    damageCoefficient: 0.3
+  - type: GroupExamine
+  - type: ModifyDelayedKnockdown
+    delayDelta: 3
+    knockdownTimeDelta: -3
+  - type: StaminaResistance
+    damageCoefficient: 0.5
+  - type: StaticPrice
+    price: 1000
+  - type: Tag
+    tags:
+    - CorgiWearable
+
+- type: entity
+  parent: !Clear
+  - ClothingOuterArmorCaptainCarapace
+  - BaseCentcommContraband
+  id: ClothingOuterArmorCentcommCarapace
+
+- type: entity
+  parent:
+  - AllowSuitStorageClothing
+  id: ClothingOuterVestWeb
+  components:
+  - type: ModifyDelayedKnockdown
+    delayDelta: 3
+    knockdownTimeDelta: -3
+  - type: StaminaResistance
+    damageCoefficient: 0.5
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.3
+      OrganDamage: 0.3
+      BoneDamage: 0.3
+      VeinsDamage: 0
+    coverage:
+    - Torso
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.7
+        Ballistic: 0.3
+        Heat: 0.8
+      flatReductions:
+        Ballistic: 3
+  - !Remove type: StaticPrice
+
+- type: entity
+  parent:
+  - AllowSuitStorageClothing
+  id: ClothingOuterVestWebElite
+  name: elite web vest
+  description: A synthetic armor vest. This one has added webbing and heat resistant fibers.
+  components:
+  - type: ModifyDelayedKnockdown
+    delayDelta: 3
+    knockdownTimeDelta: -3
+  - type: StaminaResistance
+    damageCoefficient: 0.5
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.25
+      OrganDamage: 0.25
+      BoneDamage: 0.25
+      VeinsDamage: 0
+    coverage:
+    - Torso
+    modifiers:
+      coefficients:
+        Radiation: !Remove
+        Blunt: 0.7
+        Slash: 0.7
+        Ballistic: 0.8
+        Caustic: 0.3
+  - type: ExplosionResistance
+    damageCoefficient: 0.3
+  - type: FireProtection
+    reduction: 1
+  - !Remove type: StaticPrice
+
+- type: entity
+  id: ClothingOuterVestWebMerc
+  components:
+  - type: ModifyDelayedKnockdown
+    delayDelta: 2.25
+    knockdownTimeDelta: -2.25
+  - type: StaminaResistance
+    damageCoefficient: 0.65
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+    coverage:
+    - Torso
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Ballistic: 0.5
+        Heat: 0.8
+      flatReductions:
+        Ballistic: 3
+
+- type: entity
+  parent:
+  - BaseArmorDurability
+  id: ClothingOuterArmorRaid
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    - Arm
+    - Hand
+    - Leg
+    - Foot
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.5
+      OrganDamage: 0.5
+      BoneDamage: 0.5
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Caustic: !Remove
+        Blunt: 0.3
+        Slash: 0.3
+        Piercing: 0.3
+        Ballistic: 0.3
+        Heat: 0.5
+      flatReductions:
+        Ballistic: 3
+  - type: ExplosionResistance
+    damageCoefficient: 0.35
+  - type: StaminaResistance
+    damageCoefficient: 0.5
+  - type: ModifyDelayedKnockdown
+    delayDelta: 3
+    knockdownTimeDelta: -3
+
+- type: entity
+  parent:
+  - BaseArmorDurability
   id: ClothingOuterArmorRiot
   components:
   - type: Armor
-    modifiers: !Clear
+    coverage:
+    - Torso
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+    modifiers:
       coefficients:
+        Heat: !Remove
+        Caustic: !Remove
         Blunt: 0.35
         Slash: 0.35
         Piercing: 0.35
+  - type: ExplosionResistance
+    damageCoefficient: 0.75
+  - type: ModifyDelayedKnockdown
+    delayDelta: 3
+    knockdownTimeDelta: -3
   - type: StaminaResistance
     damageCoefficient: 0.4
   - type: ClothingSpeedModifier
     walkModifier: 0.85
     sprintModifier: 0.85
+
+- type: entity
+  parent:
+  - BaseArmorDurability
+  id: ClothingOuterArmorCult
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    - Tail
+    - Arm
+    - Leg
+    traumaDeductions:
+      Dismemberment: 0.33
+      OrganDamage: 0.33
+      BoneDamage: 0.33
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.4
+        Ballistic: 0.5
+  - type: ModifyDelayedKnockdown
+    delayDelta: 3
+    knockdownTimeDelta: -3
+  - type: StaminaResistance
+    damageCoefficient: 0.5
+  - type: ExplosionResistance
+    damageCoefficient: 0.75
+
+- type: entity
+  parent:
+  - BaseArmorDurability
+  id: ClothingOuterArmorHeavy
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    - Arm
+    - Hand
+    - Leg
+    - Foot
+    - Tail
+    traumaDeductions:
+      Dismemberment: 1
+      OrganDamage: 1
+      BoneDamage: 1
+      VeinsDamage: 1
+    modifiers:
+      coefficients:
+        Caustic: !Remove
+        Ballistic: 0.2
+      flatReductions:
+        Ballistic: 15
+  - type: ModifyDelayedKnockdown
+    cancel: true
+  - type: StaminaResistance
+    damageCoefficient: 0.5
+  - type: ExplosionResistance
+    damageCoefficient: 0.4
+
+- type: entity
+  parent:
+  - ClothingOuterWizardBaseArmor
+  - BaseMagicalContraband
+  id: ClothingOuterArmorMagusblue
+  description: An blue armored suit that provides good protection. Doesn't count as wizard robes.
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.4
+        Ballistic: 0.4
+        Heat: 0.4
+        Radiation: 0.1
+        Caustic: 0.1
+      flatReductions:
+        Ballistic: 3
+  - type: ClothingSpeedModifier
+    walkModifier: 1.0
+    sprintModifier: 1.0
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+    - SyringeArmor
+  - type: ModifyDelayedKnockdown
+    cancel: true
+  - type: StaminaResistance
+    damageCoefficient: 0.5
+  - type: ExplosionResistance
+    damageCoefficient: 0.4
+
+- type: entity
+  parent: !Clear
+  - ClothingOuterArmorMagusblue
+  id: ClothingOuterArmorMagusred
+  description: A red armored suit that provides good protection. Doesn't count as wizard robes.
+
+- type: entity
+  parent:
+  - BaseArmorDurability
+  id: ClothingOuterArmorChangeling
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    - Arm
+    - Hand
+    - Leg
+    - Foot
+    - Tail
+    - Wings
+    traumaDeductions:
+      Dismemberment: 0.4
+      OrganDamage: 0.4
+      BoneDamage: 0.4
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Radiation: !Remove
+        Ballistic: 0.5
+        Heat: 0.5
+        Caustic: 0.5
+  - type: ExplosionResistance
+    damageCoefficient: 0.4
+  - type: ModifyDelayedKnockdown
+    cancel: true
+  - type: StaminaResistance
+    damageCoefficient: 0.5
+  - type: HideClothingLayerClothing
+    hiddenSlots:
+    - jumpsuit
+
+- type: entity
+  parent:
+  - BaseArmorDurability
+  id: ClothingOuterArmorBone
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: -1
+      OrganDamage: -1
+      BoneDamage: 1
+      VeinsDamage: -1
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.35
+  - type: ModifyDelayedKnockdown
+    delayDelta: 3
+    knockdownTimeDelta: -3
+  - type: StaminaResistance
+    damageCoefficient: 0.5
+  - type: HideClothingLayerClothing
+    hiddenSlots:
+    - jumpsuit
+
+- type: entity
+  parent:
+  - BaseArmorDurability
+  id: ClothingOuterArmorPodWars
+  components:
+  - type: Armor
+    coverage:
+    - Torso
+    - Arm
+    - Leg
+    - Tail
+    traumaDeductions:
+      Dismemberment: 0.27
+      OrganDamage: 0.27
+      BoneDamage: 0.27
+      VeinsDamage: 0
+    modifiers:
+      coefficients:
+        Blunt: 0.3
+        Slash: 0.3
+        Piercing: 0.3
+        Heat: 0.7
+  - type: ModifyDelayedKnockdown
+    delayDelta: 3
+    knockdownTimeDelta: -3
+  - type: StaminaResistance
+    damageCoefficient: 0.5
+  - type: HideClothingLayerClothing
+    hiddenSlots:
+    - jumpsuit
+
+- type: entity
+  id: CardArmour
+  components:
+  - type: StaminaResistance
+    damageCoefficient: 0.90

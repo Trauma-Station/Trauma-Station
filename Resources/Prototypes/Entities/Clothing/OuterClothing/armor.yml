@@ -1,7 +1,6 @@
 # Numbers for armor here largely taken from /tg/.
-# NOTE: Half of the kind of armor you're probably thinking of is in vests.yml. These should probably be merged some day.
+# armor.yml covers both armored vests (e.g. not just cosmetic) and armor that covers multiple bodyparts/limbs
 
-# Armor values heavily edited by Goobstation due to woundmed
 
 #Basic armor vest for inheritance
 - type: entity
@@ -15,32 +14,15 @@
     sprite: Clothing/OuterClothing/Armor/security.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Armor/security.rsi
-  - type: Armor
-    coverage: # Shitmed
-    - Torso
-    traumaDeductions:
-      Dismemberment: 0.2
-      OrganDamage: 0.2
-      BoneDamage: 0.2
-      VeinsDamage: 0
+  - type: Armor #Based on /tg/ but slightly compensated to fit the fact that armor stacks in SS14.
     modifiers:
       coefficients:
-        Blunt: 0.65 # Trauma, was 0.7
-        Slash: 0.65 # Trauma, was 0.7
-        Piercing: 0.65 # Trauma, was 0.7
-        Ballistic: 0.65 # Trauma
+        Blunt: 0.70
+        Slash: 0.70
+        Piercing: 0.70 #Can save you, but bullets will still hurt. Will take about 10 shots from a Viper before critting, as opposed to 7 while unarmored and 16~ with a bulletproof vest.
         Heat: 0.80
-      # <Trauma> - This is done so shotguns are worse against armor
-      flatReductions:
-        Ballistic: 2
-      # </Trauma>
   - type: ExplosionResistance
-    damageCoefficient: 0.75 # Trauma, was 0.9
-  - type: ModifyDelayedKnockdown # Goobstation
-    delayDelta: 3
-    knockdownTimeDelta: -3
-  - type: StaminaResistance # Goobstation
-    damageCoefficient: 0.5
+    damageCoefficient: 0.90
 
 #Standard armor vest, allowed for security only
 - type: entity
@@ -49,7 +31,6 @@
   components:
   - type: Tag
     tags:
-    - CorgiWearable
     - WhitelistChameleon
 
 #Alternate / slim basic armor vest, allowed for security and bartenders
@@ -76,29 +57,14 @@
   - type: Clothing
     sprite: Clothing/OuterClothing/Armor/bulletproof.rsi
   - type: Armor
-    coverage: # Shitmed
-    - Torso
-    - Tail
-    traumaDeductions:
-      Dismemberment: 0.1
-      OrganDamage: 0.1
-      BoneDamage: 0.1
-      VeinsDamage: 0
     modifiers:
       coefficients:
-        Blunt: 0.8
-        Slash: 0.8
-        Piercing: 0.8 # Trauma, was 0.3
-        Ballistic: 0.3
-        Heat: 0.8
-      # <Trauma> - This is done so shotguns are worse against armor
-      flatReductions:
-        Ballistic: 3
-      # </Trauma>
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.4
+        Heat: 0.9
   - type: ExplosionResistance
-    damageCoefficient: 0.65 # Trauma - was 0.8
-  - type: StaminaResistance # Goobstation
-    damageCoefficient: 0.5
+    damageCoefficient: 0.80
 
 - type: entity
   parent: ClothingOuterArmorBasic
@@ -111,22 +77,17 @@
   - type: Clothing
     sprite: Clothing/OuterClothing/Armor/armor_reflec.rsi
   - type: Armor
-    coverage:
-    - Torso
-    # Does not give dismemberment deduction because of reflection. yeah do with it somehow
     modifiers:
       coefficients:
-        Blunt: 0.8
-        Slash: 0.8
-        Piercing: 0.8
-        Heat: 0.3
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.4 # this technically means it protects against fires pretty well? -heat is just for lasers and stuff, not atmos temperature
   - type: Reflect
-    reflectProb: 0.8 # Trauma - was 1
+    reflectProb: 1
     reflects:
       - Energy
     reflectingInHands: false
-  - type: StaminaResistance # Goobstation
-    damageCoefficient: 0.5
 
 #Detective's vest
 - type: entity
@@ -141,50 +102,39 @@
     sprite: Clothing/OuterClothing/Vests/detvest.rsi
 
 - type: entity
-  parent: [ClothingOuterBaseMedium, AllowSuitStorageClothing, BaseCommandContraband]
+  parent: [ ClothingOuterBaseMedium, AllowSuitStorageClothing ]
+  id: ClothingOuterArmorBaseCarapace
+  abstract: true
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.6
+        Heat: 0.5
+        Caustic: 0.9
+  - type: GroupExamine
+
+- type: entity
+  parent: [ClothingOuterArmorBaseCarapace, BaseCommandContraband]
   id: ClothingOuterArmorCaptainCarapace
-  name: "captain's carapace"
-  description: "An armored chestpiece that provides protection whilst still offering maximum mobility and flexibility. Issued only to the station's finest."
+  name: captain's carapace
+  description: An armored chestpiece that provides protection whilst still offering maximum mobility and flexibility. Issued only to the station's finest.
   components:
   - type: Sprite
     sprite: Clothing/OuterClothing/Armor/captain_carapace.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Armor/captain_carapace.rsi
-  - type: Armor
-    coverage: # Shitmed
-    - Torso
-    traumaDeductions:
-      Dismemberment: 0.2
-      OrganDamage: 0.2
-      BoneDamage: 0.2
-      VeinsDamage: 0
-    modifiers:
-      coefficients:
-        Blunt: 0.6
-        Slash: 0.6
-        Piercing: 0.6 # Trauma, was 0.4
-        Ballistic: 0.3 # Trauma
-        Heat: 0.5
-  - type: ExplosionResistance
-    damageCoefficient: 0.3 # Trauma - was 0.65
-  - type: GroupExamine
-  - type: ModifyDelayedKnockdown # Goobstation
-    delayDelta: 3
-    knockdownTimeDelta: -3
-  - type: StaminaResistance # Goobstation
-    damageCoefficient: 0.5
-  - type: StaticPrice # Goob
-    price: 1000
   - type: Tag
     tags:
-    - CorgiWearable
     - WhitelistChameleon
 
 - type: entity
-  parent: [ClothingOuterArmorCaptainCarapace, BaseCentcommContraband]
+  parent: [ClothingOuterArmorBaseCarapace, BaseCentcommContraband]
   id: ClothingOuterArmorCentcommCarapace
   name: centcomm carapace
-  description: 'An armored chestpiece that provides protection whilst still offering maximum mobility and flexibility. Issued only to centcomm officials and agents.'
+  description: An armored chestpiece that provides protection whilst still offering maximum mobility and flexibility. Issued only to centcomm officials and agents.
   components:
   - type: Sprite
     sprite: Clothing/OuterClothing/Armor/centcomm_carapace.rsi
@@ -193,82 +143,49 @@
 
 #Web vest
 - type: entity
-  parent: [ClothingOuterArmorBase, ClothingOuterStorageBase, BaseSyndicateContraband,
-    AllowSuitStorageClothing] # Trauma
+  parent: [ClothingOuterArmorBase, ClothingOuterStorageBase, BaseSyndicateContraband]
   id: ClothingOuterVestWeb
   name: web vest
   description: A synthetic armor vest. This one has added webbing and ballistic plates.
   components:
-  # <Trauma>
-  - type: ModifyDelayedKnockdown
-    delayDelta: 3
-    knockdownTimeDelta: -3
-  - type: StaminaResistance
-    damageCoefficient: 0.5
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/OuterClothing/Vests/webvest.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Vests/webvest.rsi
   - type: Armor
-    traumaDeductions:
-      Dismemberment: 0.3
-      OrganDamage: 0.3
-      BoneDamage: 0.3
-      VeinsDamage: 0
-    coverage: # Shitmed
-    - Torso
     modifiers:
       coefficients:
-        Blunt: 0.7
-        Slash: 0.7
-        Piercing: 0.7 # Trauma, was 0.3
-        Ballistic: 0.3 # Trauma
-        Heat: 0.8
-      # <Trauma> - This is done so shotguns are worse against armor
-      flatReductions:
-        Ballistic: 3
-      # </Trauma>
+        Blunt: 0.6 #ballistic plates = better protection
+        Slash: 0.6
+        Piercing: 0.3
+        Heat: 0.9
+  - type: StaticPrice
+    price: 1500
 
-#Elite web vest
+#Energy web vest
 - type: entity
-  parent: [ClothingOuterArmorBase, TemperatureProtection, ClothingOuterStorageBase, BaseSyndicateContraband,
-    AllowSuitStorageClothing] # Trauma
+  parent: [ClothingOuterArmorBase, TemperatureProtection, ClothingOuterStorageBase, BaseSyndicateContraband]
   id: ClothingOuterVestWebElite
-  name: elite web vest
-  description: A synthetic armor vest. This one has added webbing and heat resistant fibers.
+  name: energy web vest
+  description: A synthetic armor vest. This one has added webbing with heat and radiation resistant fibers, with the trade-off of weaker ballistic protection.
   components:
-  # <Trauma>
-  - type: ModifyDelayedKnockdown
-    delayDelta: 3
-    knockdownTimeDelta: -3
-  - type: StaminaResistance
-    damageCoefficient: 0.5
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/OuterClothing/Vests/elitevest.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Vests/elitevest.rsi
   - type: Armor
-    traumaDeductions:
-      Dismemberment: 0.25
-      OrganDamage: 0.25
-      BoneDamage: 0.25
-      VeinsDamage: 0
-    coverage: # Shitmed
-    - Torso
     modifiers:
       coefficients:
-        Blunt: 0.7
-        Slash: 0.7
-        Piercing: 0.7 # Trauma, was 0.8
-        Ballistic: 0.8 # Trauma
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.7
         Heat: 0.3
-        Caustic: 0.3
-  - type: ExplosionResistance
-    damageCoefficient: 0.3 # Trauma - was 0.5
+        Radiation: 0.5
+        Caustic: 0.5
   - type: FireProtection
-    reduction: 1 # Trauma - was 0.85, completely protects torso but nothing else
+    reduction: 0.85
+  - type: StaticPrice
+    price: 2500
 
 #Mercenary web vest
 - type: entity
@@ -277,36 +194,19 @@
   name: mercenary web vest
   description: A high-quality armored vest made from a hard synthetic material. It's surprisingly flexible and light, despite formidable armor plating.
   components:
-  # <Trauma>
-  - type: ModifyDelayedKnockdown
-    delayDelta: 2.25
-    knockdownTimeDelta: -2.25
-  - type: StaminaResistance
-    damageCoefficient: 0.65
-  # </Trauma>
   - type: Sprite
     sprite: Clothing/OuterClothing/Vests/mercwebvest.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Vests/mercwebvest.rsi
   - type: Armor
-    traumaDeductions: # Shitmed
-      Dismemberment: 0.2
-      OrganDamage: 0.2
-      BoneDamage: 0.2
-      VeinsDamage: 0
-    coverage: # Shitmed
-    - Torso
     modifiers:
       coefficients:
-        Blunt: 0.5
-        Slash: 0.5
+        Blunt: 0.7 #slightly better overall protection but slightly worse than bulletproof armor against bullets seems sensible
+        Slash: 0.7
         Piercing: 0.5
-        Ballistic: 0.5 # Trauma
-        Heat: 0.8
-      # <Trauma> - This is done so shotguns are worse against armor
-      flatReductions:
-        Ballistic: 3
-      # </Trauma>
+        Heat: 0.9
+
+
 # Armor covering multiple body parts including limbs
 - type: entity
   parent: [ClothingOuterBaseLarge, AllowSuitStorageClothing, BaseSyndicateContraband ]
@@ -324,34 +224,15 @@
   - type: Clothing
     sprite: Clothing/OuterClothing/Armor/syndie-raid.rsi
   - type: Armor
-    coverage: # Shitmed
-    - Torso
-    - Arm
-    - Hand
-    - Leg
-    - Foot
-    - Tail
-    traumaDeductions:
-      Dismemberment: 0.5
-      OrganDamage: 0.5
-      BoneDamage: 0.5
-      VeinsDamage: 0
     modifiers:
       coefficients:
-        Blunt: 0.3
-        Slash: 0.3
-        Piercing: 0.3
-        Ballistic: 0.3 # Trauma
-        Heat: 0.5
-        # Caustic: 0.3
-      # <Trauma> - This is done so shotguns are worse against armor
-      flatReductions:
-        Ballistic: 3
-      # </Trauma>
-  - type: ExplosionResistance
-    damageCoefficient: 0.35
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.35
+        Heat: 0.35
+        Caustic: 0.5
   - type: StaminaResistance # do not add these to other equipment or mobs, we don't want to microbalance these everywhere
-    damageCoefficient: 0.5 # Goob edit
+    damageCoefficient: 0.45
   - type: ClothingSpeedModifier
     walkModifier: 0.9
     sprintModifier: 0.9
@@ -398,9 +279,6 @@
     startingCharge: 600
   - type: BatterySelfRecharger
     autoRechargeRate: 2
-  - type: ModifyDelayedKnockdown # Goobstation
-    delayDelta: 3
-    knockdownTimeDelta: -3
   - type: Item
     size: Normal
 
@@ -415,30 +293,16 @@
   - type: Clothing
     sprite: Clothing/OuterClothing/Armor/riot.rsi
   - type: Armor
-    coverage: # Shitmed
-    - Torso
-    - Arm
-    - Leg
-    - Tail
-    traumaDeductions:
-      Dismemberment: 0.4
-      OrganDamage: 0.4
-      BoneDamage: 0.4
-      VeinsDamage: 0
     modifiers:
       coefficients:
-        Blunt: 0.35
-        Slash: 0.35
-        Piercing: 0.35 # Trauma, was 0.7
-        Heat: 0.8
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.7
+        Heat: 0.9
+        Caustic: 0.9
   - type: ExplosionResistance
-    damageCoefficient: 0.75 # Trauma - was 0.9, it doesnt cover head/hands/feet
+    damageCoefficient: 0.9
   - type: GroupExamine
-  - type: ModifyDelayedKnockdown # Goobstation
-    delayDelta: 3
-    knockdownTimeDelta: -3
-  - type: StaminaResistance # Goobstation
-    damageCoefficient: 0.5
 
 - type: entity
   parent: [ ClothingOuterBaseLarge, BaseMajorContraband, AllowSuitStorageClothing ]
@@ -451,31 +315,13 @@
   - type: Clothing
     sprite: Clothing/OuterClothing/Armor/cult_armour.rsi
   - type: Armor
-    coverage: # Shitmed
-    - Torso
-    - Tail
-    - Arm
-    - Leg
-    traumaDeductions:
-      Dismemberment: 0.33
-      OrganDamage: 0.33
-      BoneDamage: 0.33
-      VeinsDamage: 0
     modifiers:
       coefficients:
-        Blunt: 0.4
-        Slash: 0.4
-        Piercing: 0.4
-        Ballistic: 0.5 # Trauma
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
         Heat: 0.5
   - type: GroupExamine
-  - type: ModifyDelayedKnockdown # Goobstation
-    delayDelta: 3
-    knockdownTimeDelta: -3
-  - type: StaminaResistance # Goobstation
-    damageCoefficient: 0.5
-  - type: ExplosionResistance
-    damageCoefficient: 0.75 # Trauma - was 0.9, doesn't cover head/hands/feet
 
 - type: entity
   parent: [ClothingOuterBaseLarge, AllowSuitStorageClothing]
@@ -488,39 +334,17 @@
   - type: Clothing
     sprite: Clothing/OuterClothing/Armor/heavy.rsi
   - type: Armor
-    coverage: # Shitmed
-    - Torso
-    - Arm
-    - Hand
-    - Leg
-    - Foot
-    - Tail
-    traumaDeductions: # prevents traumas at all (kinda)
-      Dismemberment: 1
-      OrganDamage: 1
-      BoneDamage: 1
-      VeinsDamage: 1
     modifiers:
       coefficients:
         Blunt: 0.2
         Slash: 0.2
         Piercing: 0.2
-        Ballistic: 0.2 # Trauma
         Heat: 0.5
         Radiation: 0
-      # <Trauma> - This is done so shotguns are worse against armor
-      flatReductions:
-        Ballistic: 3
-      # </Trauma>
+        Caustic: 0.75
   - type: GroupExamine
   - type: ProtectedFromStepTriggers
     slots: WITHOUT_POCKET
-  - type: ModifyDelayedKnockdown # Goobstation
-    cancel: true
-  - type: StaminaResistance # Goobstation
-    damageCoefficient: 0.5
-  - type: ExplosionResistance
-    damageCoefficient: 0.4 # Trauma - was 0.5, doesn't cover head
 
 - type: entity
   parent: ClothingOuterArmorHeavy
@@ -545,48 +369,21 @@
     sprite: Clothing/OuterClothing/Armor/heavyred.rsi
 
 - type: entity
-  parent: [ClothingOuterArmorHeavy, ClothingOuterWizardBaseArmor, BaseMagicalContraband] # Goob edit
+  parent: ClothingOuterArmorHeavy
   id: ClothingOuterArmorMagusblue
   name: blue magus armor
-  description: An blue armored suit that provides good protection. Doesn't count as wizard robes. # Goob edit
+  description: An blue armored suit that provides good protection.
   components:
   - type: Sprite
     sprite: Clothing/OuterClothing/Armor/magusblue.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Armor/magusblue.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.4
-        Slash: 0.4
-        Piercing: 0.4
-        Ballistic: 0.4 # Trauma
-        Heat: 0.4
-        Radiation: 0.1
-        Caustic: 0.1
-      # <Trauma> - This is done so shotguns are worse against armor
-      flatReductions:
-        Ballistic: 3
-      # </Trauma>
-  - type: ClothingSpeedModifier # Goobstation
-    walkModifier: 1.0
-    sprintModifier: 1.0
-  - type: Tag # Goobstation
-    tags:
-    - WhitelistChameleon
-    - SyringeArmor
-  - type: ModifyDelayedKnockdown # Goobstation
-    cancel: true
-  - type: StaminaResistance # Goobstation
-    damageCoefficient: 0.5
-  - type: ExplosionResistance
-    damageCoefficient: 0.4 # Trauma - was 0.5
 
 - type: entity
-  parent: ClothingOuterArmorMagusblue # Goob edit
+  parent: ClothingOuterArmorHeavy
   id: ClothingOuterArmorMagusred
   name: red magus armor
-  description: A red armored suit that provides good protection. Doesn't count as wizard robes. # Goob edit
+  description: A red armored suit that provides good protection.
   components:
   - type: Sprite
     sprite: Clothing/OuterClothing/Armor/magusred.rsi
@@ -604,43 +401,22 @@
   - type: Clothing
     sprite: Clothing/OuterClothing/Armor/lingarmor.rsi
   - type: Armor
-    coverage: # Shitmed
-    - Torso
-    - Arm
-    - Hand
-    - Leg
-    - Foot
-    - Tail
-    - Wings
-    traumaDeductions:
-      Dismemberment: 0.4
-      OrganDamage: 0.4
-      BoneDamage: 0.4
-      VeinsDamage: 0
     modifiers:
       coefficients:
         Blunt: 0.5
         Slash: 0.5
         Piercing: 0.5
-        Ballistic: 0.5 # Trauma
-        Heat: 0.5
-        Caustic: 0.5
+        Heat: 0.9
+        Radiation: 0.8
   - type: ClothingSpeedModifier
     walkModifier: 0.65
     sprintModifier: 0.65
   - type: HeldSpeedModifier
   - type: ExplosionResistance
-    damageCoefficient: 0.4 # Trauma - was 0.5, no head coverage
+    damageCoefficient: 0.75
   - type: GroupExamine
   - type: ProtectedFromStepTriggers
     slots: WITHOUT_POCKET
-  - type: ModifyDelayedKnockdown
-    cancel: true
-  - type: StaminaResistance
-    damageCoefficient: 0.5
-  - type: HideClothingLayerClothing # Goobstation
-    hiddenSlots:
-    - jumpsuit
 
 - type: entity
   parent: [ ClothingOuterBaseLarge, BaseMajorContraband, AllowSuitStorageClothing ]
@@ -653,41 +429,23 @@
   - type: Clothing
     sprite: Clothing/OuterClothing/Armor/bone_armor.rsi
   - type: Armor
-    coverage: # Shitmed
-    - Torso
-    - Arm
-    - Leg
-    - Tail
-    traumaDeductions:
-      Dismemberment: -1
-      OrganDamage: -1
-      BoneDamage: 1 # this is bones dude
-      VeinsDamage: -1
     modifiers:
       coefficients:
-        Blunt: 0.7
-        Slash: 0.7
-        Piercing: 0.7
+        Blunt: 0.6
+        Slash: 0.8
+        Piercing: 0.4
   - type: ClothingSpeedModifier
     walkModifier: 0.8
     sprintModifier: 0.8
   - type: HeldSpeedModifier
   - type: ExplosionResistance
-    damageCoefficient: 0.35 # Trauma - was 0.5, no head/hands/feet coverage
+    damageCoefficient: 0.6
   - type: GroupExamine
   - type: Construction
     graph: BoneArmor
     node: armor
   - type: ProtectedFromStepTriggers
     slots: WITHOUT_POCKET
-  - type: ModifyDelayedKnockdown # Goobstation
-    delayDelta: 3
-    knockdownTimeDelta: -3
-  - type: StaminaResistance # Goobstation
-    damageCoefficient: 0.5
-  - type: HideClothingLayerClothing # Goobstation
-    hiddenSlots:
-    - jumpsuit
 
 - type: entity
   parent: [ ClothingOuterBaseLarge, BaseMajorContraband, AllowSuitStorageClothing ]
@@ -700,33 +458,15 @@
   - type: Clothing
     sprite: Clothing/OuterClothing/Armor/podwars_armor.rsi
   - type: Armor
-    coverage: # Shitmed
-    - Torso
-    - Arm
-    - Leg
-    - Tail
-    traumaDeductions:
-      Dismemberment: 0.27
-      OrganDamage: 0.27
-      BoneDamage: 0.27
-      VeinsDamage: 0
     modifiers:
       coefficients:
-        Blunt: 0.3
-        Slash: 0.3
-        Piercing: 0.3 # Trauma, was 0.7
-        Heat: 0.7
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.6
+        Heat: 0.5
   - type: GroupExamine
   - type: ProtectedFromStepTriggers
     slots: WITHOUT_POCKET
-  - type: ModifyDelayedKnockdown # Goobstation
-    delayDelta: 3
-    knockdownTimeDelta: -3
-  - type: StaminaResistance # Goobstation
-    damageCoefficient: 0.5
-  - type: HideClothingLayerClothing # Goobstation
-    hiddenSlots:
-    - jumpsuit
 
 - type: entity
   parent: ClothingOuterArmorBase
@@ -742,8 +482,6 @@
     modifiers:
       coefficients:
         Blunt: 0.9
-  - type: StaminaResistance
-    damageCoefficient: 0.90
   - type: Construction
     graph: cardArmour
     node: cardarmour

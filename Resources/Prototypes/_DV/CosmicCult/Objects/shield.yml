@@ -28,23 +28,6 @@
         Cold: -0.25
         Shock: -0.25
         Caustic: -0.25
-  - type: Destructible
-    thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 300 # Overkill threshold
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-      - trigger:
-          !type:DamageTrigger
-          damage: 200
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              collection: MetalBreak
   - type: CosmicTransmutable
     transmuteTo: null # No reforging
   - type: Parry

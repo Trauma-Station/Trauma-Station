@@ -23,6 +23,7 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Content.Shared.Weapons.Ranged.Components;
+using Content.Trauma.Shared.Armor;
 
 namespace Content.Trauma.Shared.Projectiles;
 
@@ -41,6 +42,8 @@ public sealed partial class PredictedProjectileSystem : EntitySystem
     [Dependency] private SharedDestructibleSystem _destructible = default!;
     [Dependency] private SharedGunSystem _gun = default!;
     [Dependency] private SharedProjectileSystem _projectile = default!;
+    [Dependency] private DeflectionSystem _deflection = default!;
+
     [Dependency] private EntityQuery<BeingExecutedComponent> _executedQuery = default!;
     [Dependency] private EntityQuery<DamageableComponent> _damageQuery = default!;
     [Dependency] private EntityQuery<ProjectileComponent> _query = default!;
@@ -161,6 +164,7 @@ public sealed partial class PredictedProjectileSystem : EntitySystem
             targetPart = executed.TargetPart;
 
         var canMiss = executed == null; // if you are executing someone its PB, no missing
+        _deflection.BeginHit(comp.Damage);
         if (_damageable.TryChangeDamage((target, damageable), ev.Damage, out var damage, comp.IgnoreResistances, origin: shooter, targetPart: targetPart, canMiss: canMiss, increaseOnly: comp.IncreaseOnly))
         {
             if (!Deleted(target) && _net.IsServer) // intentionally not predicting so you know if color flashes its 100% a hit
@@ -177,6 +181,13 @@ public sealed partial class PredictedProjectileSystem : EntitySystem
                 $"Projectile {ToPrettyString(uid):projectile} shot by {shotByString} hit {otherName:target} and dealt {damage:damage} damage");
         }
 
+        if (_deflection.DeflectProjectile(ent, target, damage))
+        {
+            _gun.PlayImpactSound(target, null, comp.SoundHit, comp.ForceSound);
+            if (comp.ImpactEffect != null && TryComp(uid, out TransformComponent? xform) && _timing.IsFirstTimePredicted)
+                RaiseLocalEvent(new ImpactEffectEvent(comp.ImpactEffect, GetNetCoordinates(xform.Coordinates)));
+            return;
+        }
         AfterProjectileHit(damage, damageRequired);
 
         return;

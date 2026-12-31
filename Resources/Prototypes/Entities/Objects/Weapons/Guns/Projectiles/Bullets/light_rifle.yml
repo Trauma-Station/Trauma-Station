@@ -7,7 +7,7 @@
   - type: Projectile
     damage:
       types:
-        Ballistic: 15 # Trauma, was 19
+        Ballistic: 19
 
 - type: entity
   parent: BaseBulletPractice
@@ -29,8 +29,8 @@
   - type: Projectile
     damage:
       types:
-        Ballistic: 11 # Trauma, was 14
-        # Heat: 5 # Trauma
+        Ballistic: 14
+        Heat: 5
 
 - type: entity
   parent: [BaseBulletUranium, BaseBulletKinetic] # Trauma

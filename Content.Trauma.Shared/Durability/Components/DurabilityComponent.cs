@@ -152,4 +152,10 @@ public sealed partial class DurabilityComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public FixedPoint2 MaxRepairBonus;
+
+    /// <summary>
+    /// Examine text for each state.
+    /// </summary>
+    [DataField]
+    public Dictionary<DurabilityState, LocId> ExamineTexts = new();
 }

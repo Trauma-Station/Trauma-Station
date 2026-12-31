@@ -13,6 +13,12 @@ public sealed partial class DamageSpecifier
     [DataField]
     public float ArmorPenetration;
 
+    /// <summary>
+    /// Flat penetration, subtracted from the flat reductions of armor with durability.
+    /// </summary>
+    [DataField]
+    public float FlatArmorPenetration;
+
     [DataField]
     public float PartDamageVariation;
 
@@ -53,6 +59,7 @@ public sealed partial class DamageSpecifier
         WoundSeverityMultipliers = new(src.WoundSeverityMultipliers);
         Flags = src.Flags;
         WoundTypeOverrides = new(src.WoundTypeOverrides);
+        FlatArmorPenetration = src.FlatArmorPenetration;
     }
 
     /// <summary>
