@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: BaseWeaponRifle
+  components:
+  - type: WeaponClass
+    class: Rifle
+  - type: Clothing
+    unequipDelay: 1.5
+    equipWhileMoving: false
+    breakOnDamage: true

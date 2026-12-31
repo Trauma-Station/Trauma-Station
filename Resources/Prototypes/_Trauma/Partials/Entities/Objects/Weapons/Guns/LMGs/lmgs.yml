@@ -4,3 +4,19 @@
   abstract: true
   parent: BaseStockHit
   id: BaseWeaponLightMachineGun
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      collection: RiflesPickUp
+  - type: EmitSoundOnDrop
+    sound:
+      collection: RiflesDrop
+  - type: EmitSoundOnLand
+    sound:
+      collection: RiflesDrop
+  - type: WeaponClass
+    class: Heavy # I am heavy weapons guy... and this, is my heavy weapon.
+  - type: Clothing
+    unequipDelay: 2
+    equipWhileMoving: false
+    breakOnDamage: true

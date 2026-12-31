@@ -4,6 +4,22 @@
   parent: BaseStockHit
   id: BaseWeaponShotgun
   abstract: true
+  components:
+  - type: Clothing
+    unequipDelay: 1.5
+    equipWhileMoving: true
+    breakOnDamage: false
+  - type: EmitSoundOnPickup
+    sound:
+      collection: ShotgunsPickUp
+  - type: EmitSoundOnDrop
+    sound:
+      collection: ShotgunsDrop
+  - type: EmitSoundOnLand
+    sound:
+      collection: ShotgunsDrop
+  - type: WeaponClass
+    class: Shotgun
 
 - type: entity
   id: WeaponShotgunBulldog
@@ -12,3 +28,7 @@
     class: Shotgun
   - type: Gun
     fireRate: 1.5
+  - type: Clothing
+    unequipDelay: 1.5
+    equipWhileMoving: false
+    breakOnDamage: true

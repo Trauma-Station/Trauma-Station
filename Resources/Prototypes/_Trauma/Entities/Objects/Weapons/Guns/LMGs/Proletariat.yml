@@ -23,6 +23,8 @@
   - type: Clothing
     sprite: Objects/Weapons/Guns/LMGs/l6.rsi
     quickEquip: false
+    unequipDelay: 2
+    equipWhileMoving: false
     slots:
     - Back
     - suitStorage

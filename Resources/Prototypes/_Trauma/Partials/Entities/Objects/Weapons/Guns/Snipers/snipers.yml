@@ -1,9 +1,35 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  id: BaseWeaponSniperNoAmmo
+  description: A rooty tooty point and shooty.
+  abstract: true
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      collection: SnipersPickUp
+  - type: EmitSoundOnDrop
+    sound:
+      collection: SnipersDrop
+  - type: EmitSoundOnLand
+    sound:
+      collection: SnipersDrop
+  - type: WeaponClass
+    class: Sniper
+  - type: Clothing
+    unequipDelay: 2
+    equipWhileMoving: false
+    breakOnDamage: true
+
+- type: entity
   parent:
   - !Index:1 BasePistolWhip
   id: WeaponPistolFlintlock
+  components:
+  - type: Clothing
+    unequipDelay: 1
+    equipWhileMoving: true
+    breakOnDamage: false
 
 - type: entity
   id: WeaponSniperHristov

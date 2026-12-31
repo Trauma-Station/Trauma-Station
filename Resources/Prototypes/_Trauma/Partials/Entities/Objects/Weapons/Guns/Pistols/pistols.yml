@@ -15,6 +15,10 @@
       collection: PistolsDrop
   - type: EmitSoundOnLand
     sound: *drop_sound
+  - type: Clothing
+    unequipDelay: 1
+    equipWhileMoving: true
+    breakOnDamage: false
 
 - type: entity
   id: WeaponPistolViper
