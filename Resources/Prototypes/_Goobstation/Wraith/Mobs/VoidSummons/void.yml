@@ -111,12 +111,13 @@
     speedModifier: 2.5
 
 - type: entity
-  parent: [ MobCorgiNarsi, MobNightVision ]
+  parent: [  AppearanceSpaceAnimal, MobCorgiNarsi, MobNightVision ]
   id: MobVoidSpiker
   name: tentacle fiend
   description: Standing still is probably not a good idea.
   components:
   - type: MindContainer
+  - type: SpecialLowTempImmunity
   - type: MindExaminable
   - type: CollectiveMind
     defaultChannel: Wraithmind
@@ -216,12 +217,13 @@
         Quantity: 1
 
 - type: entity
-  parent: [ MobCorgiNarsi, MobNightVision ]
+  parent: [  AppearanceSpaceAnimal, MobCorgiNarsi, MobNightVision ]
   id: MobVoidHound
   name: voidhound
   description: You probably shouldn't be staring at this thing.
   components:
   - type: MindContainer
+  - type: SpecialLowTempImmunity
   - type: MindExaminable
   - type: CollectiveMind
     defaultChannel: Wraithmind

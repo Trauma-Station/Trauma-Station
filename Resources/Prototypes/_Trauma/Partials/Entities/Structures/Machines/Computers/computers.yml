@@ -1,6 +1,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  id: BaseComputer
+  components:
+  - type: InteractedBlacklist
+    blacklist:
+      components:
+      - Spider
+
+- type: entity
   id: ComputerComms
   components:
   - type: StationReportTarget # not given to aghost
