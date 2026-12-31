@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: emote
+  id: Sigh
+  effectsOnEmote:
+  - !type:RaiseNetworkEvents
+    events:
+    - !type:AnimationVisualEmoteEvent
+      layer: Sigh
+      time: 1.5
+      key: emoteAnimSigh
+
+- type: emote
+  id: Crying
+  effectsOnEmote:
+  - !type:RaiseNetworkEvents
+    events:
+    - !type:AnimationVisualEmoteEvent
+      layer: Cry
+      time: 3.2
+      key: emoteAnimCry
+
+- type: emote
+  id: Flap
+  effectsOnEmote:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectWingsOpen
+    time: 1

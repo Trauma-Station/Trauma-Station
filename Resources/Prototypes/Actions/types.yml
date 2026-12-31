@@ -514,12 +514,6 @@
   name: Toggle night vision
   description: Toggles the night vision on and off.
   components:
-  - type: Action
-    # <Trauma>
-    itemIconStyle: BigAction
-    priority: -20
-    useDelay: 1 # was 2
-    # </Trauma>
   - type: Sprite
     sprite: _White/Clothing/Eyes/Goggles/nightvision.rsi # Trauma
     layers:

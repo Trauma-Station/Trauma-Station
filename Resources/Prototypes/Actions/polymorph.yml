@@ -47,28 +47,9 @@
   name: Rod Form
   description: Take on the form of an immovable rod, destroying everything in your path.
   components:
-  # <Trauma>
-  - type: Magic
-    requiresClothes: true
-    requiresSpeech: true
-    school: Transmutation
-  - type: ActionUpgrade
-    effectedLevels:
-      2: ActionPolymorphWizardRodII
-      3: ActionPolymorphWizardRodIII
-      4: ActionPolymorphWizardRodIV
-      5: ActionPolymorphWizardRodV
-  - type: SpeakOnAction
-    sentence: action-speech-spell-rod-form
-  # </Trauma>
   - type: Action
     useDelay: 25 # Trauma
   - type: Sprite
-    # <Trauma> - replaced icon
-    sprite: _Goobstation/Wizard/actions.rsi
-    layers:
-    - state: immrod
-    # </Trauma>
   - type: InstantAction
     event: !type:PolymorphSpellEvent # Goob edit
       protoId: WizardRod
@@ -80,10 +61,6 @@
   description: Melt into the Ethereal Plane for a quick getaway!
   components:
   - type: Magic
-    # <Trauma>
-    requiresClothes: true
-    school: Translocation
-    # </Trauma>
   - type: Action
     useDelay: 30
   - type: Sprite
