@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: latheRecipe
+  id: ClothingHandsGlovesMaggloves
+  result: ClothingHandsGlovesMaggloves
+  completetime: 10
+  materials:
+    Steel: 1000
+    Plastic: 500

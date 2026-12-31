@@ -18,6 +18,7 @@ using Content.Trauma.Shared.Xenomorphs;
 using Content.Shared.Clothing.Components;
 using Content.Trauma.Common.Inventory;
 using Content.Shared.Clothing.EntitySystems;
+using Content.Trauma.Shared.Hands;
 
 namespace Content.Trauma.Shared.Inventory;
 
@@ -47,6 +48,7 @@ public sealed partial class TraumaInventorySystem : EntitySystem
         SubscribeLocalEvent<InventoryComponent, SpeechFontOverrideEvent>(_inventory.RelayEvent);
         SubscribeLocalEvent<InventoryComponent, GotHitByProjectileEvent>(_inventory.RelayEvent);
         SubscribeLocalEvent<InventoryComponent, FaceHuggerEquipAttemptEvent>(_inventory.RelayEvent);
+        SubscribeLocalEvent<InventoryComponent, NoDropCheckEvent>(_inventory.RelayEvent);
     }
 
     [SubscribeLocalEvent]
