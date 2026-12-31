@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.StatusEffect;
 using Content.Shared.Whitelist;
 
@@ -25,6 +26,9 @@ public sealed partial class StatusEffectOnCollideGhostComponent : Component
 
     [ViewVariables]
     public string FixtureId = "statusEffectCollision";
+
+    [DataField]
+    public ProtoId<ReagentPrototype>? RequiredReagent;
 }
 
 /// <summary>

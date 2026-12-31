@@ -3,8 +3,151 @@
 # This holds all simplemobs summoned by void portal.
 
 - type: entity
+  abstract: true
+  id: BaseWraithChannel
+  components:
+  - type: CollectiveMind
+    defaultChannel: Wraithmind
+    channels:
+    - Wraithmind
+
+- type: entity
+  abstract: true
+  id: BaseWraithHealth
+  components:
+  - type: MobState
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      30: Dead
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    intervalHaltOnDamageTaken: 10s
+    damage:
+      types:
+        Blunt: -0.05
+        Slash: -0.05
+        Piercing: -0.05
+        Ballistic: -0.05
+        Heat: -0.05
+
+- type: entity
+  abstract: true
+  id: BaseWraithPrying
+  components:
+  - type: Prying
+    pryPowered: true
+  - type: ComplexInteraction
+
+- type: entity
+  abstract: true
+  id: BaseWraithDestroyOnDeath
+  components:
+  - type: TriggerOnMobstateChange
+    mobState:
+    - Dead
+  - type: DeleteOnTrigger
+
+- type: entity
+  abstract: true
+  parent: [ BaseWraithChannel, BaseWraithHealth ]
+  id: BaseWraithMob
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Wraith
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+
+- type: entity
+  abstract: true
+  parent: [ BaseWraithMob, BaseMob, MobCombat ]
+  id: BaseWraithSimpleMob
+  components:
+  - type: NoSlip
+  - type: Pullable
+
+- type: entity
+  abstract: true
+  parent: [ BaseWraithMob, MobNightVision ]
+  id: BaseWraithEliteMob
+  components:
+  - type: Damageable
+    damageModifierSet: WraithElite
+  - type: EmitSoundOnSpawn
+    sound:
+      collection: Wraith_Raise
+      params:
+        volume: -5
+        maxDistance: 10
+        variation: 0.8
+  - type: Prying
+    pryPowered: true
+    force: true
+    speedModifier: 2.5
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    intervalHaltOnDamageTaken: 5s
+    damage:
+      types:
+        Blunt: -0.5
+        Slash: -0.5
+        Piercing: -0.5
+        Ballistic: -0.5
+        Heat: -0.5
+        Caustic: -0.5
+        Cold: -0.5
+        Shock: -0.5
+        Poison: -0.5
+        Radiation: -0.5
+        Cellular: -0.5
+        Bloodloss: -0.5
+
+- type: entity
+  abstract: true
+  id: BaseWraithSpaceImmune
+  components:
+  - type: BreathingImmunity
+  - type: SpecialLowTempImmunity
+  - type: PermanentStatusEffects
+    statusEffects:
+    - StatusEffectPressureImmunity
+
+- type: entity
+  abstract: true
+  parent: [ BaseWraithChannel, BaseWraithSpaceImmune ]
+  id: BaseWraithGhostRole
+  components:
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: ghost-role-information-voidsummon-name
+    description: ghost-role-information-voidsummon-description
+    rules: ghost-role-information-nascent-rules
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable
+  - type: WraithMinion
+  - type: NpcFactionMember
+    factions:
+    - Wraith
+
+- type: entity
+  abstract: true
+  parent: BaseWraithGhostRole
+  id: BaseWraithSummon
+  components:
+  - type: VoidSummoned
+
+- type: entity
+  parent: [ BaseWraithDestroyOnDeath, BaseWraithPrying, BaseWraithSimpleMob ]
   id: MobSkeletonGoon
-  parent: [ BaseMob, MobCombat]
   name: malicious skeleton
   description: A hostile skeleton summoned by a wraith.
   components:
@@ -20,12 +163,6 @@
         true
       NavPry: !type:Bool
         true
-  - type: Prying
-    pryPowered: true
-  - type: ComplexInteraction
-  - type: NpcFactionMember
-    factions:
-    - Wraith
   - type: MovementSpeedModifier
     baseWalkSpeed: 5
     baseSprintSpeed: 5
@@ -33,7 +170,7 @@
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/skeleton.rsi
     layers:
-      - state: skeletonGoon
+    - state: skeletonGoon
   - type: MeleeWeapon
     altDisarm: false
     angle: 0
@@ -44,45 +181,26 @@
       types:
         Blunt: 13
         Structural: 30
-  - type: MobState
   - type: Fixtures
-    fixtures:
+    fixtures: &mobFixtures
       fix1:
         shape:
           !type:PhysShapeCircle
           radius: 0.35
         density: 60
         mask:
-          - MobMask
+        - MobMask
         layer:
-          - MobLayer
+        - MobLayer
   - type: Damageable
     damageModifierSet: Skeleton
   - type: Injurable
     damageContainer: Inorganic
-  - type: NoSlip
-  - type: Pullable
   - type: ZombieImmune
   - type: Speech
     speechVerb: Skeleton
-  - type: Destructible
-    thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 30
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              path: /Audio/Effects/bone_rattle.ogg
-          - !type:SpawnEntitiesBehavior
-            spawn:
-              MaterialBones:
-                min: 1
-                max: 15
   - type: Tag
-    tags:
+    tags: &mobTags
     - DoorBumpOpener
     - FootstepSound
   - type: Vocal
@@ -92,9 +210,18 @@
   - type: SkeletonAccent
   - type: TypingIndicator
     proto: skeleton
+  - type: EmitSoundOnTrigger
+    positional: true
+    sound:
+      path: /Audio/Effects/bone_rattle.ogg
+  - type: SpawnEntityTableOnTrigger
+    table: !type:EntSelector
+      id: MaterialBones1
+      amount: !type:RangeNumberSelector
+        range: 1, 3
 
 - type: entity
-  parent: [ BaseMob, MobCombat ]
+  parent: [ BaseWraithDestroyOnDeath, BaseWraithPrying, BaseWraithSimpleMob ]
   id: MobCrunched
   name: transposed scientist
   description: A fellow who seems to have been shunted between dimensions. Not a good state to be in.
@@ -105,17 +232,8 @@
     hideChat: true
   - type: DatasetVocalizer
     dataset: CrunchedSpeech
-  - type: Prying
-    pryPowered: true
-  - type: ComplexInteraction
   - type: NPCRetaliation
   - type: FactionException
-  - type: NpcFactionMember
-    factions:
-    - Passive
-  - type: HTN
-    rootTask:
-      task: SimpleHostileCompound
   - type: MovementSpeedModifier
     baseWalkSpeed: 5
     baseSprintSpeed: 5
@@ -123,54 +241,33 @@
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/humanoid.rsi
     layers:
-      - state: crunched
+    - state: crunched
   - type: MeleeWeapon
     altDisarm: false
     angle: 0
     animation: WeaponArcFist
     soundHit:
       collection: Flesh_Tear
-    damage:
+    damage: &bluntDamage
       types:
         Blunt: 7
-  - type: MobState
   - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.35
-        density: 60
-        mask:
-          - MobMask
-        layer:
-          - MobLayer
+    fixtures: *mobFixtures
   - type: Damageable
     damageModifierSet: Bingle
   - type: Injurable
     damageContainer: Biological
-  - type: NoSlip
-  - type: Pullable
   - type: Speech
     speechVerb: Ghost
-  - type: Destructible
-    thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 30
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              path: /Audio/Effects/gib2.ogg
   - type: Tag
-    tags:
-    - DoorBumpOpener
-    - FootstepSound
+    tags: *mobTags
+  - type: EmitSoundOnTrigger
+    positional: true
+    sound:
+      path: /Audio/Effects/gib2.ogg
 
 - type: entity
-  parent: [ BaseMob, MobCombat ]
+  parent: [ BaseWraithDestroyOnDeath, BaseWraithPrying, BaseWraithSimpleMob ]
   id: MobShade
   name: darkness
   description: Oh god.
@@ -190,15 +287,6 @@
         volume: 3
         maxDistance: 12
         variation: 0.01
-  - type: HTN
-    rootTask:
-      task: SimpleHostileCompound
-  - type: NpcFactionMember
-    factions:
-    - Wraith
-  - type: Prying
-    pryPowered: true
-  - type: ComplexInteraction
   - type: MovementSpeedModifier
     baseWalkSpeed: 4
     baseSprintSpeed: 4
@@ -206,7 +294,7 @@
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/humanoid.rsi
     layers:
-      - state: shade
+    - state: shade
   - type: MeleeWeapon
     altDisarm: false
     angle: 0
@@ -216,54 +304,36 @@
     damage:
       types:
         Blunt: 5
-  - type: MobState
   - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.35
-        density: 60
-        mask:
-          - MobMask
-        layer:
-          - MobLayer
+    fixtures: *mobFixtures
   - type: Damageable
     damageModifierSet: HeavyArmorSyndi # Massive daamge reduction, but very low health.
   - type: Injurable
     damageContainer: ManifestedSpirit
-  - type: NoSlip
-  - type: Pullable
   - type: Speech
     speechVerb: Ghost
-  - type: Destructible
-    thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 20
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              path: /Audio/_Goobstation/Wraith/ghostrespawn.ogg
   - type: Tag
-    tags:
-    - DoorBumpOpener
-    - FootstepSound
+    tags: *mobTags
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      20: Dead
+  - type: EmitSoundOnTrigger
+    positional: true
+    sound:
+      path: /Audio/_Goobstation/Wraith/ghostrespawn.ogg
 
 - type: entity
-  name: mechanical monstrosity
+  parent: [ BaseWraithDestroyOnDeath, BaseWraithSimpleMob ]
   id: MobMonstrosityHead
-  parent: [ BaseMob, MobCombat ]
+  name: mechanical monstrosity
   description: A severely disfigured human torso which is forcibly kept alive by the mechanical parts...
   components:
-  - type: MindContainer
   - type: MindExaminable
   - type: SpamEmitSound
     minInterval: 5
     maxInterval: 25
-    sound:
+    sound: &monstrositySound
       path: /Audio/_Goobstation/Wraith/Mobs/mechmonstrositylaugh.ogg
       params:
         volume: -1
@@ -273,14 +343,7 @@
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/monstrosity.rsi
     layers:
-      - state: crawler
-  - type: DamageStateVisuals
-    states:
-      Alive:
-        Base: crawler
-      Dead:
-        Base: crawler_dead
-  - type: MobState
+    - state: crawler
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -294,52 +357,31 @@
     animation: WeaponArcBite
     soundHit:
       collection: Flesh_Stab
-    damage:
+    damage: &slashDamage
       types:
         Slash: 7
-  - type: NoSlip
-  - type: Pullable
-  - type: InputMover
-  - type: MobMover
-  - type: HTN
-    rootTask:
-      task: SimpleHostileCompound
-  - type: NpcFactionMember
-    factions:
-    - Wraith
   - type: Tag
     tags:
     - DoorBumpOpener
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepHeavySuit
+  - type: EmitSoundOnTrigger
+    positional: true
+    sound:
+      path: /Audio/Effects/gib1.ogg
 
 - type: entity
+  parent: [ BaseWraithDestroyOnDeath, BaseWraithPrying, BaseWraithSimpleMob ]
   id: MobMonstrosityBody
-  parent: [ BaseMob, MobCombat ]
   name: mechanical monstrosity
   description: A severely disfigured human torso which is forcibly kept alive by the mechanical parts...
   components:
   - type: SpamEmitSound
     minInterval: 5
     maxInterval: 25
-    sound:
-      path: /Audio/_Goobstation/Wraith/Mobs/mechmonstrositylaugh.ogg
-      params:
-        volume: -1
-        maxDistance: 12
-        variation: 0.01
-  - type: MindContainer
+    sound: *monstrositySound
   - type: MindExaminable
-  - type: HTN
-    rootTask:
-      task: SimpleHostileCompound
-  - type: NpcFactionMember
-    factions:
-    - Wraith
-  - type: Prying
-    pryPowered: true
-  - type: ComplexInteraction
   - type: MovementSpeedModifier
     baseWalkSpeed: 4
     baseSprintSpeed: 4
@@ -347,81 +389,50 @@
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/monstrosity.rsi
     layers:
-      - state: monstrosity
+    - state: monstrosity
   - type: MeleeWeapon
     altDisarm: false
     angle: 0
     animation: WeaponArcBite
     soundHit:
       collection: Flesh_Stab
-    damage:
-      types:
-        Blunt: 7
-  - type: MobState
+    damage: *bluntDamage
   - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.35
-        density: 60
-        mask:
-          - MobMask
-        layer:
-          - MobLayer
+    fixtures: *mobFixtures
   - type: Damageable
     damageModifierSet: Metallic
   - type: Injurable
     damageContainer: Biological
-  - type: NoSlip
-  - type: Pullable
-  - type: Destructible
-    thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 35
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              path: /Audio/Effects/gib1.ogg
   - type: Tag
-    tags:
-    - DoorBumpOpener
-    - FootstepSound
+    tags: *mobTags
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepHeavySuit
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      35: Dead
+  - type: EmitSoundOnTrigger
+    positional: true
+    sound:
+      path: /Audio/Effects/gib1.ogg
 
 - type: entity
-  name: lion
+  parent: [ BaseWraithDestroyOnDeath, BaseWraithSimpleMob ]
   id: MobLion
-  parent: [ BaseMob, MobCombat ]
+  name: lion
   description: Oh christ.
   components:
   - type: Sprite
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/lion.rsi
     layers:
-      - state: lion
-  - type: DamageStateVisuals
-    states:
-      Alive:
-        Base: lion
-      Dead:
-        Base: lion_dead
+    - state: lion
   - type: Damageable
     damageModifierSet: Bingle
   - type: Injurable
     damageContainer: Biological
-  - type: MindContainer
   - type: MindExaminable
-  - type: MobState
-  - type: MobThresholds
-    thresholds:
-      0: Alive
-      30: Dead
   - type: MeleeWeapon
     altDisarm: false
     animation: WeaponArcBite
@@ -430,22 +441,16 @@
     damage:
       types:
         Slash: 8
-  - type: NoSlip
-  - type: Pullable
-  - type: InputMover
-  - type: MobMover
-  - type: HTN
-    rootTask:
-      task: SimpleHostileCompound
-  - type: NpcFactionMember
-    factions:
-    - Wraith
   - type: Tag
     tags:
     - DoorBumpOpener
+  - type: EmitSoundOnTrigger
+    positional: true
+    sound:
+      path: /Audio/Effects/gib3.ogg
 
 - type: entity
-  parent: [ BaseMob, MobCombat ]
+  parent: [ BaseWraithDestroyOnDeath, BaseWraithPrying, BaseWraithSimpleMob ]
   id: MobAncientRepairBot # This mob is supposed to be a drone that auto-repairs stuff, but out of scope, and olny for adventure zones anyway.
   name: strange robot  #This mob is also supposed to shoot lightning bolts instead of slicing in meelee range, but since we don't have AI capable of using mob skills, that is to be added.
   description: It looks like some sort of floating repair bot or something?
@@ -455,15 +460,6 @@
     maxVocalizeInterval: 45
   - type: DatasetVocalizer
     dataset: Repairbot
-  - type: HTN
-    rootTask:
-      task: SimpleHostileCompound
-  - type: NpcFactionMember
-    factions:
-    - Wraith
-  - type: Prying
-    pryPowered: true
-  - type: ComplexInteraction
   - type: MovementSpeedModifier
     baseWalkSpeed: 4
     baseSprintSpeed: 4
@@ -471,7 +467,7 @@
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/ancient.rsi
     layers:
-      - state: ancient_repairbot
+    - state: ancient_repairbot
   - type: MeleeWeapon
     altDisarm: false
     angle: 0
@@ -481,7 +477,6 @@
     damage:
       types:
         Piercing: 7
-  - type: MobState
   - type: Fixtures
     fixtures:
       fix1:
@@ -490,9 +485,9 @@
           radius: 0.35
         density: 20
         mask:
-          - MobMask
+        - MobMask
         layer:
-          - MobLayer
+        - MobLayer
   - type: SpamEmitSound
     minInterval: 10
     maxInterval: 30
@@ -513,26 +508,21 @@
     softness: 5
     autoRot: true
     castShadows: false
-  - type: NoSlip
-  - type: Pullable
-  - type: Destructible
-    thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 20
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              collection: MetalBreak
   - type: Tag
     tags:
     - DoorBumpOpener
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      20: Dead
+  - type: EmitSoundOnTrigger
+    positional: true
+    sound:
+      collection: MetalBreak
 
 - type: entity
-  id: MobAncientGuardBot
   parent: MobAncientRepairBot
+  id: MobAncientGuardBot
   name: strange robot
   description: A Security Robot, something seems a bit off.
   components:
@@ -540,7 +530,7 @@
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/ancient.rsi
     layers:
-      - state: ancient_guardbot
+    - state: ancient_guardbot
   - type: MeleeWeapon
     altDisarm: false
     angle: 0
@@ -550,33 +540,17 @@
     damage:
       types:
         Piercing: 8
-  - type: Destructible
+  - type: MobThresholds
     thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 30
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              collection: MetalBreak
+      0: Alive
+      30: Dead
 
 - type: entity
+  parent: [ BaseWraithDestroyOnDeath, BaseWraithPrying, BaseWraithMob, BaseMob, MobCombat ]
   id: MobAncientRobot1
-  parent: [ BaseMob, MobCombat ]
   name: ???
   description: What the hell is that?
   components:
-  - type: HTN
-    rootTask:
-      task: SimpleHostileCompound
-  - type: NpcFactionMember
-    factions:
-    - Wraith
-  - type: Prying
-    pryPowered: true
-  - type: ComplexInteraction
   - type: MovementSpeedModifier
     baseWalkSpeed: 4
     baseSprintSpeed: 4
@@ -584,8 +558,8 @@
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/ancient.rsi
     layers:
-      - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-        state: ancient_robot
+    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
+      state: ancient_robot
   - type: SpriteMovement
     movementLayers:
       movement:
@@ -599,9 +573,7 @@
     animation: WeaponArcClaw
     soundHit:
       collection: Flesh_Stab
-    damage:
-      types:
-        Slash: 7
+    damage: *slashDamage
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepHeavySuit
@@ -609,17 +581,6 @@
     damageModifierSet: HeavyArmorSyndi
   - type: Injurable
     damageContainer: Inorganic
-  - type: Destructible
-    thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 30
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              collection: MetalBreak
   - type: TileMovement
   - type: PointLight
     enabled: true
@@ -630,19 +591,23 @@
     castShadows: false
   - type: Tag
     tags:
-      - DoorBumpOpener
-      - FootstepSound
+    - DoorBumpOpener
+    - FootstepSound
+  - type: EmitSoundOnTrigger
+    positional: true
+    sound:
+      collection: MetalBreak
 
 - type: entity
-  id: MobAncientRobot2
   parent: MobAncientRobot1
+  id: MobAncientRobot2
   components:
   - type: Sprite
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/ancient.rsi
     layers:
-      - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-        state: ancient_robot2
+    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
+      state: ancient_robot2
   - type: SpriteMovement
     movementLayers:
       movement:
@@ -652,15 +617,15 @@
         state: ancient_robot2
 
 - type: entity
-  id: MobAncientRobot3
   parent: MobAncientRobot1
+  id: MobAncientRobot3
   components:
   - type: Sprite
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/ancient.rsi
     layers:
-      - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-        state: ancient_robot3
+    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
+      state: ancient_robot3
   - type: SpriteMovement
     movementLayers:
       movement:
@@ -673,15 +638,15 @@
       collection: FootstepBorg
 
 - type: entity
-  id: MobAncientLegs
   parent: MobAncientRobot1
+  id: MobAncientLegs
   components:
   - type: Sprite
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/ancient.rsi
     layers:
-      - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-        state: ancient_legs
+    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
+      state: ancient_legs
   - type: SpriteMovement
     movementLayers:
       movement:
@@ -693,391 +658,140 @@
 # Wraith variants
 
 - type: entity
+  parent: [ BaseWraithGhostRole, MobSkeletonGoon ]
   id: MobSkeletonGoonLesser
   suffix: Lesser
-  parent: MobSkeletonGoon
   categories: [ Spawner ]
   components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
   - type: TriggerOnSpawn
+    keyOut: spawn
   - type: SpawnOnTrigger
+    keysIn:
+    - spawn
     proto: VoidPortalEmpty
 
 - type: entity
+  parent: [ BaseWraithSummon, MobSkeletonGoon ]
   id: MobSkeletonGoonWraith
   suffix: Wraith
-  parent: MobSkeletonGoon
-  components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: VoidSummoned
 
 - type: entity
+  parent: [ BaseWraithSummon, MobCrunched ]
   id: MobCrunchedWraith
   suffix: Wraith
-  parent: MobCrunched
-  components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: NpcFactionMember
-    factions:
-    - Wraith
-  - type: VoidSummoned
 
 - type: entity
+  parent: [ BaseWraithSummon, MobShade ]
   id: MobShadeWraith
   suffix: Wraith
-  parent: MobShade
-  components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: VoidSummoned
 
 - type: entity
+  parent: [ BaseWraithSummon, MobMonstrosityHead ]
   id: MobMonstrosityHeadWraith
   suffix: Wraith
-  parent: MobMonstrosityHead
-  components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: VoidSummoned
 
 - type: entity
+  parent: [ BaseWraithSummon, MobMonstrosityBody ]
   id: MobMonstrosityBodyWraith
   suffix: Wraith
-  parent: MobMonstrosityBody
-  components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: VoidSummoned
 
 - type: entity
+  parent: [ BaseWraithSummon, MobLion ]
   id: MobLionWraith
   suffix: Wraith
-  parent: MobLion
-  components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: VoidSummoned
 
 - type: entity
+  parent: [ BaseWraithSummon, MobAncientRepairBot ]
   id: MobAncientRepairBotWraith
   suffix: Wraith
-  parent: MobAncientRepairBot
-  components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: VoidSummoned
 
 - type: entity
+  parent: [ BaseWraithSummon, MobAncientGuardBot ]
   id: MobAncientGuardBotWraith
   suffix: Wraith
-  parent: MobAncientGuardBot
-  components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: VoidSummoned
 
 - type: entity
+  parent: [ BaseWraithSummon, MobAncientRobot1 ]
   id: MobAncientRobot1Wraith
   suffix: Wraith
-  parent: MobAncientRobot1
-  components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: VoidSummoned
 
 - type: entity
+  parent: [ BaseWraithSummon, MobAncientRobot2 ]
   id: MobAncientRobot2Wraith
   suffix: Wraith
-  parent: MobAncientRobot2
-  components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: VoidSummoned
 
 - type: entity
+  parent: [ BaseWraithSummon, MobAncientRobot3 ]
   id: MobAncientRobot3Wraith
   suffix: Wraith
-  parent: MobAncientRobot3
-  components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: VoidSummoned
 
 - type: entity
+  parent: [ BaseWraithSummon, MobAncientLegs ]
   id: MobAncientLegsWraith
   suffix: Wraith
-  parent: MobAncientLegs
-  components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: VoidSummoned
 
 - type: entity
+  parent: [ BaseWraithDestroyOnDeath, BaseWraithSummon, MobBearGoon ]
   id: MobBearGoonWraith
   suffix: Wraith
-  parent: MobBearGoon
   components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: NpcFactionMember
-    factions:
-    - Wraith
-  - type: VoidSummoned
+  - type: EmitSoundOnTrigger
+    positional: true
+    sound:
+      path: /Audio/Effects/gib3.ogg
 
 - type: entity
+  parent: [ BaseWraithDestroyOnDeath, BaseWraithSummon, MobBrullbar ]
   id: MobBrullbarWraith
   suffix: Wraith
-  parent: MobBrullbar
   components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: NpcFactionMember
-    factions:
-    - Wraith
-  - type: VoidSummoned
+  - type: EmitSoundOnTrigger
+    positional: true
+    sound:
+      path: /Audio/Effects/gib2.ogg
 
 - type: entity
+  parent: [ BaseWraithDestroyOnDeath, BaseWraithHealth, BaseWraithSummon, GunBot ]
   id: MobBGunbotWraith
   suffix: Wraith
-  parent: GunBot
   components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: NpcFactionMember
-    factions:
-    - Wraith
-  - type: VoidSummoned
-  - type: Destructible
+  - type: MobThresholds
     thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 25
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              collection: MetalBreak
-          - !type:SpawnEntitiesBehavior
-            spawn:
-              SheetSteel1:
-                min: 1
-                max: 1
+      0: Alive
+      25: Dead
+  - type: Destructible
+    thresholds: []
+  - type: EmitSoundOnTrigger
+    positional: true
+    sound:
+      collection: MetalBreak
+  - type: SpawnEntityTableOnTrigger
+    table: !type:EntSelector
+      id: SheetSteel1
 
 - type: entity
+  parent: [ BaseWraithDestroyOnDeath, BaseWraithHealth, BaseWraithSummon, NukeBot ]
   id: MobNukebotWraith
   suffix: Wraith
-  parent: NukeBot
   components:
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: ghost-role-information-voidsummon-name
-    description: ghost-role-information-voidsummon-description
-    rules: ghost-role-information-nascent-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
-  - type: GhostTakeoverAvailable
-  - type: WraithMinion
-  - type: NpcFactionMember
-    factions:
-    - Wraith
-  - type: VoidSummoned
-  - type: Destructible
+  - type: Gun
+    projectileSpeed: 20
+    fireRate: 1.5
+    useKey: false
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot: /Audio/Weapons/Guns/Gunshots/mateba.ogg
+  - type: MobThresholds
     thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 40
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              collection: MetalBreak
-          - !type:SpawnEntitiesBehavior
-            spawn:
-              SheetSteel1:
-                min: 1
-                max: 1
+      0: Alive
+      40: Dead
+  - type: Destructible
+    thresholds: []
+  - type: EmitSoundOnTrigger
+    positional: true
+    sound:
+      collection: MetalBreak
+  - type: SpawnEntityTableOnTrigger
+    table: !type:EntSelector
+      id: SheetSteel1

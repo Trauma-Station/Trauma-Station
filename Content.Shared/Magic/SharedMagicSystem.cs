@@ -1,16 +1,9 @@
 // <Trauma>
 // holy shit just make your own system, shitters
-using Content.Goobstation.Common.BlockTeleport;
 using Content.Goobstation.Common.Magic;
 using Content.Goobstation.Common.Religion;
+using Content.Trauma.Common.Animation;
 using Content.Trauma.Common.Wizard;
-using Content.Shared.Ghost;
-using Content.Shared.Mobs.Systems;
-using Content.Shared.NPC.Components;
-using Content.Shared.NPC.Prototypes;
-using Content.Shared.NPC.Systems;
-using Content.Shared.Revolutionary.Components;
-using Content.Shared.Zombies;
 using Robust.Shared.Timing;
 using System.Linq;
 // </Trauma>
@@ -355,8 +348,16 @@ public abstract partial class SharedMagicSystem : EntitySystem
 
         ev.Handled = true;
 
+        // <Trauma> - Animated objects can turn back
+        var beforeEv = new BeforeObjectAnimatedEvent(ev.Target, ev.ToAdd.Keys.Concat(ev.ToRemove).ToList(), ev.Action.Owner, ev.Performer);
+        RaiseLocalEvent(ref beforeEv);
+        // </Trauma>
         RemoveComponents(ev.Target, ev.ToRemove);
         AddComponents(ev.Target, ev.ToAdd);
+        // <Trauma>
+        var afterEv = new AfterObjectAnimatedEvent(ev.Target);
+        RaiseLocalEvent(ref afterEv);
+        // </Trauma>
     }
     // End Change Component Spells
     #endregion

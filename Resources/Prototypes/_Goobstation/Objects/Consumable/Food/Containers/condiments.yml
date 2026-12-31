@@ -14,6 +14,7 @@
       tags:
         - SaltShaker
     - type: StatusEffectOnCollideGhost # Goobstation - Wraith
+      requiredReagent: BlessedSalt
       whitelist:
         tags:
           - WeakToSalt

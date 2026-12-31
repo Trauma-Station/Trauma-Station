@@ -25,6 +25,12 @@ public abstract partial class SharedGunSystem
     private const float DamagePitchVariation = 0.05f;
 
     /// <summary>
+    /// Cycles a ballistic gun without anyone using it in hand.
+    /// </summary>
+    public void CycleBallistic(Entity<BallisticAmmoProviderComponent> ent)
+        => ManualCycle(ent, TransformSystem.GetMapCoordinates(ent));
+
+    /// <summary>
     /// Get a predicted random instance for an entity, specific to this tick.
     /// </summary>
     public IRobustRandom Random(EntityUid uid)

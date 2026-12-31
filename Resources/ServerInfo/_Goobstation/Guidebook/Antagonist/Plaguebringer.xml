@@ -6,6 +6,14 @@
 
   The Plaguebringer is a path focused around curses, diseases and filth. Most of your abilities involve applying debuffs to one of those clueless crewmembers, and then, once the time is right and their soul is ripe, collecting your dues.
 
+  # Absorbing Corpses
+
+  Your tastes change once you become a Plaguebringer. You need rot or sickness:
+
+  - [color=red]Fresh corpses[/color] with little poison or radiation damage can't be absorbed.
+  - Badly decayed corpses, or ones with at least 60 poison and radiation damage combined, give you bonus WP and WP regeneration.
+  - Anything in between is used up without giving you a bonus.
+
   # Curses
 
   The Plaguebringer has access to four base curses, with one, final curse to rule them all.
@@ -50,7 +58,7 @@
   ## Create Rot Hulk
 
   Uses nearby filth to summon a mass of filth and decay that attacks nearby crew and explodes on death. Try using this action at disposals, or near large amounts of trash if you can find something of the sort.
-  If you manage to find a pile of more than 30 pieces of trash, it will spawn a much stronger version of the rot hulk.
+  You need at least 5 pieces of trash nearby. If you manage to find a pile of 20 or more, it will spawn a much stronger version of the rot hulk.
 
   # Sick! But how do I do better as this?
 
@@ -62,5 +70,5 @@
 
   Defile leaves a very distinct taste in the mouth of whoever eats the contaminated food. You can use this to frame the chef or the bartender for trying to poison someone.
 
-  [textlink="Back to Wraith Evolutions" link="Wraiths"]
+  [textlink="Back to Wraith Evolutions" link="Wraith"]
 </Document>

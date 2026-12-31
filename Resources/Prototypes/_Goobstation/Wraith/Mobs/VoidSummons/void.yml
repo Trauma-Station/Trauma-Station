@@ -2,22 +2,32 @@
 
 # This holds all mobs that can be summoned by Summon void creature action
 - type: entity
-  parent: [ BaseMob, MobCombat, MobNightVision ]
+  abstract: true
+  parent: [ BaseWraithEliteMob, BaseSimpleMob, MobBloodstream, MobFlammable, MobCombat, BaseMobDestructible ]
+  id: BaseWraithVoidBeast
+  components:
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+  - type: Speech
+    speechVerb: Ghost
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+  - type: Injurable
+    damageContainer: BiologicalMetaphysical
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: DemonsBlood
+        Quantity: 150
+
+- type: entity
+  parent: [ BaseWraithDestroyOnDeath, BaseWraithEliteMob, BaseMob, MobCombat ]
   id: MobSkeletonCommander
   name: skeleton commander
   description: A bulky skeleton here to encourage his friends.
   components:
-  - type: CollectiveMind
-    defaultChannel: Wraithmind
-    channels:
-    - Wraithmind
-  - type: EmitSoundOnSpawn
-    sound:
-      collection: Wraith_Raise
-      params:
-          volume: -5
-          maxDistance: 10
-          variation: 0.8
   - type: HTN
     rootTask:
       task: SimpleRangedHostileCompound
@@ -26,9 +36,6 @@
         true
       NavSmash: !type:Bool
         true
-  - type: NpcFactionMember
-    factions:
-    - Wraith
   - type: MovementSpeedModifier
     baseWalkSpeed: 4
     baseSprintSpeed: 4
@@ -40,7 +47,7 @@
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/skeletoncommander.rsi
     layers:
-      - state: skeleton_commander
+    - state: skeleton_commander
   - type: MeleeThrowOnHit
     distance: 1
     speed: 5
@@ -56,7 +63,6 @@
         Slash: 5
         Structural: 30
     range: 2
-  - type: MobState
   - type: Fixtures
     fixtures:
       fix1:
@@ -65,11 +71,9 @@
           radius: 0.35
         density: 60
         mask:
-          - MobMask
+        - MobMask
         layer:
-          - MobLayer
-  - type: Damageable #Reduced blunt and heat damage according to code.
-    damageModifierSet: SiliconProtected
+        - MobLayer
   - type: Injurable
     damageContainer: Inorganic
   - type: NoSlip
@@ -89,51 +93,31 @@
   - type: SkeletonAccent
   - type: TypingIndicator
     proto: skeleton
-  - type: Destructible
+  - type: MobThresholds
     thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 75
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              path: /Audio/Effects/bone_rattle.ogg
-          - !type:SpawnEntitiesBehavior
-            spawn:
-              OrganSkeletonPersonHead:
-                min: 1
-                max: 1
-  - type: Prying
-    pryPowered: true
-    force: true
-    speedModifier: 2.5
+      0: Alive
+      75: Dead
+  - type: EmitSoundOnTrigger
+    positional: true
+    sound:
+      path: /Audio/Effects/bone_rattle.ogg
+  - type: SpawnEntityTableOnTrigger
+    table: !type:EntSelector
+      id: OrganSkeletonPersonHead
 
 - type: entity
-  parent: [ MobCorgiNarsi, MobNightVision ]
+  parent: BaseWraithVoidBeast
   id: MobVoidSpiker
   name: tentacle fiend
   description: Standing still is probably not a good idea.
   components:
-  - type: MindContainer
   - type: MindExaminable
-  - type: CollectiveMind
-    defaultChannel: Wraithmind
-    channels:
-    - Wraithmind
-  - type: EmitSoundOnSpawn
-    sound:
-      collection: Wraith_Raise
-      params:
-          volume: -5
-          maxDistance: 10
-          variation: 0.8
   - type: Sprite
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/void.rsi
     layers:
-      - state: spiker
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: spiker
   - type: DamageStateVisuals
     states:
       Alive:
@@ -169,35 +153,16 @@
     - ActionTentacleHook
     - ActionShuffle
     - ActionLash
-  - type: InputMover
-  - type: MobMover
-  - type: HTN
-    rootTask:
-      task: SimpleHostileCompound
-  - type: NpcFactionMember
-    factions:
-    - Wraith
-  - type: MobState
   - type: MobThresholds
     thresholds:
       0: Alive
       60: Dead
   - type: Grammar
-    attributes:
+    attributes: &grammarAttributes
       gender: male
       proper: true
   - type: Vocal
     emoteSounds: UnisexArachnid
-  - type: LanguageSpeaker
-    speaks:
-    - Dog
-    understands:
-    - Dog
-    - TauCetiBasic
-  - type: Prying
-    pryPowered: true
-    force: true
-    speedModifier: 2.5
 
 - type: entity
   parent: [SolutionWeapon, SolutionTiny]
@@ -216,35 +181,30 @@
         Quantity: 1
 
 - type: entity
-  parent: [ MobCorgiNarsi, MobNightVision ]
+  parent: BaseWraithVoidBeast
   id: MobVoidHound
   name: voidhound
   description: You probably shouldn't be staring at this thing.
   components:
-  - type: MindContainer
   - type: MindExaminable
-  - type: CollectiveMind
-    defaultChannel: Wraithmind
-    channels:
-    - Wraithmind
-  - type: EmitSoundOnSpawn
-    sound:
-      collection: Wraith_Raise
-      params:
-          volume: -5
-          maxDistance: 10
-          variation: 0.8
+  - type: LanguageSpeaker
+    speaks:
+    - Dog
+    understands:
+    - Dog
+    - TauCetiBasic
   - type: Sprite
     drawdepth: Mobs
     sprite: _Goobstation/Wraith/Mobs/void.rsi
     layers:
-      - state: voidHound
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: voidhound
   - type: DamageStateVisuals
     states:
       Alive:
-        Base: voidHound
+        Base: voidhound
       Dead:
-        Base: dead_voidHound
+        Base: dead_voidhound
   - type: MeleeWeapon
     attackRate: 1.5
     altDisarm: false
@@ -259,83 +219,41 @@
     actions:
     - ActionRushdown
     - ActionCloak
-  - type: InputMover
-  - type: MobMover
-  - type: HTN
-    rootTask:
-      task: SimpleHostileCompound
-  - type: NpcFactionMember
-    factions:
-    - Wraith
-  - type: MobState
   - type: MobThresholds
     thresholds:
       0: Alive
       50: Dead
   - type: Grammar
-    attributes:
-      gender: male
-      proper: true
+    attributes: *grammarAttributes
   - type: Tag
     tags:
     - DoorBumpOpener
     - VimPilot
   - type: Vocal
     emoteSounds: Cerberus
-  - type: LanguageSpeaker
-    speaks:
-    - Dog
-    understands:
-    - Dog
-    - TauCetiBasic
   - type: MovementSpeedModifier
     baseWalkSpeed: 5
     baseSprintSpeed: 5
-  - type: Prying
-    pryPowered: true
-    force: true
-    speedModifier: 2.5
 
 # Wraith variants
 
 - type: entity
   id: MobSkeletonCommanderWraith
   suffix: Wraith
-  parent: MobSkeletonCommander
+  parent: [ BaseWraithSpaceImmune, MobSkeletonCommander ]
   components:
   - type: WraithMinion
-  - type: EmitSoundOnSpawn
-    sound:
-      collection: Wraith_Raise
-      params:
-          volume: -5
-          maxDistance: 10
-          variation: 0.8
 
 - type: entity
   id: MobVoidSpikerWraith
   suffix: Wraith
-  parent: MobVoidSpiker
+  parent: [ BaseWraithSpaceImmune, MobVoidSpiker ]
   components:
   - type: WraithMinion
-  - type: EmitSoundOnSpawn
-    sound:
-      collection: Wraith_Raise
-      params:
-          volume: -5
-          maxDistance: 10
-          variation: 0.8
 
 - type: entity
   id: MobVoidHoundWraith
   suffix: Wraith
-  parent: MobVoidHound
+  parent: [ BaseWraithSpaceImmune, MobVoidHound ]
   components:
   - type: WraithMinion
-  - type: EmitSoundOnSpawn
-    sound:
-      collection: Wraith_Raise
-      params:
-          volume: -5
-          maxDistance: 10
-          variation: 0.8

@@ -8,14 +8,14 @@
 
   Given enough time and corpses (and given that they almost always appear with other antagonists, there will be corpses), they can progress from an inconvenience to a terrifying juggernaut of murder.
 
-  They have their downsides, though, and a clever chef with some salt can be far more dangerous to a wraith than an army of supercops armed to the teeth.
+  They have their downsides, though, and a clever chaplain with some blessed salt can be far more dangerous to a wraith than an army of supercops armed to the teeth.
 
   ## So I've been reborn as a Wraith, now what?
 
   First and foremost, wraiths are ghosts. They cannot be seen by the living unless manifested, they can hear everything on the station, they can talk to and see normal ghosts, fly through walls, all of it.
   They can use their powers while incorporeal as well, and are effectively invulnerable in this state.
 
-  When wraiths use the Haunt ability, they manifest in a physical form for about minute, able to be injured and even killed.
+  When wraiths use the Haunt ability, they manifest in a physical form for 30 seconds, able to be injured and even killed.
 
   If killed while manifested, though, a wraith isn't necessarily dead. Wraiths can survive being banished from physical form once - the second time kills them for good.
   Moreover, there's strings attached: when banished, they lose all of their built-up WP and, far more cripplingly, any WP regeneration bonuses from Absorb Corpse. The consolation prize is that Absorb Corpse's cooldown is reset as well.
@@ -36,36 +36,60 @@
 
   - Makes you corporeal, allowing others to see you. While this does leave you vulnerable to being attacked, it also increases the rate at which you gain WP based on the number of witnesses to your spooky presence.
   - Some actions may only be used while corporeal, so this is your way of doing that.
+  - Use it again to fade out early.
 
   ### Absorb Corpse
 
+  - Requires you to be corporeal.
   - Consumes a corpse (so long as they aren't rotting), giving you some extra WP regeneration permanently, as well as a nice chunk of WP in the process.
-  - Once this action is used, it will rot the target and create some nasty black smoke, so it isn't exactly subtle.
-  - Be warned! If you attempt to absorb a corpse that has at least 25 units of Formaldehyde inside it, while the chemical will be removed in the process, you will be left severely harmed! Avoid targetting corpses inside the morgue that may have been injected with this embalming chemical.
+  - Each corpse can only be absorbed once, and doing it creates some nasty black smoke, so it isn't exactly subtle.
+  - Be warned! If you attempt to absorb a corpse that has at least 25 units of Formaldehyde inside it, while the chemical will be removed in the process, you will be left severely harmed! Avoid targeting corpses inside the morgue that may have been injected with this embalming chemical.
 
-  These are your bread and butter. Once you absorb enough corpses, you will be allowed to...
+  These are your bread and butter.
+
+  ## Your Other Abilities
+
+  - [bold]Command[/bold] (corporeal): hurls a few nearby objects at your target.
+  - [bold]Decay[/bold] (corporeal): drains a human's stamina, or makes a machine malfunction.
+  - [bold]Animate Object[/bold]: brings an object to life to fight for you.
+  - [bold]Possess Object[/bold]: take control of an unanchored object for 30 seconds.
+  - [bold]Spook[/bold]: causes strange events in the area you pick.
+  - [bold]Whisper[/bold]: sends a message to a living being.
+  - [bold]Dark Whisper[/bold]: lets you speak through a target for a few seconds.
+  - [bold]Blood Writing[/bold]: draws spooky characters on the floor.
 
   ## Evolve
 
-  Past the basic wraith form, three unique paths are available in the form of an ability in its original power set. Each has their own ability set granted on top of the base wraith's, allowing for different styles of gameplay. The different forms also have their own weaknesses to go along with their individual strengths.
+  Once you have absorbed 6 corpses, you can spend 150 WP to evolve past the basic wraith form. Two unique paths are available. Each has their own ability set granted on top of the base wraith's, allowing for different styles of gameplay. The different forms also have their own weaknesses to go along with their individual strengths.
 
   ### Be careful around these...
-    [color=red]Salt![/color]
-  - If you walk over salt, you will lose [color=red]all of your skills, and be made corporeal in the process against your will.[/color] This usually is a death sentence for your average Wraith, so always keep an eye out for any lines of salt or ore rocks lying around!
+  [color=red]Holy damage![/color]
+  - You resist most damage and slowly heal when left alone, but holy damage hurts you three times as much. You also regenerate holy damage much slower.
+
+  [color=red]Blessed salt![/color]
+  - Ordinary table salt does nothing to you, but if you walk over [color=red]blessed salt[/color], you will lose [color=red]all of your skills and be made corporeal against your will.[/color] Watch out for salt lines and spills.
   - Salt can be hidden under objects, or even inside doorways.
 
-    [color=red]That pesky chaplain![/color]
+  [color=red]That pesky chaplain![/color]
   - The chaplain is immune to most of your actions. In some cases, attempting to interact with them may even end up harming you, instead!
   - However, the chaplain is not immortal. You can still find ways to kill him indirectly. His corpse will be quite delicious, I promise you that...
+
+  ## Animated and Possessed Objects
+
+  - You can keep up to 5 animated objects at once. Possessed objects don't count.
+  - Animated objects can be taken over by ghosts, and can talk over the Wraithmind. Guns will shoot, and everything else hits.
+  - An object turns back to normal after taking 50 damage, and a possessed one also when the possession ends.
+  - The chaplain can drive the spirit out with their scripture, and anyone can do it by splashing at least 5u of holy water on the object.
 
   ## Fighting a Wraith
 
 
   The Wraith may seem powerful at first, but once you know their weakness, it is quite easy to deal with them.
 
-  - Use salt! [bold]You can make salt lines with salt shakers and salt packets[/bold]! Leave salt spread all over areas of interest for the Wraith.
+  - Hit it with holy damage! Wraiths resist most other damage, and heal if you give them time.
+  - Use blessed salt! A chaplain can bless table salt with their scripture. [bold]Lines made from it with salt shakers, packets or beakers[/bold] will stop a Wraith. Ordinary salt and salt rocks will not.
   - Get rid of corpses! Without corpses to absorb, the Wraith cannot evolve, which will significantly decrease the amount of harm it can cause. Gib corpses, recycle them, space them. Anything works, so long as there is nothing left to absorb.
-  - Formaldehyde! It is a chemical used to prevent rotting in corpses. It can be bought in cargo or easily synthesized in the Chemistry lab. Injecting a corpse with more than 25 units of Formaldehyde will cause the body to be tainted if the Wraith ever tries to absorb it, hurting them in the process.
+  - Formaldehyde! It is a chemical used to prevent rotting in corpses. It can be bought in cargo or easily synthesized in the Chemistry lab. Injecting a corpse with at least 25 units of Formaldehyde will cause the body to be tainted if the Wraith ever tries to absorb it, hurting them in the process.
   - Spirit Candles. Although rare, they can be used to reveal wraith in a 12x12 tile area. [bold]If you activate them once Wraith appears, you can make them corporeal![/bold]. Craft one by placing a candle on a skull.
 
   ## Plaguebringer
@@ -85,7 +109,7 @@
   ## Making the Most of Base Abilities
 
   - You can't use Decay on a Cyborg to remove its laws, nor can you use it on a cyborg frame to make the borg it's built from have no laws.
-    With Decay you are able to emag stuff without the usual risk of being seen by others, and that can be extremely helpful for setting up traps and ambushes.
+  With Decay you are able to emag stuff without the usual risk of being seen by others, and that can be extremely helpful for setting up traps and ambushes.
   - Haunt can give you a ton of WP when used in a large crowd, but a large crowd is also in prime position to wreck you when you're at your most vulnerable.
   - Whenever someone has a gun drawn, use Command to knock them down, immediately use Possess Object on the gun, and shoot them with it.
   - Is the chaplain pissing you off? Command and Mass Command may not work on them when you click them directly, but if they're stunned, standing still, or distracted by animated objects, targeting the floor under them works just as well.
@@ -94,13 +118,13 @@
   - Has Security recently confiscated some guns/weapons? Pop open the contraband safe with the Open doors, lockers, crates option from Spook.
 
   ## In General
-  [bold]You are not invincible[/bold], no matter how much it may seem like it sometimes. It only takes one twitchy crew member with a weapon and a salt shaker to ruin you.
+  [bold]You are not invincible[/bold], no matter how much it may seem like it sometimes. It only takes one twitchy crew member with a weapon and a blessed salt shaker to ruin you.
 
   Wraiths don't appear alone, so try to lay low for a little while and look for the other antagonists. Scavenge the corpses they'll inevitably leave in their wake for more WP regeneration, or try to strike deals with them with Whisper. A wraith with someone to feed it a steady stream of corpses can get very, very scary, but be warned that some antagonists might not trust you to not murder them and raise the alarm on you.
 
   Plan for things going terribly. You may not want to absorb every corpse you find just in case you get banished, but you may not want to leave any corpses undrained either in case the crew gets wise and starts spacing/gibbing/reclaiming corpses immediately.
 
-You're not that great at outright killing people without isolating someone or being lucky. Be a scavenger; try to make a bad situation worse for someone already pretty fucked up rather than try to kill a healthy person. The crew will amaze you with how many ways they can kill themselves.
+  You're not that great at outright killing people without isolating someone or being lucky. Be a scavenger; try to make a bad situation worse for someone already pretty fucked up rather than try to kill a healthy person. The crew will amaze you with how many ways they can kill themselves.
 
 
 </Document>

@@ -4,6 +4,8 @@
   Void summons are special minions summoned by the Wraith with skills that can put even robust crewmembers to shame. Fighting one alone is generally never recommended.
   While not entirely meant for being killing machines by themselves, together with the Wraith and their lesser minions, a void summon can easily become a major pain in the neck.
 
+  The Skeleton Commander, Tentacle Fiend and Void Hound are tough. They resist most damage and heal when left alone, but holy damage hurts them badly.
+
   # Skeleton Commander
   <Box>
     <GuideEntityEmbed Entity="MobSkeletonCommander" Caption=""/>
@@ -13,7 +15,7 @@
 
   ## Skills
 
-  Don't expect to do much yourself to the crewmembers. You actions mostly rely on sending others to do the work for you.
+  Don't expect to do much yourself to the crewmembers. Your actions mostly rely on sending others to do the work for you.
 
   ### Rally
 
@@ -23,7 +25,7 @@
 
   ### Summon Lesser Skeleton
 
-  - Spawns in a singular lesser skeleton to help you in whatever you are doing. The skeleton is mindless, and should generally be used right before a scuffle.
+  - Spawns in a singular lesser skeleton to help you in whatever you are doing. The skeleton fights on its own unless a ghost takes it over, and should generally be used right before a scuffle.
   - The lesser skeleton does not have a lot of health, but they can cause a lot of damage while rallied.
 
   # Tentacle Fiend
@@ -32,7 +34,7 @@
   </Box>
 
   Fast, ranged, and unpredictable. These fiends excel at controlling space and abducting targets to secure an easy kill for the Wraith.
-  Their meelee attacks, while extremely weak damage wise, quickly cause the target to be knocked out.
+  Their melee attacks, while extremely weak damage wise, quickly cause the target to be knocked out.
 
   ## Skills
 
@@ -41,7 +43,7 @@
   ### Tentacle Hook
 
   - Launch a tentacle at a target and drag them toward the fiend.
-  - While the target can try and run from the hook, it will always, inevitable, drag them into the fiend.
+  - While the target can try and run from the hook, it will always, inevitably, drag them into the fiend.
 
   ### Shuffle
 
@@ -59,7 +61,7 @@
   </Box>
 
   Stealthy, fast, and deadly in close quarters. Void hounds are ideal for hit-and-run attacks and disruption.
-  The only minion from the Wraith capable of sprinting.
+  Quicker on its feet than the Skeleton Commander.
 
   ## Skills
 
@@ -74,7 +76,7 @@
   ### Rush Down
 
   - Leap forward, knocking down the first person in your path and stunning in a large radius around where you land.
-  - Has a lenghthy cooldown, so use it to secure kills or to escape dire situations.
+  - Has a lengthy cooldown, so use it to secure kills or to escape dire situations.
 
   ### General Tips
 

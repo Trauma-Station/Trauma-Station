@@ -15,3 +15,21 @@
   - tasks:
       - !type:HTNCompoundTask
         task: IdleCompound
+
+- type: htnCompound
+  id: AnimatedObjectCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      preconditions:
+      - !type:GunNeedsRackingPrecondition
+      operator: !type:RackGunOperator
+  - tasks:
+    - !type:HTNCompoundTask
+      task: InnateRangedCombatCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: MeleeCombatCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: IdleCompound

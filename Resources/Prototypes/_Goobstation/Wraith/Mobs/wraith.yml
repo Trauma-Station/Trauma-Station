@@ -15,16 +15,21 @@
   - type: PassiveDamage #passive Healing
     allowedStates:
     - Alive
+    intervalHaltOnDamageTaken: 5s
     damage:
       types:
-        Blunt: -0.07
-        Slash: -0.07
-        Piercing: -0.07
-        Ballistic: -0.05
-        Heat: -0.05
-        Cold: -0.05
-        Shock: -0.05
-        Caustic: -0.05
+        Blunt: -0.15
+        Slash: -0.15
+        Piercing: -0.15
+        Ballistic: -0.15
+        Heat: -0.15
+        Caustic: -0.15
+        Cold: -0.15
+        Shock: -0.15
+        Poison: -0.15
+        Radiation: -0.15
+        Cellular: -0.15
+        Bloodloss: -0.15
         Holy: -0.01
   - type: Emag
     emagType: All
@@ -61,7 +66,7 @@
     - Stun
     - Corporeal
   - type: Damageable
-    damageModifierSet: ManifestedSpirit
+    damageModifierSet: WraithElite
   - type: Injurable
     damageContainer: ManifestedSpirit
   - type: NoSlip
@@ -89,7 +94,7 @@
     groups:
       Acidic: [ Touch ]
     reactions:
-    - reagents: [TableSalt]
+    - reagents: [BlessedSalt]
       methods: [Touch, Ingestion, Injection]
       effects:
       - !type:GenericStatusEffect

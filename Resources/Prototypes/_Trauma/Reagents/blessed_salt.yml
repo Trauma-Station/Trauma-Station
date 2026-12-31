@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: reagent
+  parent: TableSalt
+  id: BlessedSalt
+  name: reagent-name-blessed-salt
+  desc: reagent-desc-blessed-salt
+  color: "#e8f4ff"
+  tileReactions:
+  - !type:EnsureTileReaction
+    components:
+    - type: StatusEffectOnCollideGhost
+      whitelist:
+        tags:
+        - WeakToSalt
+      statusEffect: Corporeal
+      duration: 15
+
+- type: reaction
+  id: TableSaltToBlessedSalt
+  impact: Low
+  requiredMixerCategories:
+  - Holy
+  reactants:
+    TableSalt:
+      amount: 1
+  products:
+    BlessedSalt: 1

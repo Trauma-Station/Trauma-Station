@@ -104,6 +104,29 @@
     Caustic: 0.5
     Cold: 0.8
 
+- type: damageModifierSet
+  id: WraithElite
+  coefficients:
+    Blunt: 0.5
+    Slash: 0.5
+    Piercing: 0.5
+    Ballistic: 0.5
+    Heat: 0.5
+    Holy: 3
+    Caustic: 0.5
+    Cold: 0.5
+    Shock: 0.5
+    Poison: 0.5
+    Radiation: 0.5
+    Cellular: 0.5
+    Bloodloss: 0.5
+  flatReductions:
+    Blunt: 5
+    Slash: 5
+    Piercing: 5
+    Ballistic: 5
+    Heat: 5
+
 # Chickens
 
 - type: damageModifierSet
