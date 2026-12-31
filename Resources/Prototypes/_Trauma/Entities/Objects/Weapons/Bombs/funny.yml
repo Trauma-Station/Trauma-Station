@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: SoapPop
+  id: SyndicateSoapPop
+  description: A delightful piece of soap that produces a minor explosion when slipped on, Very Fun!
+  components:
+  - type: Explosive # a bit higher than an explosive snap pop, Not too lethal but has a decent sized radius, Still much less damage compared to an explosive banana peel
+    maxIntensity: 1.7
+    intensitySlope: 1
+    totalIntensity: 6.2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SoapReagent
+        Quantity: 30
+      - ReagentId: Genecide
+        Quantity: 30

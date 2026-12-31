@@ -39,3 +39,6 @@ uplink-lube-grenade-desc = Make the floor slippery!
 
 uplink-glue-grenade-name = Glue Grenade
 uplink-glue-grenade-desc = Make the floor hard to walk in!
+
+uplink-syndicate-soappop-name = Syndicate Pop Soap
+uplink-syndicate-soappop-desc = A much more explosive cousin of Pop Soap for when normal Pop Soap isn't enough.
