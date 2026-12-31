@@ -40,7 +40,6 @@ public sealed partial class DevilSystem
         DoContractFlavor(devil, Identity.Name(devil, EntityManager));
     }
 
-
     private void OnRevivalContractCreated(Entity<DevilComponent> devil, ref CreateRevivalContractEvent args)
     {
         if (!TryUseAbility(args))
@@ -58,7 +57,6 @@ public sealed partial class DevilSystem
         DoContractFlavor(devil, Identity.Name(devil, EntityManager));
     }
 
-
     private void OnShadowJaunt(Entity<DevilComponent> devil, ref ShadowJauntEvent args)
     {
         if (!TryUseAbility(args))
@@ -72,7 +70,6 @@ public sealed partial class DevilSystem
 
         _poly.PolymorphEntity(devil, devil.Comp.JauntEntityProto);
     }
-
 
     private void OnDevilGrip(Entity<DevilComponent> devil, ref DevilGripEvent args)
     {
@@ -97,7 +94,6 @@ public sealed partial class DevilSystem
 
         devil.Comp.DevilGrip = args.Action.Owner;
     }
-
 
     private void OnPossess(Entity<DevilComponent> devil, ref DevilPossessionEvent args)
     {
