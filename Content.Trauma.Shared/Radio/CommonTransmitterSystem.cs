@@ -2,9 +2,8 @@
 
 using Content.Shared.Inventory.Events;
 using Content.Shared.Radio.Components;
-using Content.Trauma.Shared.Radio;
 
-namespace Content.Trauma.Server.Radio;
+namespace Content.Trauma.Shared.Radio;
 
 public sealed partial class CommonTransmitterSystem : EntitySystem
 {
